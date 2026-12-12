@@ -9066,6 +9066,454 @@ quiz:c15Q([
 {type:"mc",q:"Choosing which side of the road to drive on is an example of…",opts:["a coordination game","a prisoners' dilemma","adverse selection"],a:0,ex:"Two equilibria: left or right."}])}
 ]});
 
+function c16Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+/* two-stage tree: root (p1) with 2 branches; branch idx sub = second mover node with 2 branches */
+function c16tree(t){const n=(x,y,lab,col)=>`<circle cx="${x}" cy="${y}" r="7" fill="${col}"/><text x="${x+12}" y="${y+4}" font-size="12" font-weight="bold" fill="${col}">${lab}</text>`;
+const e=(x1,y1,x2,y2,lab,bold,side)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${bold?"#1d7a46":"#888"}" stroke-width="${bold?4:2}"/><text x="${(x1+x2)/2+(side<0?-8:8)}" y="${(y1+y2)/2}" font-size="11" text-anchor="${side<0?"end":"start"}">${lab}</text>`;
+const leaf=(x,y,s)=>`<text x="${x}" y="${y+16}" font-size="11" text-anchor="middle">${s}</text>`;
+let s=n(240,30,t.p1,"#1d5fa8");
+if(t.leftLeaf){s=e(240,30,110,110,t.b1[0],t.bold1===0,-1)+leaf(110,110,t.leftLeaf)+e(240,30,330,110,t.b1[1],t.bold1===1,1)+n(330,110,t.p2,"#b3261e")+e(330,110,250,200,t.b2[0],t.bold2===0,-1)+e(330,110,420,200,t.b2[1],t.bold2===1,1)+leaf(250,200,t.l[0])+leaf(420,200,t.l[1])+s;}
+else{s=e(240,30,240,100,t.b1[0],true,1)+n(240,100,t.p2,"#b3261e")+e(240,100,130,190,t.b2[0],t.bold2===0,-1)+e(240,100,350,190,t.b2[1],t.bold2===1,1)+leaf(130,190,t.l[0])+leaf(350,190,t.l[1])+s;}
+return `<figure><svg viewBox="0 0 480 240" width="100%" style="max-width:480px">${s}</svg><figcaption>${t.cap}</figcaption></figure>`;}
+LESSONS.push({
+id:"c16",n:16,
+title:{hu:"Méltányosság, társas preferenciák és stratégiai várakozások",en:"Fairness, social preferences and strategic expectations"},
+intro:{hu:"Részletes kivonat: előrejelzi-e a játékelmélet a valódi viselkedést? Az ultimátumjáték (szekvenciális játék, visszafelé indukció, elutasítod-e az igazságtalan ajánlatot?); kísérleti eredmények; a javaslattevők motívumai (altruizmus, egyenlőtlenség-kerülés, viszonosság, stratégia, normák); várható kifizetés – kenyai farmerek és amerikai diákok; a diktátorjáték és az összehasonlítás; a játék mint intézmény; Keynes szépségversenye, a 2/3-os találgatós játék, Nash-egyensúly és szint-k gondolkodás; spekulatív buborékok; kitekintés: belépési játék és részjáték-tökéletes egyensúly.",
+en:"Detailed summary: does game theory predict actual behaviour? The ultimatum game (sequential game, backward induction, would you reject an unfair offer?); experimental results; proposers' motives (altruism, inequality aversion, reciprocity, strategy, norms); expected payoffs – Kenyan farmers and US students; the dictator game and the comparison; the game as an institution; Keynes's beauty contest, the guess-2/3 game, Nash equilibrium and level-k thinking; speculative bubbles; extension: the entry game and subgame perfect equilibrium."},
+blocks:[
+/* 0 */
+{title:{hu:"Az ultimátumjáték szabályai",en:"The rules of the ultimatum game"},
+body:{
+hu:`<h4>Ismétlés és a mai kérdések</h4>
+<ul><li>Múlt órán: a fogolydilemmában a szűk önérdek kollektíven rossz eredményhez vezetett – az emberek mégis gyakran <b>kooperáltak</b>. Ennek oka lehet: várakozások, bizalom, normák vagy mások iránti törődés.</li>
+<li>Ma: előrejelzi-e a játékelmélet, hogyan viselkednek ténylegesen az emberek?</li>
+<li>– <b>Ultimátumjáték</b>: elutasítanál-e egy igazságtalan ajánlatot?</li>
+<li>– <b>Diktátorjáték</b>: elválasztható-e a méltányosság a büntetéstől való félelemtől?</li>
+<li>– <b>Keynes szépségversenye</b>: mi történik, ha a sikerhez azt kell kitalálni, mit gondolnak mások?</li></ul>
+<h4>Az ultimátumjáték</h4>
+<ul><li>Két játékosnak kell elosztania <b>100 €</b>-t.</li>
+<li><b>A játékos</b> (javaslattevő, proposer) eldönti, mennyit ajánl B-nek.</li>
+<li><b>B játékos</b> (válaszadó, responder) <b>elfogadhatja</b> vagy <b>elutasíthatja</b>.</li>
+<li>Ha B elfogad: a pénz A javaslata szerint oszlik meg. Ha B elutasít: <b>mindketten 0-t</b> kapnak.</li>
+<li>A játék <b>szekvenciális</b> (egymást követő lépések): A ajánl, majd B válaszol. (Forrás: CORE, The Economy 2.0, 4.10–4.12.)</li></ul>
+${c16tree({p1:"A",p2:"B",b1:["A ajánl 20 €-t"],b2:["Elfogad","Elutasít"],l:["A: 80 €, B: 20 €","A: 0 €, B: 0 €"],cap:"Egyszerű példa: A 20 €-t ajánl. Elfogadnád a 20 €-t? És 1 €-t?"})}
+<h4>Mielőtt megnéznénk az eredményeket</h4>
+<ul><li>Mennyit <b>kellene</b> ajánlania a javaslattevőknek? Mennyit fognak <b>ténylegesen</b> ajánlani? Mi a legkisebb ajánlat, amit elfogadnál? „Irracionális”-e elutasítani 1 €-t?</li>
+<li>Ezek <b>különböző</b> kérdések: <b>előrejelzés</b> (mit tesznek), <b>preferencia</b> (mit szeretnék) és <b>erkölcsi ítélet</b> (mi a helyes).</li></ul>`,
+en:`<h4>Recap and today's questions</h4>
+<ul><li>Last time: in the prisoners' dilemma narrow self-interest led to a collectively bad outcome – yet people often <b>cooperated</b>. This might reflect beliefs, trust, norms or concern for others.</li>
+<li>Today: does game theory predict how people actually behave?</li>
+<li>– The <b>ultimatum game</b>: would you reject an unfair offer?</li>
+<li>– The <b>dictator game</b>: can we distinguish fairness from fear of punishment?</li>
+<li>– The <b>Keynesian beauty contest</b>: what happens when success requires predicting what others think?</li></ul>
+<h4>The ultimatum game</h4>
+<ul><li>Two players must divide <b>€100</b>.</li>
+<li><b>Player A</b> (the proposer) decides how much to offer B.</li>
+<li><b>Player B</b> (the responder) can <b>accept</b> or <b>reject</b>.</li>
+<li>If B accepts: the money is divided according to A's proposal. If B rejects: <b>both get zero</b>.</li>
+<li>The game is <b>sequential</b>: A makes the offer, then B responds. (Source: CORE, The Economy 2.0, 4.10–4.12.)</li></ul>
+${c16tree({p1:"A",p2:"B",b1:["A offers €20"],b2:["Accept","Reject"],l:["A: €80, B: €20","A: €0, B: €0"],cap:"A simple example: A offers €20. Would you accept €20? What about €1?"})}
+<h4>Before we see the results</h4>
+<ul><li>How much <b>should</b> proposers offer? How much <b>will</b> they offer? What is the lowest offer you would accept? Is rejecting €1 “irrational”?</li>
+<li>These are <b>different</b> questions: <b>predictions</b> (what people do), <b>preferences</b> (what I want) and <b>moral judgements</b> (what is right).</li></ul>`},
+terms:[
+{en:"Ultimatum game",hu:"ultimátumjáték",def_hu:"A ajánl egy felosztást, B elfogadja vagy elutasítja; elutasításnál mindkettő 0-t kap.",def_en:"A proposes a split; B accepts or rejects; if rejected both get 0."},
+{en:"Proposer",hu:"javaslattevő",def_hu:"Az ultimátumjátékban az ajánlatot tevő játékos.",def_en:"The player who makes the offer."},
+{en:"Responder",hu:"válaszadó",def_hu:"Az ajánlatot elfogadó vagy elutasító játékos.",def_en:"The player who accepts or rejects."},
+{en:"Sequential game",hu:"szekvenciális (egymást követő lépéses) játék",def_hu:"A játékosok egymás után lépnek, a később lépő látja a korábbi lépést.",def_en:"Players move in turn; later movers see earlier moves."}],
+quiz:c16Q([
+{type:"num",q:"Ultimatum game with €100: A offers €20 and B rejects. How much does A get (€)?",a:0,tol:0,ex:"Rejection gives both zero."},
+{type:"num",q:"A offers €20 and B accepts. How much does A keep (€)?",a:80,tol:0,ex:"100 − 20 = 80."},
+{type:"mc",q:"The ultimatum game is…",opts:["sequential","simultaneous","repeated by definition"],a:0,ex:"A moves first, then B responds."},
+{type:"mc",q:"“What is the lowest offer I would accept?” is a question about…",opts:["preferences","predictions","moral judgements"],a:0,ex:"It concerns what you want."}])},
+/* 1 */
+{title:{hu:"Mit tenne a szűken önérdekű játékos? Visszafelé indukció",en:"What would a narrowly self-interested player do? Backward induction"},
+body:{
+hu:`<h4>Visszafelé haladunk</h4>
+<ul><li>Először nézzük B <b>utolsó</b> döntését.</li>
+<li>Ha B-t <b>csak a pénz</b> érdekli, bármely pozitív ajánlat jobb a nullánál → B <b>még 1 €-t is elfogad</b>.</li>
+<li>Ezt előre látva A a <b>legkisebb megengedett pozitív összeget</b> ajánlja.</li>
+<li>Ez a módszer a <b>visszafelé indukció</b> (backward induction): a játék végétől indulva megkeressük minden lépésnél a legjobb döntést, és ebből következtetünk a korábbi lépésekre.</li></ul>
+${c16tree({p1:"A",p2:"B",b1:["A ajánl 1 €-t"],b2:["Elfogad","Elutasít"],l:["A: 99 €, B: 1 €","A: 0 €, B: 0 €"],bold2:0,cap:"Ha B csak a pénzt nézi: 1 &gt; 0, ezért elfogad (zöld ág). Ezt tudva A 1 €-t ajánl: előrejelzés (99, 1)."})}
+<div class="calc">Visszafelé indukció lépésről lépésre (100 €, egész eurós ajánlatok):<br>
+(1) B döntése x €-s ajánlatnál: elfogad → x; elutasít → 0. Ha x ≥ 1, elfogad.<br>
+(2) A tehát tudja: bármely x ≥ 1 elfogadásra kerül → A kifizetése 100 − x, amit a legkisebb x maximalizál.<br>
+(3) Előrejelzés: A <b>1 €-t</b> ajánl, B elfogadja → <b>(99 €, 1 €)</b>.</div>
+<h4>Irracionális-e elutasítani egy igazságtalan ajánlatot?</h4>
+<ul><li>Az elutasítás <b>drága</b>: a válaszadó pénzről mond le.</li>
+<li>De a válaszadót a saját anyagi kifizetésén túl más is érdekelheti: <b>méltányosság és egyenlőtlenség</b>; az igazságtalanul viselkedő <b>megbüntetése</b>; <b>társadalmi normák</b> arról, milyen ajánlat elfogadható.</li>
+<li>Egy választás lehet <b>racionális az illető preferenciái mellett</b> anélkül, hogy csak a jövedelmét maximalizálná.</li></ul>
+<div class="note">Példa: ha B-nek 30 € „sértettség-költséget” okoz egy 1 €-s ajánlat elfogadása, akkor számára az elfogadás értéke 1 − 30 = −29 &lt; 0 → az elutasítás az ő preferenciái szerint racionális.</div>`,
+en:`<h4>Working backwards</h4>
+<ul><li>First consider B's <b>last</b> decision.</li>
+<li>If B cares <b>only about money</b>, any positive offer beats zero → B <b>accepts even €1</b>.</li>
+<li>Anticipating this, A offers the <b>smallest positive amount allowed</b>.</li>
+<li>This method is <b>backward induction</b>: starting from the end of the game, find the best decision at each step and work back to earlier moves.</li></ul>
+${c16tree({p1:"A",p2:"B",b1:["A offers €1"],b2:["Accept","Reject"],l:["A: €99, B: €1","A: €0, B: €0"],bold2:0,cap:"If B cares only about money: 1 &gt; 0, so B accepts (green branch). Knowing this, A offers €1: prediction (99, 1)."})}
+<div class="calc">Backward induction step by step (€100, whole-euro offers):<br>
+(1) B's decision at an offer of €x: accept → x; reject → 0. If x ≥ 1, accept.<br>
+(2) So A knows any x ≥ 1 will be accepted → A's payoff is 100 − x, maximised by the smallest x.<br>
+(3) Prediction: A offers <b>€1</b>, B accepts → <b>(€99, €1)</b>.</div>
+<h4>Is rejecting an unfair offer irrational?</h4>
+<ul><li>Rejecting is <b>expensive</b>: the responder gives up money.</li>
+<li>But the responder may care about more than their own material payoff: <b>fairness and inequality</b>; <b>punishing</b> someone who behaved unfairly; <b>social norms</b> about acceptable offers.</li>
+<li>A choice can be <b>rational given someone's preferences</b> without maximising only their income.</li></ul>
+<div class="note">Example: if accepting a €1 offer causes B €30 of “resentment cost”, then accepting is worth 1 − 30 = −29 &lt; 0 to B → rejecting is rational given B's preferences.</div>`},
+terms:[
+{en:"Backward induction",hu:"visszafelé indukció",def_hu:"A játék végétől visszafelé haladva határozzuk meg a legjobb lépéseket.",def_en:"Solving a sequential game from the last move backwards."},
+{en:"Narrow self-interest",hu:"szűk önérdek",def_hu:"Csak a saját anyagi kifizetés számít.",def_en:"Caring only about one's own material payoff."},
+{en:"Fairness",hu:"méltányosság",def_hu:"Az elosztás igazságosságával kapcsolatos megfontolás.",def_en:"Concern for a just division."}],
+quiz:c16Q([
+{type:"num",q:"€100 ultimatum game, whole euros, purely money-motivated players. What does backward induction predict A offers (€)?",a:1,tol:0,ex:"The smallest positive amount."},
+{type:"mc",q:"In backward induction you start by analysing…",opts:["the last mover's decision","the first mover's decision","the total payoff"],a:0,ex:"Then work back to earlier moves."},
+{type:"mc",q:"Is rejecting €1 necessarily irrational?",opts:["No – it can be rational given preferences for fairness or punishment","Yes, always","Only for proposers"],a:0,ex:"Rational ≠ income-maximising only."},
+{type:"num",q:"B gets €1 but suffers a €30 resentment cost from accepting. What is B's net value of accepting?",a:-29,tol:0,ex:"1 − 30 = −29 < 0, so reject."}])},
+/* 2 */
+{title:{hu:"Kísérleti eredmények és a javaslattevők motívumai",en:"Experimental results and proposers' motives"},
+body:{
+hu:`<h4>Mit találnak jellemzően az ultimátum-kísérletek?</h4>
+<ul><li>A <b>közel egyenlő felosztáshoz</b> (40–50%) közeli ajánlatok gyakoriak.</li>
+<li>A nagyon egyenlőtlen ajánlatok viszonylag <b>ritkák</b>.</li>
+<li>Az alacsony ajánlatokat <b>néha elutasítják</b>, pedig az elutasítás költséges.</li>
+<li>A javaslattevők <b>többet ajánlhatnak</b>, hogy elkerüljék az elutasítást.</li>
+<li>Értelmezés: a méltányosság és a mások elvárásaival kapcsolatos megfontolások <b>számítanak</b>.</li>
+<li>De egyetlen kísérletből nem derül ki, <b>melyik motívum</b> működik.</li></ul>
+<h4>Órai kérdések</h4>
+<ul><li>Mi volt a leggyakoribb ajánlat? Elutasították-e az alacsony ajánlatokat? Előre látták-e a javaslattevők, mit tartanak méltányosnak a válaszadók? Minden társadalomban ugyanilyenek lennének az eredmények? (Nem – lásd a kenyai és amerikai adatokat a következő blokkban.)</li></ul>
+<h4>Mi magyarázhatja a javaslattevők döntését?</h4>
+<table class="t"><tr><th>Motívum</th><th>Jelentés</th></tr>
+<tr><td><b>Altruizmus</b></td><td>„Törődöm a te jólléteddel.”</td></tr>
+<tr><td><b>Egyenlőtlenség-kerülés</b></td><td>„Nem szeretem a nagyon egyenlőtlen kimeneteleket.”</td></tr>
+<tr><td><b>Viszonosság</b></td><td>„A kedvességet jutalmazom, a barátságtalanságot büntetem.”</td></tr>
+<tr><td><b>Stratégiai számítás</b></td><td>„Annyit ajánlok, hogy ne utasíts el.”</td></tr>
+<tr><td><b>Normák</b></td><td>„Bizonyos felosztások egyszerűen elfogadhatónak vagy elfogadhatatlannak tűnnek.”</td></tr></table>
+<ul><li>Elválaszthatók-e ezek a magyarázatok <b>kísérletileg</b>? → a diktátorjáték (4. blokk) pont ezt teszi.</li></ul>`,
+en:`<h4>What do ultimatum experiments typically find?</h4>
+<ul><li>Offers <b>near an even split</b> (40–50%) are common.</li>
+<li>Very unequal offers are relatively <b>uncommon</b>.</li>
+<li>Low offers are <b>sometimes rejected</b>, even though rejection is costly.</li>
+<li>Proposers may <b>offer more</b> to avoid rejection.</li>
+<li>Interpretation: concerns about fairness and others' expectations <b>matter</b>.</li>
+<li>But one experiment cannot tell us <b>which motive</b> is operating.</li></ul>
+<h4>Classroom questions</h4>
+<ul><li>What was the most common offer? Were low offers rejected? Did proposers anticipate what responders would regard as fair? Would results look the same in every society? (No – see the Kenyan and US data in the next block.)</li></ul>
+<h4>What might explain proposers' choices?</h4>
+<table class="t"><tr><th>Motive</th><th>Meaning</th></tr>
+<tr><td><b>Altruism</b></td><td>“I care about your welfare.”</td></tr>
+<tr><td><b>Inequality aversion</b></td><td>“I dislike very unequal outcomes.”</td></tr>
+<tr><td><b>Reciprocity</b></td><td>“I reward kindness and punish unkindness.”</td></tr>
+<tr><td><b>Strategic calculation</b></td><td>“I offer enough to avoid rejection.”</td></tr>
+<tr><td><b>Norms</b></td><td>“Certain divisions simply feel acceptable or unacceptable.”</td></tr></table>
+<ul><li>Can we distinguish these explanations <b>experimentally</b>? → the dictator game (block 4) does exactly that.</li></ul>`},
+terms:[
+{en:"Altruism",hu:"altruizmus (önzetlenség)",def_hu:"Mások jólléte iránti törődés.",def_en:"Caring about others' welfare."},
+{en:"Inequality aversion",hu:"egyenlőtlenség-kerülés",def_hu:"Ellenérzés a nagyon egyenlőtlen kimenetelekkel szemben.",def_en:"Disliking very unequal outcomes."},
+{en:"Reciprocity",hu:"viszonosság",def_hu:"A kedvesség jutalmazása, a barátságtalanság büntetése.",def_en:"Rewarding kindness and punishing unkindness."},
+{en:"Social preferences",hu:"társas preferenciák",def_hu:"Preferenciák, amelyekben mások kifizetése vagy a méltányosság is szerepel.",def_en:"Preferences that include others' payoffs or fairness."}],
+quiz:c16Q([
+{type:"mc",q:"Which is a typical ultimatum-game finding?",opts:["Offers near an even split are common","Proposers almost always offer €1","Responders accept everything"],a:0,ex:"And low offers are sometimes rejected."},
+{type:"mc",q:"“I offer enough so that you won't reject” is…",opts:["strategic calculation","altruism","inequality aversion"],a:0,ex:"A self-interested reason for generous offers."},
+{type:"mc",q:"“I punish unkindness even at a cost to me” describes…",opts:["reciprocity","altruism","norm-free self-interest"],a:0,ex:"Negative reciprocity."},
+{type:"mc",q:"Can a single ultimatum experiment tell us which motive drives generous offers?",opts:["No","Yes","Only with real money"],a:0,ex:"Several motives predict the same behaviour."}])},
+/* 3 */
+{title:{hu:"Várható kifizetés: kenyai farmerek és amerikai diákok",en:"Expected payoffs: Kenyan farmers and US students"},
+body:{
+hu:`<h4>A képlet</h4>
+<p>Egy önérdekű javaslattevőnek két dolgot kell mérlegelnie: mennyit tart meg, és mekkora eséllyel fogadják el az ajánlatot.</p>
+<div class="calc"><b>Várható kifizetés = P(elfogadás) × megtartott összeg</b></div>
+<h4>Kenyai farmerek, 100 € felosztása</h4>
+<table class="t"><tr><th>Ajánlat a válaszadónak</th><th>Megtartott összeg</th><th>Elfogadás esélye</th><th>Várható kifizetés</th></tr>
+<tr><td>40%</td><td>60 €</td><td>96%</td><td><b>57,60 €</b></td></tr>
+<tr><td>30%</td><td>70 €</td><td>52%</td><td>36,40 €</td></tr></table>
+<div class="calc">0,96 · 60 = 57,60; 0,52 · 70 = 36,40 → a 40%-os ajánlat várható kifizetése <b>magasabb</b>, pedig elfogadás esetén kevesebb pénz marad.</div>
+<h4>Amerikai diákok, 100 € felosztása</h4>
+<table class="t"><tr><th>Ajánlat a válaszadónak</th><th>Megtartott összeg</th><th>Elfogadás esélye</th><th>Várható kifizetés</th></tr>
+<tr><td>30%</td><td>70 €</td><td>85%</td><td><b>59,50 €</b></td></tr>
+<tr><td>40%</td><td>60 €</td><td>90%</td><td>54,00 €</td></tr></table>
+<div class="calc">0,85 · 70 = 59,50; 0,90 · 60 = 54,00 → itt a <b>30%</b>-os ajánlat a jobb.</div>
+<h4>Miért tesznek a csoportok eltérő ajánlatokat?</h4>
+<ul><li>Az amerikai diákok körében az alacsony ajánlatokat <b>nagyobb eséllyel fogadták el</b>.</li>
+<li>Aki ezekre a válaszokra számít, a 40% helyett inkább 30%-ot ajánl.</li>
+<li>Egy ajánlat tehát tükrözhet <b>méltányosságot</b>, de lehet <b>számítás</b> is arról, mit fogad el valószínűleg a válaszadó.</li>
+<li>A normák társadalmanként eltérnek → ugyanaz a stratégiai logika más ajánlatokhoz vezet.</li></ul>`,
+en:`<h4>The formula</h4>
+<p>A self-interested proposer must weigh both the amount kept and the chance that the offer is accepted.</p>
+<div class="calc"><b>Expected payoff = Pr(accepted) × amount kept</b></div>
+<h4>Kenyan farmers, dividing €100</h4>
+<table class="t"><tr><th>Offer to responder</th><th>Amount kept</th><th>Chance accepted</th><th>Expected payoff</th></tr>
+<tr><td>40%</td><td>€60</td><td>96%</td><td><b>€57.60</b></td></tr>
+<tr><td>30%</td><td>€70</td><td>52%</td><td>€36.40</td></tr></table>
+<div class="calc">0.96 · 60 = 57.60; 0.52 · 70 = 36.40 → offering 40% gives a <b>higher</b> expected payoff, despite leaving less money if accepted.</div>
+<h4>US students, dividing €100</h4>
+<table class="t"><tr><th>Offer to responder</th><th>Amount kept</th><th>Chance accepted</th><th>Expected payoff</th></tr>
+<tr><td>30%</td><td>€70</td><td>85%</td><td><b>€59.50</b></td></tr>
+<tr><td>40%</td><td>€60</td><td>90%</td><td>€54.00</td></tr></table>
+<div class="calc">0.85 · 70 = 59.50; 0.90 · 60 = 54.00 → here the <b>30%</b> offer is better.</div>
+<h4>Why do different groups make different offers?</h4>
+<ul><li>Among US students, low offers were <b>more likely to be accepted</b>.</li>
+<li>A proposer expecting these responses would prefer to offer 30% rather than 40%.</li>
+<li>So an offer can reflect <b>fairness</b>, or a <b>calculation</b> about what the responder is likely to accept.</li>
+<li>Norms differ across societies → the same strategic logic leads to different offers.</li></ul>`},
+terms:[
+{en:"Expected payoff",hu:"várható kifizetés",def_hu:"A lehetséges kifizetések valószínűséggel súlyozott átlaga.",def_en:"The probability-weighted average of possible payoffs."},
+{en:"Acceptance probability",hu:"elfogadási valószínűség",def_hu:"Annak esélye, hogy a válaszadó elfogadja az ajánlatot.",def_en:"The chance the responder accepts the offer."}],
+quiz:c16Q([
+{type:"num",q:"Kenyan farmers: offer 40%, keep €60, accepted 96% of the time. Expected payoff (€)?",a:57.6,tol:0.01,ex:"0.96 · 60 = 57.60."},
+{type:"num",q:"Kenyan farmers: offer 30%, keep €70, accepted 52%. Expected payoff (€)?",a:36.4,tol:0.01,ex:"0.52 · 70 = 36.40."},
+{type:"num",q:"US students: offer 30%, keep €70, accepted 85%. Expected payoff (€)?",a:59.5,tol:0.01,ex:"0.85 · 70 = 59.50."},
+{type:"mc",q:"For US students (per the slide), which offer maximises the proposer's expected payoff?",opts:["30%","40%","They are equal"],a:0,ex:"59.50 > 54.00."},
+{type:"num",q:"An offer leaves you €80 and is accepted with probability 50%. Expected payoff (€)?",a:40,tol:0,ex:"0.5 · 80 = 40."}])},
+/* 4 */
+{title:{hu:"A diktátorjáték, méltányosság és a játék mint intézmény",en:"The dictator game, fairness and the game as an institution"},
+body:{
+hu:`<h4>A diktátorjáték</h4>
+<ul><li>Ugyanaz a 100 €-s felosztás két ember között – de a válaszadónak <b>nincs joga elutasítani</b>.</li>
+<li>A „diktátor” eldönti a felosztást, és az megvalósul.</li>
+<li>Ha az emberek <b>csak az elutasítástól félve</b> adnának pénzt, mi történne? → mindent megtartanának (0-t adnának).</li>
+<li>Ha a <b>méltányosság vagy a másik jólléte</b> is számít, akkor is adnának valamennyit.</li></ul>
+<h4>A két játék összehasonlítása (Forsythe et al., 1994)</h4>
+<ul><li>Egyes javaslattevők akkor is adnak pénzt, amikor a másik <b>nem utasíthat el</b> → valódi társas preferenciák.</li>
+<li>De a diktátorjátékban az ajánlatok gyakran <b>alacsonyabbak</b>: sokan semmit sem adnak, az ultimátumjátékban viszont az 50–50-hez közeli ajánlatok a jellemzők.</li>
+<li>Tehát az ultimátumjátékbeli nagyvonalúság <b>társas preferenciákat és stratégiai megfontolást is</b> tükrözhet.</li></ul>
+<div class="calc">Gondolatkísérlet: ha az ultimátumjátékban átlagosan 45 €-t ajánlanak, a diktátorjátékban 20 €-t, akkor durván a 20 € tükrözheti a „tiszta” nagylelkűséget, a különbség (25 €) pedig az elutasítástól való félelmet (stratégiát).</div>
+<ul><li>Ez a <b>kísérleti közgazdaságtan</b> központi módszere: változtass meg <b>egy szabályt</b>, figyeld meg, hogyan változik a viselkedés, és a kontrasztból következtess a motívumokra.</li></ul>
+<h4>Méltányosság és viszonosság</h4>
+<ul><li>Alternatív magyarázat: az emberek <b>méltányossági normák</b> alapján reagálnak.</li>
+<li><b>Viszonosság</b>: a kedvességet kedvességgel, a barátságtalanságot barátságtalansággal viszonozzuk.</li>
+<li><b>Méltánytalanság-kerülés</b>: az 50:50-es felosztást érezzük méltányosnak.</li>
+<li>A kapucinusmajmok videója: ha az egyik majom szőlőt kap (jobb jutalom), a másik ugyanazért a feladatért uborkát, az utóbbi gyakran <b>eldobja az uborkát</b> – a méltánytalanság elutasítása az állatvilágban is megjelenik.</li></ul>
+<h4>A játék egyben intézmény</h4>
+<ul><li>A szabályok meghatározzák, <b>kinek van hatalma</b>, ki utasíthat el, és mi történik egyet nem értés esetén.</li>
+<li>A javaslattevőnek a diktátorjátékban <b>nagyobb alkuereje</b> van, mint az ultimátumjátékban; a válaszadó elutasítási jogának megváltoztatása megváltoztatja a viselkedést.</li>
+<li>Tágabb kérdés: ki szabja meg a gazdasági csere szabályait? <b>Munkáltatók és munkavállalók, bérbeadók és bérlők, hitelezők és adósok.</b></li></ul>`,
+en:`<h4>The dictator game</h4>
+<ul><li>The same two-person division of €100 – but the responder has <b>no power to reject</b>.</li>
+<li>The “dictator” chooses the division and it is implemented.</li>
+<li>If people gave money <b>only out of fear of rejection</b>, what would happen? → they would keep everything (give 0).</li>
+<li>If they also care about <b>fairness or the other's wellbeing</b>, they would still give something.</li></ul>
+<h4>Comparing the two games (Forsythe et al., 1994)</h4>
+<ul><li>Some proposers give money even when the other player <b>cannot reject</b> → genuine social preferences.</li>
+<li>But offers are often <b>lower</b> in dictator games: many give nothing, whereas in ultimatum games offers near 50–50 are typical.</li>
+<li>So generosity in the ultimatum game can reflect <b>both social preferences and strategic concerns</b>.</li></ul>
+<div class="calc">Thought experiment: if ultimatum offers average €45 and dictator offers €20, then roughly the €20 may reflect “pure” generosity and the difference (€25) fear of rejection (strategy).</div>
+<ul><li>This is a central method of <b>experimental economics</b>: change <b>one rule</b>, observe how behaviour changes, and use the contrast to investigate motives.</li></ul>
+<h4>Fairness and reciprocity</h4>
+<ul><li>An alternative explanation: people react based on <b>norms of fairness</b>.</li>
+<li><b>Reciprocity</b>: repaying kindness with kindness and unkindness with unkindness.</li>
+<li><b>Inequity aversion</b>: people perceive a 50:50 split as fair.</li>
+<li>The capuchin monkey video: if one monkey gets a grape (a better reward) and the other a cucumber for the same task, the latter often <b>throws the cucumber away</b> – rejecting unfairness appears in animals too.</li></ul>
+<h4>A game is also an institution</h4>
+<ul><li>The rules determine <b>who has power</b>, who can refuse, and what happens after disagreement.</li>
+<li>The proposer has <b>more bargaining power</b> in the dictator game than in the ultimatum game; changing the responder's right to refuse changes behaviour.</li>
+<li>A broader issue: who sets the rules of economic exchange? <b>Employers and employees, landlords and tenants, borrowers and lenders.</b></li></ul>`},
+terms:[
+{en:"Dictator game",hu:"diktátorjáték",def_hu:"A javaslattevő dönt a felosztásról, a másik nem utasíthatja el.",def_en:"The proposer decides the split; the other cannot reject."},
+{en:"Experimental economics",hu:"kísérleti közgazdaságtan",def_hu:"Kontrollált kísérletekkel vizsgálja a gazdasági viselkedést.",def_en:"Studies economic behaviour with controlled experiments."},
+{en:"Inequity aversion",hu:"méltánytalanság-kerülés",def_hu:"Az egyenlőtlen (nem 50:50) felosztás ellenzése.",def_en:"Disliking unequal (non-50:50) splits."},
+{en:"Bargaining power",hu:"alkuerő",def_hu:"Annak képessége, hogy a megállapodást a saját javunkra alakítsuk.",def_en:"The ability to shape a deal in one's favour."}],
+quiz:c16Q([
+{type:"mc",q:"In the dictator game, the responder…",opts:["cannot reject","can reject","makes the offer"],a:0,ex:"The dictator's split is implemented."},
+{type:"num",q:"A purely self-interested dictator with €100 gives how much (€)?",a:0,tol:0,ex:"No fear of rejection, no reason to give."},
+{type:"mc",q:"Compared with ultimatum games, dictator offers are typically…",opts:["lower","higher","identical"],a:0,ex:"Part of ultimatum generosity is strategic."},
+{type:"mc",q:"Why compare dictator and ultimatum games?",opts:["Changing one rule reveals motives (fairness vs fear of rejection)","To make the game longer","Because the payoffs are larger"],a:0,ex:"The core method of experimental economics."},
+{type:"mc",q:"Who has more bargaining power: the proposer in the dictator game or in the ultimatum game?",opts:["Dictator game","Ultimatum game","Equal"],a:0,ex:"The responder cannot refuse."}])},
+/* 5 */
+{title:{hu:"Keynes szépségversenye",en:"The Keynesian beauty contest"},
+body:{
+hu:`<h4>A piac mint szépségverseny</h4>
+<ul><li>John Maynard Keynes a pénzügyi piaci spekulációt egy <b>újsági versenyhez</b> hasonlította (Általános elmélet, 1936, 12. fejezet).</li>
+<li>A feladat nem az volt, hogy a <b>te</b> szerinted legszebb arcokat válaszd,</li>
+<li>hanem azokat, amelyeket szerinted <b>a többiek választanak</b>.</li>
+<li>A befektetők is ugyanígy azt kérdezhetik: szerintük mennyit ér egy eszköz <b>a többi befektető szemében</b>?</li>
+<li>Kérdés: lehet-e racionális megvenni valamit, amiről azt gondolod, hogy <b>túlárazott</b>?</li></ul>
+<h4>Keynes a várakozásokról</h4>
+<blockquote>“We have reached the third degree where we devote our intelligences to anticipating what average opinion expects the average opinion to be.”</blockquote>
+<p>Magyarul: eljutottunk a harmadik fokig, ahol arra fordítjuk az eszünket, hogy kitaláljuk, mit vár az átlagvélemény az átlagvéleménytől.</p>
+<ul><li>A pénzügyi piac tehát nem egyszerűen verseny egy eszköz „valódi” értékének felfedezésére,</li>
+<li>hanem verseny arra, hogy <b>előre lássuk, mit fog mindenki más hinni</b>.</li></ul>
+<table class="t"><tr><th>Fok</th><th>Kérdés</th></tr>
+<tr><td>1.</td><td>Melyik arc a legszebb <b>szerintem</b>?</td></tr>
+<tr><td>2.</td><td>Melyik arcot tartja a legszebbnek <b>az átlag</b>?</td></tr>
+<tr><td>3.</td><td>Mit <b>vár az átlag</b> arról, mit tart szépnek az átlag?</td></tr></table>`,
+en:`<h4>Markets as a beauty contest</h4>
+<ul><li>John Maynard Keynes compared financial-market speculation to a <b>newspaper contest</b> (General Theory, 1936, Chapter 12).</li>
+<li>The task was not simply to choose the faces <b>you</b> found prettiest,</li>
+<li>but those you expected <b>other people to select</b>.</li>
+<li>Investors may likewise ask what <b>other investors</b> will think an asset is worth.</li>
+<li>Question: can it be rational to buy something you think is <b>overpriced</b>?</li></ul>
+<h4>Keynes on expectations</h4>
+<blockquote>“We have reached the third degree where we devote our intelligences to anticipating what average opinion expects the average opinion to be.”</blockquote>
+<ul><li>A financial market is not simply a competition to discover the “true” value of an asset;</li>
+<li>it can become a competition to <b>anticipate what everyone else will believe</b>.</li></ul>
+<table class="t"><tr><th>Degree</th><th>Question</th></tr>
+<tr><td>1st</td><td>Which face is prettiest <b>to me</b>?</td></tr>
+<tr><td>2nd</td><td>Which face does <b>average opinion</b> find prettiest?</td></tr>
+<tr><td>3rd</td><td>What does <b>average opinion expect</b> average opinion to be?</td></tr></table>`},
+terms:[
+{en:"Keynesian beauty contest",hu:"keynesi szépségverseny",def_hu:"Olyan helyzet, ahol a siker azon múlik, mit gondolnak mások – nem a saját ítéleten.",def_en:"A setting where success depends on predicting others' opinions, not your own."},
+{en:"Speculation",hu:"spekuláció",def_hu:"Vásárlás a várt jövőbeli áremelkedés miatt.",def_en:"Buying in expectation of a future price rise."},
+{en:"Average opinion",hu:"átlagvélemény",def_hu:"Amit a piac résztvevői átlagosan gondolnak.",def_en:"What market participants think on average."}],
+quiz:c16Q([
+{type:"text",q:"Which economist compared financial markets to a beauty contest? (surname)",a:["Keynes","John Maynard Keynes","keynes"],ex:"Keynes, General Theory (1936), ch. 12."},
+{type:"num",q:"In which year was Keynes's General Theory published?",a:1936,tol:0,ex:"1936."},
+{type:"mc",q:"In Keynes's newspaper contest, you should choose…",opts:["the faces you expect others to pick","the faces you find prettiest","faces at random"],a:0,ex:"It's about predicting others."},
+{type:"mc",q:"Can it be rational to buy an asset you think is overpriced?",opts:["Yes, if you expect others to pay even more later","Never","Only if it is a bond"],a:0,ex:"Expectations about others' expectations."}])},
+/* 6 */
+{title:{hu:"A 2/3-os találgatós játék és a Nash-egyensúly",en:"The guess-2/3 game and Nash equilibrium"},
+body:{
+hu:`<h4>A mi szépségversenyünk szabályai</h4>
+<ul><li>Mindenki titokban választ egy számot <b>0 és 100</b> között.</li>
+<li>Kiszámoljuk az összes tipp <b>átlagát</b>.</li>
+<li>Az nyer, akinek a száma a legközelebb van az átlag <b>kétharmadához</b>.</li></ul>
+<div class="calc">Példa: tippek 20, 30, 40 → átlag = 30 → 2/3 · 30 = <b>20</b> → a 20-as tipp nyer.</div>
+<h4>Milyen számot válassz?</h4>
+<div class="calc">Ha mindenki véletlenszerűen tippel 0 és 100 között, az átlag kb. <b>50</b> → ésszerű tipp: 2/3 · 50 ≈ <b>33</b>.<br>
+De ha mindenki így gondolkodik, az átlag ≈ 33 → ésszerű tipp: 2/3 · 33 ≈ <b>22</b>.<br>
+Ha mindenki így gondolkodik → 2/3 · 22 ≈ <b>15</b>.<br>
+… → 10 → 7 → 4,4 → … → <b>0</b>.</div>
+<ul><li>Hány lépéssel előre gondolkodj?</li></ul>
+<h4>A Nash-egyensúly</h4>
+<ul><li>Ha mindenki <b>végiggondolja</b>, a tippek egyre csökkennek.</li>
+<li>Nash-egyensúlyban (egész számokkal) mindenki <b>0-t vagy 1-et</b> tippel; folytonos választásnál az egyetlen Nash-egyensúly: <b>mindenki 0</b>.</li>
+<li>Ellenőrzés: ha mindenki 0-t tippel, az átlag 0, a cél 0 → senki sem járhat jobban eltéréssel.</li>
+<li>De a 0 valószínűleg <b>nem nyer</b> egy olyan osztályban, ahol mások nagyobb számokat választanak!</li>
+<li>Annak előrejelzése, hogyan játszanának <b>tökéletesen stratégiai</b> szereplők, nem ugyanaz, mint a <b>valódi emberek</b> viselkedésének előrejelzése.</li>
+<li>Tanulság: a standard játékelméleti előrejelzések a <b>racionalitás közös tudására</b> (common knowledge of rationality) épülnek: mindenki racionális, mindenki tudja, hogy mindenki racionális, mindenki tudja, hogy mindenki tudja… stb.</li></ul>
+<h4>Egy valódi szépségverseny</h4>
+<div class="calc">A Financial Times / Richard Thaler versenye (a dia szerint 583 nevezés): az átlagos tipp <b>17,3</b> volt – messze a 0-s Nash-egyensúly fölött.<br>
+2/3 · 17,3 ≈ <b>11,5</b> → aki 0-t tippelt, nem nyert.</div>`,
+en:`<h4>Our beauty contest: the rules</h4>
+<ul><li>Everyone secretly chooses a number from <b>0 to 100</b>.</li>
+<li>We calculate the <b>average</b> of all guesses.</li>
+<li>The winner is the person closest to <b>two-thirds</b> of that average.</li></ul>
+<div class="calc">Example: guesses 20, 30, 40 → average = 30 → 2/3 · 30 = <b>20</b> → the guess 20 wins.</div>
+<h4>What number should you choose?</h4>
+<div class="calc">If everyone guesses randomly between 0 and 100, the average may be around <b>50</b> → a sensible guess: 2/3 · 50 ≈ <b>33</b>.<br>
+But if everyone reasons like that, the average ≈ 33 → sensible guess: 2/3 · 33 ≈ <b>22</b>.<br>
+If everyone reasons that way → 2/3 · 22 ≈ <b>15</b>.<br>
+… → 10 → 7 → 4.4 → … → <b>0</b>.</div>
+<ul><li>How many steps ahead should you think?</li></ul>
+<h4>The Nash equilibrium</h4>
+<ul><li>If everyone reasons <b>all the way through</b>, guesses keep falling.</li>
+<li>In Nash equilibrium (whole numbers) everyone guesses <b>0 or 1</b>; with continuous choices the unique Nash equilibrium is <b>everyone choosing 0</b>.</li>
+<li>Check: if everyone guesses 0, the average is 0, the target is 0 → nobody gains by deviating.</li>
+<li>But choosing 0 is unlikely to <b>win</b> against a classroom of people choosing larger numbers!</li>
+<li>Predicting how <b>perfectly strategic</b> agents would play is not the same as predicting how <b>actual people</b> behave.</li>
+<li>Insight: standard game-theoretic predictions rely on <b>common knowledge of rationality</b>: everyone is rational, everyone knows everyone is rational, everyone knows that everyone knows… and so on.</li></ul>
+<h4>A real beauty contest</h4>
+<div class="calc">The Financial Times / Richard Thaler contest (583 entries per the slide): the average guess was <b>17.3</b> – far above the Nash equilibrium of 0.<br>
+2/3 · 17.3 ≈ <b>11.5</b> → guessing 0 did not win.</div>`},
+terms:[
+{en:"Guess-2/3-of-the-average game",hu:"„tippeld az átlag 2/3-át” játék",def_hu:"Az nyer, aki az összes tipp átlagának 2/3-ához legközelebb tippel.",def_en:"The winner guesses closest to 2/3 of the average guess."},
+{en:"Common knowledge of rationality",hu:"a racionalitás közös tudása",def_hu:"Mindenki racionális, és ezt mindenki tudja, és ezt is tudja mindenki, a végtelenségig.",def_en:"Everyone is rational, knows it, knows others know it, and so on."},
+{en:"Iterated reasoning",hu:"ismételt (lépcsőzetes) gondolkodás",def_hu:"Lépésről lépésre gondolkodni arról, mit gondolnak mások.",def_en:"Reasoning step by step about what others think."}],
+quiz:c16Q([
+{type:"num",q:"Guesses are 20, 30 and 40. What is the winning target (2/3 of the average)?",a:20,tol:0,ex:"Average 30, 2/3 · 30 = 20."},
+{type:"num",q:"If you expect the average guess to be 45, what should you guess?",a:30,tol:0,ex:"2/3 · 45 = 30."},
+{type:"num",q:"With continuous choices, what is the unique Nash equilibrium guess?",a:0,tol:0,ex:"Everyone guessing 0."},
+{type:"num",q:"FT/Thaler contest: average guess 17.3. What was 2/3 of the average (one decimal)?",a:11.5,tol:0.06,ex:"≈ 11.5."},
+{type:"mc",q:"Why might guessing 0 lose in a real classroom?",opts:["Others don't reason all the way to equilibrium","0 is not allowed","The average is always 50"],a:0,ex:"Actual people ≠ perfectly strategic agents."}])},
+/* 7 */
+{title:{hu:"Szint-k gondolkodás és spekulatív buborékok",en:"Level-k thinking and speculative bubbles"},
+body:{
+hu:`<h4>Szint-k gondolkodás</h4>
+<ul><li>Stratégiai helyzetekben a legjobb döntésünk attól függ, <b>mit várunk</b>, hogy mások tesznek.</li>
+<li>Az emberek abban különbözhetnek, <b>hány lépés</b> stratégiai gondolkodást végeznek:</li></ul>
+<table class="t"><tr><th>Szint</th><th>Viselkedés</th><th>Tipp a 2/3-os játékban</th></tr>
+<tr><td><b>0. szint</b></td><td>egyszerű szabályt követ, nem gondolkodik a többiekről (pl. véletlenszerű)</td><td>átlagosan 50</td></tr>
+<tr><td><b>1. szint</b></td><td>legjobb válasz a 0. szintre</td><td>2/3 · 50 ≈ 33</td></tr>
+<tr><td><b>2. szint</b></td><td>legjobb válasz az 1. szintre</td><td>2/3 · 33 ≈ 22</td></tr>
+<tr><td><b>3. szint</b></td><td>legjobb válasz a 2. szintre</td><td>2/3 · 22 ≈ 15</td></tr>
+<tr><td><b>k. szint</b></td><td>legjobb válasz a (k−1). szintre</td><td>50 · (2/3)<sup>k</sup></td></tr></table>
+<ul><li>A „racionálisabb” gondolkodás <b>nem feltétlenül</b> hoz jobb eredményt: a siker azon múlik, hogyan gondolkodnak és viselkednek <b>ténylegesen</b> a többiek. A <b>várakozások számítanak</b>!</li>
+<li>Egy átlag 17,3-as csoportban (FT-verseny) a nyerő tipp ≈ 11,5 – ez kb. a 4–5. szintnek felel meg, nem a végtelennek.</li></ul>
+<div class="calc">Ellenőrzés: 50 · (2/3)<sup>4</sup> = 50 · 16/81 ≈ <b>9,9</b>; 50 · (2/3)<sup>3</sup> ≈ 14,8.</div>
+<h4>Miért fontos a szépségverseny?</h4>
+<ul><li>Egy befektető úgy gondolhatja, hogy egy eszköz ára <b>túl magas</b>, és <b>mégis megveszi</b> – ha arra számít, hogy holnap más befektetők <b>még többet</b> fizetnek érte.</li>
+<li>Ez teremti meg a <b>spekulatív buborékok</b> és a hirtelen fordulatok lehetőségét.</li>
+<li>A pénzügyi döntések <b>mások várakozásaira vonatkozó várakozásoktól</b> függenek.</li>
+<li>A modell egyszerű; a mögötte lévő társadalmi probléma nem az.</li></ul>
+<div class="calc">Buborék-példa: egy részvény „valódi” értéke szerinted 50 €, ára 80 €. Ha arra számítasz, hogy egy hónap múlva 100 €-ért eladhatod, vásárlással +20 € nyereséget vársz – annak ellenére, hogy túlárazottnak tartod. Ha mindenki így gondolkodik, az ár tovább emelkedik… amíg a várakozások meg nem fordulnak.</div>`,
+en:`<h4>Level-k thinking</h4>
+<ul><li>In strategic interactions, our best choice depends on what we <b>expect</b> others to do.</li>
+<li>People may differ in <b>how many steps</b> of strategic reasoning they undertake:</li></ul>
+<table class="t"><tr><th>Level</th><th>Behaviour</th><th>Guess in the 2/3 game</th></tr>
+<tr><td><b>Level 0</b></td><td>follows a simple rule, no reasoning about others (e.g. random)</td><td>50 on average</td></tr>
+<tr><td><b>Level 1</b></td><td>best response to level 0</td><td>2/3 · 50 ≈ 33</td></tr>
+<tr><td><b>Level 2</b></td><td>best response to level 1</td><td>2/3 · 33 ≈ 22</td></tr>
+<tr><td><b>Level 3</b></td><td>best response to level 2</td><td>2/3 · 22 ≈ 15</td></tr>
+<tr><td><b>Level k</b></td><td>best response to level k−1</td><td>50 · (2/3)<sup>k</sup></td></tr></table>
+<ul><li>More “rational” reasoning does <b>not necessarily</b> produce better outcomes: success depends on how others <b>actually</b> think and behave. <b>Expectations matter</b>!</li>
+<li>In a group averaging 17.3 (FT contest), the winning guess ≈ 11.5 – roughly level 4–5, not infinity.</li></ul>
+<div class="calc">Check: 50 · (2/3)<sup>4</sup> = 50 · 16/81 ≈ <b>9.9</b>; 50 · (2/3)<sup>3</sup> ≈ 14.8.</div>
+<h4>Why does the beauty contest matter?</h4>
+<ul><li>An investor may believe an asset's price is <b>too high</b> and <b>still buy it</b> – if they expect other investors to pay <b>even more</b> tomorrow.</li>
+<li>This creates the possibility of <b>speculative bubbles</b> and sudden reversals.</li>
+<li>Financial decisions depend on <b>expectations about other people's expectations</b>.</li>
+<li>The model is simple; the underlying social problem is not.</li></ul>
+<div class="calc">Bubble example: you think a share's “true” value is €50, its price is €80. If you expect to sell it for €100 next month, buying gives an expected gain of €20 – even though you think it is overpriced. If everyone thinks this way, the price keeps rising… until expectations turn.</div>`},
+terms:[
+{en:"Level-k thinking",hu:"szint-k gondolkodás",def_hu:"A k. szintű játékos a (k−1). szintű játékosra ad legjobb választ.",def_en:"A level-k player best-responds to a level-(k−1) player."},
+{en:"Speculative bubble",hu:"spekulatív buborék",def_hu:"Az ár a várakozások miatt messze az alapérték fölé emelkedik.",def_en:"Prices rise far above fundamental value driven by expectations."},
+{en:"Expectations",hu:"várakozások",def_hu:"Arra vonatkozó hiedelmek, mit tesznek vagy gondolnak mások a jövőben.",def_en:"Beliefs about what others will do or think."}],
+quiz:c16Q([
+{type:"num",q:"Level-0 players average 50. What does a level-1 player guess (nearest whole number)?",a:33,tol:0.5,ex:"2/3 · 50 ≈ 33."},
+{type:"num",q:"What does a level-2 player guess (nearest whole number)?",a:22,tol:0.5,ex:"2/3 · 33 ≈ 22."},
+{type:"mc",q:"A level-k player best-responds to…",opts:["a level-(k−1) player","a level-(k+1) player","the Nash equilibrium"],a:0,ex:"One step more sophisticated."},
+{type:"mc",q:"Does deeper reasoning always win the beauty contest?",opts:["No – it depends on how others actually think","Yes, always","Only for level 0"],a:0,ex:"Expectations matter."},
+{type:"num",q:"You value a share at €50; it costs €80; you expect to sell it at €100. What is your expected gain from buying (€)?",a:20,tol:0,ex:"100 − 80 = 20."}])},
+/* 8 */
+{title:{hu:"Három játék, három kérdés – és a belépési játék (kitekintés)",en:"Three games, three questions – and the entry game (extension)"},
+body:{
+hu:`<h4>Három játék, három kérdés</h4>
+<table class="t"><tr><th>Játék</th><th>Kérdés</th></tr>
+<tr><td><b>Fogolydilemma</b></td><td>Miért akadályozhatják az egyénileg racionális döntések a kooperációt?</td></tr>
+<tr><td><b>Ultimátum- / diktátorjáték</b></td><td>Törődnek-e az emberek a méltányossággal, a büntetéssel és mások jóllétével?</td></tr>
+<tr><td><b>Szépségverseny</b></td><td>Hogyan alakítják a másokra vonatkozó várakozások a döntéseinket?</td></tr></table>
+<p>A játékok segítenek <b>megfogalmazni</b> a kérdéseket; a kísérletek segítenek <b>megvizsgálni</b> a válaszokat.</p>
+<h4>Rossz-e az önérdekű racionális szereplő modellje?</h4>
+<ul><li>A modellek <b>szándékosan egyszerűsítenek</b> egy bonyolult világot.</li>
+<li>Az emberek <b>nem feltétlenül</b> csak a saját pénzbeli kifizetésüket maximalizálják.</li>
+<li>Másképp viselkedhetnek, ha a szabályok, intézmények és normák változnak.</li>
+<li>Ez <b>nem ok</b> a játékelmélet elvetésére – hanem ok arra, hogy megkérdezzük: <b>mi van a kifizetésben</b>?</li></ul>
+<h4>Kitekintés (kiegészítő diák): a monopolista–belépő játék</h4>
+<p>Egy belépni készülő cég (B) eldönti, belép-e a piacra; ha belép, a monopolista (M) dönt: <b>harcol</b> (árháború) vagy <b>alkalmazkodik</b>. (Szemléltető számok.)</p>
+${c16tree({p1:"B",p2:"M",b1:["Kint marad","Belép"],leftLeaf:"B: 0, M: 10",b2:["Harcol","Alkalmazkodik"],l:["B: −2, M: 2","B: 3, M: 5"],bold1:1,bold2:1,cap:"Visszafelé indukció: ha B belépett, M-nek az alkalmazkodás jobb (5 &gt; 2), ezért nem harcol. Ezt tudva B belép (3 &gt; 0). Részjáték-tökéletes egyensúly: (Belép, Alkalmazkodik)."})}
+<ul><li>Az árháborúval való fenyegetés <b>nem hiteles</b>: ha a belépés már megtörtént, M-nek nem érné meg beváltani.</li>
+<li><b>Részjáték</b>: a játék bármely olyan része, amely egyetlen döntési csomópontból indul, és minden utána következő csomópontot tartalmaz.</li>
+<li><b>Részjáték-tökéletes Nash-egyensúly (SPNE)</b>: minden részjátékban Nash-egyensúly – a visszafelé indukció kiterjesztése (tökéletlen információjú játékokra is).</li></ul>
+<div class="box"><b>Vizsgára:</b> kulcsfogalmak – ultimátumjáték, diktátorjáték, szépségverseny. Empirikus minták – ajánlatok és elutasítások az alkukísérletekben; a szépségverseny tippjei. Fogalmak – méltányosság, viszonosság, társas preferenciák; visszafelé indukció. Gyakorold: várható kifizetés (P × megtartott összeg), a 2/3-os játék lépései, a belépési játék visszafelé indukcióval.</div>`,
+en:`<h4>Three games, three questions</h4>
+<table class="t"><tr><th>Game</th><th>Question</th></tr>
+<tr><td><b>Prisoners' dilemma</b></td><td>Why might individually rational choices prevent cooperation?</td></tr>
+<tr><td><b>Ultimatum / dictator games</b></td><td>Do people care about fairness, punishment and others' welfare?</td></tr>
+<tr><td><b>Beauty contest</b></td><td>How do expectations about others shape what we do?</td></tr></table>
+<p>Games help us <b>formulate</b> questions; experiments help us <b>examine</b> the answers.</p>
+<h4>Is the self-interested rational actor model wrong?</h4>
+<ul><li>Models <b>deliberately simplify</b> a complicated world.</li>
+<li>People do <b>not necessarily</b> maximise only their own monetary payoff.</li>
+<li>They may behave differently when rules, institutions and norms change.</li>
+<li>That is <b>not a reason</b> to abandon game theory – it is a reason to ask <b>what is in the payoff</b>.</li></ul>
+<h4>Extension (additional slides): the monopolist–entrant game</h4>
+<p>A potential entrant (E) decides whether to enter; if it enters, the monopolist (M) chooses to <b>fight</b> (price war) or <b>accommodate</b>. (Illustrative numbers.)</p>
+${c16tree({p1:"E",p2:"M",b1:["Stay out","Enter"],leftLeaf:"E: 0, M: 10",b2:["Fight","Accommodate"],l:["E: −2, M: 2","E: 3, M: 5"],bold1:1,bold2:1,cap:"Backward induction: if E has entered, M prefers to accommodate (5 &gt; 2), so it will not fight. Knowing this, E enters (3 &gt; 0). Subgame perfect equilibrium: (Enter, Accommodate)."})}
+<ul><li>The threat of a price war is <b>not credible</b>: once entry has happened, M would not want to carry it out.</li>
+<li><b>Subgame</b>: any part of the game starting at a single decision node and including all following nodes.</li>
+<li><b>Subgame perfect Nash equilibrium (SPNE)</b>: a Nash equilibrium in every subgame – extends backward induction (also to games with imperfect information).</li></ul>
+<div class="box"><b>For the exam:</b> key terms – ultimatum game, dictator game, beauty contest. Empirical patterns – offers and rejections in bargaining experiments; beauty-contest guesses. Concepts – fairness, reciprocity and social preferences; backward induction. Practise: expected payoff (Pr × amount kept), the steps of the 2/3 game, the entry game by backward induction.</div>`},
+terms:[
+{en:"Subgame",hu:"részjáték",def_hu:"Egy döntési csomópontból induló, az összes későbbi csomópontot tartalmazó játékrész.",def_en:"Part of a game starting at one decision node with all following nodes."},
+{en:"Subgame perfect Nash equilibrium",hu:"részjáték-tökéletes Nash-egyensúly",def_hu:"Minden részjátékban Nash-egyensúly; kizárja a nem hiteles fenyegetéseket.",def_en:"A Nash equilibrium in every subgame; rules out non-credible threats."},
+{en:"Credible threat",hu:"hiteles fenyegetés",def_hu:"Olyan fenyegetés, amelyet a fenyegetőnek a döntés pillanatában is érdemes beváltania.",def_en:"A threat the threatener would actually want to carry out."},
+{en:"Extensive form",hu:"extenzív forma (játékfa)",def_hu:"A szekvenciális játék fában ábrázolt alakja.",def_en:"A tree representation of a sequential game."}],
+quiz:c16Q([
+{type:"mc",q:"Entry game: Out → (E 0, M 10); In then Fight → (−2, 2); In then Accommodate → (3, 5). What does M do after entry?",opts:["Accommodate","Fight","Exit"],a:0,ex:"5 > 2."},
+{type:"mc",q:"What is the subgame perfect equilibrium?",opts:["(Enter, Accommodate)","(Stay out, Fight)","(Enter, Fight)"],a:0,ex:"Backward induction."},
+{type:"mc",q:"Why is M's threat to fight not credible?",opts:["After entry, fighting gives M less than accommodating","Fighting is illegal","M has no choices"],a:0,ex:"2 < 5."},
+{type:"mc",q:"Which game asks how expectations about others shape our choices?",opts:["The beauty contest","The dictator game","The prisoners' dilemma"],a:0,ex:"Keynes's contest."},
+{type:"mc",q:"According to the lecture, evidence of fairness in experiments means we should…",opts:["ask what is in the payoff, not abandon game theory","abandon game theory","ignore experiments"],a:0,ex:"Models simplify on purpose."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
