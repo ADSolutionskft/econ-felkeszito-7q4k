@@ -10743,6 +10743,652 @@ quiz:c18Q([
 {type:"mc",q:"After the Great Depression, governments became responsible for…",opts:["managing the macroeconomy, with a commitment to full employment","only enforcing property rights","only setting tariffs"],a:0,ex:"Demand management."}])}
 ]});
 
+const c19arrow=`<defs><marker id="ar19" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2328"/></marker></defs>`;
+function c19axes(w,h,yl,xl){return `${c19arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar19)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar19)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c19Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+function c19lorenz(l){const hu=l==="hu";const X=p=>60+p*3.6,Y=s=>220-s*1.9;
+const cum=[[0,0],[20,5],[40,15],[60,30],[80,55],[100,100]];
+const pts=cum.map(([p,s])=>X(p)+","+Y(s)).join(" ");
+let tk="";for(const p of [20,40,60,80,100])tk+=`<text x="${X(p)}" y="236" font-size="10" text-anchor="middle">${p}%</text>`;for(const s of [25,50,75,100])tk+=`<text x="54" y="${Y(s)+4}" font-size="10" text-anchor="end">${s}%</text>`;
+let dots="";for(const [p,s] of cum.slice(1,5))dots+=`<circle cx="${X(p)}" cy="${Y(s)}" r="4" fill="#b3261e"/><text x="${X(p)-6}" y="${Y(s)-6}" font-size="10" fill="#b3261e" text-anchor="end">${s}%</text>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${tk}${c19axes(470,260,hu?"A jövedelem kumulált %-a":"Cumulative % of income",hu?"A népesség kumulált %-a":"Cumulative % of population")}
+<polygon points="${X(0)},${Y(0)} ${X(100)},${Y(100)} ${pts.split(" ").reverse().join(" ")}" fill="#f5c542" opacity="0.45"/>
+<line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(100)}" stroke="#1f2328" stroke-width="2"/>
+<polyline points="${pts}" fill="none" stroke="#b3261e" stroke-width="3"/>${dots}
+<text x="${X(30)}" y="${Y(48)}" font-size="11" fill="#1f2328" transform="rotate(-28 ${X(30)} ${Y(48)})">${hu?"45°-os egyenlőségi egyenes":"45° line of equality"}</text>
+<text x="${X(45)}" y="${Y(32)}" font-size="13" font-weight="bold" fill="#8a6100">A</text>
+<text x="${X(80)}" y="${Y(20)}" font-size="13" font-weight="bold" fill="#1d5fa8">B</text>
+<text x="${X(84)}" y="${Y(42)}" font-size="11" fill="#b3261e">${hu?"Lorenz-görbe":"Lorenz curve"}</text>
+</svg><figcaption>${hu?"Lorenz-görbe ötödönkénti adatokból (a legszegényebb 20% kapja a jövedelem 5%-át, a legszegényebb 40% a 15%-át …). Gini = A / (A + B); itt ≈ 0,38.":"Lorenz curve from quintile data (the poorest 20% get 5% of income, the poorest 40% get 15% …). Gini = A / (A + B); here ≈ 0.38."}</figcaption></figure>`;}
+function c19race(l,mode){const hu=l==="hu";
+const ln=(x1,y1,x2,y2,c,da,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w||2.5}" ${da?'stroke-dasharray="7 4"':''}/>`;
+const lab=(x,y,t,c,a)=>`<text x="${x}" y="${y}" font-size="11" fill="${c}" ${a?'text-anchor="'+a+'"':''}>${t}</text>`;
+const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`;
+const guide=(x,y,wl,ql,c)=>ln(60,y,x,y,"#555",1,1)+ln(x,y,x,220,"#555",1,1)+lab(54,y+4,wl,c||"#1f2328","end")+(ql?lab(x,236,ql,c||"#1f2328","middle"):"");
+let s=ln(100,200,400,50,"#1d7a46",mode==="sr")+lab(404,52,"S₀","#1d7a46");
+s+=ln(100,60,380,200,"#1d5fa8",1)+lab(384,206,"D₀","#1d5fa8");
+s+=ln(180,60,440,190,"#b3261e")+lab(440,184,"D₁","#b3261e","end");
+s+=dot(240,130,"#1d5fa8")+guide(240,130,"w*","q*");
+if(mode==="sbtc"){s+=dot(280,110,"#b3261e")+guide(280,110,"w₂","q₂","#b3261e");}
+if(mode==="sr"){s+=ln(240,30,240,220,"#1d7a46")+lab(244,34,hu?"S rövid táv":"S short run","#1d7a46")+dot(240,90,"#b3261e")+ln(60,90,240,90,"#555",1,1)+lab(54,94,"w₃","#b3261e","end")+dot(280,110,"#999")+ln(60,110,280,110,"#bbb",1,1)+lab(54,114,"w₂","#888","end");}
+if(mode==="edu"){s+=ln(180,200,440,70,"#1d7a46")+lab(436,66,"S₁","#1d7a46","end")+ln(60,90,240,90,"#bbb",1,1)+lab(54,94,"w₃","#888","end")+dot(320,130,"#1d7a46")+ln(240,130,320,130,"#555",1,1)+ln(320,130,320,220,"#555",1,1)+lab(320,236,"q₃","#1d7a46","middle");}
+const cap={sbtc:hu?"Képzettséget előnyben részesítő (skill-biased) technológiai változás: a képzett munka relatív kereslete nő (D₀ → D₁), a relatív bér (bérprémium) w*-ról w₂-re emelkedik → nő a bér-egyenlőtlenség.":"Skill-biased technological change: relative demand for skilled labour rises (D₀ → D₁), the relative wage (skill premium) rises from w* to w₂ → wage inequality increases.",
+sr:hu?"Rövid távon a képzett munkaerő kínálata rugalmatlan (függőleges) – a képzés időbe telik. Ezért a bérprémium még jobban, w₃-ig nő.":"In the short run the supply of skilled workers is inelastic (vertical) – education takes time. So the skill premium rises even further, to w₃.",
+edu:hu?"Az állam ösztönzi az oktatást: a képzett munka kínálata jobbra tolódik (S₀ → S₁), a bérprémium w₃-ról visszaesik – itt éppen w*-ra. Az eredmény a kereslet és a kínálat eltolódásának „versenyén” múlik.":"Government encourages education: the supply of skilled labour shifts right (S₀ → S₁) and the premium falls from w₃ – here back to w*. The outcome depends on the relative shifts: the “race”."}[mode];
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c19axes(470,260,hu?"w = w_S / w_U (bérprémium)":"w = w_S / w_U (skill premium)",hu?"q = q_S / q_U (relatív mennyiség)":"q = q_S / q_U (relative quantity)")}${s}</svg><figcaption>${cap}</figcaption></figure>`;}
+function c19ipf(l){const hu=l==="hu";const X=a=>60+(a-1)*38,Y=g=>220-g*190;
+let p=[];for(let a=1;a<=10.01;a+=0.1)p.push(X(a)+","+Y(1-1/a));
+let tk="";for(const a of [1,2,4,6,8,10])tk+=`<text x="${X(a)}" y="236" font-size="10" text-anchor="middle">${a}×</text>`;for(const g of [0.25,0.5,0.75,1])tk+=`<text x="54" y="${Y(g)+4}" font-size="10" text-anchor="end">${String(g).replace(".",hu?",":".")}</text><line x1="60" y1="${Y(g)}" x2="440" y2="${Y(g)}" stroke="#e5e7eb"/>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${tk}${c19axes(470,260,hu?"Maximális Gini":"Maximum Gini",hu?"Egy főre jutó jövedelem / létminimum":"Income per head / subsistence")}
+<polyline points="${p.join(" ")}" fill="none" stroke="#b3261e" stroke-width="3"/>
+<circle cx="${X(2)}" cy="${Y(0.5)}" r="5" fill="#b3261e"/><text x="${X(2)+10}" y="${Y(0.5)+4}" font-size="11" fill="#b3261e">2× → ${hu?"max. 0,5":"max 0.5"}</text>
+<circle cx="${X(2)}" cy="${Y(0.45)}" r="5" fill="#1d5fa8"/><text x="${X(2)+10}" y="${Y(0.45)+14}" font-size="11" fill="#1d5fa8">${hu?"tény 0,45":"actual 0.45"}</text>
+<text x="${X(6.5)}" y="${Y(0.83)+24}" font-size="11" fill="#b3261e">${hu?"Egyenlőtlenségi lehetőséghatár":"Inequality possibility frontier"}</text>
+</svg><figcaption>${hu?"Egyenlőtlenségi lehetőséghatár (egyszerűsített képlet: max. Gini ≈ 1 − 1/α, ahol α = egy főre jutó jövedelem / létminimum). Szegény társadalomban kevés a „kisajátítható” többlet, ezért a lehetséges egyenlőtlenség korlátozott. Kék pont: egy elképzelt agrártársadalom 0,45-ös Ginije → kisajátítási arány 0,45/0,5 = 90%.":"Inequality possibility frontier (simplified formula: max Gini ≈ 1 − 1/α, where α = income per head / subsistence). In a poor society there is little surplus to extract, so possible inequality is limited. Blue dot: a hypothetical agrarian society with Gini 0.45 → extraction ratio 0.45/0.5 = 90%."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c19",n:19,
+title:{hu:"Állami politika és egyenlőtlenség",en:"Government policy and inequality"},
+intro:{hu:"Részletes kivonat: mi a gazdasági egyenlőtlenség, és érdekeljen-e minket (pozitív vs normatív közgazdaságtan, Pareto, Rawls, utilitarizmus, funkcionális egyenlőtlenség); egyenlőtlenség és növekedés (megtakarítás, Solow, szegénységi csapda, medián szavazó, politikai egyenlőtlenség); mérés: felső jövedelmi/vagyoni részesedések, Lorenz-görbe és Gini-együttható számpéldával; jövedelem, vagyon és fogyasztás; a vagyonkoncentráció hosszú távú alakulása Európában és az USA-ban; az egyenlőtlenség gazdasági meghatározói (termelési tényezők birtoklása és ára, válságok, járvány), öröklés vs munka; „verseny az oktatás és a technológia között” bérprémium-ábrákkal; egyéb tényezők és az állam szerepe (adózás előtti és utáni egyenlőtlenség, legfelső adókulcsok); egyenlőtlenségi lehetőséghatár.",
+en:"Detailed summary: what economic inequality is and whether we should care (positive vs normative economics, Pareto, Rawls, utilitarianism, functional inequality); inequality and growth (savings, Solow, poverty traps, the median voter, political inequality); measurement: top income/wealth shares, the Lorenz curve and the Gini coefficient with a worked example; income, wealth and consumption; the long-run evolution of wealth concentration in Europe and the US; economic determinants (factor ownership and prices, crises, plague), inheritance vs work; the ‘race between education and technology’ with skill-premium diagrams; other drivers and the role of government (pre- vs post-tax inequality, top marginal tax rates); the inequality possibility frontier."},
+blocks:[
+/* 0 */
+{title:{hu:"Érdekeljen-e minket az egyenlőtlenség? – filozófiai kitérő",en:"Should we care about inequality? – a philosophical detour"},
+body:{
+hu:`<h4>Miről szól ez az előadás?</h4>
+<ul><li>Mi a (gazdasági) <b>egyenlőtlenség</b>? Foglalkozzunk-e vele?</li>
+<li>Mi <b>okozza</b> az egyenlőtlenséget?</li>
+<li>Milyen kapcsolat van a <b>gazdasági növekedés</b> (iparosodás) és az egyenlőtlenség között?</li>
+<li>Hogyan változott az egyenlőtlenség idővel az <b>országokon belül</b>? (A következő óra: az országok <b>között</b>.)</li></ul>
+<h4>Pozitív vs normatív közgazdaságtan</h4>
+<ul><li>A közgazdászokat általában a <b>hatékonyság</b> érdekli.</li>
+<li><b>Pozitív</b> közgazdaságtan: objektív, a <b>tények</b> vizsgálata – pl. „az adóemelés csökkenti az egyenlőtlenséget” (ellenőrizhető állítás).</li>
+<li><b>Normatív</b> közgazdaságtan: szubjektív, <b>értékítéletek</b> – pl. „csökkenteni <i>kell</i> az egyenlőtlenséget”.</li></ul>
+<h4>Pareto-hatékonyság (ismétlés, 13. előadás)</h4>
+<ul><li><b>Pareto-javulás</b>: valakinek jobb lehet úgy, hogy senkinek sem rosszabb.</li>
+<li><b>Pareto-hatékony</b> elosztás: nincs több lehetséges Pareto-javulás.</li>
+<li>Ez egy <b>nagyon erős (szigorú)</b> kritérium – és semmit sem mond az egyenlőségről: az is Pareto-hatékony, ha egy ember birtokol mindent.</li></ul>
+<h4>Három nézőpont az egyenlőtlenségre</h4>
+<ul><li><b>Rawls – a tudatlanság fátyla</b>: képzeld el, hogy nem tudod, ki leszel a társadalomban. Ekkor a <b>legrosszabb helyzetűek</b> jólétével kellene törődnünk (maximin).</li>
+<li><b>Utilitarizmus</b>: „a legtöbb ember legnagyobb boldogsága” → az <b>összes hasznosság</b> maximalizálása.</li>
+<li><b>Funkcionális egyenlőtlenség</b>: azt nézzük, hogyan hat az egyenlőtlenség a <b>gazdasági növekedésre</b> (vagy valami másra).</li></ul>
+<div class="calc">Példa: egy két fős társadalom két lehetséges elosztás közül választ (hasznosságban mérve).<br>
+<b>A elosztás:</b> (10, 50) → összeg 60, legrosszabb 10.<br>
+<b>B elosztás:</b> (25, 30) → összeg 55, legrosszabb 25.<br>
+• <b>Utilitarista</b> → A-t választja (60 > 55).<br>
+• <b>Rawls</b> → B-t választja (25 > 10, a legrosszabb helyzetű többet kap).<br>
+• <b>Pareto</b> → nem tud dönteni: egyik sem Pareto-javulás a másikhoz képest (az egyiknek jobb, a másiknak rosszabb).</div>`,
+en:`<h4>What is this lecture about?</h4>
+<ul><li>What is (economic) <b>inequality</b>? Should we care?</li>
+<li>What <b>causes</b> inequality?</li>
+<li>What is the relationship between <b>economic growth</b> (industrialisation) and inequality?</li>
+<li>How has inequality changed over time <b>within countries</b>? (Next time: <b>across</b> countries.)</li></ul>
+<h4>Positive vs normative economics</h4>
+<ul><li>Economists are generally concerned with <b>efficiency</b>.</li>
+<li><b>Positive</b> economics: objective, the study of <b>facts</b> – e.g. “raising taxes will reduce inequality” (a testable claim).</li>
+<li><b>Normative</b> economics: subjective, <b>value judgements</b> – e.g. “we <i>should</i> reduce inequality”.</li></ul>
+<h4>Pareto efficiency (recap, Lecture 13)</h4>
+<ul><li>A <b>Pareto improvement</b>: someone can be made better off without anyone being worse off.</li>
+<li>A <b>Pareto efficient</b> allocation: no Pareto improvement is possible.</li>
+<li>A <b>very strong</b> criterion – and it says nothing about equality: one person owning everything can be Pareto efficient.</li></ul>
+<h4>Three views on inequality</h4>
+<ul><li><b>Rawls – the veil of ignorance</b>: imagine you do not know who you will be in society. Then we should care about the utility of the <b>worst off</b> (maximin).</li>
+<li><b>Utilitarianism</b>: “the greatest good of the greatest number” → maximise <b>total utility</b>.</li>
+<li><b>Functional inequality</b>: care about how inequality affects <b>economic growth</b> (or something else).</li></ul>
+<div class="calc">Example: a two-person society chooses between two allocations (in utility).<br>
+<b>Allocation A:</b> (10, 50) → total 60, worst off 10.<br>
+<b>Allocation B:</b> (25, 30) → total 55, worst off 25.<br>
+• <b>Utilitarian</b> → chooses A (60 > 55).<br>
+• <b>Rawls</b> → chooses B (25 > 10, the worst off gets more).<br>
+• <b>Pareto</b> → cannot rank them: neither is a Pareto improvement on the other (one person gains, the other loses).</div>`},
+terms:[
+{en:"Inequality",hu:"egyenlőtlenség",def_hu:"A jövedelem, vagyon vagy fogyasztás egyenlőtlen eloszlása.",def_en:"The unequal distribution of income, wealth or consumption."},
+{en:"Positive economics",hu:"pozitív közgazdaságtan",def_hu:"Tényekre vonatkozó, ellenőrizhető állítások.",def_en:"Factual, testable statements."},
+{en:"Normative economics",hu:"normatív közgazdaságtan",def_hu:"Értékítéleteket tartalmazó állítások (mi a helyes).",def_en:"Statements involving value judgements (what ought to be)."},
+{en:"Veil of ignorance",hu:"a tudatlanság fátyla",def_hu:"Rawls gondolatkísérlete: úgy dönts, hogy nem tudod, ki leszel.",def_en:"Rawls’s thought experiment: choose without knowing who you will be."},
+{en:"Utilitarianism",hu:"utilitarizmus",def_hu:"Az összes hasznosság maximalizálása.",def_en:"Maximising total utility."},
+{en:"Functional inequality",hu:"funkcionális egyenlőtlenség",def_hu:"Az egyenlőtlenséget a növekedésre gyakorolt hatása alapján ítéljük meg.",def_en:"Judging inequality by its effect on growth."}],
+quiz:c19Q([
+{type:"mc",q:"‘Raising taxes will reduce inequality’ is an example of…",opts:["positive economics","normative economics","neither"],a:0,ex:"A factual, testable claim."},
+{type:"mc",q:"‘The government ought to reduce inequality’ is…",opts:["normative economics","positive economics","a Pareto improvement"],a:0,ex:"A value judgement."},
+{type:"mc",q:"Rawls’s veil of ignorance implies we should care most about…",opts:["the worst off in society","total utility","the median voter"],a:0,ex:"Maximin."},
+{type:"mc",q:"Allocations A = (10, 50) and B = (25, 30). Which does a utilitarian choose?",opts:["A","B","Indifferent"],a:0,ex:"Total 60 vs 55."},
+{type:"mc",q:"Same allocations. Which does a Rawlsian choose?",opts:["B","A","Indifferent"],a:0,ex:"Worst off 25 vs 10."},
+{type:"mc",q:"Can one person owning everything be Pareto efficient?",opts:["Yes – no one can be made better off without making that person worse off","No, never","Only with taxes"],a:0,ex:"Pareto efficiency says nothing about equality."}])},
+/* 1 */
+{title:{hu:"Egyenlőtlenség és növekedés: jó vagy rossz?",en:"Inequality and growth: good or bad?"},
+body:{
+hu:`<h4>A klasszikus nézet: az egyenlőtlenség jó/szükséges a növekedéshez</h4>
+<ul><li>Az egyenlőtlenség ösztönözheti a <b>beruházást és az innovációt</b>: magas hozam érhető el új termékekkel → érdemes kockáztatni.</li>
+<li>A gazdagabbak <b>többet takarítanak meg</b> → több pénz jut új technológiákba való befektetésre → nagyobb <b>tőkefelhalmozás</b> és innováció.</li>
+<li>A neoklasszikus (<b>Solow</b>) növekedési modell szerint (6. előadás): <b>magasabb megtakarítás → hosszú távon magasabb egy dolgozóra jutó kibocsátás</b>.</li></ul>
+<div class="calc">Példa: 100 egység jövedelem két csoport között. A gazdagok 30%-ot, a szegények 5%-ot takarítanak meg.<br>
+<b>Egyenlő</b> (50–50): megtakarítás = 0,3·50 + 0,05·50 = 15 + 2,5 = <b>17,5</b><br>
+<b>Egyenlőtlen</b> (80–20): megtakarítás = 0,3·80 + 0,05·20 = 24 + 1 = <b>25</b> → több befektethető forrás.</div>
+<h4>Gazdasági egyenlőtlenség = politikai egyenlőtlenség?</h4>
+<ul><li>A gazdasági egyenlőtlenség <b>torzíthatja a politikai folyamatot</b>: korrupció, lobbizás, a demokratikus rendszer kijátszása (pl. szavazatvásárlás).</li>
+<li>Ez rossz gazdasági eredményekhez vezethet: <b>alulberuházás a közjavakba</b> (pl. oktatás), <b>járadékvadászat</b> (rent-seeking), általában az elitet szolgáló, nem a közjót szolgáló politika (vö. extraktív intézmények, 2. előadás).</li></ul>
+<h4>Szegénységi csapda</h4>
+<ul><li>Az egyenlőtlenség <b>szegénységi csapdákkal</b> járhat: egy olyan világ, ahol az emberek nem jutnak tőkéhez, hogy készségeikbe fektessenek, valószínűleg <b>nem hatékony</b>.</li>
+<li>Pl. egy <b>okos, de szegény</b> diák nem tudja kifizetni a tanulmányait → elveszik a tehetsége.</li>
+<li>Hogyan lehet ez igaz a <b>két jóléti tétel</b> mellett (13. előadás)? → Mert a tételek <b>tökéletes piacokat</b> feltételeznek; itt a <b>hitelpiac tökéletlen</b> (a szegény diák nem kap hitelt a jövőbeli keresetére).</li></ul>
+<h4>Politikai gazdaságtan és növekedés: a medián szavazó</h4>
+<p><b>Alesina és Rodrik (1994), Persson és Tabellini (1994):</b></p>
+<ul><li>Az adókat a <b>medián szavazó</b> választja meg.</li>
+<li>Minél egyenlőtlenebb a társadalom, annál nagyobb a rés a <b>medián</b> és az <b>átlagos</b> jövedelem között.</li>
+<li>Több egyenlőtlenség → a medián szavazó <b>magasabb (újraelosztó) adókat</b> akar → magasabb adók → <b>több hatékonyságvesztés</b> → lassabb növekedés.</li></ul>
+<div class="calc">Öt szavazó jövedelme: 10, 20, 30, 40, 100.<br>
+Átlag = 200/5 = <b>40</b>; medián = <b>30</b> → a medián szavazó az átlag alatt van.<br>
+Egy egyenlő mértékben visszaosztott 10%-os jövedelemadó: a medián szavazó fizet 3-at, és visszakap 0,1·200/5 = 4-et → <b>nyer 1-et</b> → az adóemelésre szavaz.<br>
+Ha a legfelső jövedelem 100 helyett 200 (nagyobb egyenlőtlenség): átlag 60, a medián szavazó 6-ot kap vissza, 3-at fizet → még erősebben támogatja az adót.</div>
+<p><b>Alternatív modell:</b> jövedelmi egyenlőtlenség → <b>politikai egyenlőtlenség</b> → járadékvadászat és nem hatékony politikák.</p>`,
+en:`<h4>The classic view: inequality is good/necessary for growth</h4>
+<ul><li>Inequality can stimulate <b>investment and innovation</b>: high returns are possible for new products → worth taking risks.</li>
+<li>Wealthier people <b>save more</b> → more money to invest in new technologies → greater <b>capital accumulation</b> and innovation.</li>
+<li>The neoclassical (<b>Solow</b>) growth model (Lecture 6): <b>higher savings → higher long-run output per worker</b>.</li></ul>
+<div class="calc">Example: 100 units of income split between two groups. The rich save 30%, the poor 5%.<br>
+<b>Equal</b> (50–50): saving = 0.3·50 + 0.05·50 = 15 + 2.5 = <b>17.5</b><br>
+<b>Unequal</b> (80–20): saving = 0.3·80 + 0.05·20 = 24 + 1 = <b>25</b> → more funds to invest.</div>
+<h4>Economic inequality = political inequality?</h4>
+<ul><li>Economic inequality may <b>bias the political process</b>: corruption, lobbying, perversion of democratic systems (e.g. vote buying).</li>
+<li>This may lead to bad economic outcomes: <b>underinvestment in public goods</b> (e.g. education), <b>rent-seeking</b>, policy targeted at the elite rather than society as a whole (cf. extractive institutions, Lecture 2).</li></ul>
+<h4>Poverty traps</h4>
+<ul><li>Inequality can be associated with <b>poverty traps</b>: a world where people lack access to capital to invest in skills is likely <b>inefficient</b>.</li>
+<li>E.g. a <b>smart but poor</b> student cannot pay for education → talent is wasted.</li>
+<li>How can this be true given the <b>two welfare theorems</b> (Lecture 13)? → The theorems assume <b>perfect markets</b>; here the <b>credit market is imperfect</b> (the poor student cannot borrow against future earnings).</li></ul>
+<h4>Political economy and growth: the median voter</h4>
+<p><b>Alesina and Rodrik (1994), Persson and Tabellini (1994):</b></p>
+<ul><li>The <b>median voter</b> chooses taxes.</li>
+<li>The more unequal the society, the greater the gap between the <b>median</b> and the <b>mean</b> voter.</li>
+<li>More inequality → the median voter wants <b>higher (redistributive) taxes</b> → higher taxes → <b>more inefficiency</b> → slower growth.</li></ul>
+<div class="calc">Five voters’ incomes: 10, 20, 30, 40, 100.<br>
+Mean = 200/5 = <b>40</b>; median = <b>30</b> → the median voter is below the mean.<br>
+A 10% income tax returned equally: the median voter pays 3 and gets back 0.1·200/5 = 4 → <b>gains 1</b> → votes for the tax.<br>
+If the top income is 200 instead of 100 (more inequality): mean 60, the median voter gets back 6 and pays 3 → supports the tax even more.</div>
+<p><b>Alternative model:</b> income inequality → <b>political inequality</b> → rent-seeking and inefficient policies.</p>`},
+terms:[
+{en:"Capital accumulation",hu:"tőkefelhalmozás",def_hu:"A tőkeállomány növekedése megtakarításból és beruházásból.",def_en:"Growth of the capital stock through saving and investment."},
+{en:"Rent-seeking",hu:"járadékvadászat",def_hu:"Haszonszerzés a politika befolyásolásával, nem értékteremtéssel.",def_en:"Gaining by influencing policy rather than creating value."},
+{en:"Poverty trap",hu:"szegénységi csapda",def_hu:"Helyzet, ahol a szegénység maga akadályozza a kitörést (pl. nincs pénz tanulásra).",def_en:"A situation where poverty itself prevents escape (e.g. no money for education)."},
+{en:"Median voter",hu:"medián szavazó",def_hu:"A jövedelmi sorrend közepén álló szavazó; többségi szavazásnál ő dönt.",def_en:"The voter in the middle of the distribution; decisive under majority voting."},
+{en:"Mean vs median",hu:"átlag vs medián",def_hu:"Átlag: összeg/létszám; medián: a középső érték.",def_en:"Mean: sum/number; median: the middle value."},
+{en:"Lobbying",hu:"lobbizás",def_hu:"Érdekcsoportok nyomásgyakorlása a döntéshozókra.",def_en:"Interest groups pressuring policymakers."}],
+quiz:c19Q([
+{type:"mc",q:"Why might inequality boost growth in the classic view?",opts:["The rich save more, so more funds are invested","The poor consume less","Governments tax more"],a:0,ex:"Higher savings → Solow: higher output per worker."},
+{type:"num",q:"Rich save 30%, poor 5%. Income split 80 (rich) / 20 (poor). Total saving?",a:25,tol:0,ex:"24 + 1 = 25."},
+{type:"num",q:"Incomes 10, 20, 30, 40, 100. What is the mean?",a:40,tol:0,ex:"200/5."},
+{type:"num",q:"Same incomes. What is the median?",a:30,tol:0,ex:"The middle value."},
+{type:"mc",q:"In the Alesina–Rodrik model, greater inequality leads to…",opts:["higher taxes chosen by the median voter and more inefficiency","lower taxes","no change in taxes"],a:0,ex:"Bigger median–mean gap."},
+{type:"mc",q:"Why can poverty traps exist despite the welfare theorems?",opts:["Markets (e.g. credit) are imperfect","The theorems forbid trade","Because of the invisible hand"],a:0,ex:"The theorems assume perfect markets."}])},
+/* 2 */
+{title:{hu:"Hogyan mérjük az egyenlőtlenséget? Jövedelem, vagyon, fogyasztás",en:"Measuring inequality: income, wealth and consumption"},
+body:{
+hu:`<h4>Sokféle mérőszám</h4>
+<ul><li><b>Felső jövedelmi vagy vagyoni részesedés</b>: a teljes jövedelem vagy vagyon hány százaléka a leggazdagabb 1%-é, 10%-é stb.?</li>
+<li><b>Gini-együttható</b>: a <b>teljes eloszlás</b> egyenlőtlenségét összegzi; <b>0</b> (tökéletes egyenlőség) és <b>1</b> (maximális egyenlőtlenség) között.</li>
+<li>Egyéb mutatók: Kuznets-arány, relatív szórás (variációs együttható), Theil-index és még sok más.</li>
+<li>A különböző mutatók az egyenlőtlenség <b>különböző oldalait</b> ragadják meg, és <b>más-más történetet</b> mesélhetnek.</li></ul>
+<div class="calc">Felső részesedés számolása: egy 10 fős ország jövedelmei (ezer €): 5, 6, 7, 8, 9, 10, 12, 14, 19, 110. Összesen <b>200</b>.<br>
+A leggazdagabb 10% (1 fő) részesedése = 110/200 = <b>55%</b>.<br>
+A legszegényebb 50% (5 fő): 5+6+7+8+9 = 35 → 35/200 = <b>17,5%</b>.</div>
+<h4>Miben mérjük az egyenlőtlenséget?</h4>
+<ul><li><b>Jövedelmi</b> egyenlőtlenség: általában <b>adóbevallásokból</b> vagy bérstatisztikákból.</li>
+<li><b>Vagyoni</b> egyenlőtlenség: <b>nehezebb</b> mérni. Öt adatforrás:
+<ol><li><b>háztartási felmérések</b> (nagy alulbevallási probléma a csúcson);</li>
+<li>éves <b>vagyonadó</b>-adatok (ideális forrás, ha van és jól adminisztrált);</li>
+<li><b>örökösödési adó</b> adatai;</li>
+<li><b>jövedelemadó</b>-adatok (<b>jövedelem-tőkésítési</b> módszer: a tőkejövedelemből visszaszámoljuk a vagyont);</li>
+<li><b>milliárdos-listák</b> (bizonytalan, de hasznos, mert a többi forrás is tökéletlen).</li></ol>
+Mindegyik tökéletlen, <b>kombinálni kell</b> őket (pl. Saez–Zucman 2015 az USA-ra a tőkésítési módszerrel).</li></ul>
+<div class="calc">Tőkésítési módszer példája: valaki 4000 € kamatjövedelmet vall be; ha az átlagos hozam 2%, a vagyona kb. 4000 / 0,02 = <b>200 000 €</b>.</div>
+<h4>Jövedelmi vs fogyasztási egyenlőtlenség</h4>
+<ul><li>A <b>fogyasztási</b> egyenlőtlenség általában <b>kisebb</b>, mint a jövedelmi: az emberek megtakarítással és hitellel kisimítják a fogyasztásukat (egy rossz évben is esznek), a gazdagok pedig jövedelmük kisebb részét költik el.</li>
+<li>Vagyon ≠ jövedelem: a vagyon <b>állomány</b> (mennyi van), a jövedelem <b>áramlás</b> (mennyi folyik be egy év alatt). A vagyon jellemzően <b>sokkal koncentráltabb</b>.</li></ul>`,
+en:`<h4>Many measures</h4>
+<ul><li><b>Top income or wealth shares</b>: what percentage of total income or wealth is held by the richest 1%, 10%, etc.?</li>
+<li><b>Gini coefficient</b>: summarises inequality across the <b>entire distribution</b>; ranges from <b>0</b> (perfect equality) to <b>1</b> (maximum inequality).</li>
+<li>Other measures: Kuznets ratio, coefficient of variation, Theil index and many more.</li>
+<li>Different measures capture <b>different aspects</b> of inequality and may tell <b>different stories</b>.</li></ul>
+<div class="calc">Computing top shares: incomes (€000s) in a 10-person country: 5, 6, 7, 8, 9, 10, 12, 14, 19, 110. Total <b>200</b>.<br>
+Top 10% (1 person) share = 110/200 = <b>55%</b>.<br>
+Bottom 50% (5 people): 5+6+7+8+9 = 35 → 35/200 = <b>17.5%</b>.</div>
+<h4>Inequality in what?</h4>
+<ul><li><b>Income</b> inequality: usually measured with <b>tax returns</b> or wage data.</li>
+<li><b>Wealth</b> inequality: <b>harder</b>. Five data sources:
+<ol><li><b>household surveys</b> (big under-reporting problem at the top);</li>
+<li>annual <b>wealth tax</b> data (ideal if available and well administered);</li>
+<li><b>inheritance tax</b> data;</li>
+<li><b>income tax</b> data (the <b>income capitalisation</b> method: infer wealth from capital income);</li>
+<li><b>billionaire rankings</b> (uncertain, but useful given the imperfections of other sources).</li></ol>
+All are imperfect and <b>need to be combined</b> (e.g. Saez–Zucman 2015 on the US using capitalisation).</li></ul>
+<div class="calc">Capitalisation example: someone reports €4,000 of interest income; if the average return is 2%, their wealth is about 4,000 / 0.02 = <b>€200,000</b>.</div>
+<h4>Income vs consumption inequality</h4>
+<ul><li><b>Consumption</b> inequality is usually <b>lower</b> than income inequality: people smooth consumption by saving and borrowing (they still eat in a bad year), and the rich spend a smaller share of their income.</li>
+<li>Wealth ≠ income: wealth is a <b>stock</b> (how much you have), income a <b>flow</b> (how much comes in per year). Wealth is typically <b>far more concentrated</b>.</li></ul>`},
+terms:[
+{en:"Top income share",hu:"felső jövedelmi részesedés",def_hu:"A leggazdagabb x% részesedése az összes jövedelemből.",def_en:"The share of total income received by the richest x%."},
+{en:"Gini coefficient",hu:"Gini-együttható",def_hu:"0 (teljes egyenlőség) és 1 (maximális egyenlőtlenség) közötti mutató.",def_en:"An index from 0 (perfect equality) to 1 (maximum inequality)."},
+{en:"Wealth",hu:"vagyon",def_hu:"Eszközök értéke mínusz adósságok (állomány).",def_en:"Value of assets minus debts (a stock)."},
+{en:"Income",hu:"jövedelem",def_hu:"Egy időszak alatt befolyó pénz (áramlás).",def_en:"Money received over a period (a flow)."},
+{en:"Capitalisation method",hu:"jövedelem-tőkésítési módszer",def_hu:"Vagyon becslése: tőkejövedelem / hozamráta.",def_en:"Estimating wealth as capital income / rate of return."},
+{en:"Under-reporting",hu:"alulbevallás",def_hu:"A válaszadók (főleg a csúcson) kevesebbet vallanak be a valóságosnál.",def_en:"Respondents (especially at the top) report less than they have."}],
+quiz:c19Q([
+{type:"mc",q:"What range does the Gini coefficient take?",opts:["0 (perfect equality) to 1 (maximum inequality)","−1 to 1","0 to 100 with 100 = equality"],a:0,ex:"Higher = more unequal."},
+{type:"num",q:"Total income 200; the richest person earns 110. Top share (%)?",a:55,tol:0,ex:"110/200."},
+{type:"num",q:"Bottom 50% earn 35 out of 200. Their share (%)?",a:17.5,tol:0.05,ex:"35/200 = 17.5%."},
+{type:"mc",q:"Which wealth data source has a big under-reporting problem at the top?",opts:["Household surveys","Wealth tax data","Inheritance tax data"],a:0,ex:"The rich under-report."},
+{type:"num",q:"Capital income €4,000, average return 2%. Estimated wealth (€)?",a:200000,tol:0,ex:"4,000/0.02."},
+{type:"mc",q:"Compared with income inequality, consumption inequality is usually…",opts:["lower","higher","identical"],a:0,ex:"Consumption smoothing."}])},
+/* 3 */
+{title:{hu:"Lorenz-görbe és Gini-együttható – lépésről lépésre",en:"The Lorenz curve and the Gini coefficient – step by step"},
+body:{
+hu:`<h4>A Lorenz-görbe</h4>
+<ul><li>Egyszerű ábra a jövedelemeloszlás bemutatására.</li>
+<li><b>x tengely</b>: a népesség <b>kumulált százaléka</b>, jövedelem szerint <b>növekvő sorrendben</b> (a legszegényebbektől).</li>
+<li><b>y tengely</b>: a nemzeti jövedelem hány százaléka jut a népesség adott (alsó) hányadának.</li>
+<li>A <b>45°-os egyenes</b> a <b>tökéletesen egyenlő</b> eloszlás (a népesség x%-a a jövedelem x%-át kapja).</li>
+<li>Minél <b>távolabb</b> van a Lorenz-görbe a 45°-os egyenestől, annál <b>nagyobb</b> az egyenlőtlenség.</li></ul>
+${c19lorenz("hu")}
+<h4>A Gini-együttható</h4>
+<p>A Gini a standard egyenlőtlenségi mutató: a Lorenz-görbe és a 45°-os egyenes közötti terület (<b>A</b>) aránya a 45°-os egyenes alatti háromszög területéhez (<b>A + B</b>).</p>
+<div class="calc"><b>Gini = A / (A + B)</b>; mivel A + B = 0,5 (a háromszög területe az egységnégyzetben): <b>Gini = 1 − 2B</b>.<br>
+• Tökéletes egyenlőség: a Lorenz-görbe = 45°-os egyenes → A = 0 → <b>Gini = 0</b>.<br>
+• Maximális egyenlőtlenség: egy ember kap mindent → B = 0 → <b>Gini = 1</b>.</div>
+<h4>Számpélda ötödökkel</h4>
+<table class="t"><tr><th>Ötöd</th><th>Jövedelemrész</th><th>Kumulált (a Lorenz-görbe pontja)</th></tr>
+<tr><td>Legszegényebb 20%</td><td>5%</td><td>5%</td></tr>
+<tr><td>2. ötöd</td><td>10%</td><td>15%</td></tr>
+<tr><td>3. ötöd</td><td>15%</td><td>30%</td></tr>
+<tr><td>4. ötöd</td><td>25%</td><td>55%</td></tr>
+<tr><td>Leggazdagabb 20%</td><td>45%</td><td>100%</td></tr></table>
+<div class="calc"><b>B</b> (a Lorenz-görbe alatti terület) = trapézok összege, mindegyik 0,2 széles:<br>
+B = 0,2 · [ (0+0,05)/2 + (0,05+0,15)/2 + (0,15+0,30)/2 + (0,30+0,55)/2 + (0,55+1)/2 ]<br>
+= 0,2 · [0,025 + 0,10 + 0,225 + 0,425 + 0,775] = 0,2 · 1,55 = <b>0,31</b><br>
+Gini = 1 − 2 · 0,31 = <b>0,38</b> (A = 0,5 − 0,31 = 0,19; 0,19/0,5 = 0,38).</div>
+<div class="note">Értelmezés: a skandináv országok Ginije (jövedelem, adózás után) kb. 0,25–0,30, az USA-é kb. 0,39–0,41, Dél-Afrikáé 0,6 körül. Ha két Lorenz-görbe <b>metszi</b> egymást, a rangsor a választott mutatótól függhet – ezért „mesélhetnek más történetet” a mutatók.</div>`,
+en:`<h4>The Lorenz curve</h4>
+<ul><li>A simple diagram to depict the distribution of income.</li>
+<li><b>x-axis</b>: the <b>cumulative percentage of the population</b>, arranged in <b>increasing order</b> of income (poorest first).</li>
+<li><b>y-axis</b>: the percentage of national income accruing to that (bottom) fraction of the population.</li>
+<li>The <b>45° line</b> is a <b>perfectly equal</b> distribution (x% of people get x% of income).</li>
+<li>The <b>further</b> the Lorenz curve is from the 45° line, the <b>greater</b> the inequality.</li></ul>
+${c19lorenz("en")}
+<h4>The Gini coefficient</h4>
+<p>The Gini is the standard inequality measure: the ratio of the area between the Lorenz curve and the 45° line (<b>A</b>) to the area of the triangle below the 45° line (<b>A + B</b>).</p>
+<div class="calc"><b>Gini = A / (A + B)</b>; since A + B = 0.5 (the triangle in the unit square): <b>Gini = 1 − 2B</b>.<br>
+• Perfect equality: Lorenz curve = 45° line → A = 0 → <b>Gini = 0</b>.<br>
+• Maximum inequality: one person gets everything → B = 0 → <b>Gini = 1</b>.</div>
+<h4>Worked example with quintiles</h4>
+<table class="t"><tr><th>Quintile</th><th>Income share</th><th>Cumulative (Lorenz point)</th></tr>
+<tr><td>Poorest 20%</td><td>5%</td><td>5%</td></tr>
+<tr><td>2nd</td><td>10%</td><td>15%</td></tr>
+<tr><td>3rd</td><td>15%</td><td>30%</td></tr>
+<tr><td>4th</td><td>25%</td><td>55%</td></tr>
+<tr><td>Richest 20%</td><td>45%</td><td>100%</td></tr></table>
+<div class="calc"><b>B</b> (area under the Lorenz curve) = sum of trapezoids, each 0.2 wide:<br>
+B = 0.2 · [ (0+0.05)/2 + (0.05+0.15)/2 + (0.15+0.30)/2 + (0.30+0.55)/2 + (0.55+1)/2 ]<br>
+= 0.2 · [0.025 + 0.10 + 0.225 + 0.425 + 0.775] = 0.2 · 1.55 = <b>0.31</b><br>
+Gini = 1 − 2 · 0.31 = <b>0.38</b> (A = 0.5 − 0.31 = 0.19; 0.19/0.5 = 0.38).</div>
+<div class="note">Interpretation: Nordic countries’ (post-tax income) Gini is about 0.25–0.30, the US about 0.39–0.41, South Africa around 0.6. If two Lorenz curves <b>cross</b>, the ranking can depend on the measure chosen – which is why measures can “tell different stories”.</div>`},
+terms:[
+{en:"Lorenz curve",hu:"Lorenz-görbe",def_hu:"A népesség kumulált hányada és a jövedelem kumulált hányada közti görbe.",def_en:"Curve of cumulative population share vs cumulative income share."},
+{en:"Line of equality",hu:"egyenlőségi egyenes",def_hu:"A 45°-os egyenes: tökéletesen egyenlő eloszlás.",def_en:"The 45° line: a perfectly equal distribution."},
+{en:"Quintile",hu:"ötöd (kvintilis)",def_hu:"A népesség 20%-os csoportja jövedelem szerint rendezve.",def_en:"A 20% group of the population ranked by income."},
+{en:"Cumulative",hu:"kumulált, halmozott",def_hu:"Összeadott, felhalmozott (az addigi csoportoké együtt).",def_en:"Added up (all groups so far together)."}],
+quiz:c19Q([
+{type:"mc",q:"On a Lorenz curve, the x-axis shows…",opts:["the cumulative % of population ranked from poorest","income levels in euros","time"],a:0,ex:"The y-axis shows cumulative % of income."},
+{type:"mc",q:"If the Lorenz curve lies on the 45° line, the Gini is…",opts:["0","1","0.5"],a:0,ex:"Perfect equality."},
+{type:"num",q:"The area between the Lorenz curve and the 45° line is 0.19. What is the Gini?",a:0.38,tol:0.005,ex:"0.19/0.5 = 0.38."},
+{type:"num",q:"The area under the Lorenz curve (B) is 0.40. What is the Gini?",a:0.2,tol:0.005,ex:"1 − 2·0.4 = 0.2."},
+{type:"num",q:"Quintile shares 5, 10, 15, 25, 45 (%). What is the cumulative share of the poorest 60% (%)?",a:30,tol:0,ex:"5+10+15 = 30."},
+{type:"mc",q:"A Lorenz curve further from the 45° line means…",opts:["more inequality","less inequality","a smaller population"],a:0,ex:"Bigger area A."}])},
+/* 4 */
+{title:{hu:"Az egyenlőtlenség hosszú távú alakulása",en:"Inequality over time"},
+body:{
+hu:`<h4>Vagyonkoncentráció hosszú távon – alapvető tények</h4>
+<ul><li><b>Európa</b>: a 19. században az I. világháborúig <b>rendkívüli vagyonkoncentráció</b>: a vagyon kb. <b>90%-a a felső 10%-é</b> (a felső 1%-é kb. <b>60–70%</b>!).</li>
+<li><b>Nincs „természetes” csökkenés</b>: ha valami, akkor <b>emelkedő</b> trend az I. világháborúig.</li>
+<li><b>Éles csökkenés</b> a világháborús sokkok után, egészen az 1950–60-as évekig.</li>
+<li>A vagyoni egyenlőtlenség <b>az 1970-es évek óta nő</b>, de még mindig <b>jóval alacsonyabb</b>, mint a 19. században.</li>
+<li>A 2010-es években: a felső 10% kb. <b>60–70%</b>, ezen belül a felső 1% kb. <b>20–30%</b> – szemben az 1910-es évekkel (90% / 60–70%).</li>
+<li><b>USA</b>: a 19. században <b>kevésbé szélsőséges</b> volt, mint Európában (mindig volt fehér középosztály), de a 20. században <b>gyengébb volt a csökkenés</b>, így ma <b>nagyobb</b>, mint Európában.</li>
+<li>Vannak közös vonások, de <b>nagy különbségek</b> is az országok között.</li></ul>
+<div class="calc">Mit jelent a „felső 1% birtokolja a vagyon 25%-át”? Egy 100 fős faluban, ahol az összes vagyon 10 millió €: a leggazdagabb 1 ember vagyona <b>2,5 millió €</b>, a többi 99 emberé együtt 7,5 millió € → átlagosan kb. <b>76 000 €</b> fejenként. Az 1910-es európai szinten (65%) ugyanez: 6,5 millió € vs a 99 ember átlaga ≈ 35 000 €.</div>
+<h4>Jövedelmi egyenlőtlenség Európában és az USA-ban</h4>
+<ul><li>A felső 10% jövedelmi részesedése a 20. század elején mindkét helyen magas volt, a század közepére <b>esett</b>, majd <b>1980 után újra nőtt</b> – az USA-ban sokkal <b>erősebben</b>, mint Nyugat-Európában vagy Japánban.</li>
+<li>A feltörekvő országokban (pl. Kína, India, Brazília, Oroszország) is jellemzően magas vagy növekvő egyenlőtlenség.</li>
+<li>„Hazugság, átkozott hazugság és statisztika” – figyelj arra, <b>melyik mutatót</b> (Gini vagy felső részesedés, adózás előtt vagy után) mutatja az ábra!</li>
+<li>Naprakész adatbázis: <b>wid.world</b> (World Inequality Database).</li></ul>
+<h4>A pestis és az egyenlőtlenség</h4>
+<ul><li>A 14. századi <b>fekete halál</b> Európa népességének kb. egyharmadát elpusztította (Milanovic, <i>Global Inequality</i>).</li>
+<li>Kevesebb munkás → a <b>munka értéke nőtt</b>, a földé csökkent (vö. Malthus, 4. előadás) → a reálbérek emelkedtek, az egyenlőtlenség <b>csökkent</b>, majd a népesség visszanövésével újra nőtt.</li></ul>
+<div class="note">A nagy kiegyenlítő események jellemzően <b>sokkok</b> voltak: háborúk, járványok, válságok – nem egy „természetes” piaci folyamat.</div>`,
+en:`<h4>Long-run wealth concentration – basic facts</h4>
+<ul><li><b>Europe</b>: <b>extreme wealth concentration</b> in the 19th century up until WWI: around <b>90% owned by the top 10%</b> (around <b>60–70%</b> for the top 1%!).</li>
+<li><b>No “natural” decline</b>: if anything, an <b>upward</b> trend until WWI.</li>
+<li><b>Sharp decline</b> after the world-war shocks, until the 1950s–60s.</li>
+<li>Wealth inequality has <b>risen since the 1970s</b>, but is still <b>much lower</b> than in the 19th century.</li>
+<li>In the 2010s: about <b>60–70%</b> for the top 10%, including <b>20–30%</b> for the top 1% – vs the 1910s (90% / 60–70%).</li>
+<li><b>US</b>: <b>less extreme</b> than Europe in the 19th century (there was always a white middle class), but a <b>weaker decline</b> in the 20th century, so it became <b>larger</b> than in Europe.</li>
+<li>Commonalities, but also <b>big differences</b> between countries.</li></ul>
+<div class="calc">What does “the top 1% owns 25% of wealth” mean? In a village of 100 people with total wealth €10m: the richest person has <b>€2.5m</b>, the other 99 together €7.5m → about <b>€76,000</b> each on average. At the 1910s European level (65%): €6.5m vs an average of ≈ €35,000 for the other 99.</div>
+<h4>Income inequality in Europe and the US</h4>
+<ul><li>The top 10% income share was high in both at the start of the 20th century, <b>fell</b> by mid-century, then <b>rose again after 1980</b> – <b>much more strongly</b> in the US than in Western Europe or Japan.</li>
+<li>Emerging countries (e.g. China, India, Brazil, Russia) also tend to show high or rising inequality.</li>
+<li>“Lies, damned lies and statistics” – check <b>which measure</b> (Gini or top share, pre- or post-tax) a chart shows!</li>
+<li>Up-to-date database: <b>wid.world</b> (World Inequality Database).</li></ul>
+<h4>The plague and inequality</h4>
+<ul><li>The 14th-century <b>Black Death</b> killed roughly a third of Europe’s population (Milanovic, <i>Global Inequality</i>).</li>
+<li>Fewer workers → the <b>value of labour rose</b>, that of land fell (cf. Malthus, Lecture 4) → real wages rose, inequality <b>fell</b>, and rose again as population recovered.</li></ul>
+<div class="note">The great equalising events were typically <b>shocks</b>: wars, epidemics, crises – not a “natural” market process.</div>`},
+terms:[
+{en:"Wealth concentration",hu:"vagyonkoncentráció",def_hu:"Mennyire összpontosul a vagyon a legfelső csoportoknál.",def_en:"How much wealth is concentrated at the top."},
+{en:"Top 1%",hu:"felső 1%",def_hu:"A népesség leggazdagabb egy százaléka.",def_en:"The richest one per cent of the population."},
+{en:"Black Death",hu:"fekete halál (pestis)",def_hu:"A 14. századi pestisjárvány Európában.",def_en:"The 14th-century plague epidemic in Europe."},
+{en:"World Inequality Database (WID)",hu:"Világ Egyenlőtlenségi Adatbázis",def_hu:"Nyilvános adatbázis jövedelmi és vagyoni egyenlőtlenségről (wid.world).",def_en:"Public database on income and wealth inequality (wid.world)."}],
+quiz:c19Q([
+{type:"num",q:"In 19th-century Europe, roughly what share of wealth did the top 10% own (%)?",a:90,tol:0,ex:"Around 90%."},
+{type:"mc",q:"What happened to European wealth concentration from WWI to the 1950s–60s?",opts:["It fell sharply","It rose sharply","It stayed constant"],a:0,ex:"World-war shocks."},
+{type:"mc",q:"Compared with the 1910s, wealth inequality in the 2010s is…",opts:["lower, though rising since the 1970s","higher","exactly the same"],a:0,ex:"Top 10% about 60–70% vs 90%."},
+{type:"mc",q:"Why is US wealth inequality now larger than Europe’s?",opts:["It declined less in the 20th century","It was always more extreme","The US had no world wars"],a:0,ex:"Weaker decline."},
+{type:"num",q:"Village of 100 people, total wealth €10m, top 1% owns 25%. Wealth of the richest person (€)?",a:2500000,tol:0,ex:"0.25 · 10m."},
+{type:"mc",q:"How did the Black Death affect inequality?",opts:["Labour became scarcer and more valuable, so inequality fell","It raised land rents and inequality","No effect"],a:0,ex:"Higher wages."}])},
+/* 5 */
+{title:{hu:"Az egyenlőtlenség gazdasági meghatározói: kié a termelési tényező, és mennyit ér?",en:"Economic determinants: who owns the factors, and what are they worth?"},
+body:{
+hu:`<h4>Két alapkérdés</h4>
+<ol><li><b>Ki birtokolja a termelési tényezőket?</b> Föld, tőke, munka, humántőke (képzett vs képzetlen munka).</li>
+<li><b>Mennyit érnek</b> ezek a tényezők? Mekkora a különböző tényezők <b>díja/hozama</b>? És mekkora a különbség egy tényezőn belül (pl. <b>bér-egyenlőtlenség</b>)?</li></ol>
+<ul><li>A <b>munka</b> a legegyenletesebben eloszló tényező: a legtöbb ember tud dolgozni.</li>
+<li>A <b>tőke és a föld</b> különösen koncentrált.</li>
+<li>Idővel a <b>munkán belüli egyenlőtlenség</b> (bérkülönbségek) egyre fontosabbá vált.</li></ul>
+<div class="calc">Számpélda: három ember. Mindenki dolgozik, bér = 30 000 €. A tőkét (összesen 1 millió €) csak Cecília birtokolja; a tőke hozama 5%.<br>
+Anna: 30 000 €; Bence: 30 000 €; Cecília: 30 000 + 0,05 · 1 000 000 = <b>80 000 €</b>.<br>
+Ha a tőke hozama 10%-ra nő: Cecília <b>130 000 €</b> → az egyenlőtlenség nő, pusztán a <b>tényezőár</b> változása miatt (a tulajdon nem változott).<br>
+Ha a bér 40 000 €-ra nő, a tőkehozam 5% marad: Cecília részesedése 80/(80+30+30)= 57% → 90/(90+40+40) = <b>53%</b> → csökken az egyenlőtlenség.</div>
+<h4>Mi változtatja az egyenlőtlenséget?</h4>
+<ul><li>A különböző tényezők <b>relatív kereslete és kínálata</b> számít, mert ez határozza meg az <b>árukat</b>:
+<ul><li><b>maltusi gazdaságban</b> a <b>föld</b> volt a kulcs (földbirtokosok);</li>
+<li>az <b>iparban</b> a <b>tőketulajdonosok</b>;</li>
+<li>a <b>posztindusztriális</b> gazdaságban a <b>bér-egyenlőtlenség</b> veszi át a főszerepet: „verseny az oktatás és a technológia között” (7. blokk).</li></ul></li>
+<li>A <b>válságok</b> nagy sokkot jelentenek az egyenlőtlenségre:
+<ul><li><b>háborúk</b>: (néha) elpusztítják a tőkét;</li>
+<li><b>infláció + pénzügyi válságok</b>: elpusztítják a megtakarításokat (így a tőkét) – lásd 17–18. előadás;</li>
+<li><b>járványok</b>: növelik a munka értékét (pestis!).</li></ul></li></ul>
+<div class="calc">Infláció mint kiegyenlítő: egy 100 000 €-s kötvény (fix névértékű megtakarítás) reálértéke 3 év 20%-os infláció után: 100 000 / 1,2³ ≈ <b>57 900 €</b> → a vagyonos megtakarítók vesztenek (és az adósok nyernek).</div>`,
+en:`<h4>Two basic questions</h4>
+<ol><li><b>Who owns the means of production?</b> Land, capital, labour, human capital (skilled vs unskilled labour).</li>
+<li><b>What are they worth?</b> What is the <b>payment/return</b> to the different factors? And how much variation is there within a factor (e.g. <b>wage inequality</b>)?</li></ol>
+<ul><li><b>Labour</b> is the most evenly distributed factor: most people can work.</li>
+<li><b>Capital and land</b> tend to be particularly concentrated.</li>
+<li>Over time, <b>inequality within labour</b> (wage differences) has become increasingly important.</li></ul>
+<div class="calc">Worked example: three people. Everyone works, wage = €30,000. Only Cecilia owns capital (€1m in total); the return on capital is 5%.<br>
+Anna: €30,000; Ben: €30,000; Cecilia: 30,000 + 0.05 · 1,000,000 = <b>€80,000</b>.<br>
+If the return rises to 10%: Cecilia gets <b>€130,000</b> → inequality rises purely because of a <b>factor price</b> change (ownership is unchanged).<br>
+If wages rise to €40,000 with a 5% return: Cecilia’s share falls from 80/(80+30+30) = 57% to 90/(90+40+40) = <b>53%</b> → inequality falls.</div>
+<h4>What changes inequality?</h4>
+<ul><li>The <b>relative demand and supply</b> of different factors matters, because it drives their <b>prices</b>:
+<ul><li>in a <b>Malthusian economy</b> the key was <b>land</b> (landowners);</li>
+<li>in <b>manufacturing</b>, <b>capital owners</b>;</li>
+<li>in the <b>post-industrial</b> economy, <b>wage inequality</b> takes over: the “race between education and technology” (block 7).</li></ul></li>
+<li><b>Crises</b> are major shocks to inequality:
+<ul><li><b>wars</b>: (sometimes) destroy capital;</li>
+<li><b>inflation + financial crises</b>: destroy savings (and hence capital) – see Lectures 17–18;</li>
+<li><b>disease</b>: raises the value of labour (the plague!).</li></ul></li></ul>
+<div class="calc">Inflation as an equaliser: the real value of a €100,000 bond (fixed nominal saving) after 3 years of 20% inflation: 100,000 / 1.2³ ≈ <b>€57,900</b> → wealthy savers lose (and debtors gain).</div>`},
+terms:[
+{en:"Factors of production",hu:"termelési tényezők",def_hu:"Föld, tőke, munka (és humántőke).",def_en:"Land, capital, labour (and human capital)."},
+{en:"Human capital",hu:"humántőke",def_hu:"Tudás, képzettség, készségek, amelyek növelik a termelékenységet.",def_en:"Knowledge, education and skills that raise productivity."},
+{en:"Factor price / return",hu:"tényezőár / tényezőhozam",def_hu:"Bér, járadék, kamat/profit – a tényezőért kapott jövedelem.",def_en:"Wage, rent, interest/profit – the income paid to a factor."},
+{en:"Wage inequality",hu:"bér-egyenlőtlenség",def_hu:"A munkajövedelmek közti különbségek.",def_en:"Differences in labour earnings."},
+{en:"Post-industrial economy",hu:"posztindusztriális gazdaság",def_hu:"Szolgáltatás- és tudásalapú gazdaság.",def_en:"A service- and knowledge-based economy."}],
+quiz:c19Q([
+{type:"mc",q:"Which factor of production is most evenly distributed?",opts:["Labour","Capital","Land"],a:0,ex:"Most people can work."},
+{type:"num",q:"Cecilia earns €30,000 in wages and owns €1m of capital with a 5% return. Her income (€)?",a:80000,tol:0,ex:"30,000 + 50,000."},
+{type:"num",q:"Same, but the return on capital rises to 10%. Her income (€)?",a:130000,tol:0,ex:"30,000 + 100,000."},
+{type:"mc",q:"In a Malthusian economy, inequality was mainly driven by ownership of…",opts:["land","human capital","software"],a:0,ex:"Land was the key factor."},
+{type:"mc",q:"Why do inflation and financial crises tend to reduce wealth inequality?",opts:["They destroy savings and hence capital","They raise wages of the rich","They increase land values"],a:0,ex:"Capital owners lose."},
+{type:"num",q:"Real value of a €100,000 bond after 3 years of 20% annual inflation (€, nearest 100)?",a:57900,tol:100,ex:"100,000/1.728 ≈ 57,870."}])},
+/* 6 */
+{title:{hu:"Öröklés vagy munka? – a jövedelem forrásai a csúcson",en:"Inheritance or work? – sources of income at the top"},
+body:{
+hu:`<h4>Hosszú távon a munka fontosabb lett, mint az öröklés</h4>
+<ul><li>Elmozdulás a <b>fizikai tőke</b> felől a <b>humántőke</b> felé.</li>
+<li><b>19. század</b>: ha nagyon magas életszínvonalat akartál, az <b>öröklés</b> volt a siker kulcsa.</li>
+<li><b>20. század</b>: a vagyon/jövedelem arány és a vagyonkoncentráció <b>csökkent</b> → a legmagasabb életszínvonal eléréséhez a <b>munka</b> fontosabb lett, mint az öröklés.</li>
+<li><b>21. század</b>: az <b>aggregált öröklés visszatér</b> a 19. századi szintre, de <b>kevésbé szélsőséges</b> vagyonkoncentrációval:
+<ul><li><b>kevesebb nagyon nagy</b> örökös (akinek elég ahhoz, hogy egyáltalán ne dolgozzon);</li>
+<li><b>több közepesen nagy</b> örökös (akinek az öröksége nagyobb, mint az alsó 50% teljes életpálya-keresete).</li></ul></li></ul>
+<div class="calc">Mekkora az „alsó 50% életpálya-keresete”? Ha az alsó 50% átlagos éves munkajövedelme 15 000 €, 40 év munkával: 15 000 · 40 = <b>600 000 €</b>. Aki ennél többet örököl, az egyetlen örökséggel többet kap, mint amennyit a népesség alsó fele egész életében megkeres.</div>
+<h4>Mi a jövedelem forrása a felső tizedben? (USA, 1929 vs 1998)</h4>
+<table class="t"><tr><th></th><th>1929</th><th>1998</th></tr>
+<tr><td>A csúcs (felső 0,01%) fő jövedelemforrása</td><td><b>Tőkejövedelem</b> (osztalék, kamat, bérleti díj) – „járadékosok”</td><td><b>Bér</b> (fizetés, vezetői jövedelem) – „dolgozó gazdagok”</td></tr>
+<tr><td>A felső tized alsóbb része</td><td>Főleg bér</td><td>Főleg bér</td></tr></table>
+<p>Az előadás ábrái szerint 1929-ben minél feljebb mentünk a jövedelmi ranglétrán, annál nagyobb volt a <b>tőkejövedelem</b> aránya; 1998-ra a csúcson is a <b>bér (munkajövedelem)</b> lett jelentős – a magas vezetői fizetések korszaka.</p>
+<div class="note">Kapcsolat: ezért lett a <b>bér-egyenlőtlenség</b> (és annak oka, a <b>bérprémium</b>) a modern egyenlőtlenség fő motorja → következő blokk.</div>`,
+en:`<h4>In the long run, work has become more important than inheritance</h4>
+<ul><li>A shift towards <b>human</b> and away from <b>physical capital</b>.</li>
+<li><b>19th century</b>: if you wanted a very high living standard, <b>inheritance</b> was the key to success.</li>
+<li><b>20th century</b>: wealth–income ratios and wealth concentration <b>fell</b> → <b>work</b> became more important than inheritance for reaching the highest living standards.</li>
+<li><b>21st century</b>: <b>aggregate inheritance returns</b> to 19th-century levels, but with <b>less extreme</b> wealth concentration:
+<ul><li><b>fewer very large</b> inheritors (large enough to stop working entirely);</li>
+<li><b>more moderately large</b> inheritors (larger than the bottom 50%’s lifetime labour earnings).</li></ul></li></ul>
+<div class="calc">How big are “the bottom 50%’s lifetime earnings”? If the bottom half earns €15,000 a year on average, over 40 years: 15,000 · 40 = <b>€600,000</b>. Anyone inheriting more receives, in one go, more than the bottom half earns in a whole working life.</div>
+<h4>Where does top-decile income come from? (US, 1929 vs 1998)</h4>
+<table class="t"><tr><th></th><th>1929</th><th>1998</th></tr>
+<tr><td>Main income source at the very top (top 0.01%)</td><td><b>Capital income</b> (dividends, interest, rents) – “rentiers”</td><td><b>Wages</b> (salaries, executive pay) – “working rich”</td></tr>
+<tr><td>Lower part of the top decile</td><td>Mainly wages</td><td>Mainly wages</td></tr></table>
+<p>The slides’ charts show that in 1929 the higher up the income ladder, the larger the share of <b>capital income</b>; by 1998 <b>wages (labour income)</b> were important even at the very top – the era of high executive pay.</p>
+<div class="note">Link: this is why <b>wage inequality</b> (and its driver, the <b>skill premium</b>) became the main engine of modern inequality → next block.</div>`},
+terms:[
+{en:"Inheritance",hu:"öröklés, örökség",def_hu:"Elhunyt személytől kapott vagyon.",def_en:"Wealth received from someone who has died."},
+{en:"Rentier",hu:"járadékos",def_hu:"Aki főleg tőkejövedelemből él, nem munkából.",def_en:"Someone living mainly on capital income rather than work."},
+{en:"Capital income",hu:"tőkejövedelem",def_hu:"Osztalék, kamat, bérleti díj, tőkenyereség.",def_en:"Dividends, interest, rent, capital gains."},
+{en:"Wealth–income ratio",hu:"vagyon/jövedelem arány",def_hu:"Az összes vagyon hány évnyi nemzeti jövedelemnek felel meg.",def_en:"Total wealth expressed in years of national income."},
+{en:"Lifetime earnings",hu:"életpálya-kereset",def_hu:"Egy egész munkás élet alatt megkeresett jövedelem.",def_en:"Income earned over an entire working life."}],
+quiz:c19Q([
+{type:"mc",q:"In the 19th century, the key to reaching very high living standards was…",opts:["inheritance","work","education"],a:0,ex:"Wealth was extremely concentrated."},
+{type:"mc",q:"In the 20th century, wealth–income ratios and concentration fell, so…",opts:["work became more important than inheritance","inheritance became more important","living standards fell"],a:0,ex:"Shift to human capital."},
+{type:"mc",q:"21st century inheritance is characterised by…",opts:["fewer very large but more moderately large inheritors","more very large inheritors only","no inheritance at all"],a:0,ex:"Aggregate inheritance back to 19th-century levels, less concentrated."},
+{type:"num",q:"Bottom-50% average earnings €15,000/year for 40 years. Lifetime earnings (€)?",a:600000,tol:0,ex:"15,000 · 40."},
+{type:"mc",q:"At the very top of the US distribution, the main income source shifted 1929 → 1998 from…",opts:["capital income to wages","wages to capital income","land rent to wages"],a:0,ex:"Rentiers → working rich."}])},
+/* 7 */
+{title:{hu:"Verseny az oktatás és a technológia között",en:"The race between education and technology"},
+body:{
+hu:`<h4>Két fajta munka</h4>
+<ul><li><b>Képzett munka</b> (humántőkével, végzettséggel rendelkezők) és <b>képzetlen munka</b>.</li>
+<li><b>Bérprémium</b> (skill premium): a képzett és a képzetlen dolgozó bérének aránya: <b>w = w<sub>S</sub> / w<sub>U</sub></b>.</li>
+<li>A modern fejlett gazdaságokban a bérprémium az egyenlőtlenség egyik <b>fő mozgatója</b>.</li></ul>
+<div class="calc">Példa: a diplomás órabére 30 €, a képzetlené 15 € → w = 30/15 = <b>2</b> (a képzett kétszer annyit keres).<br>
+Ha a diplomás bére 36 €-ra nő, a képzetlené 16 €-ra: w = 36/16 = <b>2,25</b> → mindkettő bére nőtt, de a <b>prémium</b> is nőtt → nő az egyenlőtlenség.</div>
+<h4>Az ábra: relatív kereslet és kínálat</h4>
+<p>Függőleges tengely: a relatív bér w = w<sub>S</sub>/w<sub>U</sub>; vízszintes: a relatív mennyiség q = q<sub>S</sub>/q<sub>U</sub>. Egyensúly: w*, q*.</p>
+<h4>1. lépés: képzettségigényes technológiai változás</h4>
+<ul><li>A 20. század második felének technológiai változása <b>képzettségigényes</b> (skill-biased) volt: a képzett munka iránti <b>relatív kereslet nő</b> (D₀ → D₁).</li>
+<li>Megjegyzés: <b>abszolút</b> értelemben mindkettő iránti kereslet nőhet!</li>
+<li>Ha a képzett/képzetlen munka mennyisége adott, a relatív bér nő: w* → w₂ → <b>nő a bérprémium és az egyenlőtlenség</b>.</li></ul>
+${c19race("hu","sbtc")}
+<h4>2. lépés: rövid távon a kínálat rugalmatlan</h4>
+<ul><li>A képzés <b>időbe telik</b> → a képzett munkaerő kínálata rövid távon szinte függőleges.</li>
+<li>Ezért a relatív bér még jobban, <b>w₃-ig</b> nő: a rövid távú egyenlőtlenség-növekedés <b>nagyobb</b>.</li></ul>
+${c19race("hu","sr")}
+<h4>3. lépés: mit tehet az állam?</h4>
+<ul><li>Az <b>oktatás ösztönzése</b>: élethosszig tartó tanulás, több támogatás a felsőoktatásnak.</li>
+<li>A kínálat jobbra tolódik (S₀ → S₁): több képzett munkás → a bérprémium <b>csökkenhet</b> (az ábrán épp w*-ra tér vissza).</li>
+<li>Az eredmény a kereslet és a kínálat <b>relatív eltolódásán</b> múlik – ez a „<b>verseny</b>” (Goldin és Katz kifejezése): ha a technológia gyorsabban növeli a keresletet, mint az oktatás a kínálatot, nő az egyenlőtlenség; ha az oktatás „nyer”, csökken.</li>
+<li>Egyéb válaszok: <b>képzett munkaerő bevándorlása</b>, <b>szakszervezetek</b>, utólagos (ex post) <b>újraelosztás</b> (adók, transzferek).</li></ul>
+${c19race("hu","edu")}`,
+en:`<h4>Two kinds of labour</h4>
+<ul><li><b>Skilled labour</b> (with human capital/education) and <b>unskilled labour</b>.</li>
+<li><b>Skill premium</b>: the ratio of the skilled wage to the unskilled wage: <b>w = w<sub>S</sub> / w<sub>U</sub></b>.</li>
+<li>In modern developed economies the skill premium is a <b>big driver</b> of inequality.</li></ul>
+<div class="calc">Example: a graduate earns €30/hour, an unskilled worker €15 → w = 30/15 = <b>2</b> (twice as much).<br>
+If the graduate wage rises to €36 and the unskilled wage to €16: w = 36/16 = <b>2.25</b> → both wages rose, but so did the <b>premium</b> → inequality rises.</div>
+<h4>The diagram: relative demand and supply</h4>
+<p>Vertical axis: the relative wage w = w<sub>S</sub>/w<sub>U</sub>; horizontal: the relative quantity q = q<sub>S</sub>/q<sub>U</sub>. Equilibrium: w*, q*.</p>
+<h4>Step 1: skill-biased technological change</h4>
+<ul><li>Technical change in the second half of the 20th century was <b>skill-biased</b>: <b>relative demand</b> for skilled labour rises (D₀ → D₁).</li>
+<li>Note: demand for both can still rise in <b>absolute</b> terms!</li>
+<li>Holding the amounts of skilled/unskilled labour fixed, the relative wage rises: w* → w₂ → <b>the skill premium and inequality rise</b>.</li></ul>
+${c19race("en","sbtc")}
+<h4>Step 2: in the short run, supply is inelastic</h4>
+<ul><li>Education <b>takes time</b> → the supply of skilled workers is almost vertical in the short run.</li>
+<li>So the relative wage rises even further, <b>to w₃</b>: the short-run rise in wage inequality is <b>larger</b>.</li></ul>
+${c19race("en","sr")}
+<h4>Step 3: what can government do?</h4>
+<ul><li><b>Encourage education</b>: lifelong learning, more support for higher education.</li>
+<li>Supply shifts right (S₀ → S₁): more skilled workers → the skill premium <b>can fall</b> (here back to w*).</li>
+<li>The outcome depends on the <b>relative shifts</b> of supply and demand – the “<b>race</b>” (Goldin and Katz’s phrase): if technology raises demand faster than education raises supply, inequality rises; if education “wins”, it falls.</li>
+<li>Other responses: <b>skilled immigration</b>, <b>trade unions</b>, ex post <b>redistribution</b> (taxes, transfers).</li></ul>
+${c19race("en","edu")}`},
+terms:[
+{en:"Skilled / unskilled labour",hu:"képzett / képzetlen munka",def_hu:"Humántőkével (végzettséggel) rendelkező, ill. nem rendelkező munkaerő.",def_en:"Workers with / without human capital (education)."},
+{en:"Skill premium",hu:"bérprémium (képzettségi prémium)",def_hu:"A képzett és a képzetlen bér aránya: w_S/w_U.",def_en:"The ratio of skilled to unskilled wages: w_S/w_U."},
+{en:"Skill-biased technological change",hu:"képzettségigényes technológiai változás",def_hu:"Technológia, amely a képzett munka relatív keresletét növeli.",def_en:"Technology that raises relative demand for skilled labour."},
+{en:"Relative demand",hu:"relatív kereslet",def_hu:"Az egyik tényező iránti kereslet a másikhoz képest.",def_en:"Demand for one factor compared with another."},
+{en:"Inelastic supply",hu:"rugalmatlan kínálat",def_hu:"A kínálat alig reagál az árra (meredek/függőleges görbe).",def_en:"Supply barely responds to price (steep/vertical curve)."},
+{en:"Redistribution",hu:"újraelosztás",def_hu:"Jövedelem átcsoportosítása adókkal és transzferekkel.",def_en:"Shifting income through taxes and transfers."}],
+quiz:c19Q([
+{type:"num",q:"Skilled wage €30, unskilled €15. What is the skill premium?",a:2,tol:0,ex:"30/15."},
+{type:"num",q:"Skilled wage rises to €36, unskilled to €16. New skill premium?",a:2.25,tol:0.005,ex:"36/16."},
+{type:"mc",q:"Skill-biased technological change shifts…",opts:["relative demand for skilled labour right, raising the premium","relative supply of skilled labour right","relative demand left"],a:0,ex:"D₀ → D₁."},
+{type:"mc",q:"Why is the short-run rise in the skill premium larger?",opts:["Skilled labour supply is inelastic because education takes time","Demand is vertical","Unskilled wages are fixed by law"],a:0,ex:"w rises to w₃."},
+{type:"mc",q:"Which policy shifts the relative supply of skilled labour right?",opts:["Support for higher education","A tariff on imports","A higher minimum reserve ratio"],a:0,ex:"More skilled workers → premium falls."},
+{type:"mc",q:"Can skill-biased change raise demand for BOTH skilled and unskilled labour in absolute terms?",opts:["Yes","No"],a:0,ex:"It raises relative demand for skilled labour."}])},
+/* 8 */
+{title:{hu:"Egyéb tényezők és az állam szerepe: adózás előtt és után",en:"Other drivers and the role of government: before and after tax"},
+body:{
+hu:`<h4>A modern egyenlőtlenség egyéb (lehetséges) mozgatói</h4>
+<ul><li><b>Asszortatív párválasztás</b> (assortative mating): a hasonló végzettségű/jövedelmű emberek házasodnak egymással → a háztartások közti különbségek nőnek.</li>
+<li>A <b>szervezett munka</b> (szakszervezetek) hanyatlása – szakpolitika? áttérés a szolgáltató gazdaságra?</li>
+<li><b>Magas vezetői fizetések</b>: nő az igény a menedzseri munkára? vagy a szabad piac akadályai?</li>
+<li><b>Globalizáció</b> és az ipari munkahelyek elvesztése – szakpolitika? technológia? (20. előadás)</li>
+<li>Az országok közti trendek összevetése azt sugallja, hogy a <b>kormányzati politika változásai</b> is részei a történetnek (hasonló technológia mellett eltérő eredmények).</li></ul>
+<div class="calc">Asszortatív párválasztás példája: két diplomás (50 000 € + 50 000 €) és két képzetlen (20 000 € + 20 000 €).<br>
+<b>Vegyes</b> párok (50+20 és 50+20): két háztartás, mindkettő <b>70 000 €</b> → nincs háztartások közti egyenlőtlenség.<br>
+<b>Asszortatív</b> párok (50+50 és 20+20): <b>100 000 €</b> vs <b>40 000 €</b> → a háztartási egyenlőtlenség nő, pedig az egyéni bérek nem változtak.</div>
+<h4>Hogyan befolyásolja az állam az egyenlőtlenséget?</h4>
+<ul><li>Eszközök: <b>adók</b>; <b>közjavak</b> (pl. ingyenes oktatás, egészségügy); a <b>munkavállalók vs tőkések jogai</b> (szakszervezeti jogok, minimálbér); a technológiai változás <b>támogatása/akadályozása</b>.</li>
+<li><b>Közvetlenül</b>: újraelosztás a gazdagoktól a szegényekhez.</li>
+<li><b>Közvetve</b>: a növekedés, a migráció stb. ösztönzésével.</li>
+<li>A politika megértéséhez <b>másfajta modellek</b> kellenek (politikai gazdaságtan, pl. medián szavazó – 1. blokk).</li></ul>
+<h4>Adózás előtti vs adózás utáni egyenlőtlenség</h4>
+<div class="calc">Példa: két ember, piaci (adózás előtti) jövedelem 20 000 € és 80 000 €. Arány: 80/20 = <b>4</b>.<br>
+Adó: a 80 000 €-sra 30%-os, a 20 000 €-sra 10%-os átlagos adókulcs; a gyengébb kereső 3000 € transzfert kap.<br>
+Adózás után: 80 000 · 0,7 = 56 000 €; 20 000 · 0,9 + 3000 = 21 000 € → arány: 56/21 ≈ <b>2,67</b>.<br>
+Az <b>adók és transzferek</b> jelentősen csökkentik a mért egyenlőtlenséget – ezért fontos, hogy egy ábra adózás előtti vagy utáni adatot mutat-e.</div>
+<ul><li>Az előadás ábrái szerint Európában az adók és transzferek jóval többet csökkentenek az egyenlőtlenségen, mint az USA-ban.</li></ul>
+<h4>A legfelső határadókulcsok az idők során</h4>
+<ul><li>A 20. század közepén a gazdag országokban a <b>legfelső határadókulcs</b> nagyon magas volt (az USA-ban az 1950-es években <b>90% fölött</b>, az Egyesült Királyságban az 1970-es években 83%).</li>
+<li>Az 1980-as évektől erősen csökkent (USA ma: <b>37%</b>; vö. a „nagy mérséklődés” adócsökkentései, 18. előadás).</li>
+<li>A felső adókulcsok csökkenése <b>egybeesik</b> a felső jövedelmi részesedések növekedésével – ez az egyik érv amellett, hogy a politika is számít.</li></ul>
+<div class="note">Ismétlés (17. előadás): a <b>határadókulcs</b> csak a sáv fölötti részre vonatkozik. 90%-os felső kulcs 200 000 $ fölött → a 250 000 $-os jövedelemből csak az 50 000 $-ra jut 90% (45 000 $).</div>`,
+en:`<h4>Other (possible) drivers of modern inequality</h4>
+<ul><li><b>Assortative mating</b>: people with similar education/income marry each other → differences between households grow.</li>
+<li>The decline of <b>organised labour</b> (unions) – policy? the move to a service economy?</li>
+<li><b>High executive pay</b>: a growing need for managerial labour? or impediments to free markets?</li>
+<li><b>Globalisation</b> and the loss of manufacturing jobs – policy? technology? (Lecture 20)</li>
+<li>Comparing trends across countries suggests <b>changes in government policy</b> are part of the story (similar technology, different outcomes).</li></ul>
+<div class="calc">Assortative mating example: two graduates (€50,000 + €50,000) and two unskilled workers (€20,000 + €20,000).<br>
+<b>Mixed</b> couples (50+20 and 50+20): two households, each <b>€70,000</b> → no inequality between households.<br>
+<b>Assortative</b> couples (50+50 and 20+20): <b>€100,000</b> vs <b>€40,000</b> → household inequality rises though individual wages are unchanged.</div>
+<h4>How does government affect inequality?</h4>
+<ul><li>Tools: <b>taxes</b>; <b>public goods</b> (e.g. free education, health care); the <b>rights of workers vs capitalists</b> (union rights, minimum wages); <b>supporting/hindering</b> technological change.</li>
+<li><b>Directly</b>: redistributing from rich to poor.</li>
+<li><b>Indirectly</b>: encouraging growth, migration, etc.</li>
+<li>Understanding politics needs a <b>different set of models</b> (political economy, e.g. the median voter – block 1).</li></ul>
+<h4>Pre-tax vs post-tax inequality</h4>
+<div class="calc">Example: two people with market (pre-tax) incomes of €20,000 and €80,000. Ratio: 80/20 = <b>4</b>.<br>
+Taxes: 30% average rate on €80,000, 10% on €20,000; the lower earner gets a €3,000 transfer.<br>
+After tax: 80,000 · 0.7 = €56,000; 20,000 · 0.9 + 3,000 = €21,000 → ratio: 56/21 ≈ <b>2.67</b>.<br>
+<b>Taxes and transfers</b> substantially reduce measured inequality – so it matters whether a chart shows pre- or post-tax data.</div>
+<ul><li>The slides’ charts show taxes and transfers reduce inequality much more in Europe than in the US.</li></ul>
+<h4>Top marginal tax rates over time</h4>
+<ul><li>In the mid-20th century, <b>top marginal tax rates</b> in rich countries were very high (US <b>above 90%</b> in the 1950s, UK 83% in the 1970s).</li>
+<li>They fell sharply from the 1980s (US today: <b>37%</b>; cf. the tax cuts of the Great Moderation, Lecture 18).</li>
+<li>Falling top rates <b>coincide</b> with rising top income shares – one argument that policy matters.</li></ul>
+<div class="note">Recap (Lecture 17): a <b>marginal</b> rate applies only to income above the threshold. A 90% top rate above $200,000 → on $250,000 only $50,000 is taxed at 90% ($45,000).</div>`},
+terms:[
+{en:"Assortative mating",hu:"asszortatív párválasztás",def_hu:"Hasonló végzettségű/jövedelmű emberek párosodása.",def_en:"People with similar education/income forming couples."},
+{en:"Executive pay",hu:"vezetői fizetés",def_hu:"Felsővezetők javadalmazása (bér, bónusz, részvény).",def_en:"Pay of top managers (salary, bonus, shares)."},
+{en:"Pre-tax income",hu:"adózás előtti (piaci) jövedelem",def_hu:"Jövedelem adók és transzferek előtt.",def_en:"Income before taxes and transfers."},
+{en:"Post-tax income",hu:"adózás utáni (rendelkezésre álló) jövedelem",def_hu:"Jövedelem adók levonása és transzferek hozzáadása után.",def_en:"Income after taxes and transfers."},
+{en:"Top marginal tax rate",hu:"legfelső határadókulcs",def_hu:"A legmagasabb jövedelmi sávra vonatkozó adókulcs.",def_en:"The tax rate on the highest income bracket."},
+{en:"Transfer",hu:"transzfer",def_hu:"Ellenszolgáltatás nélküli állami kifizetés (segély, nyugdíj).",def_en:"A government payment with nothing in return (benefit, pension)."}],
+quiz:c19Q([
+{type:"num",q:"Two graduates earn €50,000 each and two unskilled workers €20,000 each. With assortative mating, what is the richer household’s income (€)?",a:100000,tol:0,ex:"50,000 + 50,000."},
+{type:"mc",q:"Assortative mating increases…",opts:["inequality between households","individual wage inequality","the skill premium directly"],a:0,ex:"Wages unchanged; household gaps grow."},
+{type:"num",q:"Pre-tax incomes €20,000 and €80,000. 30% tax on the high earner; 10% tax plus €3,000 transfer for the low earner. Post-tax ratio (high/low, 2 decimals)?",a:2.67,tol:0.01,ex:"56,000/21,000 ≈ 2.67."},
+{type:"mc",q:"Which is NOT listed on the slides as a way government affects inequality?",opts:["Setting the exchange rate to gold","Taxes","Rights of workers vs capitalists"],a:0,ex:"Taxes, public goods, workers’ rights, technology."},
+{type:"num",q:"90% top marginal rate on income above $200,000. Tax paid at that rate on an income of $250,000 ($)?",a:45000,tol:0,ex:"0.9 · 50,000."},
+{type:"mc",q:"What happened to top marginal tax rates from the 1980s?",opts:["They fell sharply","They rose above 90%","They were abolished"],a:0,ex:"While top income shares rose."}])},
+/* 9 */
+{title:{hu:"Egyenlőtlenségi lehetőséghatár – és összefoglalás",en:"The inequality possibility frontier – and summary"},
+body:{
+hu:`<h4>Kisajátítás és egyenlőtlenség (kiegészítő diák)</h4>
+<ul><li>Nagyon <b>szegény</b> társadalmakban a jövedelmi egyenlőtlenséget az korlátozhatja, hogy <b>nincs mit kisajátítani</b>: mindenkinek meg kell kapnia a létminimumot.</li></ul>
+<div class="calc">Példa (az előadásból): az egy főre jutó kibocsátás a <b>létminimum kétszerese</b>.<br>
+Az alsó 50%-nak a túléléshez legalább az <b>átlagjövedelem felére</b> (= a létminimum) szüksége van.<br>
+Részesedésük tehát legalább 0,5 (a népesség fele) · 0,5 (az átlag fele) = <b>25%</b> az összes jövedelemből.<br>
+Ez még egy <b>rabszolgatartó</b> társadalomban is igaz!</div>
+<div class="calc">Általánosítva: ha a jövedelem α-szorosa a létminimumnak, az alsó 50% részesedése ≥ 0,5/α.<br>
+α = 2 → ≥ 25%; α = 4 → ≥ 12,5%; α = 10 → ≥ 5%.</div>
+<ul><li>Ezzel szemben a <b>modern fejlett gazdaságokban</b> szélsőséges egyenlőtlenség is lehetséges (az alsó 50% jövedelmi részesedése kb. <b>10%</b>).</li>
+<li>⇒ <b>Egyenlőtlenségi lehetőséghatár</b> (Inequality Possibility Frontier): a <b>maximálisan lehetséges</b> egyenlőtlenség az egy főre jutó jövedelem különböző szintjein.</li>
+<li>⇒ <b>Kisajátítási arány</b> (Inequality Extraction Ratio): a <b>tényleges</b> egyenlőtlenség aránya a maximálisan lehetségeshez.</li>
+<li>(Megjegyzés: ez a <b>vagyonra nem</b> érvényes – az alsó 50% (vagy 90%) vagyoni részesedése lehet nulla, sőt adósság vagy rabszolgaság esetén negatív is.)</li></ul>
+${c19ipf("hu")}
+<div class="calc">Kisajátítási arány = tényleges Gini / maximális Gini.<br>
+Agrártársadalom: α = 2 → max. Gini ≈ 0,5; tényleges 0,45 → arány = <b>90%</b> (az elit szinte mindent elvesz, amit lehet).<br>
+Modern ország: α = 50 → max. Gini ≈ 0,98; tényleges 0,35 → arány ≈ <b>36%</b>.<br>
+(Milanovic–Lindert–Williamson 2011: az iparosodás előtti társadalmak kisajátítási aránya jellemzően jóval magasabb, mint a maiaké.)</div>
+<h4>Összefoglalás</h4>
+<ul><li>Az egyenlőtlenség és a növekedés kapcsolatáról <b>évszázadok óta</b> vitatkoznak.</li>
+<li>Kb. <b>1970-ig</b> úgy tűnt, a gazdasági növekedés <b>csökkenti</b> az egyenlőtlenséget; az elmúlt kb. <b>50 évben</b> a gazdag országokban <b>más minta</b> látszik (növekvő egyenlőtlenség).</li>
+<li>Érdekeljen-e a közgazdászokat?
+<ul><li>A piaci ösztönzők eltörlése <b>árthat a növekedésnek</b>;</li>
+<li>de az egyenlőtlenség <b>tökéletlen piacokat</b> is tükrözhet (pl. nincs hozzáférés hitelhez);</li>
+<li>vagy problémákat okozhat <b>politikai nyugtalanságon</b> keresztül (polarizáció, tiltakozás, járadékvadászat).</li></ul></li></ul>
+<div class="box"><b>Vizsgára:</b> <b>fogalmak</b> – Gini-együttható (Lorenz-görbe, A/(A+B), 1 − 2B számolása), felső x% jövedelmi/vagyoni részesedés (számolás); vagyon vs jövedelem vs fogyasztás egyenlőtlensége; pozitív vs normatív; Rawls vs utilitarizmus vs Pareto; medián vs átlag szavazó. <b>Tények</b> – a jövedelmi/vagyoni egyenlőtlenség hosszú távú mintái (Európa 19. sz.: felső 10% ≈ 90%; csökkenés a világháborúk után; növekedés 1970 óta; USA vs Európa); az állam szerepe (adózás előtt/után, felső adókulcsok). <b>Koncepciók</b> – a tényezők birtoklása és relatív ára mint az egyenlőtlenség meghatározója; a <b>verseny az oktatás és a technológia között</b> (bérprémium-ábra: D jobbra → w nő; rövid távon rugalmatlan S → még nagyobb; oktatás → S jobbra → w csökken).</div>`,
+en:`<h4>Extraction and inequality (additional slides)</h4>
+<ul><li>In very <b>poor</b> societies income inequality may be limited by an <b>inability to extract</b> resources: everyone must get at least subsistence.</li></ul>
+<div class="calc">Example (from the slides): output per head is <b>twice subsistence</b>.<br>
+To survive, the bottom 50% need at least <b>half of average income</b> (= subsistence).<br>
+So their share is at least 0.5 (half the population) · 0.5 (half the average) = <b>25%</b> of total income.<br>
+This is true even in a <b>slave</b> society!</div>
+<div class="calc">In general: if income is α times subsistence, the bottom 50%’s share ≥ 0.5/α.<br>
+α = 2 → ≥ 25%; α = 4 → ≥ 12.5%; α = 10 → ≥ 5%.</div>
+<ul><li>By contrast, in <b>modern developed economies</b> extreme inequality is possible (bottom 50% income share around <b>10%</b>).</li>
+<li>⇒ <b>Inequality Possibility Frontier</b>: the <b>maximum possible</b> inequality at different levels of income per head.</li>
+<li>⇒ <b>Inequality Extraction Ratio</b>: the ratio of <b>actual</b> inequality to the maximum possible.</li>
+<li>(Note: this does <b>not</b> apply to <b>wealth</b> – the bottom 50% (or 90%) can have a zero share, or even negative with debt or slavery.)</li></ul>
+${c19ipf("en")}
+<div class="calc">Extraction ratio = actual Gini / maximum Gini.<br>
+Agrarian society: α = 2 → max Gini ≈ 0.5; actual 0.45 → ratio = <b>90%</b> (the elite takes almost all it can).<br>
+Modern country: α = 50 → max Gini ≈ 0.98; actual 0.35 → ratio ≈ <b>36%</b>.<br>
+(Milanovic–Lindert–Williamson 2011: preindustrial societies typically had much higher extraction ratios than today’s.)</div>
+<h4>Summary</h4>
+<ul><li>The relationship between inequality and growth has been debated <b>for centuries</b>.</li>
+<li>Until about <b>1970</b>, growth seemed to <b>reduce</b> inequality; the past ~<b>50 years</b> show a <b>different pattern</b> in wealthy economies (rising inequality).</li>
+<li>Should economists care?
+<ul><li>Removing market incentives may <b>harm growth</b>;</li>
+<li>but inequality may reflect <b>imperfect markets</b> (e.g. no access to credit);</li>
+<li>or cause problems through <b>political unrest</b> (polarisation, protest, rent-seeking).</li></ul></li></ul>
+<div class="box"><b>For the exam:</b> <b>terms</b> – Gini coefficient (Lorenz curve, A/(A+B), computing 1 − 2B), top x% income/wealth shares (calculation); wealth vs income vs consumption inequality; positive vs normative; Rawls vs utilitarianism vs Pareto; median vs mean voter. <b>Facts</b> – long-run patterns of income/wealth inequality (19th-century Europe: top 10% ≈ 90%; decline after the world wars; rise since 1970; US vs Europe); the role of government (pre/post-tax, top tax rates). <b>Concepts</b> – factor ownership and relative prices as determinants; the <b>race between education and technology</b> (skill-premium diagram: D right → w up; inelastic short-run S → even higher; education → S right → w down).</div>`},
+terms:[
+{en:"Subsistence",hu:"létminimum",def_hu:"A túléléshez szükséges minimális jövedelem.",def_en:"The minimum income needed to survive."},
+{en:"Inequality possibility frontier",hu:"egyenlőtlenségi lehetőséghatár",def_hu:"Az adott jövedelemszinten maximálisan lehetséges egyenlőtlenség.",def_en:"The maximum inequality possible at a given income level."},
+{en:"Inequality extraction ratio",hu:"kisajátítási arány",def_hu:"Tényleges / maximálisan lehetséges egyenlőtlenség.",def_en:"Actual / maximum possible inequality."},
+{en:"Extraction",hu:"kisajátítás, elvonás",def_hu:"A többlet elvétele az elit által.",def_en:"The elite taking the surplus."},
+{en:"Polarisation",hu:"polarizáció",def_hu:"A társadalom két szélsőséges táborra szakadása.",def_en:"Society splitting into two extreme camps."}],
+quiz:c19Q([
+{type:"num",q:"Output per head is twice subsistence. What is the minimum income share of the bottom 50% (%)?",a:25,tol:0,ex:"0.5 · 0.5 = 25%."},
+{type:"num",q:"Output per head is 4 times subsistence. Minimum share of the bottom 50% (%)?",a:12.5,tol:0.05,ex:"0.5/4 = 12.5%."},
+{type:"num",q:"Maximum possible Gini 0.5, actual Gini 0.45. Extraction ratio (%)?",a:90,tol:0,ex:"0.45/0.5."},
+{type:"mc",q:"Why does the possibility frontier not apply to wealth?",opts:["The bottom group’s wealth share can be zero or negative","Wealth cannot be measured","Wealth is always equal"],a:0,ex:"Debt or slavery."},
+{type:"mc",q:"According to the summary, until about 1970 economic growth seemed to…",opts:["reduce inequality","increase inequality","have no relation to inequality"],a:0,ex:"A different pattern since."},
+{type:"mc",q:"Which is an argument that inequality reflects market imperfections?",opts:["Poor people lack access to credit","The rich save more","Higher returns spur innovation"],a:0,ex:"Imperfect credit markets."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
