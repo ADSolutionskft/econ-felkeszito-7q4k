@@ -2547,6 +2547,614 @@ opts:{hu:["A keresleti oldalra (háztartások döntései)","A kínálati oldalra
 ex:{hu:"Több munka, több fogyasztás.",en:"More work, more consumption."}}]}
 ]});
 
+const c06arrow=`<defs><marker id="ar6" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c06wpf(l){const T=l==="hu"?["Kibocsátás / munkás (y)","Tőke / munkás (k)","közös világ-termelési függvény","szegény ország","gazdag ország","mozgás a görbe mentén (tőkefelhalmozás)"]:["Output per worker (y)","Capital per worker (k)","common world production function","poor country","rich country","moving along the curve (capital accumulation)"];
+const X=k=>60+k*38,Y=y=>210-y*80;const pts=[];for(let k=0;k<=10;k+=0.25)pts.push(X(k)+","+Y(Math.pow(k,1/3)));
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c06arrow}<line x1="60" y1="210" x2="450" y2="210" stroke="#1f2328" marker-end="url(#ar6)"/><line x1="60" y1="210" x2="60" y2="15" stroke="#1f2328" marker-end="url(#ar6)"/>
+<polyline points="${pts.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<circle cx="${X(1)}" cy="${Y(1)}" r="6" fill="#b3261e"/><text x="${X(1)+12}" y="${Y(1)+30}" font-size="12" fill="#b3261e">${T[3]} (k = 1, y = 1)</text>
+<circle cx="${X(8)}" cy="${Y(2)}" r="6" fill="#1d7a46"/><text x="${X(8)}" y="${Y(2)+36}" font-size="12" fill="#1d7a46" text-anchor="middle">${T[4]} (k = 8, y = 2)</text>
+<path d="M${X(5)},${Y(1)+44} Q${X(6.5)},${Y(1.5)+46} ${X(7.6)},${Y(1.96)+60}" fill="none" stroke="#555" stroke-dasharray="5 4" marker-end="url(#ar6)"/><text x="${X(2.3)}" y="196" font-size="12" fill="#555">${T[5]}</text>
+<text x="66" y="22" font-size="12">${T[0]}</text><text x="450" y="232" text-anchor="end" font-size="12">${T[1]}</text><text x="${X(0.5)}" y="${Y(2.1)}" font-size="12" fill="#1d5fa8">${T[2]}</text></svg>
+<figcaption class="note">${l==="hu"?"Allen (2011) gondolata: az országok nagyjából ugyanazon a görbén mozognak felfelé, ahogy tőkét halmoznak fel. A görbe ellaposodik (csökkenő hozadék): itt y = k<sup>1/3</sup>, így 8-szoros tőke csak 2-szeres kibocsátást ad.":"Allen's (2011) idea: countries move up roughly the same curve as they accumulate capital. The curve flattens (diminishing returns): here y = k<sup>1/3</sup>, so 8 times the capital gives only 2 times the output."}</figcaption></figure>`;}
+function c06steady(l){const T=l==="hu"?["Egy munkásra jutó összeg","Tőke / munkás (k)","beruházás: s·y (s = 20%)","beruházás: s·y (s = 10%)","kopás: δ·k","k* = 4","k* = 16"]:["Amount per worker","Capital per worker (k)","investment: s·y (s = 20%)","investment: s·y (s = 10%)","depreciation: δ·k","k* = 4","k* = 16"];
+const X=k=>60+k*21,Y=v=>215-v*165;const a=[],b=[];for(let k=0;k<=18;k+=0.25){a.push(X(k)+","+Y(0.2*Math.sqrt(k)));b.push(X(k)+","+Y(0.1*Math.sqrt(k)));}
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c06arrow}<line x1="60" y1="215" x2="450" y2="215" stroke="#1f2328" marker-end="url(#ar6)"/><line x1="60" y1="215" x2="60" y2="15" stroke="#1f2328" marker-end="url(#ar6)"/>
+<polyline points="${a.join(" ")}" fill="none" stroke="#1d7a46" stroke-width="3"/><polyline points="${b.join(" ")}" fill="none" stroke="#c77700" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(0)}" x2="${X(18)}" y2="${Y(0.9)}" stroke="#b3261e" stroke-width="3"/>
+<line x1="${X(4)}" y1="${Y(0.2)}" x2="${X(4)}" y2="215" stroke="#555" stroke-dasharray="4 4"/><line x1="${X(16)}" y1="${Y(0.8)}" x2="${X(16)}" y2="215" stroke="#555" stroke-dasharray="4 4"/>
+<text x="${X(4)}" y="230" text-anchor="middle" font-size="12" font-weight="bold">${T[5]}</text><text x="${X(16)}" y="230" text-anchor="middle" font-size="12" font-weight="bold">${T[6]}</text>
+<text x="${X(1.5)}" y="${Y(0.74)}" font-size="12" fill="#1d7a46">${T[2]}</text><text x="${X(10)}" y="${Y(0.19)}" font-size="12" fill="#c77700">${T[3]}</text><text x="${X(17.5)}" y="${Y(0.92)-6}" text-anchor="end" font-size="12" fill="#b3261e">${T[4]}</text>
+<text x="66" y="22" font-size="12">${T[0]}</text><text x="450" y="250" text-anchor="end" font-size="12">${T[1]}</text></svg>
+<figcaption class="note">${l==="hu"?"Szemléltető neoklasszikus modell (kitalált számok): y = √k, δ = 5%. Ahol a beruházás (s·y) metszi a kopást (δ·k), ott áll meg a tőke: ez az egyensúlyi állapot (k*). Magasabb megtakarítás ⇒ magasabb k* és y*.":"Illustrative neoclassical model (invented numbers): y = √k, δ = 5%. Where investment (s·y) meets depreciation (δ·k), capital stops growing: this is the steady state (k*). Higher saving ⇒ higher k* and y*."}</figcaption></figure>`;}
+function c06adopt(l){const T=l==="hu"?["Költség 100 egységnyi termékre","gazdag (bér = 10)","szegény (bér = 3)","régi","új","javított új"]:["Cost of producing 100 units","rich (wage = 10)","poor (wage = 3)","old","new","improved new"];
+const V=[[100,60,40],[30,39,19]],C=["#8a8f98","#1d5fa8","#1d7a46"];const H=v=>v*1.6;
+let s="";V.forEach((g,gi)=>g.forEach((v,i)=>{const x=80+gi*200+i*52;s+=`<rect x="${x}" y="${200-H(v)}" width="42" height="${H(v)}" fill="${C[i]}"/><text x="${x+21}" y="${200-H(v)-5}" text-anchor="middle" font-size="12" font-weight="bold">${v}</text><text x="${x+21}" y="216" text-anchor="middle" font-size="11">${T[3+i]}</text>`;}));
+return `<figure><svg viewBox="0 0 470 255" width="100%" style="max-width:470px"><line x1="60" y1="200" x2="450" y2="200" stroke="#1f2328"/>${s}
+<text x="155" y="238" text-anchor="middle" font-size="13" font-weight="bold">${T[1]}</text><text x="355" y="238" text-anchor="middle" font-size="13" font-weight="bold">${T[2]}</text><text x="60" y="18" font-size="12">${T[0]}</text></svg>
+<figcaption class="note">${l==="hu"?"Gazdag országban az új technológia olcsóbb (60 &lt; 100), szegényben drágább (39 &gt; 30). A javított változat (1 gép) már mindkettőben a legolcsóbb (40 és 19).":"In the rich country the new technology is cheaper (60 &lt; 100), in the poor one more expensive (39 &gt; 30). The improved version (1 machine) is cheapest in both (40 and 19)."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c06",n:6,
+title:{hu:"Modern gazdasági növekedés: divergencia és konvergencia",en:"Modern economic growth: divergence and convergence"},
+intro:{hu:"Részletes kivonat: hogyan fejlődtek más országok Nagy-Britannia után; a nagy (19. századi) divergencia; a világ-termelési függvény és a „növekedési lift”; humántőke és a neoklasszikus növekedési modell; feltételes és feltétel nélküli konvergencia; a technológia mint köz- és magánjószág; ösztönzők a feltalálásra és az átvételre (számpéldával); az Egyesült Államok példája.",
+en:"Detailed summary: how other countries developed after Britain; the Great (19th-century) Divergence; the world production function and the “elevator of growth”; human capital and the neoclassical growth model; conditional and unconditional convergence; technology as a public and private good; incentives to invent and adopt (with a numerical example); the example of the United States."},
+blocks:[
+/* 0 */
+{title:{hu:"Ismétlés és a mai óra terve",en:"Recap and today's plan"},
+body:{
+hu:`<p><b>A mai óra kérdései:</b> hogyan és mikor fejlődtek más országok Nagy-Britannia után? Mi volt a <b>nagy (19. századi) divergencia</b> – kik voltak az eredeti sikertörténetek (Észak-Európa, USA) és kik a „vesztesek” (Kína, India)? Mi a <b>második világháború utáni konvergencia</b>? Végül: a <b>neoklasszikus növekedési modell</b> – konvergencia és divergencia.</p>
+<h4>Ismétlés</h4>
+<ul><li>A növekedés modellezése: <b>termelési tényezők</b> és <b>technológiai változás</b>. Y = A · F(K, L, Z): a kibocsátás nőhet, mert <b>több inputot</b> használunk, vagy mert ugyanannyiból <b>többet termelünk</b> (nő az A).</li>
+<li>A <b>malthusi csapda</b>: évezredekig nem volt tartós növekedés.</li>
+<li>Az <b>ipari forradalom</b>: kb. 1760–1830, Nagy-Britannia, egymást erősítő forradalmak.</li>
+<li>Az ipari forradalom „problémája”: miért Anglia, miért a 18. század, és miért <b>hirtelen törés</b>, nem fokozatos változás? Három magyarázat: Mokyr (tudás, felvilágosodás – kínálat), Allen (indukált innováció – kereslet), intézmények (háttérkörnyezet).</li></ul>
+<p class="note">A diákon néhány ábra (Our World in Data) azt mutatja, hogy az iparosodás a <b>környezetre</b> (szén-dioxid-kibocsátás), a <b>vallásosságra</b> és az <b>élettel való elégedettségre</b> is hatással van – ezek csak szemléltetések.</p>
+<h4>A következő órák terve</h4>
+<ol><li>A nagy (19. századi) divergencia.</li>
+<li>Az eredeti sikertörténetek: Észak-Európa, Egyesült Államok.</li>
+<li>Az eredeti „vesztesek”: Kína, India, Afrika.</li>
+<li>A késői (20–21. századi) konvergencia.</li></ol>
+<p>Vizsgált tényezők: az <b>ösztönzők</b> új technológiák átvételére; a <b>kormányzat és a gyarmatosítás</b> szerepe; a <b>globalizáció</b> hatása („a kutya, amelyik nem ugatott” – vagyis aminek meglepő módon nem volt nagy hatása).</p>`,
+en:`<p><b>Today's questions:</b> how and when did other countries develop after Britain? What was the <b>Great (19th-century) Divergence</b> – who were the original success stories (Northern Europe, USA) and who were the “losers” (China, India)? What is <b>post-World War II convergence</b>? Finally: the <b>neoclassical growth model</b> – convergence and divergence.</p>
+<h4>Recap</h4>
+<ul><li>Modelling growth: <b>factors of production</b> and <b>technical change</b>. Y = A · F(K, L, Z): output can grow because we use <b>more inputs</b> or because we <b>produce more</b> from the same inputs (A rises).</li>
+<li>The <b>Malthusian trap</b>: for millennia there was no sustained growth.</li>
+<li>The <b>Industrial Revolution</b>: about 1760–1830, Britain, multiple interlocking revolutions.</li>
+<li>The “problem of the Industrial Revolution”: why England, why the 18th century, and why a <b>sudden break</b> rather than gradual change? Three explanations: Mokyr (knowledge, Enlightenment – supply), Allen (induced innovation – demand), institutions (background environment).</li></ul>
+<p class="note">Some figures on the slides (Our World in Data) show that industrialisation also affects the <b>environment</b> (CO₂ emissions), <b>religiosity</b> and <b>life satisfaction</b> – these are only illustrations.</p>
+<h4>Plan for the coming classes</h4>
+<ol><li>The Great (19th-century) Divergence.</li>
+<li>The original success stories: Northern Europe, the United States.</li>
+<li>The original “losers”: China, India, Africa.</li>
+<li>The Late (20th/21st-century) Convergence.</li></ol>
+<p>Factors to explore: <b>incentives</b> to take up new technologies; the role of <b>government and colonisation</b>; the effect of <b>globalisation</b> (“the dog that didn't bark” – i.e. something that surprisingly had little effect).</p>`},
+terms:[
+{en:"Great Divergence",hu:"nagy divergencia (szétválás)",def_hu:"A 19. században a Nyugat és a világ többi része közötti jövedelemkülönbség drámai növekedése.",def_en:"The dramatic widening of the income gap between the West and the rest of the world in the 19th century."},
+{en:"Convergence",hu:"konvergencia (felzárkózás)",def_hu:"A szegényebb országok gyorsabban nőnek, és közelítenek a gazdagokhoz.",def_en:"Poorer countries grow faster and close in on the rich ones."},
+{en:"Neoclassical growth model",hu:"neoklasszikus növekedési modell",def_hu:"A növekedés standard modellje: tőkefelhalmozás csökkenő hozadékkal (Solow-modell).",def_en:"The standard growth model: capital accumulation with diminishing returns (Solow model)."}],
+quiz:[
+{type:"mc",q:{hu:"Mi a „nagy divergencia”?",en:"What is the “Great Divergence”?"},
+opts:{hu:["A gazdag és szegény országok közötti szakadék 19. századi kinyílása","A második világháború utáni felzárkózás","A fekete halál utáni bérnövekedés"],en:["The 19th-century widening of the gap between rich and poor countries","Post-WWII catch-up","Wage growth after the Black Death"]},a:0,
+ex:{hu:"A Nyugat elhúzott, a többiek lemaradtak.",en:"The West pulled ahead, the rest fell behind."}},
+{type:"mc",q:{hu:"Melyek voltak az „eredeti sikertörténetek” Nagy-Britannia után?",en:"Which were the “original success stories” after Britain?"},
+opts:{hu:["Észak-Európa és az Egyesült Államok","Kína és India","Afrika"],en:["Northern Europe and the United States","China and India","Africa"]},a:0,
+ex:{hu:"Kína és India az eredeti „vesztesek”.",en:"China and India are the original “losers”."}},
+{type:"mc",q:{hu:"Mit jelent a „kutya, amelyik nem ugatott” a globalizációra?",en:"What does “the dog that didn't bark” mean for globalisation?"},
+opts:{hu:["Meglepően kis hatása volt","Nagyon nagy hatása volt","Nem létezett"],en:["It surprisingly had little effect","It had a huge effect","It did not exist"]},a:0,
+ex:{hu:"Valami, amitől nagy hatást várnánk, de nem látjuk.",en:"Something we would expect to matter, but which didn't."}}]},
+/* 1 */
+{title:{hu:"A nagy divergencia: ki zárkózott fel 1800 után?",en:"The Great Divergence: who caught up after 1800?"},
+body:{
+hu:`<h4>Mi várható 1800-ból nézve?</h4>
+<p>Ha 1800-ban állnánk, arra számítanánk, hogy <b>Anglia meggazdagszik</b>, aztán a többi ország is <b>átveszi a technológiát</b> és felzárkózik.</p>
+<h4>Mi történt valójában?</h4>
+<ul><li>Csak <b>kevés ország</b> zárkózott fel Angliához.</li>
+<li>Az <b>Egyesült Államok 1913-ra</b> (esetleg már 1870-re) <b>megelőzte</b> Angliát.</li>
+<li><b>Északnyugat-Európa</b> nagyjából lépést tartott: 1913-ban az angol egy főre jutó GDP <b>80%-án belül</b> volt.</li>
+<li>Máshol kevés hatás: nemcsak a mai fejlődő országokban, hanem <b>Európa nagy részén</b> is.</li>
+<li>A 20. és 21. században <b>több ország zárkózik fel</b>.</li></ul>
+<h4>Hosszú távú eredmények</h4>
+<ul><li>(Majdnem) mindenki gazdagodik, de <b>nagyon eltérő ütemben</b>. Európa és az USA nő, a világ többi része egy helyben topog.</li>
+<li>A gazdagok és szegények közötti arány <b>4:1-ről 50:1-re</b> nő.</li>
+<li>1800-ban Nyugat-Európa, Észak-Amerika és Óceánia adta a világ GDP-jének <b>12%-át</b>, 1913-ban már <b>51%-át</b>.</li>
+<li>A mai legszegényebb gazdaságok <b>szegényebbek</b>, mint az átlagos gazdaság az ipari forradalom előtt.</li>
+<li>A 20. században a „periféria” elkezd felzárkózni: Szovjetunió, Kelet-Ázsia, (végül) India.</li></ul>
+<div class="calc" data-say="Számoljuk ki, mit jelent a négy az egyhez arányból ötven az egyhez arány! Az arány tizenkét és félszeresére nőtt. Ha ez körülbelül kétszáz év alatt történt, akkor a gazdag országok évente körülbelül egy egész három tized százalékponttal gyorsabban nőttek. Ellenőrzés: egy egész nulla tizenhárom a kétszázadikon körülbelül tizenhárom.">
+<b>Számolás – mekkora növekedési különbség kell a 4:1 → 50:1 változáshoz?</b><br>
+Az arány nő: 50 ÷ 4 = <b>12,5-szeresére</b>.<br>
+Ha ez kb. 200 év alatt történt: 12,5<sup>1/200</sup> ≈ 1,0127 ⇒ a gazdagok évente kb. <b>1,3 százalékponttal gyorsabban</b> nőttek.<br>
+Ellenőrzés: 1,013<sup>200</sup> ≈ 13 ✓ – kis éves különbség, hosszú idő alatt óriási szakadék!</div>
+<div class="box"><b>A nagy kérdés:</b> miért volt egyes országokban ipari forradalom, másokban nem?</div>
+<p class="note">A diák ábrái (Our World in Data, Maddison-adatok) az egy főre jutó GDP-t mutatják 1820–2018, 1900–2018 és 2000–2018 között: a rések kinyílnak, majd az utóbbi évtizedekben egyes régiók gyorsan felzárkóznak.</p>`,
+en:`<h4>What might we expect, standing in 1800?</h4>
+<p>Standing in 1800, we might expect <b>England to become rich</b>, and then other countries to <b>take up the technology</b> and catch up.</p>
+<h4>What happened in practice?</h4>
+<ul><li>Only <b>a few countries</b> caught up with England.</li>
+<li>The <b>United States surpassed England by 1913</b> (maybe as early as 1870).</li>
+<li><b>North-Western Europe</b> largely stayed in touch: <b>within 80%</b> of English GDP per capita in 1913.</li>
+<li>Elsewhere little effect: not only in today's developing countries but also in <b>most of Europe</b>.</li>
+<li><b>More countries catch up</b> in the 20th and 21st centuries.</li></ul>
+<h4>Long-run outcomes</h4>
+<ul><li>(Nearly) everyone gets richer, but at <b>very different rates</b>. Europe and the US grow, the rest of the world languishes.</li>
+<li>The ratio between rich and poor grows from <b>4:1 to 50:1</b>.</li>
+<li>In 1800 Western Europe, North America and Oceania had <b>12%</b> of world GDP; by 1913 it was <b>51%</b>.</li>
+<li>The poorest economies today are <b>poorer</b> than the average economy before the Industrial Revolution.</li>
+<li>In the 20th century the “periphery” begins to catch up: the USSR, East Asia, India (eventually).</li></ul>
+<div class="calc" data-say="Let's work out what going from a 4 to 1 ratio to a 50 to 1 ratio means. The ratio grew 12.5 times. If this happened over about 200 years, the rich countries grew about 1.3 percentage points faster each year. Check: 1.013 to the power of 200 is about 13.">
+<b>Calculation – what growth gap turns 4:1 into 50:1?</b><br>
+The ratio grows: 50 ÷ 4 = <b>12.5 times</b>.<br>
+If this took about 200 years: 12.5<sup>1/200</sup> ≈ 1.0127 ⇒ the rich grew about <b>1.3 percentage points faster</b> each year.<br>
+Check: 1.013<sup>200</sup> ≈ 13 ✓ – a small annual gap becomes a huge divide over a long time!</div>
+<div class="box"><b>The big question:</b> why did some countries have industrial revolutions and others did not?</div>
+<p class="note">The slides' figures (Our World in Data, Maddison data) show GDP per capita for 1820–2018, 1900–2018 and 2000–2018: gaps open up, then in recent decades some regions catch up fast.</p>`},
+terms:[
+{en:"Catch-up",hu:"felzárkózás",def_hu:"Egy lemaradó ország gyorsabb növekedéssel közelít a vezetőhöz.",def_en:"A lagging country approaches the leader by growing faster."},
+{en:"Periphery",hu:"periféria",def_hu:"A fejlett centrumon kívüli, szegényebb régiók.",def_en:"Poorer regions outside the developed core."},
+{en:"GDP per capita",hu:"egy főre jutó GDP",def_hu:"A bruttó hazai termék osztva a népességgel.",def_en:"Gross domestic product divided by population."}],
+quiz:[
+{type:"mc",q:{hu:"Mikorra előzte meg az USA Angliát az egy főre jutó GDP-ben?",en:"By when did the USA overtake England in GDP per capita?"},
+opts:{hu:["1913-ra (talán már 1870-re)","1800-ra","1990-re"],en:["By 1913 (maybe as early as 1870)","By 1800","By 1990"]},a:0,
+ex:{hu:"Ez az eredeti sikertörténetek egyike.",en:"One of the original success stories."}},
+{type:"num",q:{hu:"Hány százalékát adta a világ GDP-jének Nyugat-Európa, Észak-Amerika és Óceánia 1913-ban?",en:"What percent of world GDP did Western Europe, North America and Oceania produce in 1913?"},a:51,tol:0,
+hint:{hu:"1800-ban 12% volt",en:"In 1800 it was 12%"},ex:{hu:"51%.",en:"51%."}},
+{type:"num",q:{hu:"A gazdag–szegény arány 4:1-ről 50:1-re nőtt. Hányszorosára nőtt az arány?",en:"The rich–poor ratio rose from 4:1 to 50:1. By what factor did the ratio grow?"},a:12.5,tol:0.05,
+hint:{hu:"50 ÷ 4",en:"50 ÷ 4"},ex:{hu:"12,5-szeresére.",en:"12.5 times."}},
+{type:"mc",q:{hu:"Hogyan viszonyulnak a mai legszegényebb gazdaságok az ipari forradalom előtti átlaghoz?",en:"How do today's poorest economies compare with the pre-IR average?"},
+opts:{hu:["Szegényebbek annál","Sokkal gazdagabbak","Pontosan ugyanolyanok"],en:["They are poorer","They are much richer","Exactly the same"]},a:0,
+ex:{hu:"Ez mutatja a divergencia mértékét.",en:"This shows the extent of divergence."}}]},
+/* 2 */
+{title:{hu:"A világ-termelési függvény és a „növekedési lift”",en:"The world production function and the “elevator of growth”"},
+body:{
+hu:`<p>Vissza az egy főre jutó termelési függvényhez. Ipari világban a <b>földet elhanyagolhatjuk</b>:</p>
+<div class="box" data-say="A képlet: kis y egyenlő A szorozva kis k az alfadikon. Kis y az egy munkásra jutó kibocsátás, A a teljes tényezőtermelékenység, kis k az egy munkásra jutó tőke, alfa pedig nulla és egy közötti szám, tipikusan körülbelül egyharmad."><b>y = A · k<sup>α</sup></b><br>y = egy munkásra jutó kibocsátás, A = teljes tényezőtermelékenység (TFP), k = egy munkásra jutó tőke, α = 0 és 1 közötti szám (tipikusan ≈ 1/3).</div>
+<p>Allen (2011) adatokat mutat be arról, hogyan függ össze különböző országokban az <b>egy munkásra jutó tőke</b> (mennyi gép, berendezés áll egy munkás rendelkezésére) és az <b>egy munkásra jutó kibocsátás</b> (mennyit termel egy munkás). Két kérdés:</p>
+<ol><li>Változik-e idővel a kapcsolat a tőke/munkás és a kibocsátás/munkás között?</li>
+<li>Mennyit magyaráz az országok közötti termelékenységi különbségből a tőke/munkás különbsége?</li></ol>
+${c06wpf("hu")}
+<div class="calc" data-say="Számpélda alfa egyenlő egyharmaddal és A egyenlő eggyel. Ha k egy, y is egy. Ha k nyolc, y nyolc köbgyöke, vagyis kettő. Ha k huszonhét, y három. Nyolcszor annyi tőke csak kétszer annyi kibocsátást ad: ez a csökkenő hozadék.">
+<b>Számpélda (α = 1/3, A = 1):</b><br>
+k = 1 ⇒ y = 1<sup>1/3</sup> = <b>1</b><br>
+k = 8 ⇒ y = 8<sup>1/3</sup> = <b>2</b><br>
+k = 27 ⇒ y = 27<sup>1/3</sup> = <b>3</b><br>
+8-szoros tőke ⇒ csak 2-szeres kibocsátás: <b>csökkenő hozadék</b>.</div>
+<h4>Mit mutatnak az adatok? (Allen 2011; az USA, Németország, Olaszország pályái)</h4>
+<ul><li>A több tőkével rendelkező országok általában <b>többet termelnek</b> munkásonként.</li>
+<li>A kapcsolat <b>ellaposodik</b>: csökkenő tőkehozadék.</li>
+<li>Országonként ugyanaz a leképezés: az országok <b>a termelési függvény mentén mozognak</b>.</li>
+<li>A kapcsolat 1965 és 1990 között <b>figyelemre méltóan stabil</b> ⇒ az országok főként úgy nőnek, hogy <b>a görbe mentén mozognak</b> (tőkét halmoznak fel), nem pedig úgy, hogy a görbe felfelé tolódik (ugyanannyi tőkéből többet termelnek).</li></ul>
+<h4>A „növekedési lift”</h4>
+<ul><li>A növekedés általában egyre <b>tőkeigényesebb</b> termeléssel járt; az országok egy közös világ-termelési függvényen haladnak felfelé, ahogy tőkét halmoznak fel.</li>
+<li>De a tőkefelhalmozást <b>technológiai változás</b> kíséri: az új technológiák a tőkeigényes termelést egyre termelékenyebbé teszik, és ezek nagy része a <b>magas bérű</b> gazdaságokból származik.</li>
+<li><b>Önerősítő folyamat:</b> magas bér ⇒ ösztönzés munkamegtakarító innovációra ⇒ nagyobb munkatermelékenység ⇒ még magasabb bér. ⇒ Egy kezdeti <b>előny tartós</b> lehet.</li></ul>
+<div class="box"><b>Nagy kérdés:</b> miért szálltak be egyes országok korábban a „liftbe”?</div>`,
+en:`<p>Back to the per-capita production function. In an industrial world we can <b>ignore land</b>:</p>
+<div class="box" data-say="The formula: small y equals A times small k to the power alpha. Small y is output per worker, A is total factor productivity, small k is capital per worker, and alpha is a number between 0 and 1, typically about one third."><b>y = A · k<sup>α</sup></b><br>y = output per worker, A = total factor productivity (TFP), k = capital per worker, α = a number between 0 and 1 (typically ≈ 1/3).</div>
+<p>Allen (2011) presents data on the relationship between <b>capital per worker</b> (how much machinery and equipment workers have) and <b>output per worker</b> (how much each worker produces) in different countries. Two questions:</p>
+<ol><li>Does the mapping between capital per worker and output per worker change over time?</li>
+<li>How much of the productivity difference between countries can be explained by differences in capital per worker?</li></ol>
+${c06wpf("en")}
+<div class="calc" data-say="Numerical example with alpha equal to one third and A equal to 1. If k is 1, y is 1. If k is 8, y is the cube root of 8, which is 2. If k is 27, y is 3. Eight times the capital gives only twice the output: this is diminishing returns.">
+<b>Numerical example (α = 1/3, A = 1):</b><br>
+k = 1 ⇒ y = 1<sup>1/3</sup> = <b>1</b><br>
+k = 8 ⇒ y = 8<sup>1/3</sup> = <b>2</b><br>
+k = 27 ⇒ y = 27<sup>1/3</sup> = <b>3</b><br>
+8 times the capital ⇒ only 2 times the output: <b>diminishing returns</b>.</div>
+<h4>What do the data show? (Allen 2011; trajectories of the USA, Germany, Italy)</h4>
+<ul><li>Countries with more capital per worker generally <b>produce more</b> per worker.</li>
+<li>The relationship <b>flattens</b>: diminishing returns to capital.</li>
+<li>Country by country the mapping is the same: countries <b>move along the production function</b>.</li>
+<li>The relationship is <b>remarkably stable</b> between 1965 and 1990 ⇒ countries grow primarily by <b>moving along the curve</b> (accumulating capital), rather than by shifting it upwards (producing more with the same capital).</li></ul>
+<h4>The “elevator of growth”</h4>
+<ul><li>Growth has generally involved increasingly <b>capital-intensive</b> production; countries move up a common world production function as they accumulate capital.</li>
+<li>But capital accumulation is accompanied by <b>technological change</b>: new technologies make capital-intensive production increasingly productive, and much of this innovation originates in <b>high-wage</b> economies.</li>
+<li><b>A self-reinforcing process:</b> high wages ⇒ incentives for labour-saving innovation ⇒ higher labour productivity ⇒ higher wages. ⇒ An initial <b>head start can persist</b>.</li></ul>
+<div class="box"><b>Big question:</b> why did some countries get on the “elevator” earlier?</div>`},
+terms:[
+{en:"Capital per worker",hu:"egy munkásra jutó tőke",def_hu:"Mennyi gép, berendezés áll egy munkás rendelkezésére (k).",def_en:"How much machinery and equipment each worker has (k)."},
+{en:"Output per worker",hu:"egy munkásra jutó kibocsátás",def_hu:"Mennyit termel egy munkás (y).",def_en:"How much each worker produces (y)."},
+{en:"World production function",hu:"világ-termelési függvény",def_hu:"Allen: közös görbe, amely mentén az országok tőkefelhalmozással felfelé haladnak.",def_en:"Allen: a common curve countries move up as they accumulate capital."},
+{en:"Elevator of growth",hu:"növekedési lift",def_hu:"Az egyre tőkeigényesebb termelés és a hozzá kapcsolódó technológiai fejlődés önerősítő folyamata.",def_en:"The self-reinforcing process of ever more capital-intensive production and related technology."},
+{en:"Diminishing returns to capital",hu:"csökkenő tőkehozadék",def_hu:"Minden újabb egység tőke kevesebb többletkibocsátást ad.",def_en:"Each extra unit of capital adds less extra output."}],
+quiz:[
+{type:"num",q:{hu:"y = k^(1/3), A = 1. Mennyi y, ha k = 64?",en:"y = k^(1/3), A = 1. What is y if k = 64?"},a:4,tol:0,
+hint:{hu:"64 köbgyöke",en:"Cube root of 64"},ex:{hu:"4 × 4 × 4 = 64 ⇒ y = 4.",en:"4 × 4 × 4 = 64 ⇒ y = 4."}},
+{type:"mc",q:{hu:"Allen szerint 1965–1990 között hogyan nőttek főként az országok?",en:"According to Allen, how did countries mainly grow between 1965 and 1990?"},
+opts:{hu:["A görbe mentén mozogva (tőkefelhalmozás)","A görbe felfelé tolódásával","Földszerzéssel"],en:["By moving along the curve (capital accumulation)","By the curve shifting up","By acquiring land"]},a:0,
+ex:{hu:"A kapcsolat stabil volt.",en:"The relationship was stable."}},
+{type:"mc",q:{hu:"Mi a „növekedési lift” önerősítő köre?",en:"What is the self-reinforcing loop of the “elevator of growth”?"},
+opts:{hu:["Magas bér → munkamegtakarító innováció → nagyobb termelékenység → magasabb bér","Alacsony bér → több munkás → nagyobb népesség","Több föld → több élelem → több ember"],en:["High wages → labour-saving innovation → higher productivity → higher wages","Low wages → more workers → larger population","More land → more food → more people"]},a:0,
+ex:{hu:"Ezért tartós lehet a kezdeti előny.",en:"So an initial head start can persist."}},
+{type:"mc",q:{hu:"Miért lapos a görbe a nagy k értékeknél?",en:"Why is the curve flat at high k?"},
+opts:{hu:["Csökkenő tőkehozadék","Növekvő hozadék","Mert A csökken"],en:["Diminishing returns to capital","Increasing returns","Because A falls"]},a:0,
+ex:{hu:"Pl. 8-szoros tőke csak 2-szeres kibocsátás.",en:"E.g. 8 times the capital gives only 2 times the output."}}]},
+/* 3 */
+{title:{hu:"A rejtély: miért nem zárkóznak fel automatikusan a szegények?",en:"The puzzle: why don't poor countries catch up automatically?"},
+body:{
+hu:`<p>A növekedés szorosan összefügg az egy munkásra jutó tőke felhalmozásával. Allen (2011) szerint azonban az országok <b>nagyon különböző időpontokban</b> szálltak be a „liftbe”.</p>
+<div class="box"><b>A rejtély:</b> ha a tőke hozadéka <b>csökkenő</b>, akkor a többlettőke a <b>szegényebb</b> (kevés tőkével rendelkező) országokban kellene, hogy különösen termelékeny legyen. Akkor miért nem zárkóznak fel automatikusan a szegény országok?</div>
+<h4>A tőke határterméke – számpélda</h4>
+<p>A tőke <b>határterméke</b> (MPK) azt mutatja, mennyivel nő y, ha k egy kicsit nő. y = A·k<sup>α</sup> esetén: <b>MPK = α · A · k<sup>α−1</sup></b>.</p>
+<div class="calc" data-say="Számpélda, alfa egyharmad, A egy. Szegény országban k egy, ekkor a tőke határterméke egyharmad szorozva egy, vagyis nulla egész harminchárom század. Gazdag országban k nyolc, ekkor a határtermék egyharmad szorozva nyolc a mínusz kétharmadikon, ami egyharmad szorozva egynegyeddel, vagyis egy tizenketted, körülbelül nulla egész nulla nyolc. A szegény országban a tőke négyszer termelékenyebb! Ezért azt várnánk, hogy oda áramlik a beruházás, és a szegény ország gyorsabban nő.">
+<b>Számpélda (α = 1/3, A = 1):</b><br>
+Szegény ország, k = 1: MPK = 1/3 · 1<sup>−2/3</sup> = <b>0,33</b><br>
+Gazdag ország, k = 8: MPK = 1/3 · 8<sup>−2/3</sup> = 1/3 · 1/4 = <b>0,083</b><br>
+⇒ A szegény országban egy újabb egység tőke <b>4-szer annyit</b> hoz! Ezért azt várnánk, hogy oda áramlik a beruházás, és ott gyorsabb a növekedés.</div>
+<p>A valóságban ez sokszor nem így van. A <b>neoklasszikus növekedési modell</b> segít megérteni ezt a rejtélyt: a válasz a „<b>feltételes</b>” konvergencia lesz (lásd a következő blokkokat).</p>`,
+en:`<p>Economic growth is closely associated with accumulating capital per worker. But Allen (2011) suggests that countries got on the “elevator” at <b>very different times</b>.</p>
+<div class="box"><b>The puzzle:</b> if there are <b>diminishing returns</b> to capital, shouldn't additional capital be especially productive in <b>poorer</b> (capital-scarce) countries? So why don't poorer countries automatically catch up?</div>
+<h4>The marginal product of capital – numerical example</h4>
+<p>The <b>marginal product</b> of capital (MPK) shows how much y rises when k rises a little. With y = A·k<sup>α</sup>: <b>MPK = α · A · k<sup>α−1</sup></b>.</p>
+<div class="calc" data-say="Numerical example, alpha one third, A equal to 1. In a poor country k is 1, so the marginal product of capital is one third times 1, that is 0.33. In a rich country k is 8, so the marginal product is one third times 8 to the minus two thirds, which is one third times one quarter, one twelfth, about 0.08. Capital is four times as productive in the poor country! So we would expect investment to flow there and the poor country to grow faster.">
+<b>Numerical example (α = 1/3, A = 1):</b><br>
+Poor country, k = 1: MPK = 1/3 · 1<sup>−2/3</sup> = <b>0.33</b><br>
+Rich country, k = 8: MPK = 1/3 · 8<sup>−2/3</sup> = 1/3 · 1/4 = <b>0.083</b><br>
+⇒ An extra unit of capital yields <b>4 times as much</b> in the poor country! So we would expect investment to flow there and growth to be faster.</div>
+<p>In reality this often does not happen. The <b>neoclassical growth model</b> helps us understand this puzzle: the answer will be “<b>conditional</b>” convergence (see the next blocks).</p>`},
+terms:[
+{en:"Marginal product of capital (MPK)",hu:"a tőke határterméke",def_hu:"Mennyivel nő a kibocsátás egy további egységnyi tőkétől.",def_en:"How much output rises with one more unit of capital."},
+{en:"Capital-scarce",hu:"tőkeszegény",def_hu:"Kevés tőkével (géppel, infrastruktúrával) rendelkező ország.",def_en:"A country with little capital (machines, infrastructure)."}],
+quiz:[
+{type:"num",q:{hu:"α = 1/3, A = 1, k = 27. Mennyi az MPK? (két tizedesjegy)",en:"α = 1/3, A = 1, k = 27. What is the MPK? (two decimals)"},a:0.037,tol:0.005,
+hint:{hu:"1/3 · 27^(−2/3) = 1/3 · 1/9",en:"1/3 · 27^(−2/3) = 1/3 · 1/9"},ex:{hu:"1/27 ≈ 0,037.",en:"1/27 ≈ 0.037."}},
+{type:"mc",q:{hu:"A csökkenő hozadék miatt hol termelékenyebb a többlettőke?",en:"Because of diminishing returns, where is extra capital more productive?"},
+opts:{hu:["A szegény, tőkeszegény országban","A gazdag országban","Mindenhol ugyanannyira"],en:["In the poor, capital-scarce country","In the rich country","Equally everywhere"]},a:0,
+ex:{hu:"Ezért várnánk automatikus felzárkózást.",en:"That is why we'd expect automatic catch-up."}},
+{type:"num",q:{hu:"Hányszor nagyobb az MPK k = 1-nél, mint k = 8-nál (α = 1/3)?",en:"How many times larger is MPK at k = 1 than at k = 8 (α = 1/3)?"},a:4,tol:0,
+hint:{hu:"0,33 ÷ 0,083",en:"0.33 ÷ 0.083"},ex:{hu:"4-szer.",en:"4 times."}}]},
+/* 4 */
+{title:{hu:"Humántőke és a neoklasszikus növekedési modell",en:"Human capital and the neoclassical growth model"},
+body:{
+hu:`<h4>Humántőke</h4>
+<p>A modern gazdaságokban a termelési függvény a <b>humántőkét</b> is tartalmazza: <i>„a munkaerő készségei, amelyeket erőforrásnak vagy vagyonnak tekintünk”</i>. Megkülönböztetjük a <b>képzett</b> és <b>képzetlen</b> munkásokat.</p>
+<ul><li>Mi határozza meg? Nagy része az <b>oktatás</b>; gyakori mérőszámok: írni-olvasni tudás aránya, iskolában töltött évek.</li>
+<li>De más összetevők is lehetnek: <b>tapasztalat</b>, <b>munkamorál</b>, <b>egészség</b>.</li></ul>
+<div class="box" data-say="A módosított termelési függvény: kis y egyenlő A szorozva kis k az alfadikon, szorozva kis h a bétadikon. Kis h az egy munkásra jutó humántőke."><b>Módosított termelési függvény: y = A · k<sup>α</sup> · h<sup>β</sup></b><br>y = egy főre jutó kibocsátás, A = TFP, k = tőke/munkás, h = <b>humántőke/munkás</b>.</div>
+<div class="calc" data-say="Számpélda, alfa és béta is egyharmad. Ha a humántőke kétszeresére nő, például sokkal több iskolai év miatt, a kibocsátás kettő a harmadikon gyökével, vagyis körülbelül egy egész huszonhatszorosára nő, tehát huszonhat százalékkal több. Ha a tőke és a humántőke is kétszeresére nő, a kibocsátás kettő a kétharmadikon, körülbelül egy egész ötvenkilencszeresére nő.">
+<b>Számpélda (α = β = 1/3):</b><br>
+h kétszeresére nő ⇒ y × 2<sup>1/3</sup> ≈ y × 1,26 ⇒ <b>+26%</b><br>
+k és h is kétszeres ⇒ y × 2<sup>2/3</sup> ≈ y × 1,59 ⇒ <b>+59%</b></div>
+<h4>A neoklasszikus (Solow-) növekedési modell</h4>
+<ul><li>A növekedés <b>standard modellje</b>. A tőke <b>beruházással</b> halmozódik fel, de a tőke hozadéka <b>csökkenő</b>.</li>
+<li>Hosszú távon az egy munkásra jutó jövedelem a következőktől függ: <b>technológia (A)</b>; <b>fizikai tőke/munkás (k)</b> – és így a <b>megtakarítás</b>; <b>humántőke/munkás (h)</b> – és így az <b>oktatás</b>.</li>
+<li>A csökkenő hozadék végül <b>korlátozza</b> a pusztán tőkefelhalmozásból eredő növekedést; <b>tartós</b> növekedéshez <b>technológiai fejlődés</b> kell.</li>
+<li>Ezek a tényezők határozzák meg az ország hosszú távú jövedelemszintjét: az <b>egyensúlyi állapotot</b> (steady state).</li>
+<li>Megjegyzés: ezek az előrejelzések <b>versenyző piacok</b> feltevésén alapulnak.</li></ul>
+<h4>Kiegészítő szemléltetés: hogyan alakul ki az egyensúlyi állapot?</h4>
+<p class="note">A diák ezt nem részletezik, de segít megérteni: a tőke nő, ha a beruházás (megtakarítás, s·y) nagyobb, mint a kopás (δ·k), és megáll, ha a kettő egyenlő.</p>
+${c06steady("hu")}
+<div class="calc" data-say="Szemléltető számok: kis y egyenlő gyök k, a kopás öt százalék. Az egyensúlyban s szorozva gyök k egyenlő delta szorozva k, ebből gyök k egyenlő s osztva deltával. Ha a megtakarítás húsz százalék, gyök k egyenlő négy, tehát k csillag tizenhat és y csillag négy. Ha a megtakarítás csak tíz százalék, gyök k kettő, k csillag négy, y csillag kettő. A kevesebbet megtakarító ország tartósan feleakkora jövedelmen áll meg, akkor is, ha ugyanaz a technológiája.">
+<b>Szemléltető számok:</b> y = √k, δ = 5%. Egyensúly: s·√k = δ·k ⇒ √k = s ÷ δ.<br>
+s = 20%: √k = 0,2 ÷ 0,05 = 4 ⇒ <b>k* = 16, y* = 4</b><br>
+s = 10%: √k = 0,1 ÷ 0,05 = 2 ⇒ <b>k* = 4, y* = 2</b><br>
+⇒ A kevesebbet megtakarító ország <b>tartósan</b> feleakkora jövedelmen áll meg – ugyanazzal a technológiával is!</div>`,
+en:`<h4>Human capital</h4>
+<p>In modern economies the production function incorporates <b>human capital</b>: <i>“the skills the labour force possesses, regarded as a resource or asset”</i>. We distinguish <b>skilled</b> and <b>unskilled</b> workers.</p>
+<ul><li>What determines it? A big part is <b>education</b>; common measures: literacy rates, years of schooling.</li>
+<li>But there may be other components too: <b>experience</b>, <b>work ethic</b>, <b>health</b>.</li></ul>
+<div class="box" data-say="The amended production function: small y equals A times small k to the power alpha, times small h to the power beta. Small h is human capital per worker."><b>Amended production function: y = A · k<sup>α</sup> · h<sup>β</sup></b><br>y = output per capita, A = TFP, k = capital per worker, h = <b>human capital per worker</b>.</div>
+<div class="calc" data-say="Numerical example, alpha and beta both one third. If human capital doubles, for example because of many more years of schooling, output rises by the cube root of 2, about 1.26 times, so 26 percent more. If both capital and human capital double, output rises by 2 to the power two thirds, about 1.59 times.">
+<b>Numerical example (α = β = 1/3):</b><br>
+h doubles ⇒ y × 2<sup>1/3</sup> ≈ y × 1.26 ⇒ <b>+26%</b><br>
+k and h both double ⇒ y × 2<sup>2/3</sup> ≈ y × 1.59 ⇒ <b>+59%</b></div>
+<h4>The neoclassical (Solow) growth model</h4>
+<ul><li>The <b>standard model</b> of economic growth. Capital accumulates through <b>investment</b>, but there are <b>diminishing returns</b> to capital.</li>
+<li>In the long run, income per worker depends on: <b>technology (A)</b>; <b>physical capital per worker (k)</b> – and hence <b>savings</b>; <b>human capital per worker (h)</b> – and hence <b>education</b>.</li>
+<li>Diminishing returns eventually <b>limit</b> growth from capital accumulation alone; <b>sustained</b> growth requires <b>technological progress</b>.</li>
+<li>These factors determine a country's long-run income level: its <b>steady state</b>.</li>
+<li>Note: these predictions rest on an assumption of <b>competitive markets</b>.</li></ul>
+<h4>Extra illustration: how does the steady state arise?</h4>
+<p class="note">The slides don't go into this, but it helps: capital grows when investment (saving, s·y) exceeds depreciation (δ·k), and stops when the two are equal.</p>
+${c06steady("en")}
+<div class="calc" data-say="Illustrative numbers: small y equals the square root of k, depreciation is 5 percent. In the steady state, s times root k equals delta times k, so root k equals s divided by delta. With a saving rate of 20 percent, root k is 4, so k star is 16 and y star is 4. With a saving rate of only 10 percent, root k is 2, k star is 4 and y star is 2. The country that saves less settles permanently at half the income, even with the same technology.">
+<b>Illustrative numbers:</b> y = √k, δ = 5%. Steady state: s·√k = δ·k ⇒ √k = s ÷ δ.<br>
+s = 20%: √k = 0.2 ÷ 0.05 = 4 ⇒ <b>k* = 16, y* = 4</b><br>
+s = 10%: √k = 0.1 ÷ 0.05 = 2 ⇒ <b>k* = 4, y* = 2</b><br>
+⇒ The country that saves less settles <b>permanently</b> at half the income – even with the same technology!</div>`},
+terms:[
+{en:"Human capital",hu:"humántőke",def_hu:"A munkaerő készségei (oktatás, tapasztalat, egészség), mint erőforrás.",def_en:"The skills of the labour force (education, experience, health) as a resource."},
+{en:"Steady state",hu:"egyensúlyi állapot (steady state)",def_hu:"Az a hosszú távú szint, ahol a tőke/munkás már nem változik.",def_en:"The long-run level where capital per worker no longer changes."},
+{en:"Saving rate",hu:"megtakarítási ráta",def_hu:"A jövedelem megtakarított (és beruházott) hányada (s).",def_en:"The share of income saved (and invested) (s)."},
+{en:"Depreciation",hu:"értékcsökkenés, kopás",def_hu:"A tőke elhasználódása (δ).",def_en:"The wearing out of capital (δ)."},
+{en:"Skilled / unskilled worker",hu:"képzett / képzetlen munkás",def_hu:"A humántőke szerint megkülönböztetett munkavállalók.",def_en:"Workers distinguished by their human capital."}],
+quiz:[
+{type:"mc",q:{hu:"Mitől függ hosszú távon a jövedelem/munkás a neoklasszikus modellben?",en:"In the neoclassical model, what does long-run income per worker depend on?"},
+opts:{hu:["Technológia, megtakarítás (k), oktatás (h)","Csak a föld mennyiségétől","Csak a népesség nagyságától"],en:["Technology, savings (k), education (h)","Only the amount of land","Only population size"]},a:0,
+ex:{hu:"A, k és h határozza meg az egyensúlyi állapotot.",en:"A, k and h determine the steady state."}},
+{type:"mc",q:{hu:"Mi kell a TARTÓS növekedéshez a neoklasszikus modellben?",en:"What is needed for SUSTAINED growth in the neoclassical model?"},
+opts:{hu:["Technológiai fejlődés","Csak több tőke","Több föld"],en:["Technological progress","Just more capital","More land"]},a:0,
+ex:{hu:"A csökkenő hozadék korlátozza a tőkefelhalmozást.",en:"Diminishing returns limit capital accumulation."}},
+{type:"num",q:{hu:"y = √k, δ = 5%, s = 30%. Mennyi az egyensúlyi k*?",en:"y = √k, δ = 5%, s = 30%. What is the steady-state k*?"},a:36,tol:0,
+hint:{hu:"√k = 0,3 ÷ 0,05 = 6",en:"√k = 0.3 ÷ 0.05 = 6"},ex:{hu:"√k = 6 ⇒ k* = 36 (y* = 6).",en:"√k = 6 ⇒ k* = 36 (y* = 6)."}},
+{type:"mc",q:{hu:"Melyik NEM a humántőke összetevője a diák szerint?",en:"Which is NOT a component of human capital according to the slides?"},
+opts:{hu:["A föld termékenysége","Oktatás","Egészség"],en:["Land fertility","Education","Health"]},a:0,
+ex:{hu:"Oktatás, tapasztalat, munkamorál, egészség.",en:"Education, experience, work ethic, health."}}]},
+/* 5 */
+{title:{hu:"Feltételes és feltétel nélküli konvergencia",en:"Conditional vs unconditional convergence"},
+body:{
+hu:`<div class="box"><b>A neoklasszikus modell kulcs-előrejelzése: a konvergencia feltételes.</b><br>
+<b>Feltétel nélküli (abszolút) konvergencia:</b> a szegény országok <b>mindig</b> felzárkóznak.<br>
+<b>Feltételes konvergencia:</b> az országok jövedelemszintje <b>tartósan eltérhet</b>, ha a kulcstényezők (megtakarítás, technológia, oktatás) eltérnek. A <b>hasonló</b> megtakarítási rátájú, technológiájú és oktatású országok hasonló jövedelemszint felé tartanak.</div>
+<h4>Mit mutatnak az adatok?</h4>
+<ul><li><b>Abszolút konvergencia:</b> nem működik jól – Jones 3.6. ábráján a kezdeti jövedelem és a későbbi növekedés között nincs világos negatív kapcsolat az összes országra.</li>
+<li><b>Hasonló egyensúlyi állapotú</b> országoknál (pl. OECD) viszont van bizonyíték a konvergenciára (Jones 3.5. ábra): a szegényebbek gyorsabban nőttek.</li>
+<li><b>A minta idővel változott</b> (Kremer, Willis és You, 2021): az utóbbi évtizedekben az abszolút konvergencia is megjelent.</li></ul>
+<p><b>„Konvergál a konvergencia?”</b> Az érv: <i>a világ azért konvergált a feltétel nélküli konvergenciához, mert a feltétel nélküli konvergencia konvergált a feltételeshez</i>. A globalizáció miatt a politikák és intézmények <b>hasonlóbbá</b> váltak, így kevésbé „számítanak”.</p>
+<div class="calc" data-say="Példa az előző blokk számaival. A ország és B ország ugyanazzal a technológiával indul, és mindkettő húsz százalékot takarít meg: mindkettő a négyes jövedelemszint felé tart, tehát a szegényebb felzárkózik. Ez feltételes konvergencia. C ország csak tíz százalékot takarít meg: a kettes szint felé tart, és soha nem zárkózik fel A-hoz. Ha C is húsz százalékra emeli a megtakarítást, ugyanazt a feltételt teljesíti, és el kezd felzárkózni.">
+<b>Példa (az előző blokk számaival):</b><br>
+A és B ország: s = 20% ⇒ mindkettő az <b>y* = 4</b> felé tart ⇒ a szegényebb felzárkózik (<b>feltételes konvergencia</b>).<br>
+C ország: s = 10% ⇒ y* = 2 felé tart ⇒ <b>soha nem éri utol</b> A-t.<br>
+Ha C is 20%-ra emeli a megtakarítást ⇒ ugyanaz a „feltétel” ⇒ elkezd felzárkózni.</div>
+<h4>Összefoglalás</h4>
+<ul><li>A neoklasszikus modell <b>feltételes</b> konvergenciát jósol: az országok akkor zárkóznak fel, ha ugyanolyanok az alapvető jellemzőik (technológia, megtakarítás stb.); <b>feltétel nélkül</b> nem feltétlenül.</li>
+<li>Akkor miért nem <b>másolják le</b> egyszerűen a szegény országok a gazdagok politikáit, technológiáját? – Ez már a <b>fejlődésgazdaságtan</b> kérdése!</li>
+<li>Figyeljük meg: Nagy-Britanniában az ipari forradalom idején (szinte) <b>nem volt állami beavatkozás</b>; az utóbbi harminc évben viszont egyre inkább ez a jellemző.</li></ul>`,
+en:`<div class="box"><b>The key prediction of the neoclassical model: convergence is conditional.</b><br>
+<b>Unconditional (absolute) convergence:</b> poor countries should <b>always</b> catch up.<br>
+<b>Conditional convergence:</b> income levels can <b>differ permanently</b> across countries if the key features (savings, technology, education) differ. Countries with <b>similar</b> savings rates, technology and education should converge towards similar income levels.</div>
+<h4>What do the data show?</h4>
+<ul><li><b>Absolute convergence</b> does not do a great job – in Jones's Figure 3.6, across all countries there is no clear negative link between initial income and later growth.</li>
+<li>Among countries with <b>similar steady states</b> (e.g. the OECD) there is evidence of convergence (Jones, Figure 3.5): poorer ones grew faster.</li>
+<li><b>The pattern has changed over time</b> (Kremer, Willis and You, 2021): in recent decades absolute convergence has appeared too.</li></ul>
+<p><b>“Converging on convergence?”</b> The argument: <i>the world has converged to unconditional convergence because unconditional convergence has converged to conditional convergence</i>. Globalisation has made policies and institutions <b>more similar</b>, so they “matter less”.</p>
+<div class="calc" data-say="Example with the numbers from the previous block. Country A and country B start with the same technology and both save 20 percent: both head towards an income level of 4, so the poorer one catches up. This is conditional convergence. Country C saves only 10 percent: it heads towards a level of 2 and never catches up with A. If C also raises its saving rate to 20 percent, it meets the same condition and starts to catch up.">
+<b>Example (numbers from the previous block):</b><br>
+Countries A and B: s = 20% ⇒ both head to <b>y* = 4</b> ⇒ the poorer catches up (<b>conditional convergence</b>).<br>
+Country C: s = 10% ⇒ heads to y* = 2 ⇒ <b>never catches up</b> with A.<br>
+If C also raises saving to 20% ⇒ same “condition” ⇒ starts to catch up.</div>
+<h4>Summary</h4>
+<ul><li>The neoclassical model predicts <b>conditional</b> convergence: countries should catch up if they share the same underlying characteristics (technology, savings rates, etc.); not necessarily <b>unconditionally</b>.</li>
+<li>So why don't poorer countries simply <b>copy</b> the policies and technology of the rich? – Welcome to <b>development economics</b>!</li>
+<li>Notice: Britain had (almost) <b>no government intervention</b> in the Industrial Revolution; over the past thirty years this has increasingly happened.</li></ul>`},
+terms:[
+{en:"Unconditional (absolute) convergence",hu:"feltétel nélküli (abszolút) konvergencia",def_hu:"A szegény országok mindig felzárkóznak a gazdagokhoz.",def_en:"Poor countries always catch up with rich ones."},
+{en:"Conditional convergence",hu:"feltételes konvergencia",def_hu:"Csak a hasonló alapjellemzőjű (megtakarítás, technológia, oktatás) országok zárkóznak fel egymáshoz.",def_en:"Only countries with similar fundamentals (savings, technology, education) converge."},
+{en:"Development economics",hu:"fejlődésgazdaságtan",def_hu:"A közgazdaságtan ága, amely azt vizsgálja, miért szegények egyes országok és hogyan fejlődhetnek.",def_en:"The branch of economics studying why some countries are poor and how they can develop."}],
+quiz:[
+{type:"mc",q:{hu:"Mit jósol a neoklasszikus modell?",en:"What does the neoclassical model predict?"},
+opts:{hu:["Feltételes konvergenciát","Feltétel nélküli konvergenciát","Állandó divergenciát"],en:["Conditional convergence","Unconditional convergence","Permanent divergence"]},a:0,
+ex:{hu:"Csak hasonló jellemzőjű országok zárkóznak fel.",en:"Only countries with similar characteristics converge."}},
+{type:"mc",q:{hu:"Mit mutat Jones 3.6. ábrája (minden ország)?",en:"What does Jones's Figure 3.6 (all countries) show?"},
+opts:{hu:["Az abszolút konvergencia nem működik jól","Erős abszolút konvergenciát","Hogy minden ország egyformán gazdag"],en:["Absolute convergence does not do a great job","Strong absolute convergence","That all countries are equally rich"]},a:0,
+ex:{hu:"Hasonló egyensúlyú országoknál (3.5. ábra) van konvergencia.",en:"Among similar-steady-state countries (Fig 3.5) there is convergence."}},
+{type:"mc",q:{hu:"Miért közelít az abszolút konvergencia a feltételeshez (Kremer–Willis–You)?",en:"Why has absolute convergence approached conditional convergence (Kremer–Willis–You)?"},
+opts:{hu:["A globalizáció miatt hasonlóbbak a politikák és intézmények","Mert a föld egyenlően oszlik el","Mert megszűnt a technológiai fejlődés"],en:["Globalisation made policies and institutions more similar","Because land is equally distributed","Because technological progress stopped"]},a:0,
+ex:{hu:"A „feltételek” kiegyenlítődtek.",en:"The “conditions” have evened out."}},
+{type:"text",q:{hu:"Hogyan nevezzük, ha csak a hasonló megtakarítású, technológiájú, oktatású országok zárkóznak fel? (két szó)",en:"What do we call it when only countries with similar savings, technology and education converge? (two words)"},
+a:{hu:["feltételes konvergencia","felteteles konvergencia"],en:["conditional convergence"]},
+ex:{hu:"Feltételes konvergencia.",en:"Conditional convergence."}}]},
+/* 6 */
+{title:{hu:"Honnan jön a technológia? Köz- vagy magánjószág",en:"Where does technology come from? Public or private good"},
+body:{
+hu:`<p>A neoklasszikus modell szerint a <b>technológia (A)</b> a jövedelem kulcstényezője, de a technológiai fejlődést <b>exogénnek</b> (kívülről adottnak) tekinti: nem magyarázza meg, honnan jönnek az új technológiák. Ha a technológia gazdagabbá tesz, miért nem <b>másolják le</b> egyszerűen a szegény országok a gazdagok technológiáját?</p>
+<p><b>Három kérdést kell megértenünk:</b></p>
+<ol><li>Miért találnak fel új technológiákat?</li>
+<li>Hogyan terjednek a technológiák?</li>
+<li>Miért vesznek át a vállalatok bizonyos technológiákat, másokat pedig nem?</li></ol>
+<h4>A technológia mint közjószág</h4>
+<p>A neoklasszikus modell a technológiát „<b>égből hullott mannának</b>” tekinti: a semmiből érkezik, és minden ország hozzáfér. Elvileg megkérdezhetjük: <b>köz- vagy magánjószág</b> a technológia?</p>
+<table class="t"><tr><th></th><th>Közjószág</th><th>Magánjószág</th></tr>
+<tr><td>Hozzáférés</td><td>Mindenki számára elérhető, alacsony költséggel</td><td>Korlátozott (titkok, szabadalmak)</td></tr>
+<tr><td>Következmény</td><td>Minden országnak ugyanaz az A; a cégek, kormányok egyszerűen lemásolják</td><td>Világos tulajdonjogok; a feltaláló pénzügyi hasznot húzhat</td></tr>
+<tr><td>A feltalálók</td><td>Nem tudják learatni találmányuk hasznát</td><td>Learathatják a hasznot</td></tr>
+<tr><td>Milyen modell kell?</td><td>Olyan, amely <b>nem</b> magánösztönzőkön alapul</td><td>Olyan, amelyet <b>magánösztönzők</b> hajtanak</td></tr></table>
+<p class="note">A közjószág pontosabb definíciója később jön a kurzusban (piaci kudarcok).</p>
+<h4>Égből hullott manna-e a technológia?</h4>
+<ul><li>A technológia idővel <b>terjed</b> az országok között: Nagy-Britannia megpróbálta <b>betiltani a fonó jenny kivitelét</b>, de nem sikerült; ma is folyik a szellemi tulajdonjogi harc az <b>USA és Kína</b> között.</li>
+<li>De nem úgy tűnik, mintha a technológia „égből hullana”:
+<ul><li>Az innováció <b>néhány, kiszámítható helyen</b> koncentrálódik (pl. a kaliforniai <b>Bay Area</b>; Carlino és Kerr, 2022, 2. ábra: a szabadalmak térbeli koncentrációja).</li>
+<li>Óriási erőforrásokat fektetnek <b>kutatás-fejlesztésbe</b>.</li>
+<li>A kormányok sok energiát és pénzt költenek az innováció ösztönzésére.</li></ul></li></ul>`,
+en:`<p>The neoclassical model identifies <b>technology (A)</b> as a key determinant of income, but treats technological progress as <b>exogenous</b> (given from outside): it does not explain where new technologies come from. If technology makes countries richer, why don't poorer countries simply <b>copy</b> the technologies of richer countries?</p>
+<p><b>We need to understand three questions:</b></p>
+<ol><li>Why are new technologies invented?</li>
+<li>How do technologies spread?</li>
+<li>Why do firms adopt some technologies but not others?</li></ol>
+<h4>Technology as a public good</h4>
+<p>The neoclassical model takes technology as “<b>manna from heaven</b>”: it arrives from nowhere, and all countries have it. Conceptually we can ask: is technology a <b>public or a private good</b>?</p>
+<table class="t"><tr><th></th><th>Public good</th><th>Private good</th></tr>
+<tr><td>Access</td><td>Available to everyone at low cost</td><td>Restricted (secrets, patents)</td></tr>
+<tr><td>Consequence</td><td>All countries have the same A; firms/governments simply copy it</td><td>Clear property rights; inventors can gain financial rewards</td></tr>
+<tr><td>Inventors</td><td>Cannot claim rewards from their inventions</td><td>Can claim the rewards</td></tr>
+<tr><td>Model needed</td><td>One <b>not</b> based on private incentives</td><td>One driven by <b>private incentives</b></td></tr></table>
+<p class="note">A more precise definition of public goods comes later in the course (market failures).</p>
+<h4>Is technology manna from heaven?</h4>
+<ul><li>Technology does <b>diffuse</b> across countries over time: Britain tried to <b>ban the export of the spinning jenny</b>, but failed; there is an ongoing intellectual property battle between the <b>US and China</b>.</li>
+<li>But technology does not seem to appear as “manna from heaven”:
+<ul><li>Innovation is concentrated in a <b>few, predictable places</b> (e.g. California's <b>Bay Area</b>; Carlino and Kerr, 2022, Figure 2: the spatial concentration of patents).</li>
+<li>Huge resources are invested in <b>research and development</b>.</li>
+<li>Governments spend a lot of energy and money trying to stimulate innovation.</li></ul></li></ul>`},
+terms:[
+{en:"Exogenous",hu:"exogén (kívülről adott)",def_hu:"A modell nem magyarázza, kívülről adottnak veszi.",def_en:"Not explained by the model; taken as given from outside."},
+{en:"Public good",hu:"közjószág",def_hu:"Mindenki számára alacsony költséggel elérhető jószág.",def_en:"A good available to everyone at low cost."},
+{en:"Private good",hu:"magánjószág",def_hu:"Olyan jószág, amelyhez a hozzáférés korlátozott (pl. titok, szabadalom).",def_en:"A good whose access is restricted (e.g. secret, patent)."},
+{en:"Manna from heaven",hu:"égből hullott manna",def_hu:"Ami a semmiből, ingyen érkezik – így kezeli a technológiát a neoklasszikus modell.",def_en:"Something arriving from nowhere for free – how the neoclassical model treats technology."},
+{en:"Technology diffusion",hu:"technológia-terjedés",def_hu:"Az új technológiák elterjedése vállalatok és országok között.",def_en:"The spread of new technologies across firms and countries."},
+{en:"Intellectual property rights",hu:"szellemi tulajdonjogok",def_hu:"Jogok az ötletek, találmányok hasznosítására (pl. szabadalom).",def_en:"Rights to exploit ideas and inventions (e.g. patents)."}],
+quiz:[
+{type:"mc",q:{hu:"Hogyan kezeli a technológiát a neoklasszikus modell?",en:"How does the neoclassical model treat technology?"},
+opts:{hu:["Exogénként, „égből hullott mannaként”","A népesség által hajtottként","Szabadalmak által hajtottként"],en:["As exogenous, “manna from heaven”","As driven by population","As driven by patents"]},a:0,
+ex:{hu:"Nem magyarázza, honnan jön.",en:"It doesn't explain where it comes from."}},
+{type:"mc",q:{hu:"Ha a technológia tiszta közjószág, mi következik?",en:"If technology is a pure public good, what follows?"},
+opts:{hu:["Minden országnak ugyanaz az A, és a feltalálók nem aratják le a hasznot","A feltalálók nagy profitot érnek el","Csak egy ország használhatja"],en:["All countries have the same A, and inventors cannot claim rewards","Inventors make large profits","Only one country can use it"]},a:0,
+ex:{hu:"Ekkor nem magánösztönzőkön alapuló modell kell.",en:"Then we need a model not based on private incentives."}},
+{type:"mc",q:{hu:"Melyik érv szól az ellen, hogy a technológia „égből hullott manna”?",en:"Which argues against technology being “manna from heaven”?"},
+opts:{hu:["Az innováció néhány helyen koncentrálódik (pl. Bay Area)","Nagy-Britannia nem tudta megállítani a jenny kivitelét","A technológia idővel terjed"],en:["Innovation is concentrated in a few places (e.g. Bay Area)","Britain could not stop the export of the jenny","Technology diffuses over time"]},a:0,
+ex:{hu:"A másik kettő a közjószág-jelleget mutatja.",en:"The other two show its public-good aspect."}},
+{type:"mc",q:{hu:"Mit próbált Nagy-Britannia betiltani?",en:"What did Britain try to ban?"},
+opts:{hu:["A fonó jenny kivitelét","A szén behozatalát","A gyapot termesztését"],en:["The export of the spinning jenny","Coal imports","Cotton growing"]},a:0,
+ex:{hu:"Sikertelenül.",en:"Unsuccessfully."}}]},
+/* 7 */
+{title:{hu:"Ösztönzők a feltalálásra: intézmények, piacméret, tényezőárak",en:"Incentives to invent: institutions, market size, factor prices"},
+body:{
+hu:`<p>Ha a technológia <b>magánjószág</b>, a feltalálást ösztönzők hajtják:</p>
+<h4>1. Intézmények</h4>
+<p>A <b>szabadalmi rendszer</b> és a tulajdonjogok növelik a feltalálás hozamát ⇒ ösztönzik a <b>K+F-be</b> történő befektetést.</p>
+<h4>2. Piacméret</h4>
+<div class="calc" data-say="Számpélda: egy centes profit egymilliárd eladott darabon tízmillió dollár, ez nagyon sok pénz. Egy centes profit tízezer darabon csak száz dollár. Ugyanaz a találmány a nagy piacon százezerszer többet hoz.">
+<b>Számpélda:</b> darabonként 1 cent profit<br>
+1 milliárd eladás ⇒ 0,01 × 1 000 000 000 = <b>10 millió dollár</b><br>
+10 000 eladás ⇒ 0,01 × 10 000 = <b>100 dollár</b><br>
+⇒ Ugyanaz a találmány a nagy piacon <b>100 000-szer</b> többet hoz.</div>
+<ul><li><b>DE:</b> ez lényegtelen, ha a technológia <b>nem kizárható</b> (bárki lemásolhatja).</li>
+<li>Emellett nagy léptékben <b>olcsóbb termelni</b>: <b>méretgazdaságosság</b>.</li></ul>
+<h4>3. Relatív tényezőárak</h4>
+<p>A cégek olyan találmányokat keresnek, amelyek a <b>drága tényezőt</b> takarítják meg – emlékezzünk az ipari forradalom „<b>indukált innováció</b>” elméletére:</p>
+<ul><li>Anglia különleges volt: <b>magas bérek</b> (olcsó tőke) <b>ÉS szén</b> (nem tőzeg).</li>
+<li>Allen szerint Franciaországban általában nem érte meg befektetni, Indiában pedig végképp nem.</li>
+<li>⇒ <b>tőke- és szénigényes</b> technológia fejlődött ki.</li></ul>
+<h4>Makrotalálmányok és mikrojavítások</h4>
+<table class="t"><tr><th>Makrotalálmány</th><th>Mikrojavítás</th></tr>
+<tr><td>„Hosszú fejlődési pályákat indít el, amelyek nagy termelékenység-növekedést eredményeznek” (Allen 2009)</td><td>„A fejlődési pálya mindazon javításai, amelyek kidolgozták a makrotalálmányokat és kiaknázták lehetőségeiket” (Allen 2009)</td></tr>
+<tr><td>Pl. gőzerő, fonó jenny</td><td>Meglévő ötletek továbbfejlesztése</td></tr>
+<tr><td>Gyakran más területek ötleteit alkalmazza (a gőzerő a természetfilozófusok ötleteit)</td><td>Kisebb befektetés kell, helyi változások</td></tr>
+<tr><td>Magas bérű gazdaságokban valószínűbb; tőke-elfogult, munkamegtakarító, a termelők keresletére reagál</td><td>„<b>Learning by doing</b>” (gyakorlás közbeni tanulás) útján, nem ihletből; nincs okuk elfogultnak lenni</td></tr>
+<tr><td>Alacsony bérű gazdaságokban <b>akkor sem veszik át</b>, ha már létezik</td><td>Végül minden gazdaság termelői átveszik ⇒ a technológia <b>elterjed</b></td></tr></table>`,
+en:`<p>If technology is a <b>private good</b>, invention is driven by incentives:</p>
+<h4>1. Institutions</h4>
+<p>The <b>patent system</b> and property rights increase the returns from invention ⇒ they stimulate investment in <b>R&amp;D</b>.</p>
+<h4>2. Market scale</h4>
+<div class="calc" data-say="Numerical example: a one cent profit on a billion sales is 10 million dollars, which is a lot of money. A one cent profit on 10,000 sales is only 100 dollars. The same invention earns one hundred thousand times more in the large market.">
+<b>Numerical example:</b> 1 cent profit per unit<br>
+1 billion sales ⇒ 0.01 × 1,000,000,000 = <b>10 million dollars</b><br>
+10,000 sales ⇒ 0.01 × 10,000 = <b>100 dollars</b><br>
+⇒ The same invention earns <b>100,000 times</b> more in the large market.</div>
+<ul><li><b>BUT:</b> this is irrelevant if technology is <b>non-excludable</b> (anyone can copy it).</li>
+<li>Also, it is <b>cheaper to produce at large scale</b>: <b>economies of scale</b>.</li></ul>
+<h4>3. Relative factor prices</h4>
+<p>Firms demand inventions that save on the <b>expensive factor</b> – recall the “<b>induced innovation</b>” theory of the Industrial Revolution:</p>
+<ul><li>England was special: <b>high wages</b> (cheap capital) <b>AND coal</b> (not peat).</li>
+<li>Allen finds it was generally not worth investing in France, and certainly not in India.</li>
+<li>⇒ development of <b>capital-intensive and coal-intensive</b> technology.</li></ul>
+<h4>Macro-inventions and micro-improvements</h4>
+<table class="t"><tr><th>Macro-invention</th><th>Micro-improvement</th></tr>
+<tr><td>“Set in train long trajectories of advance that resulted in great increases in productivity” (Allen 2009)</td><td>“All the improvements in the trajectory of advance that elaborated macro-inventions and realised their possibilities” (Allen 2009)</td></tr>
+<tr><td>E.g. steam power, spinning jenny</td><td>Improvements to existing ideas</td></tr>
+<tr><td>Often apply ideas from other fields (steam power used ideas of natural philosophers)</td><td>Require smaller investments, local changes</td></tr>
+<tr><td>More likely in high-wage economies; capital-biased, labour-saving, responding to producers' demand</td><td>Through “<b>learning by doing</b>” rather than inspiration; no reason to be biased</td></tr>
+<tr><td><b>Not taken up</b> in low-wage economies even when it exists</td><td>Eventually producers everywhere take it up ⇒ the technology <b>diffuses</b></td></tr></table>`},
+terms:[
+{en:"Market scale",hu:"piacméret",def_hu:"A potenciális vevők száma; nagyobb piac ⇒ nagyobb jutalom a feltalálónak.",def_en:"The number of potential buyers; a bigger market ⇒ bigger reward for inventors."},
+{en:"Economies of scale",hu:"méretgazdaságosság",def_hu:"Nagyobb termelési mennyiségnél alacsonyabb az egységköltség.",def_en:"Unit cost falls as the scale of production rises."},
+{en:"Non-excludable",hu:"nem kizárható",def_hu:"Senkit sem lehet kizárni a használatából.",def_en:"No one can be excluded from using it."},
+{en:"Macro-invention",hu:"makrotalálmány",def_hu:"Alapvető újítás, amely hosszú fejlődési pályát indít el (pl. gőzgép).",def_en:"A fundamental innovation launching a long trajectory (e.g. steam engine)."},
+{en:"Micro-improvement",hu:"mikrojavítás",def_hu:"Egy makrotalálmány fokozatos továbbfejlesztése.",def_en:"Gradual improvement of a macro-invention."},
+{en:"Learning by doing",hu:"gyakorlás közbeni tanulás",def_hu:"A termelés során szerzett tapasztalatból fakadó javulás.",def_en:"Improvement arising from experience gained in production."}],
+quiz:[
+{type:"num",q:{hu:"Darabonként 2 cent profit, 5 millió eladás. Hány dollár a profit?",en:"2 cents profit per unit, 5 million sales. How many dollars of profit?"},a:100000,tol:0,
+hint:{hu:"0,02 × 5 000 000",en:"0.02 × 5,000,000"},ex:{hu:"100 000 dollár.",en:"100,000 dollars."}},
+{type:"mc",q:{hu:"Mikor lényegtelen a piacméret a feltaláló számára?",en:"When is market size irrelevant to the inventor?"},
+opts:{hu:["Ha a technológia nem kizárható","Ha van szabadalom","Ha a piac nagy"],en:["If the technology is non-excludable","If there is a patent","If the market is large"]},a:0,
+ex:{hu:"Ekkor bárki lemásolja, a feltaláló nem aratja le a hasznot.",en:"Then anyone copies it; the inventor gets no reward."}},
+{type:"mc",q:{hu:"Hogyan születnek tipikusan a mikrojavítások?",en:"How do micro-improvements typically arise?"},
+opts:{hu:["Gyakorlás közbeni tanulással (learning by doing)","Nagy tudományos áttörésekkel","Állami rendelettel"],en:["Through learning by doing","Through big scientific breakthroughs","By government decree"]},a:0,
+ex:{hu:"Kisebb, helyi változások.",en:"Smaller, local changes."}},
+{type:"mc",q:{hu:"Hol valószínűbb a makrotalálmányok kifejlesztése Allen szerint?",en:"Where are macro-inventions more likely to be developed according to Allen?"},
+opts:{hu:["Magas bérű gazdaságokban","Alacsony bérű gazdaságokban","Bárhol egyformán"],en:["In high-wage economies","In low-wage economies","Equally anywhere"]},a:0,
+ex:{hu:"Munkamegtakarítóak, a magas bér miatt érik meg.",en:"They are labour-saving, worthwhile because of high wages."}}]},
+/* 8 */
+{title:{hu:"Technológia-átvétel: számpélda",en:"Technology adoption: a worked example"},
+body:{
+hu:`<p>Két ország ugyanazt a terméket gyártja:</p>
+<ul><li><b>Gazdag ország:</b> bér = 10</li><li><b>Szegény ország:</b> bér = 3</li><li>Egy gép bérleti díja mindkét országban = <b>10</b></li></ul>
+<p>Két technológia képes <b>100 egységet</b> előállítani:</p>
+<table class="t" data-say="Táblázat: a régi technológiához tíz munkás és nulla gép kell, az új technológiához három munkás és három gép."><tr><th>Technológia</th><th>Munkás</th><th>Gép</th></tr><tr><td>Régi</td><td>10</td><td>0</td></tr><tr><td>Új</td><td>3</td><td>3</td></tr></table>
+<p><b>Kérdés:</b> melyik technológiát válasszák a cégek az egyes országokban?</p>
+<div class="calc" data-say="Teljes költség egyenlő bér szorozva munkások száma, plusz bérleti díj szorozva gépek száma. Gazdag országban a régi technológia tízszer tíz, az száz; az új háromszor tíz plusz háromszor tíz, az hatvan. Az új olcsóbb, átveszik. Szegény országban a régi tízszer három, az harminc; az új háromszor három plusz harminc, az harminckilenc. A régi olcsóbb, maradnak annál.">
+<b>Teljes költség = bér × munkások + bérleti díj × gépek</b><br>
+Gazdag (w = 10): régi = 10 × 10 = <b>100</b>; új = 3 × 10 + 3 × 10 = <b>60</b> ⇒ <b>az újat veszi át</b><br>
+Szegény (w = 3): régi = 10 × 3 = <b>30</b>; új = 3 × 3 + 3 × 10 = <b>39</b> ⇒ <b>marad a réginél</b></div>
+<div class="box">⇒ <b>Ugyanaz a technológia az egyik országban nyereséges, a másikban nem!</b></div>
+<h4>Mikrojavítások és a technológia terjedése</h4>
+<p>Idővel az új technológia <b>javul</b>: továbbra is 3 munkás kell, de már csak <b>1 gép</b> (3 helyett). Mi lesz az átvételi döntéssel?</p>
+<div class="calc" data-say="A javított új technológia: gazdag országban háromszor tíz plusz egyszer tíz, az negyven; szegény országban háromszor három plusz tíz, az tizenkilenc. Ez most mindkét országban olcsóbb a régi technológiánál, tehát mindkettő átveszi.">
+<b>Javított új technológia (3 munkás, 1 gép):</b><br>
+Gazdag: 3 × 10 + 1 × 10 = <b>40</b> (&lt; 100) ✔<br>
+Szegény: 3 × 3 + 1 × 10 = <b>19</b> (&lt; 30) ✔ ⇒ <b>most mindkét ország átveszi!</b></div>
+${c06adopt("hu")}
+<div class="calc" data-say="Általánosan: mekkora bérnél éri meg az új technológia? Az eredeti új technológia akkor olcsóbb, ha háromszor a bér plusz harminc kisebb, mint tízszer a bér, vagyis ha a bér nagyobb, mint harminc osztva héttel, körülbelül négy egész három tized. A javított változatnál a bér nagyobb kell legyen, mint tíz osztva héttel, körülbelül egy egész négy tized. A mikrojavítás tehát lejjebb viszi a küszöbbért.">
+<b>Általánosítás – küszöbbér:</b><br>
+Eredeti új: 3w + 30 &lt; 10w ⇒ 7w &gt; 30 ⇒ <b>w &gt; 4,29</b><br>
+Javított új: 3w + 10 &lt; 10w ⇒ 7w &gt; 10 ⇒ <b>w &gt; 1,43</b><br>
+⇒ A mikrojavítás <b>lejjebb viszi a küszöbbért</b>, így a technológia olyan országokban is megéri, ahol eredetileg nem volt alkalmas.</div>
+<p class="note">A diák a <b>fonó jenny</b> példáját is mutatják (Allen 2009, 1. táblázat): Angliában már korán megérte, Franciaországban és Indiában csak a későbbi javítások után.</p>`,
+en:`<p>Two countries produce the same good:</p>
+<ul><li><b>Rich country:</b> wage = 10</li><li><b>Poor country:</b> wage = 3</li><li>Cost of renting one machine = <b>10</b> in both countries</li></ul>
+<p>Two technologies can produce <b>100 units</b> of output:</p>
+<table class="t" data-say="Table: the old technology needs 10 workers and no machines, the new technology needs 3 workers and 3 machines."><tr><th>Technology</th><th>Workers</th><th>Machines</th></tr><tr><td>Old</td><td>10</td><td>0</td></tr><tr><td>New</td><td>3</td><td>3</td></tr></table>
+<p><b>Question:</b> which technology should firms adopt in each country?</p>
+<div class="calc" data-say="Total cost equals the wage times the number of workers, plus the rental cost times the number of machines. In the rich country the old technology costs 10 times 10, that is 100; the new costs 3 times 10 plus 3 times 10, that is 60. The new one is cheaper, so it is adopted. In the poor country the old costs 10 times 3, that is 30; the new costs 3 times 3 plus 30, that is 39. The old one is cheaper, so they keep it.">
+<b>Total cost = wage × workers + rental cost × machines</b><br>
+Rich (w = 10): old = 10 × 10 = <b>100</b>; new = 3 × 10 + 3 × 10 = <b>60</b> ⇒ <b>adopts the new</b><br>
+Poor (w = 3): old = 10 × 3 = <b>30</b>; new = 3 × 3 + 3 × 10 = <b>39</b> ⇒ <b>keeps the old</b></div>
+<div class="box">⇒ <b>The same technology can be profitable in one country but not in another!</b></div>
+<h4>Micro-improvements and technology diffusion</h4>
+<p>Over time the new technology <b>improves</b>: it still requires 3 workers, but now only <b>1 machine</b> (instead of 3). What happens to the adoption decision?</p>
+<div class="calc" data-say="The improved new technology: in the rich country 3 times 10 plus 1 times 10, that is 40; in the poor country 3 times 3 plus 10, that is 19. It is now cheaper than the old technology in both countries, so both adopt it.">
+<b>Improved new technology (3 workers, 1 machine):</b><br>
+Rich: 3 × 10 + 1 × 10 = <b>40</b> (&lt; 100) ✔<br>
+Poor: 3 × 3 + 1 × 10 = <b>19</b> (&lt; 30) ✔ ⇒ <b>now both countries adopt it!</b></div>
+${c06adopt("en")}
+<div class="calc" data-say="In general: at what wage does the new technology pay? The original new technology is cheaper if 3 times the wage plus 30 is less than 10 times the wage, that is, if the wage is greater than 30 divided by 7, about 4.3. For the improved version the wage must be greater than 10 divided by 7, about 1.4. So the micro-improvement lowers the threshold wage.">
+<b>Generalisation – threshold wage:</b><br>
+Original new: 3w + 30 &lt; 10w ⇒ 7w &gt; 30 ⇒ <b>w &gt; 4.29</b><br>
+Improved new: 3w + 10 &lt; 10w ⇒ 7w &gt; 10 ⇒ <b>w &gt; 1.43</b><br>
+⇒ The micro-improvement <b>lowers the threshold wage</b>, so the technology becomes profitable in countries where it was initially unsuitable.</div>
+<p class="note">The slides also show the example of the <b>spinning jenny</b> (Allen 2009, Table 1): it paid early in England, but in France and India only after later improvements.</p>`},
+terms:[
+{en:"Technology adoption",hu:"technológia-átvétel",def_hu:"Egy már létező technológia bevezetése egy vállalatnál vagy országban.",def_en:"Introducing an existing technology in a firm or country."},
+{en:"Rental cost of capital",hu:"a tőke bérleti díja",def_hu:"Egy gép használatának időszakonkénti költsége.",def_en:"The per-period cost of using a machine."},
+{en:"Threshold wage",hu:"küszöbbér",def_hu:"Az a bér, amely fölött megéri az új, munkamegtakarító technológia.",def_en:"The wage above which the new, labour-saving technology pays."}],
+quiz:[
+{type:"num",q:{hu:"Bér = 5, gép bérleti díja = 10. Mennyibe kerül az eredeti új technológia (3 munkás, 3 gép)?",en:"Wage = 5, machine rental = 10. What does the original new technology (3 workers, 3 machines) cost?"},a:45,tol:0,
+hint:{hu:"3 × 5 + 3 × 10",en:"3 × 5 + 3 × 10"},ex:{hu:"15 + 30 = 45 (a régi 50 lenne ⇒ megéri).",en:"15 + 30 = 45 (old would be 50 ⇒ worth it)."}},
+{type:"mc",q:{hu:"Bér = 3: melyik technológia a legolcsóbb, ha létezik a javított változat?",en:"Wage = 3: which technology is cheapest if the improved version exists?"},
+opts:{hu:["A javított új (19)","A régi (30)","Az eredeti új (39)"],en:["The improved new (19)","The old (30)","The original new (39)"]},a:0,
+ex:{hu:"3 × 3 + 10 = 19.",en:"3 × 3 + 10 = 19."}},
+{type:"num",q:{hu:"Mekkora bér felett éri meg az eredeti új technológia? (két tizedes)",en:"Above what wage does the original new technology pay? (two decimals)"},a:4.29,tol:0.02,
+hint:{hu:"30 ÷ 7",en:"30 ÷ 7"},ex:{hu:"3w + 30 < 10w ⇒ w > 4,29.",en:"3w + 30 < 10w ⇒ w > 4.29."}},
+{type:"mc",q:{hu:"Mi a számpélda fő tanulsága?",en:"What is the main lesson of the example?"},
+opts:{hu:["Ugyanaz a technológia az egyik országban nyereséges, a másikban nem","A szegény országok mindig átveszik az új technológiát","A gép mindig olcsóbb a munkásnál"],en:["The same technology can be profitable in one country but not another","Poor countries always adopt new technology","Machines are always cheaper than workers"]},a:0,
+ex:{hu:"A relatív tényezőárak döntenek.",en:"Relative factor prices decide."}}]},
+/* 9 */
+{title:{hu:"Az USA példája és összefoglalás",en:"The example of the USA and summary"},
+body:{
+hu:`<h4>Ösztönzők a feltalálásra az USA-ban (Romer, 1996)</h4>
+<ul><li>A <b>természeti erőforrások bőségesek</b> voltak ≡ a <b>munka drága</b> tényező volt ⇒ kereslet <b>erőforrás-igényes, munkamegtakarító</b> technológiai változásra.</li>
+<li><b>Nagy piac</b> a nagy, homogén népesség miatt: <b>40 millió</b> fő 1870-ben, szemben az Egyesült Királyság <b>30 milliójával</b> és Ausztrália <b>1,6 milliójával</b>.</li>
+<li>Hasonló jövedelmű polgárok (<b>alacsony egyenlőtlenség</b>) ⇒ <b>szabványos termékek</b>, speciális gépek és <b>cserélhető alkatrészek</b> tervezése.</li>
+<li><b>Sokoloff (1988):</b> a szabadalmak a <b>közlekedési hálózatok</b> közelében születtek (piaci hozzáférés) ⇒ a feltalálás a <b>piacméretre</b> reagál.</li></ul>
+<h4>A technológiai fejlődés forrásai – összefoglalás</h4>
+<ol><li>A technológiának <b>köz- ÉS magánjószág</b> jellege is van.</li>
+<li>Amennyiben magánjószág, az egyszerű neoklasszikus modell előrejelzései nem feltétlenül működnek.</li>
+<li>Az országok <b>nem tudják egyszerűen lemásolni</b>/átvenni más országok technológiáját.</li>
+<li>Az indukált innováció szerint az országok feltalálási mintái az <b>eltérő ösztönzőkből</b> fakadhatnak.</li>
+<li>Kérdés marad: miért van egyes országoknak több ösztönzőjük feltalálni?</li>
+<li>(Sok más elmélet is van, amelyekről nem beszéltünk!)</li></ol>
+<h4>Miért szálltak be az országok különböző időpontban a „növekedési liftbe”?</h4>
+<ul><li><b>Solow / neoklasszikus modell:</b> az eltérő megtakarítási ráták, oktatás stb. miatt.</li>
+<li><b>Indukált innováció:</b> a tőke és a bérek relatív költsége miatt.</li>
+<li>De miért különböznek ezek a változók az országok között? Megváltozhatnak? Az (egyszerű) modell nem veszi figyelembe a <b>nemzetközi kereskedelmet</b>, az országok közötti kapcsolatokat és a <b>kormányzat</b> szerepét.</li></ul>
+<div class="box"><b>Következtetések:</b> a brit ipari forradalmat <b>globális divergencia</b> követte: a feldolgozóipar a Nyugaton és „leszármazottjain” bővült, Kínában és Indiában hanyatlott; Európa és az USA utolérte (és meghaladta) Nagy-Britanniát, a többi terület szegény maradt. A 20. század második felében a divergencia véget ért, a <b>konvergencia</b> folytatódott. A <b>kormányzat</b> nagy szerepet játszott az iparosodás alakításában (vagy elmaradásában).<br>
+A neoklasszikus modell a technológiai fejlődést <b>exogénnek</b> tekinti; több kísérlet történt „endogenizálására” (pl. Kremer). A technológia közjószág-jellege miatt hosszú távon nehéz megállítani a terjedését; a mai szegényebb országok mintha azt a termelési függvényt használnák, amelyet a gazdagok korábban.<br>
+<b>Vizsgára:</b> feltételes vs. feltétel nélküli konvergencia; humántőke; növekedési lift; nagy divergencia (Nagy-Britannia, majd az USA vezető gazdaság); 20. századi konvergencia, főleg Kelet-Ázsiában; technológia mint közjószág; piacméret és innováció; indukált innováció: technológia-átvétel és relatív tényezőárak.</div>`,
+en:`<h4>Incentives to invent in the USA (Romer, 1996)</h4>
+<ul><li><b>Natural resources were abundant</b> ≡ <b>labour was the expensive</b> factor ⇒ demand for <b>resource-intensive, labour-saving</b> technological change.</li>
+<li>A <b>large market</b> due to a large, homogeneous population: <b>40 million</b> in 1870, compared with <b>30 million</b> in the UK and <b>1.6 million</b> in Australia.</li>
+<li>Citizens with similar incomes (<b>low inequality</b>) ⇒ design of specialised machines producing <b>standardised products</b> and <b>interchangeable parts</b>.</li>
+<li><b>Sokoloff (1988):</b> patents were produced in areas near <b>transportation networks</b> (market access) ⇒ invention reacts to <b>market size</b>.</li></ul>
+<h4>Sources of technological development – summary</h4>
+<ol><li>Technology has BOTH <b>public and private good</b> aspects.</li>
+<li>To the extent it is a private good, the predictions of the basic neoclassical model might not work.</li>
+<li>Countries <b>cannot simply copy</b>/adopt technology from elsewhere.</li>
+<li>Induced innovation suggests that countries' patterns of invention may be due to <b>differential incentives</b>.</li>
+<li>We still have the question of why some countries have more incentive to invent.</li>
+<li>(There are many other theories we have not talked about!)</li></ol>
+<h4>Why did countries get on the “elevator of growth” at different times?</h4>
+<ul><li><b>Solow / neoclassical model:</b> because of different saving rates, education, etc.</li>
+<li><b>Induced innovation:</b> because of the relative cost of capital and wages.</li>
+<li>But why do countries vary in these variables? Can they change? The (simple) model does not consider <b>international trade</b>, relations between countries or the role of <b>government</b>.</li></ul>
+<div class="box"><b>Conclusions:</b> the British Industrial Revolution was followed by <b>global divergence</b>: manufacturing expanded in the West and its offshoots and declined in China and India; Europe and the US caught up with (and exceeded) Britain, other areas remained poor. In the second half of the 20th century divergence drew to a close and <b>convergence</b> continued. <b>Government</b> has played a major role in shaping and enabling industrialisation (or not).<br>
+The neoclassical model sees technological growth as <b>exogenous</b>; several attempts have been made to “endogenise” it (e.g. Kremer). Because technology has public-good aspects, its diffusion is hard to stop in the long run; poorer countries today seem to be using the production function rich countries had before.<br>
+<b>For the exam:</b> conditional vs unconditional convergence; human capital; elevator of growth; Great Divergence (Britain, then the US as leading economies); 20th-century convergence, especially in East Asia; technology as a public good; market scale and innovation; induced innovation: technology take-up and relative factor prices.</div>`},
+terms:[
+{en:"Interchangeable parts",hu:"cserélhető alkatrészek",def_hu:"Szabványos, egymással felcserélhető alkatrészek – a tömegtermelés alapja.",def_en:"Standardised parts that can replace one another – a basis of mass production."},
+{en:"Standardised products",hu:"szabványos termékek",def_hu:"Egyforma, nagy tételben gyártott termékek.",def_en:"Identical goods produced in large volumes."},
+{en:"Labour-saving technological change",hu:"munkamegtakarító technológiai változás",def_hu:"Olyan fejlődés, amely kevesebb munkát igényel ugyanahhoz a termeléshez.",def_en:"Change that requires less labour for the same output."},
+{en:"Endogenise",hu:"endogenizálni",def_hu:"Egy addig kívülről adott tényezőt a modellen belül megmagyarázni.",def_en:"To explain within the model a factor previously taken as given."}],
+quiz:[
+{type:"mc",q:{hu:"Romer (1996) szerint mi volt drága tényező az USA-ban?",en:"According to Romer (1996), what was the expensive factor in the USA?"},
+opts:{hu:["A munka","A természeti erőforrások","A föld"],en:["Labour","Natural resources","Land"]},a:0,
+ex:{hu:"Az erőforrások bőségesek voltak ⇒ munkamegtakarító technológia.",en:"Resources were abundant ⇒ labour-saving technology."}},
+{type:"num",q:{hu:"Hány millió lakosa volt az USA-nak 1870-ben?",en:"How many million people did the USA have in 1870?"},a:40,tol:0,
+hint:{hu:"Az Egyesült Királyság: 30 millió",en:"The UK: 30 million"},ex:{hu:"40 millió.",en:"40 million."}},
+{type:"mc",q:{hu:"Mit talált Sokoloff (1988)?",en:"What did Sokoloff (1988) find?"},
+opts:{hu:["A szabadalmak a közlekedési hálózatok közelében születtek","A szabadalmak a városoktól távol születtek","Nem volt kapcsolat a piac és a feltalálás között"],en:["Patents were produced near transportation networks","Patents were produced far from towns","No link between markets and invention"]},a:0,
+ex:{hu:"A feltalálás a piacméretre reagál.",en:"Invention reacts to market size."}},
+{type:"mc",q:{hu:"Az indukált innováció szerint miért szálltak be az országok különböző időpontban a liftbe?",en:"According to induced innovation, why did countries get on the elevator at different times?"},
+opts:{hu:["A tőke és a bérek relatív költsége miatt","Az eltérő megtakarítási ráták miatt","A véletlen miatt"],en:["Because of the relative cost of capital and wages","Because of different saving rates","By chance"]},a:0,
+ex:{hu:"A megtakarítás a Solow-modell magyarázata.",en:"Savings is the Solow model's explanation."}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
