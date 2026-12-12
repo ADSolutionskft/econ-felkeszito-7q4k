@@ -8541,6 +8541,531 @@ quiz:c14Q([
 {type:"mc",q:"Which issue “brings all these difficulties together” according to the summary?",opts:["Climate change","Dirty kitchens","Used cars"],a:0,ex:"Public good, externality, bargaining failure, government failure."}])}
 ]});
 
+function c15Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+/* payoff matrix: p1,p2 player names; r,c strategy labels; v[i][j]=[a,b]; hl = list of "ij" cells to highlight; br = best-response marks {a:["ij"],b:["ij"]} */
+function c15mat(p1,p2,r,c,v,hl,br){hl=hl||[];br=br||{a:[],b:[]};
+const cell=(i,j)=>{const k=""+i+j;const a=v[i][j][0],b=v[i][j][1];const ua=br.a.includes(k),ub=br.b.includes(k);
+return `<td style="text-align:center;font-size:1.05em;${hl.includes(k)?"background:#fde7b0;font-weight:bold;":""}"><span style="color:#1d5fa8;${ua?"text-decoration:underline;text-decoration-thickness:2px;":""}">${a}</span>, <span style="color:#b3261e;${ub?"text-decoration:underline;text-decoration-thickness:2px;":""}">${b}</span></td>`};
+return `<table class="t" style="max-width:420px"><tr><th style="text-align:left"><span style="color:#1d5fa8">${p1}</span> ↓ / <span style="color:#b3261e">${p2}</span> →</th><th style="color:#b3261e">${c[0]}</th><th style="color:#b3261e">${c[1]}</th></tr>
+<tr><th style="color:#1d5fa8">${r[0]}</th>${cell(0,0)}${cell(0,1)}</tr><tr><th style="color:#1d5fa8">${r[1]}</th>${cell(1,0)}${cell(1,1)}</tr></table>`;}
+LESSONS.push({
+id:"c15",n:15,
+title:{hu:"Stratégiai interakciók és társadalmi dilemmák",en:"Strategic interactions and social dilemmas"},
+intro:{hu:"Részletes kivonat: miért vezethetnek az egyénileg ésszerű döntések mindenki számára rossz eredményre? Stratégiai interakció; mi a játék (játékosok, stratégiák, sorrend, információ, kifizetések); a két gazda és a kártevőirtás játéka; szigorúan domináns és dominált stratégia; legjobb válasz és Nash-egyensúly (aláhúzásos módszerrel); a fogolydilemma; társadalmi dilemmák (szennyezés, túlhalászás, potyautasság); miért kooperálnak mégis az emberek – ismételt játék, intézmények, Ostrom, klímatárgyalások; koordinációs játék több egyensúllyal.",
+en:"Detailed summary: why can individually sensible decisions produce bad outcomes for everyone? Strategic interaction; what a game is (players, strategies, order, information, payoffs); the two farmers' pest-control game; strictly dominant and dominated strategies; best responses and Nash equilibrium (the underlining method); the prisoners' dilemma; social dilemmas (pollution, overfishing, free riding); why people still cooperate – repeated games, institutions, Ostrom, climate negotiations; a coordination game with several equilibria."},
+blocks:[
+/* 0 */
+{title:{hu:"Az egyéni döntéstől a stratégiai interakcióig",en:"From individual decisions to strategic interactions"},
+body:{
+hu:`<h4>Mi változik?</h4>
+<ul><li>A korábbi modellekben a fogyasztó vagy a cég <b>adott árak és korlátok mellett</b> választotta a legjobb lehetőséget.</li>
+<li>Néha azonban a legjobb választás attól függ, <b>mit választ valaki más</b>:</li>
+<li>– két szálloda dönt arról, mennyit kérjen egy éjszakáért;</li>
+<li>– két kormány tárgyal a kibocsátáscsökkentésről;</li>
+<li>– két diák dönt arról, mennyi munkát tegyen egy csoportos projektbe;</li>
+<li>– két ország dönt a leszerelésről.</li>
+<li>Ezek <b>stratégiai interakciók</b>.</li></ul>
+<h4>Stratégiai és nem stratégiai helyzetek</h4>
+<table class="t"><tr><th>Piac</th><th>Stratégiai?</th><th>Miért?</th></tr>
+<tr><td><b>Monopólium</b></td><td>nem</td><td>nincs rivális, akinek az azonnali reakciójától tartania kellene</td></tr>
+<tr><td><b>Oligopólium</b></td><td><b>igen</b></td><td>a cég profitja közvetlenül függ a versenytársak döntésétől (pl. Airbus–Boeing árazása)</td></tr>
+<tr><td><b>Versenypiac</b></td><td>nem</td><td>a cégek árelfogadók; egy cég döntése nem hat a piacra</td></tr></table>
+<h4>Gondolkodtató kérdés</h4>
+<ul><li>Stratégiai-e a <b>szavazás</b>? A <b>szelektív hulladékgyűjtés</b>?</li>
+<li>Függ-e a válasz attól, <b>hány ember</b> érintett? – Ha csak hárman szavaznak, a te szavazatod könnyen dönthet, és érdemes figyelni, mit tesznek a többiek. Tízmillió szavazónál egyetlen szavazat hatása elenyésző – a döntést inkább a normák és a kötelességérzet vezérlik.</li></ul>
+<div class="note">A játékelmélet azokat a helyzeteket elemzi, ahol a kimenetel <b>több döntéshozó</b> választásától együttesen függ, és mindegyikük ezt tudja.</div>`,
+en:`<h4>What changes?</h4>
+<ul><li>In earlier models, a consumer or firm chose the best option <b>given prices and constraints</b>.</li>
+<li>But sometimes the best choice depends on <b>what someone else chooses</b>:</li>
+<li>– two hotels deciding how much to charge;</li>
+<li>– two governments negotiating emission reductions;</li>
+<li>– two students deciding how much effort to put into a group project;</li>
+<li>– two countries deciding whether to disarm.</li>
+<li>These are <b>strategic interactions</b>.</li></ul>
+<h4>Strategic and non-strategic settings</h4>
+<table class="t"><tr><th>Market</th><th>Strategic?</th><th>Why?</th></tr>
+<tr><td><b>Monopoly</b></td><td>no</td><td>no rival whose immediate response it must worry about</td></tr>
+<tr><td><b>Oligopoly</b></td><td><b>yes</b></td><td>a firm's profit depends directly on competitors' choices (e.g. Airbus–Boeing pricing)</td></tr>
+<tr><td><b>Competitive market</b></td><td>no</td><td>firms are price-takers; one firm's choice does not affect the market</td></tr></table>
+<h4>Questions to think about</h4>
+<ul><li>Is <b>voting</b> strategic? Is deciding whether to <b>recycle</b>?</li>
+<li>Does the answer depend on <b>how many people</b> are involved? – With three voters, your vote may well be decisive, so others' choices matter. With ten million voters, a single vote has a negligible effect – the choice is driven more by norms and a sense of duty.</li></ul>
+<div class="note">Game theory analyses situations where the outcome depends jointly on the choices of <b>several decision-makers</b>, and each of them knows it.</div>`},
+terms:[
+{en:"Strategic interaction",hu:"stratégiai interakció",def_hu:"Helyzet, ahol egy szereplő legjobb döntése mások döntésétől függ.",def_en:"A situation where one agent's best choice depends on others' choices."},
+{en:"Oligopoly",hu:"oligopólium",def_hu:"Kevés nagy eladó; döntéseik kölcsönösen hatnak egymásra.",def_en:"A few large sellers whose decisions affect each other."},
+{en:"Game theory",hu:"játékelmélet",def_hu:"A stratégiai interakciók elemzésének eszköztára.",def_en:"Tools for analysing strategic interactions."}],
+quiz:c15Q([
+{type:"mc",q:"In which market structure is strategic interaction most important?",opts:["Oligopoly","Perfect competition","Monopoly"],a:0,ex:"Profits depend directly on rivals' choices."},
+{type:"mc",q:"Which is a strategic interaction?",opts:["Two hotels setting prices on the same street","A consumer choosing apples at given prices","A price-taking farmer choosing output"],a:0,ex:"Each hotel's best price depends on the other's."},
+{type:"mc",q:"Why is a single vote in a national election barely strategic?",opts:["With millions of voters, one vote almost never changes the outcome","Voting is illegal","Votes have prices"],a:0,ex:"Strategic weight shrinks as numbers grow."}])},
+/* 1 */
+{title:{hu:"Mi a játék?",en:"What is a game?"},
+body:{
+hu:`<h4>A játék leírásának öt eleme</h4>
+<ul><li>(1) Kik a <b>játékosok</b>?</li>
+<li>(2) Mit választhat az egyes játékos? (<b>stratégiák / cselekvések</b>)</li>
+<li>(3) Milyen <b>sorrendben</b> lépnek? (egyszerre vagy egymás után)</li>
+<li>(4) Mit <b>tud</b> az egyes játékos, amikor választ? (információ)</li>
+<li>(5) Mit jelent az egyes kimenetel az egyes játékosoknak? (<b>kifizetések</b>, payoffs)</li></ul>
+<p>A cél nem a játszás, hanem a <b>valódi társadalmi helyzetek</b> megértése.</p>
+<h4>A játék szinte bármiről szólhat</h4>
+<table class="t"><tr><th>Terület</th><th>Példák</th></tr>
+<tr><td>Cégek</td><td>árak, reklám, befektetés, piacra lépés</td></tr>
+<tr><td>Politika</td><td>szavazás, kampány, nemzetközi tárgyalások</td></tr>
+<tr><td>Társas élet</td><td>randi megszervezése, buli szervezése, házimunka elosztása</td></tr>
+<tr><td>Sport</td><td>tizenegyespárbaj (merre lőjön a játékos, merre vetődjön a kapus)</td></tr></table>
+<ul><li>Ugyanaz az egyszerű szerkezet nagyon különböző helyzeteket írhat le.</li>
+<li>Ma: olyan játék, amelyben az <b>egyéni ösztönzők ütköznek a közös érdekkel</b>.</li></ul>
+<h4>A kifizetési mátrix olvasása</h4>
+<p>Két játékos, egyidejű lépés, mindkettőnek két stratégiája: a táblázat <b>sorai</b> az 1. játékos (kék), <b>oszlopai</b> a 2. játékos (piros) stratégiái. Minden cellában az <b>első szám az 1. játékos</b>, a <b>második a 2. játékos</b> kifizetése.</p>
+${c15mat("Anna","Bence",["Fent","Lent"],["Bal","Jobb"],[[[5,1],[0,2]],[[3,3],[1,4]]])}
+<div class="calc">Ha Anna „Lent”-et, Bence „Jobb”-ot választ → a cella (1, 4): Anna 1-et, Bence 4-et kap.</div>`,
+en:`<h4>Five elements to describe a game</h4>
+<ul><li>(1) Who are the <b>players</b>?</li>
+<li>(2) What can each player choose? (<b>strategies / actions</b>)</li>
+<li>(3) In what <b>order</b> do they move? (simultaneously or in sequence)</li>
+<li>(4) What does each player <b>know</b> when choosing? (information)</li>
+<li>(5) What does each outcome mean for each player? (<b>payoffs</b>)</li></ul>
+<p>The goal is not to play games, but to understand <b>real social situations</b>.</p>
+<h4>Games can be about almost anything</h4>
+<table class="t"><tr><th>Area</th><th>Examples</th></tr>
+<tr><td>Firms</td><td>prices, advertising, investment, entry</td></tr>
+<tr><td>Politics</td><td>voting, campaigning, international negotiations</td></tr>
+<tr><td>Social life</td><td>arranging a date, organising a party, dividing household tasks</td></tr>
+<tr><td>Sport</td><td>penalty shoot-outs (where to shoot, which way the keeper dives)</td></tr></table>
+<ul><li>The same simple structure can describe very different situations.</li>
+<li>Today: a game in which <b>individual incentives conflict with collective interests</b>.</li></ul>
+<h4>Reading a payoff matrix</h4>
+<p>Two players, simultaneous moves, two strategies each: the <b>rows</b> are player 1's strategies (blue), the <b>columns</b> player 2's (red). In each cell the <b>first number is player 1's</b> payoff, the <b>second is player 2's</b>.</p>
+${c15mat("Anna","Ben",["Up","Down"],["Left","Right"],[[[5,1],[0,2]],[[3,3],[1,4]]])}
+<div class="calc">If Anna plays “Down” and Ben “Right” → cell (1, 4): Anna gets 1, Ben gets 4.</div>`},
+terms:[
+{en:"Game",hu:"játék",def_hu:"Stratégiai helyzet modellje: játékosok, stratégiák, sorrend, információ, kifizetések.",def_en:"A model of a strategic situation: players, strategies, order, information, payoffs."},
+{en:"Players",hu:"játékosok",def_hu:"A döntéshozók a játékban.",def_en:"The decision-makers in a game."},
+{en:"Strategy",hu:"stratégia",def_hu:"Egy játékos választható cselekvése (vagy cselekvési terve).",def_en:"An action (or plan of actions) a player can choose."},
+{en:"Payoff",hu:"kifizetés",def_hu:"Egy kimenetel értéke a játékos számára.",def_en:"What an outcome is worth to a player."},
+{en:"Payoff matrix",hu:"kifizetési mátrix",def_hu:"Táblázat: sorok = 1. játékos, oszlopok = 2. játékos, cellákban (1., 2.) kifizetés.",def_en:"Table: rows = player 1, columns = player 2, cells show (player 1, player 2) payoffs."},
+{en:"Simultaneous game",hu:"szimultán (egyidejű) játék",def_hu:"A játékosok egymás döntésének ismerete nélkül lépnek.",def_en:"Players move without knowing each other's choice."}],
+quiz:c15Q([
+{type:"mc",q:"In a payoff matrix cell (3, 5), the first number is the payoff of…",opts:["the row player","the column player","both players combined"],a:0,ex:"First = row player, second = column player."},
+{type:"num",q:"Matrix: (Up, Left) = (5,1), (Up, Right) = (0,2), (Down, Left) = (3,3), (Down, Right) = (1,4). What does the column player get at (Down, Right)?",a:4,tol:0,ex:"Second number: 4."},
+{type:"mc",q:"Which is NOT one of the elements needed to describe a game?",opts:["The market price of oil","Players","Payoffs"],a:0,ex:"Players, strategies, order, information, payoffs."},
+{type:"mc",q:"A penalty shoot-out is a game because…",opts:["the best direction to shoot depends on where the keeper dives","it has prices","only one person decides"],a:0,ex:"Strategic interdependence."}])},
+/* 2 */
+{title:{hu:"A kártevőirtás játéka: Anil és Bala",en:"The pest control game: Anil and Bala"},
+body:{
+hu:`<h4>A történet</h4>
+<ul><li>Két gazdának – <b>Anilnak</b> és <b>Balának</b> – kártevőproblémája van. Két lehetőségük van:</li>
+<li>(1) <b>Toxic Tide (TT)</b>: olcsó vegyszer, nagyon hatékony, de <b>beszivárog a közös vízkészletbe</b>.</li>
+<li>(2) <b>Integrált kártevőirtás (IPC)</b>: hasznos rovarokat telepítenek a gazdaságba.</li>
+<li>Ha csak egyikük választja a TT-t, kicsi a kár. Ha <b>mindketten</b>, a víz súlyosan szennyeződik, és drága szűrőrendszert kell venniük.</li></ul>
+<h4>Az órai kísérlet</h4>
+<ul><li>Te és egy másik diák vagytok a gazdák; mindegyikőtök IPC vagy TT között választ.</li>
+<li>A kereset mindkettőtök döntésétől függ; <b>kommunikáció nélkül</b>, névtelenül párosítva, <b>egyetlen körben</b> döntötök.</li>
+<li>„Ne próbáld kitalálni a helyes választ – azt válaszd, amit a legjobbnak tartasz!”</li></ul>
+<h4>Felírás játékként – a kifizetési mátrix</h4>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,4]],[[4,1],[2,2]]])}
+<ul><li>(IPC, IPC) = (3, 3): mindketten környezetbarátok, tiszta a víz.</li>
+<li>(TT, IPC) = (4, 1): Anil spórol az olcsó vegyszerrel, a kis szennyezés kárát főleg Bala viseli, akinek a drága IPC-t is fizetnie kell.</li>
+<li>(TT, TT) = (2, 2): mindketten olcsón irtanak, de szűrőt kell venniük.</li></ul>
+<h4>Kérdések az órai eredményről</h4>
+<ul><li>Miért döntöttél így? Arra számítottál, hogy a másik kooperál? A legrosszabb eredményt akartad elkerülni? Számított a <b>méltányosság</b>?</li>
+<li>Hányan választottak IPC-t, hányan TT-t? Milyen gyakran jött létre a <b>társadalmilag optimális</b> eredmény?</li>
+<li>Méltányos volt az eredmény? <b>Pareto-hatékony</b> volt?</li></ul>
+<div class="calc">Társadalmi optimum (összes kifizetés): IPC–IPC: 3 + 3 = <b>6</b>; IPC–TT: 1 + 4 = 5; TT–TT: 2 + 2 = 4.<br>
+→ Az (IPC, IPC) adja a legtöbbet. A (TT, TT) <b>nem</b> Pareto-hatékony, mert (IPC, IPC)-vel <b>mindketten</b> jobban járnának (3 &gt; 2).</div>`,
+en:`<h4>The story</h4>
+<ul><li>Two farmers – <b>Anil</b> and <b>Bala</b> – have a pest problem. They each have two options:</li>
+<li>(1) <b>Toxic Tide (TT)</b>: an inexpensive chemical, very effective, but it <b>leaks into the shared water supply</b>.</li>
+<li>(2) <b>Integrated pest control (IPC)</b>: beneficial insects are introduced to the farm.</li>
+<li>If just one chooses TT, the damage is small. If <b>both</b> do, water contamination becomes serious and they need a costly filtering system.</li></ul>
+<h4>The classroom experiment</h4>
+<ul><li>You and another student are the farmers; each chooses IPC or TT.</li>
+<li>Earnings depend on both choices; you decide <b>without communicating</b>, matched anonymously, in <b>one round</b> only.</li>
+<li>“Don't try to guess the right answer – choose what you think is best!”</li></ul>
+<h4>Writing it as a game – the payoff matrix</h4>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,4]],[[4,1],[2,2]]])}
+<ul><li>(IPC, IPC) = (3, 3): both are eco-friendly, the water stays clean.</li>
+<li>(TT, IPC) = (4, 1): Anil saves with the cheap chemical; Bala bears most of the small damage and pays for costly IPC.</li>
+<li>(TT, TT) = (2, 2): both control pests cheaply but must buy a filter.</li></ul>
+<h4>Questions about the classroom result</h4>
+<ul><li>Why did you decide as you did? Did you expect the other to cooperate? Were you avoiding the worst outcome? Did <b>fairness</b> matter?</li>
+<li>How many chose IPC, how many TT? How often was the <b>socially optimal</b> outcome reached?</li>
+<li>Was the outcome fair? Was it <b>Pareto efficient</b>?</li></ul>
+<div class="calc">Social optimum (total payoff): IPC–IPC: 3 + 3 = <b>6</b>; IPC–TT: 1 + 4 = 5; TT–TT: 2 + 2 = 4.<br>
+→ (IPC, IPC) gives the most. (TT, TT) is <b>not</b> Pareto efficient, because with (IPC, IPC) <b>both</b> would be better off (3 &gt; 2).</div>`},
+terms:[
+{en:"Integrated pest control (IPC)",hu:"integrált kártevőirtás",def_hu:"Környezetbarát irtás hasznos rovarokkal.",def_en:"Eco-friendly pest control using beneficial insects."},
+{en:"Social optimum",hu:"társadalmi optimum",def_hu:"Az a kimenetel, amely a legnagyobb összkifizetést adja.",def_en:"The outcome with the highest total payoff."},
+{en:"Shared water supply",hu:"közös vízkészlet",def_hu:"Közös erőforrás, amelyet mindkét gazda szennyezhet.",def_en:"A common resource both farmers can pollute."}],
+quiz:c15Q([
+{type:"num",q:"Pest control: what is the total payoff at (IPC, IPC)?",a:6,tol:0,ex:"3 + 3 = 6, the social optimum."},
+{type:"num",q:"What does Anil get if he chooses TT and Bala chooses IPC?",a:4,tol:0,ex:"(TT, IPC) = (4, 1)."},
+{type:"mc",q:"Is (TT, TT) Pareto efficient?",opts:["No – both would be better off at (IPC, IPC)","Yes","Only for Anil"],a:0,ex:"3 > 2 for both."},
+{type:"mc",q:"In the classroom game, players could…",opts:["not communicate and played once","talk before choosing","play ten rounds"],a:0,ex:"One anonymous round, no communication."}])},
+/* 3 */
+{title:{hu:"Szigorúan domináns és dominált stratégiák",en:"Strictly dominant and dominated strategies"},
+body:{
+hu:`<h4>Hogyan oldunk meg egy játékot?</h4>
+<ul><li>A kifizetési mátrix megmutatja, mi <b>történhet</b>. De hogyan jósoljuk meg, mit választanak a játékosok?</li>
+<li>A <b>megoldási koncepció</b> szabály a valószínű kimenetelek azonosítására, a döntéshozatalról tett feltevések alapján.</li>
+<li>Két ötletet használunk: (1) <b>kiszűrjük</b> azokat a stratégiákat, amelyek mindig rosszabbak egy másiknál; (2) olyan választásokat keresünk, amelyek <b>egymásra legjobb válaszok</b> (Nash-egyensúly).</li></ul>
+<h4>Definíciók</h4>
+<ul><li>Egy stratégia <b>szigorúan dominált</b>, ha egy másik stratégia <b>bármit tesz is a másik játékos</b>, magasabb kifizetést ad.</li>
+<li>Aki a saját kifizetését maximalizálja, annak nincs oka szigorúan dominált stratégiát választani.</li>
+<li>Fordítva: az a stratégia, amely minden alternatívánál jobb, bármit tesz a másik, <b>szigorúan domináns</b>.</li>
+<li>Ellenőrzéskor <b>egyszerre csak egy játékos</b> kifizetéseit hasonlítsd össze!</li></ul>
+<h4>1. lépés – Anil választása (az első számok)</h4>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,4]],[[4,1],[2,2]]])}
+<div class="calc">Ha Bala IPC-t választ: Anil TT-vel <b>4</b>-et, IPC-vel 3-at kap → TT jobb.<br>
+Ha Bala TT-t választ: Anil TT-vel <b>2</b>-t, IPC-vel 1-et kap → TT jobb.<br>
+→ Anil számára az IPC-t <b>szigorúan dominálja</b> a TT.</div>
+<h4>2. lépés – Bala választása (a második számok)</h4>
+<div class="calc">Ha Anil IPC-t választ: Bala TT-vel 4-et, IPC-vel 3-at kap.<br>
+Ha Anil TT-t választ: Bala TT-vel 2-t, IPC-vel 1-et kap.<br>
+→ Bala számára is az IPC-t szigorúan dominálja a TT.</div>
+<h4>Mit jósol a modell?</h4>
+<ul><li>Egyik gazdának sincs oka IPC-t választani → mindketten TT-t választanak, kifizetés <b>(2, 2)</b>.</li>
+<li>Pedig mindketten <b>3</b>-at kapnának, ha mindketten IPC-t választanának.</li>
+<li><b>Egyénileg ésszerű döntések kollektíven rosszabb eredményhez vezetnek.</b></li></ul>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,4]],[[4,1],[2,2]]],["11"])}`,
+en:`<h4>How do we solve a game?</h4>
+<ul><li>A payoff matrix tells us what <b>could</b> happen. How can we predict what players will choose?</li>
+<li>A <b>solution concept</b> is a rule for identifying plausible outcomes, given assumptions about how people decide.</li>
+<li>We use two ideas: (1) <b>eliminate</b> strategies that are always worse than another; (2) look for choices that are <b>best responses to one another</b> (Nash equilibrium).</li></ul>
+<h4>Definitions</h4>
+<ul><li>A strategy is <b>strictly dominated</b> if another strategy gives a higher payoff <b>whatever the other player does</b>.</li>
+<li>Someone maximising their own payoff has no reason to choose a strictly dominated strategy.</li>
+<li>Conversely, a strategy better than every alternative whatever the other does is <b>strictly dominant</b>.</li>
+<li>To check, compare <b>one player's payoffs at a time</b>!</li></ul>
+<h4>Step 1 – Anil's choice (the first numbers)</h4>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,4]],[[4,1],[2,2]]])}
+<div class="calc">If Bala chooses IPC: Anil gets <b>4</b> from TT rather than 3 from IPC → TT better.<br>
+If Bala chooses TT: Anil gets <b>2</b> from TT rather than 1 from IPC → TT better.<br>
+→ For Anil, IPC is <b>strictly dominated</b> by TT.</div>
+<h4>Step 2 – Bala's choice (the second numbers)</h4>
+<div class="calc">If Anil chooses IPC: Bala gets 4 from TT rather than 3 from IPC.<br>
+If Anil chooses TT: Bala gets 2 from TT rather than 1 from IPC.<br>
+→ For Bala too, IPC is strictly dominated by TT.</div>
+<h4>What does the model predict?</h4>
+<ul><li>Neither farmer has a reason to choose IPC → both choose TT, payoffs <b>(2, 2)</b>.</li>
+<li>Yet both would receive <b>3</b> if they both chose IPC.</li>
+<li><b>Individually sensible decisions lead to a collectively worse outcome.</b></li></ul>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,4]],[[4,1],[2,2]]],["11"])}`},
+terms:[
+{en:"Solution concept",hu:"megoldási koncepció",def_hu:"Szabály a játék valószínű kimeneteleinek meghatározására.",def_en:"A rule for identifying a game's plausible outcomes."},
+{en:"Strictly dominated strategy",hu:"szigorúan dominált stratégia",def_hu:"Van olyan másik stratégia, amely bármi esetén többet ad.",def_en:"Another strategy gives more whatever the other player does."},
+{en:"Strictly dominant strategy",hu:"szigorúan domináns stratégia",def_hu:"Bármit tesz a másik, ez adja a legtöbbet.",def_en:"Gives the highest payoff whatever the other player does."}],
+quiz:c15Q([
+{type:"mc",q:"Pest control: for Anil, TT is…",opts:["strictly dominant","strictly dominated","neither"],a:0,ex:"4 > 3 and 2 > 1."},
+{type:"mc",q:"What does the dominance argument predict in the pest control game?",opts:["(TT, TT)","(IPC, IPC)","(IPC, TT)"],a:0,ex:"Both play their dominant strategy."},
+{type:"num",q:"How much would each farmer gain by both switching from (TT, TT) to (IPC, IPC)?",a:1,tol:0,ex:"3 − 2 = 1 each."},
+{type:"mc",q:"To check dominance for one player, you compare…",opts:["only that player's payoffs, for each choice of the other","both players' totals","the column player's payoffs only"],a:0,ex:"One player at a time."},
+{type:"mc",q:"Would a payoff-maximising player ever choose a strictly dominated strategy?",opts:["No","Yes, always","Only in one-shot games"],a:0,ex:"Another strategy is always better."}])},
+/* 4 */
+{title:{hu:"Legjobb válasz és Nash-egyensúly",en:"Best responses and Nash equilibrium"},
+body:{
+hu:`<h4>A dominancián túl</h4>
+<ul><li>Nem minden játékban van szigorúan dominált stratégia, így a kiszűrésük nem mindig ad előrejelzést.</li>
+<li><b>Legjobb válasz</b>: az a cselekvés, amely egy játékosnak a legmagasabb kifizetést adja, <b>adott</b> a másik játékos cselekvése mellett.</li>
+<li><b>Nash-egyensúly</b>: olyan stratégiakombináció, amelyben <b>mindegyik játékos választása legjobb válasz</b> a többiek választására.</li>
+<li>Másképp: <b>egyik játékos sem tudja javítani a kifizetését, ha egyedül változtat</b> a döntésén.</li>
+<li>A kártevőirtásban a (TT, TT) Nash-egyensúly: bármelyik gazda 2-ről 1-re esne, ha egyedül IPC-re váltana.</li>
+<li>A szigorú dominanciával ellentétben ez az eszköz akkor is talál egyensúlyt, ha <b>egyik stratégia sem mindig a legjobb</b>.</li></ul>
+<h4>Módszer: aláhúzás</h4>
+<ul><li>(1) A másik játékos <b>minden</b> lehetséges lépésére húzd alá az 1. játékos legjobb kifizetését (oszloponként a legnagyobb <b>első</b> szám).</li>
+<li>(2) Az 1. játékos minden lépésére húzd alá a 2. játékos legjobb kifizetését (soronként a legnagyobb <b>második</b> szám).</li>
+<li>(3) Ahol egy cellában <b>mindkét szám alá van húzva</b> → Nash-egyensúly.</li></ul>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,4]],[[4,1],[2,2]]],["11"],{a:["10","11"],b:["01","11"]})}
+<div class="calc">Az aláhúzások után csak a (TT, TT) cellában van két aláhúzott szám → egyetlen Nash-egyensúly.</div>
+<h4>Gyakorló példa dominancia nélkül</h4>
+${c15mat("Anna","Bence",["Fent","Lent"],["Bal","Jobb"],[[[5,1],[0,2]],[[3,3],[1,4]]],["11"],{a:["00","11"],b:["01","11"]})}
+<div class="calc">Anna legjobb válasza: Bal-ra Fent (5 &gt; 3), Jobb-ra Lent (1 &gt; 0) → Annának <b>nincs</b> domináns stratégiája.<br>
+Bence legjobb válasza: Fent-re Jobb (2 &gt; 1), Lent-re Jobb (4 &gt; 3) → Bencének a Jobb domináns.<br>
+Bence tehát Jobb-ot játszik → Anna erre Lent-tel válaszol → <b>Nash-egyensúly: (Lent, Jobb) = (1, 4)</b>.</div>
+<div class="note">Összefoglalva: a <b>szigorúan domináns</b> stratégia mindig jobb, bármit tesz a másik. A <b>Nash-egyensúly</b> olyan döntések együttese, amelyen senki sem akar változtatni a többiek döntése mellett. Nem minden játékban van domináns stratégia – a Nash-egyensúly <b>általánosabb</b> fogalom. Ha mindenkinek van domináns stratégiája, azok együtt Nash-egyensúlyt alkotnak.</div>`,
+en:`<h4>Beyond dominance</h4>
+<ul><li>Not every game has strictly dominated strategies, so eliminating them does not always give a prediction.</li>
+<li><b>Best response</b>: the action that gives a player the highest payoff <b>given</b> the other player's action.</li>
+<li><b>Nash equilibrium</b>: a combination of strategies in which <b>each player's choice is a best response</b> to the others' choices.</li>
+<li>In other words: <b>no player can improve their payoff by changing their decision alone</b>.</li>
+<li>In Pest Control, (TT, TT) is a Nash equilibrium: either farmer would fall from 2 to 1 by switching to IPC alone.</li>
+<li>Unlike strict dominance, this idea finds equilibria even when <b>no strategy is always best</b>.</li></ul>
+<h4>Method: underlining</h4>
+<ul><li>(1) For <b>each</b> possible move of the other player, underline player 1's best payoff (the largest <b>first</b> number in each column).</li>
+<li>(2) For each move of player 1, underline player 2's best payoff (the largest <b>second</b> number in each row).</li>
+<li>(3) A cell with <b>both numbers underlined</b> → Nash equilibrium.</li></ul>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,4]],[[4,1],[2,2]]],["11"],{a:["10","11"],b:["01","11"]})}
+<div class="calc">After underlining, only (TT, TT) has both numbers underlined → a unique Nash equilibrium.</div>
+<h4>Practice example without a dominant strategy for both</h4>
+${c15mat("Anna","Ben",["Up","Down"],["Left","Right"],[[[5,1],[0,2]],[[3,3],[1,4]]],["11"],{a:["00","11"],b:["01","11"]})}
+<div class="calc">Anna's best responses: to Left, Up (5 &gt; 3); to Right, Down (1 &gt; 0) → Anna has <b>no</b> dominant strategy.<br>
+Ben's best responses: to Up, Right (2 &gt; 1); to Down, Right (4 &gt; 3) → Right is dominant for Ben.<br>
+So Ben plays Right → Anna responds with Down → <b>Nash equilibrium: (Down, Right) = (1, 4)</b>.</div>
+<div class="note">Summary: a <b>strictly dominant</b> strategy is better whatever the other does. A <b>Nash equilibrium</b> is a set of choices nobody wants to change given what the others do. Not every game has dominant strategies – Nash equilibrium is the <b>more general</b> concept. If everyone has a dominant strategy, together they form a Nash equilibrium.</div>`},
+terms:[
+{en:"Best response",hu:"legjobb válasz",def_hu:"A legmagasabb kifizetést adó cselekvés a másik adott lépése mellett.",def_en:"The action giving the highest payoff given the other's action."},
+{en:"Nash equilibrium",hu:"Nash-egyensúly",def_hu:"Mindenki legjobb választ ad a többiekre; egyoldalú eltérés nem éri meg.",def_en:"Everyone best-responds to the others; no one gains by deviating alone."},
+{en:"Unilateral deviation",hu:"egyoldalú eltérés",def_hu:"Egyetlen játékos változtat, a többiek nem.",def_en:"One player changes their choice while others don't."}],
+quiz:c15Q([
+{type:"mc",q:"At a Nash equilibrium…",opts:["no player can gain by changing their choice alone","total payoff is always maximised","players cooperate"],a:0,ex:"Best responses to each other."},
+{type:"mc",q:"Anna/Ben game: (Up,Left)=(5,1), (Up,Right)=(0,2), (Down,Left)=(3,3), (Down,Right)=(1,4). What is the Nash equilibrium?",opts:["(Down, Right)","(Up, Left)","(Down, Left)"],a:0,ex:"Right is dominant for Ben; Anna's best response is Down."},
+{type:"mc",q:"In the same game, does Anna have a dominant strategy?",opts:["No","Yes, Up","Yes, Down"],a:0,ex:"Her best response depends on Ben's choice."},
+{type:"num",q:"In Pest Control, what payoff would a farmer get by deviating alone from (TT, TT) to IPC?",a:1,tol:0,ex:"From 2 down to 1, so no one deviates."},
+{type:"mc",q:"Which concept is more general?",opts:["Nash equilibrium","Strict dominance","They are identical"],a:0,ex:"It works even without dominant strategies."}])},
+/* 5 */
+{title:{hu:"A fogolydilemma",en:"The prisoners' dilemma"},
+body:{
+hu:`<h4>A történet</h4>
+<ul><li>Két foglyot <b>külön</b> hallgatnak ki. Mindegyik <b>vallhat</b> vagy <b>hallgathat</b>.</li>
+<li>Börtönbüntetések: mindketten hallgatnak → <b>1 év</b> mindkettőnek; mindketten vallanak → <b>5 év</b> mindkettőnek; csak az egyik vall → a valló <b>szabadul</b>, a másik <b>20 évet</b> kap.</li>
+<li>Mit tegyen egy fogoly, ha a saját büntetését akarja minimalizálni?</li></ul>
+<h4>A kifizetési mátrix (büntetés = negatív kifizetés)</h4>
+${c15mat("A fogoly","B fogoly",["Hallgat","Vall"],["Hallgat","Vall"],[[[-1,-1],[-20,0]],[[0,-20],[-5,-5]]],["11"],{a:["10","11"],b:["01","11"]})}
+<h4>Legjobb válaszok</h4>
+<div class="calc">Ha B hallgat: A vallással <b>0</b>-t kap, hallgatással −1-et → vall.<br>
+Ha B vall: A vallással <b>−5</b>-öt kap, hallgatással −20-at → vall.<br>
+→ A-nak a <b>vallás szigorúan domináns</b>. A játék szimmetrikus: B ugyanígy gondolkodik.<br>
+<b>Nash-egyensúly: (Vall, Vall)</b> → mindketten 5 évet kapnak.</div>
+<h4>Az egyensúly lehet hatékonytalan</h4>
+<ul><li>A Nash-egyensúlyban mindketten 5 évet kapnak; ha mindketten hallgatnának, csak 1-et.</li>
+<li>Mindketten jobban járnának: ez <b>Pareto-javítás</b> lenne.</li>
+<li><b>Paradoxon</b>: mindkét fogoly az egyénileg legjobb választ adja, együtt mégis rosszabb eredményre jutnak.</li>
+<li>Ezért olyan erős modell a fogolydilemma a <b>társadalmi dilemmák</b> leírására.</li></ul>
+<div class="note">A kártevőirtás játéka szerkezetében <b>ugyanaz</b>, mint a fogolydilemma: mindkettőnek domináns stratégiája az „önző” lépés (TT / vallás), az egyensúly Pareto-hatékonytalan, és a kooperáció (IPC / hallgatás) mindkettőnek jobb lenne.</div>`,
+en:`<h4>The story</h4>
+<ul><li>Two prisoners are questioned <b>separately</b>. Each can <b>confess</b> or <b>remain silent</b>.</li>
+<li>Sentences: both silent → <b>1 year</b> each; both confess → <b>5 years</b> each; only one confesses → the confessor <b>goes free</b>, the other gets <b>20 years</b>.</li>
+<li>What should each prisoner do to minimise their own sentence?</li></ul>
+<h4>The payoff matrix (sentences as negative payoffs)</h4>
+${c15mat("Prisoner A","Prisoner B",["Silent","Confess"],["Silent","Confess"],[[[-1,-1],[-20,0]],[[0,-20],[-5,-5]]],["11"],{a:["10","11"],b:["01","11"]})}
+<h4>Best responses</h4>
+<div class="calc">If B stays silent: A gets <b>0</b> by confessing rather than −1 → confess.<br>
+If B confesses: A gets <b>−5</b> by confessing rather than −20 → confess.<br>
+→ For A, <b>confessing is strictly dominant</b>. The game is symmetric: B reasons the same way.<br>
+<b>Nash equilibrium: (Confess, Confess)</b> → both get 5 years.</div>
+<h4>An equilibrium can be inefficient</h4>
+<ul><li>At the Nash equilibrium both get five years; if both stayed silent, each would get just one.</li>
+<li>Both would be better off: a <b>Pareto improvement</b>.</li>
+<li><b>Paradox</b>: each prisoner makes the individually best response, but together they reach a worse outcome.</li>
+<li>This is what makes the prisoners' dilemma such a powerful model of <b>social dilemmas</b>.</li></ul>
+<div class="note">The pest control game has <b>the same structure</b> as the prisoners' dilemma: the “selfish” move (TT / confess) is dominant for both, the equilibrium is Pareto inefficient, and cooperation (IPC / silence) would be better for both.</div>`},
+terms:[
+{en:"Prisoners' dilemma",hu:"fogolydilemma",def_hu:"Játék, ahol a domináns stratégiák mindkét fél számára rosszabb egyensúlyhoz vezetnek.",def_en:"A game where dominant strategies lead to an equilibrium worse for both."},
+{en:"Confess / defect",hu:"vallás / árulás (dezertálás)",def_hu:"Az önérdekű, nem kooperatív lépés.",def_en:"The self-interested, non-cooperative move."},
+{en:"Cooperate",hu:"kooperál, együttműködik",def_hu:"A közös érdeket szolgáló lépés (pl. hallgatás, IPC).",def_en:"The move serving the joint interest (e.g. silence, IPC)."},
+{en:"Pareto inefficient",hu:"Pareto-hatékonytalan",def_hu:"Van olyan kimenetel, ahol valaki jobban, és senki sem rosszabbul jár.",def_en:"Some outcome makes someone better off and no one worse off."},
+{en:"Symmetric game",hu:"szimmetrikus játék",def_hu:"A játékosok helyzete és kifizetései tükörképei egymásnak.",def_en:"Players face mirror-image positions and payoffs."}],
+quiz:c15Q([
+{type:"mc",q:"In the prisoners' dilemma, what is each prisoner's dominant strategy?",opts:["Confess","Remain silent","There is none"],a:0,ex:"0 > −1 and −5 > −20."},
+{type:"num",q:"How many years does each prisoner get at the Nash equilibrium?",a:5,tol:0,ex:"(Confess, Confess): 5 years each."},
+{type:"num",q:"How many years would each get if both stayed silent?",a:1,tol:0,ex:"1 year each – a Pareto improvement."},
+{type:"num",q:"If B confesses, how many years does A get by staying silent?",a:20,tol:0,ex:"−20."},
+{type:"mc",q:"Why is the prisoners' dilemma a paradox?",opts:["Individually best choices produce a collectively worse outcome","Prisoners cannot count","The equilibrium is efficient"],a:0,ex:"Individual vs collective rationality."}])},
+/* 6 */
+{title:{hu:"Társadalmi dilemmák a börtönön túl",en:"Social dilemmas beyond prisons"},
+body:{
+hu:`<h4>Mi a társadalmi dilemma?</h4>
+<ul><li>Az egyéneknek olyan cselekvésre van ösztönzőjük, amely <b>mindenkit rosszabb helyzetbe hozhat</b>.</li>
+<li>Ez az <b>egyéni és a kollektív érdek közötti feszültség</b>.</li>
+<li>Ismerős példák: egy közös erőforrás <b>túlhalászása</b>; <b>szennyezés és klímaváltozás</b>; <b>potyautasság</b> mások erőfeszítésén.</li>
+<li>A kulcskérdés: hogyan tudnak az emberek <b>együttműködni</b>, ha mindenkinek érdeke, hogy ne tegye?</li></ul>
+<h4>Nem minden társadalmi dilemma szól börtönről</h4>
+<ul><li>A börtönös történet csak <b>illusztráció</b>, nem maga a jelenség.</li>
+<li>Sok társadalmi dilemmának ugyanez a stratégiai logikája: mindenki profitál a kooperációból; mindenkit kísért a potyautasság; a kölcsönös potyautasság mindenkit rosszabb helyzetbe hoz.</li>
+<li>Példák: <b>csoportos projektek, halászterületek, adófizetési hajlandóság, környezetvédelmi megállapodások</b>.</li></ul>
+<h4>Egy másik fogolydilemma: a szennyezés</h4>
+<ul><li>Két cég befektethet <b>szennyezéscsökkentésbe</b>, vagy szennyezhet tovább.</li>
+<li>A tisztább technológia az egyes cégnek <b>költséges</b>; a tisztább környezetből <b>mindkettő</b> profitál.</li>
+<li>Ha mindegyik csak a saját költségével törődik, mindkettő szennyezhet.</li></ul>
+<div class="calc">Számpélda: a szűrő 6 millió € egy cégnek. Minden felszerelt szűrő mindkét cégnek 4 millió € hasznot hoz (tisztább víz, egészségesebb dolgozók).<br>
+Mindkettő szűr: 4 + 4 − 6 = <b>+2</b> mindkettőnek.<br>
+Csak én szűrök: 4 − 6 = <b>−2</b> nekem, a másiknak +4.<br>
+Senki sem szűr: <b>0</b> mindkettőnek.</div>
+${c15mat("1. cég","2. cég",["Szűr","Szennyez"],["Szűr","Szennyez"],[[[2,2],[-2,4]],[[4,-2],[0,0]]],["11"],{a:["10","11"],b:["01","11"]})}
+<div class="calc">Szennyezni domináns (4 &gt; 2 és 0 &gt; −2) → egyensúly (Szennyez, Szennyez) = (0, 0), pedig (Szűr, Szűr) = (2, 2) mindkettőnek jobb.</div>
+<div class="note">A dia kérdése: mi változik, ha a cégek <b>különböző országokban</b> működnek? → Nincs közös állam, amely adóval vagy szabállyal megváltoztatná a kifizetéseket – lásd az externáliákat és a klímapolitikát (14. óra).</div>`,
+en:`<h4>What is a social dilemma?</h4>
+<ul><li>Individuals have an incentive to choose an action that can <b>make everyone worse off</b>.</li>
+<li>It is the <b>tension between individual and collective interests</b>.</li>
+<li>Familiar examples: <b>overfishing</b> a common resource; <b>pollution and climate change</b>; <b>free riding</b> on other people's efforts.</li>
+<li>The key question: how can people <b>cooperate</b> when each has an incentive not to?</li></ul>
+<h4>Not every social dilemma is about prisons</h4>
+<ul><li>The prison story is an <b>illustration</b>, not the phenomenon.</li>
+<li>Many social dilemmas share the same logic: everyone benefits from cooperation; each individual is tempted to free ride; mutual free riding makes everyone worse off.</li>
+<li>Examples: <b>group projects, fisheries, tax compliance, environmental agreements</b>.</li></ul>
+<h4>Another prisoners' dilemma: pollution</h4>
+<ul><li>Two firms can invest in <b>pollution control</b> or keep polluting.</li>
+<li>Cleaner technology is <b>costly</b> to the individual firm; <b>both</b> benefit from a cleaner environment.</li>
+<li>If each worries only about its own costs, both may pollute.</li></ul>
+<div class="calc">Numerical example: a filter costs a firm €6 million. Each installed filter gives both firms €4 million of benefit (cleaner water, healthier workers).<br>
+Both filter: 4 + 4 − 6 = <b>+2</b> each.<br>
+Only I filter: 4 − 6 = <b>−2</b> for me, +4 for the other.<br>
+Nobody filters: <b>0</b> each.</div>
+${c15mat("Firm 1","Firm 2",["Filter","Pollute"],["Filter","Pollute"],[[[2,2],[-2,4]],[[4,-2],[0,0]]],["11"],{a:["10","11"],b:["01","11"]})}
+<div class="calc">Polluting is dominant (4 &gt; 2 and 0 &gt; −2) → equilibrium (Pollute, Pollute) = (0, 0), although (Filter, Filter) = (2, 2) is better for both.</div>
+<div class="note">The slide's question: what changes if the firms operate in <b>different countries</b>? → There is no common state to change payoffs through taxes or rules – see externalities and climate policy (Class 14).</div>`},
+terms:[
+{en:"Social dilemma",hu:"társadalmi dilemma",def_hu:"Az egyéni ösztönzők mindenki számára rossz eredményhez vezetnek.",def_en:"Individual incentives lead to an outcome bad for everyone."},
+{en:"Collective interest",hu:"kollektív (közös) érdek",def_hu:"Ami a csoport egészének a legjobb.",def_en:"What is best for the group as a whole."},
+{en:"Tax compliance",hu:"adófizetési hajlandóság (adókövetés)",def_hu:"Az adók önkéntes befizetése – szintén társadalmi dilemma.",def_en:"Voluntarily paying taxes – also a social dilemma."},
+{en:"Overfishing",hu:"túlhalászás",def_hu:"Egy közös halállomány fenntarthatatlan kifogása.",def_en:"Unsustainable harvesting of a shared fish stock."}],
+quiz:c15Q([
+{type:"mc",q:"A social dilemma is a situation in which…",opts:["individual incentives lead to an outcome that makes everyone worse off","everyone cooperates automatically","only one person decides"],a:0,ex:"Individual vs collective interest."},
+{type:"num",q:"Filter costs 6; each filter gives both firms 4. What does a firm get if both filter?",a:2,tol:0,ex:"4 + 4 − 6 = 2."},
+{type:"num",q:"…and if only it filters?",a:-2,tol:0,ex:"4 − 6 = −2."},
+{type:"mc",q:"In the pollution game, the Nash equilibrium is…",opts:["(Pollute, Pollute)","(Filter, Filter)","(Filter, Pollute)"],a:0,ex:"Polluting is dominant for both."},
+{type:"mc",q:"Which is an example of a social dilemma with prisoners' dilemma logic?",opts:["Fisheries","Buying bread at a given price","A monopolist setting output"],a:0,ex:"Also group projects, tax compliance, environmental agreements."}])},
+/* 7 */
+{title:{hu:"Hogyan alakulhat ki együttműködés? Kísérletek és ismételt játék",en:"How can cooperation emerge? Experiments and repeated games"},
+body:{
+hu:`<h4>A fogolydilemma a gyakorlatban</h4>
+<ul><li>Kísérletekben az emberek az esetek <b>50–70%-ában kooperálnak</b> a fogolydilemmában! (Coleman, 1983)</li>
+<li>Lehetséges magyarázatok:</li>
+<li>– törődnek a <b>méltányossággal</b> vagy mások jólétével (társas preferenciák, vö. 11. óra);</li>
+<li>– <b>arra számítanak</b>, hogy a többiek is kooperálnak;</li>
+<li>– <b>normákat</b> követnek a „helyes cselekvésről”;</li>
+<li>– esetleg <b>félreértik</b> az ösztönzőket.</li></ul>
+<h4>Mi van, ha holnap újra játszunk?</h4>
+<ul><li>Eddig a játékot <b>csak egyszer</b> játszották. A valóságban gyakran <b>ismételten</b> lépünk kapcsolatba ugyanazokkal az emberekkel.</li>
+<li>Ha ma árulsz, holnap <b>megbüntethetnek</b>: nem segítünk annak, aki soha nem segít nekünk; elveszítjük a jövőbeli üzletet azzal, akit becsaptunk.</li>
+<li>Az <b>ismételt interakció fenntarthatóvá teheti a kooperációt</b>.</li></ul>
+<div class="calc">Számpélda a kártevőirtás-játékkal, <b>10 körön</b> át. Bala stratégiája: „IPC-t játszom, amíg te is; ha egyszer TT-t játszol, onnantól én is TT-t játszom” (grim trigger).<br>
+Anil végig kooperál: 10 · 3 = <b>30</b>.<br>
+Anil az 1. körben árul: 4 (egyszer) + 9 · 2 = <b>22</b>.<br>
+→ A kooperáció <b>többet hoz</b> (30 &gt; 22), mert a jövőbeli büntetés felülmúlja az egyszeri nyereséget (4 − 3 = 1).</div>
+<ul><li>A dia kérdése: másképp játszottál volna, ha <b>tíz kört</b> vártál volna ugyanazzal a partnerrel?</li></ul>
+<div class="note">Egy finomság (kitekintés): ha mindkét fél biztosan tudja, hogy pontosan 10 kör van, az utolsó körben nincs jövő, ezért ott megéri árulni – és ez visszafelé „legöngyölítheti” a kooperációt. A valóságban a kapcsolatok vége általában bizonytalan, és ilyenkor a kooperáció fenntartható.</div>`,
+en:`<h4>The prisoners' dilemma in practice</h4>
+<ul><li>In experiments, people <b>cooperate 50–70% of the time</b> in the prisoners' dilemma! (Coleman, 1983)</li>
+<li>Possible explanations:</li>
+<li>– they care about <b>fairness</b> or others' wellbeing (social preferences, cf. Class 11);</li>
+<li>– they <b>expect others to cooperate</b>;</li>
+<li>– they follow <b>norms</b> about “doing the right thing”;</li>
+<li>– they may <b>misunderstand</b> the incentives.</li></ul>
+<h4>What if we play again tomorrow?</h4>
+<ul><li>So far the game was played <b>only once</b>. In real life we often interact with the same people <b>repeatedly</b>.</li>
+<li>Defecting today may mean being <b>punished tomorrow</b>: refusing to help someone who never helps you; losing future business from someone you cheated.</li>
+<li><b>Repeated interaction can make cooperation sustainable</b>.</li></ul>
+<div class="calc">Numerical example with the pest control game over <b>10 rounds</b>. Bala's strategy: “I play IPC as long as you do; if you ever play TT, I play TT from then on” (grim trigger).<br>
+Anil always cooperates: 10 · 3 = <b>30</b>.<br>
+Anil defects in round 1: 4 (once) + 9 · 2 = <b>22</b>.<br>
+→ Cooperation <b>pays more</b> (30 &gt; 22), because the future punishment outweighs the one-off gain (4 − 3 = 1).</div>
+<ul><li>The slide's question: would you have played differently if you expected <b>ten rounds</b> with the same partner?</li></ul>
+<div class="note">A subtlety (aside): if both know for sure there are exactly 10 rounds, there is no future in the last round, so defecting pays there – which can “unravel” cooperation backwards. In reality, the end of a relationship is usually uncertain, and then cooperation can be sustained.</div>`},
+terms:[
+{en:"Repeated game",hu:"ismételt játék",def_hu:"Ugyanazt a játékot többször játsszák ugyanazok a játékosok.",def_en:"The same game played several times by the same players."},
+{en:"Punishment",hu:"büntetés",def_hu:"Az árulás jövőbeli megtorlása (pl. a kooperáció megvonása).",def_en:"Future retaliation for defection (e.g. withdrawing cooperation)."},
+{en:"Grim trigger",hu:"„könyörtelen” stratégia (grim trigger)",def_hu:"Kooperálok, amíg te is; egy árulás után örökre árulok.",def_en:"Cooperate until the other defects once, then defect forever."},
+{en:"Norms",hu:"normák",def_hu:"Íratlan szabályok a helyes viselkedésről.",def_en:"Unwritten rules about proper behaviour."}],
+quiz:c15Q([
+{type:"text",q:"In experiments, people cooperate in the PD 50–… % of the time (Coleman, 1983). Enter the upper number.",a:["70"],ex:"50–70%."},
+{type:"num",q:"Pest control over 10 rounds, both cooperating every round. What is Anil's total payoff?",a:30,tol:0,ex:"10 · 3 = 30."},
+{type:"num",q:"Anil defects in round 1 and Bala then plays TT forever (so does Anil). What is Anil's total?",a:22,tol:0,hint:"4 + 9 · 2",ex:"4 + 18 = 22."},
+{type:"mc",q:"Why can repeated interaction sustain cooperation?",opts:["Defecting today can be punished tomorrow","Payoffs become zero","Players cannot defect"],a:0,ex:"The shadow of the future."},
+{type:"mc",q:"Which is NOT an explanation for cooperation in one-shot experiments?",opts:["Defection is illegal in experiments","People care about fairness","They expect others to cooperate"],a:0,ex:"The others are the slide's explanations."}])},
+/* 8 */
+{title:{hu:"Intézmények, Ostrom és a klímatárgyalások",en:"Institutions, Ostrom and climate negotiations"},
+body:{
+hu:`<h4>Az intézmények megváltoztatják a játékot</h4>
+<ul><li>Az <b>intézmény</b> olyan szabályrendszer, amely meghatározza, hogyan lépnek kapcsolatba az emberek.</li>
+<li>Az <b>állam</b> kikényszerítheti a megállapodásokat vagy büntetheti a káros cselekvést: adók, szennyezési engedélyek, halászati korlátok.</li>
+<li>A <b>közösségek</b> is alkothatnak szabályokat és elvárásokat: ellenőrzés, hírnév, szankciók, viszonosság.</li>
+<li>Ezek a megoldások a játékosok <b>kifizetéseit vagy elvárásait</b> változtatják meg.</li></ul>
+<div class="calc">Példa: a kártevőirtásban az állam <b>2 egység bírságot</b> vet ki a TT használatára.<br>
+Új kifizetések: (IPC, IPC) = (3, 3); (IPC, TT) = (1, 2); (TT, IPC) = (2, 1); (TT, TT) = (0, 0).<br>
+Most az IPC domináns (3 &gt; 2 és 1 &gt; 0) → az új Nash-egyensúly <b>(IPC, IPC)</b>.</div>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,2]],[[2,1],[0,0]]],["00"],{a:["00","01"],b:["00","10"]})}
+<h4>Elinor Ostrom: együttműködés egyszerű privatizáció nélkül</h4>
+<ul><li>Egyes közös erőforrásokat <b>maguk a közösségek</b> kezelnek.</li>
+<li>A használók szabályokat alkothatnak a hozzáférésről, az ellenőrzésről és a szankciókról.</li>
+<li>Ostrom (Nobel-díj, 2009) dokumentálta, milyen feltételek mellett működik ez.</li>
+<li>Se nem <b>elkerülhetetlen tragédia</b>, se nem <b>automatikus kooperáció</b>: hogy mely intézmények működnek, az az emberektől, az erőforrástól és a helyi környezettől függ.</li></ul>
+<h4>Nehéz eset: a klímatárgyalások</h4>
+<ul><li>A kisebb kibocsátás <b>haszna</b> országok és generációk között oszlik meg.</li>
+<li>A csökkentés <b>költségeit</b> viszont gyakran helyben és <b>most</b> kell viselni.</li>
+<li>A kormányok remélhetik, hogy <b>más országok</b> vállalják a költséges csökkentést (potyautasság).</li>
+<li>A probléma <b>nem egyszerűen tudatlanság</b> vagy információhiány.</li>
+<li>Mi tehetne hitelessé egy klímamegállapodást? <b>Ellenőrzés? Szankciók? Ismételt tárgyalások? Normák? Transzferek?</b></li></ul>`,
+en:`<h4>Institutions change the game</h4>
+<ul><li>An <b>institution</b> is a set of rules shaping how people interact.</li>
+<li><b>Governments</b> can enforce agreements or penalise harmful actions: taxes, pollution permits, fishing limits.</li>
+<li><b>Communities</b> can also establish rules and expectations: monitoring, reputations, sanctions, reciprocity.</li>
+<li>These arrangements change the players' <b>payoffs or expectations</b>.</li></ul>
+<div class="calc">Example: in pest control the government imposes a <b>fine of 2</b> for using TT.<br>
+New payoffs: (IPC, IPC) = (3, 3); (IPC, TT) = (1, 2); (TT, IPC) = (2, 1); (TT, TT) = (0, 0).<br>
+Now IPC is dominant (3 &gt; 2 and 1 &gt; 0) → the new Nash equilibrium is <b>(IPC, IPC)</b>.</div>
+${c15mat("Anil","Bala",["IPC","TT"],["IPC","TT"],[[[3,3],[1,2]],[[2,1],[0,0]]],["00"],{a:["00","01"],b:["00","10"]})}
+<h4>Elinor Ostrom: cooperation without simple privatisation</h4>
+<ul><li>Some shared resources are managed by <b>communities themselves</b>.</li>
+<li>Users can devise rules about access, monitoring and sanctions.</li>
+<li>Ostrom (Nobel Prize, 2009) documented the conditions under which this can work.</li>
+<li>Neither <b>inevitable tragedy</b> nor <b>automatic cooperation</b>: which institutions work depends on the people, the resource and the local context.</li></ul>
+<h4>A difficult case: climate negotiations</h4>
+<ul><li>The <b>benefits</b> of lower emissions are shared across countries and generations.</li>
+<li>The <b>costs</b> of reducing emissions are often borne locally and <b>now</b>.</li>
+<li>Governments may hope <b>other countries</b> will make the costly reductions (free riding).</li>
+<li>The problem is <b>not simply</b> a lack of awareness or information.</li>
+<li>What could make a climate agreement credible? <b>Monitoring? Sanctions? Repeated negotiations? Norms? Transfers?</b></li></ul>`},
+terms:[
+{en:"Institution",hu:"intézmény",def_hu:"Az emberek közötti interakciót alakító szabályrendszer.",def_en:"A set of rules shaping how people interact."},
+{en:"Sanction",hu:"szankció",def_hu:"Büntetés a szabályszegésért.",def_en:"A penalty for breaking the rules."},
+{en:"Reciprocity",hu:"viszonosság",def_hu:"A jót jóval, a rosszat rosszal viszonozni.",def_en:"Returning good for good and bad for bad."},
+{en:"Credible agreement",hu:"hiteles megállapodás",def_hu:"Olyan megállapodás, amelynek betartása mindenkinek érdeke vagy kikényszeríthető.",def_en:"An agreement that parties have reason to keep or can be enforced."}],
+quiz:c15Q([
+{type:"mc",q:"A fine of 2 on TT in the pest control game makes the equilibrium…",opts:["(IPC, IPC)","(TT, TT)","(TT, IPC)"],a:0,ex:"IPC becomes dominant: 3 > 2, 1 > 0."},
+{type:"num",q:"With the fine, what does Anil get at (TT, TT)?",a:0,tol:0,ex:"2 − 2 = 0."},
+{type:"mc",q:"How do institutions promote cooperation?",opts:["By changing payoffs or expectations","By removing all choices","By hiding information"],a:0,ex:"Rules, monitoring, sanctions, reputation."},
+{type:"mc",q:"According to Ostrom, managing shared resources is…",opts:["neither an inevitable tragedy nor automatic cooperation","always a tragedy","always solved by privatisation"],a:0,ex:"It depends on people, resource and context."},
+{type:"mc",q:"Why are climate negotiations hard?",opts:["Benefits are shared globally and over time; costs are local and now","Nobody knows about climate change","Emissions have no costs"],a:0,ex:"Countries are tempted to free ride."}])},
+/* 9 */
+{title:{hu:"Koordinációs játék több egyensúllyal – összefoglalás",en:"A coordination game with several equilibria – summary"},
+body:{
+hu:`<h4>Gyakorlás: keresd meg az egyensúlyt!</h4>
+<p>Két diáknak platformot kell választania a közös projekthez:</p>
+${c15mat("A diák","B diák",["X platform","Y platform"],["X platform","Y platform"],[[[3,3],[0,0]],[[0,0],[2,2]]],["00","11"],{a:["00","11"],b:["00","11"]})}
+<ul><li>Mik a legjobb válaszok? Hány Nash-egyensúly van? Melyek a társadalmilag optimális kimenetelek? Melyek Pareto-hatékonyak? Társadalmi dilemma-e ez, mint a fogolydilemma?</li></ul>
+<h4>Megoldás</h4>
+<div class="calc">Ha B X-et választ: A-nak X a jobb (3 &gt; 0). Ha B Y-t: A-nak Y a jobb (2 &gt; 0). Ugyanígy B-nek.<br>
+→ Mindkét diák legjobb válasza: <b>ugyanazt választani, mint a másik</b>.<br>
+→ <b>Két Nash-egyensúly</b>: (X, X) és (Y, Y). Senkinek nincs domináns stratégiája.<br>
+Mindketten a (X, X)-et preferálják (3 &gt; 2), de a (Y, Y) is <b>stabil</b>: ha a másik Y-t választ, egyedül X-re váltva 0-t kapnál.<br>
+Társadalmi optimum: (X, X) = 6. Pareto-hatékony: csak az (X, X) – az (Y, Y)-ból mindketten jobban járnának X-en.</div>
+<ul><li>Ez <b>nem fogolydilemma</b>: itt nincs ösztönző az árulásra; a probléma a <b>koordináció</b> – hogy ugyanazt válasszák. Kommunikáció, szokás vagy egy „fókuszpont” (pl. „mindenki X-et használ”) gyakran megoldja.</li>
+<li>Valós példák: melyik oldalon vezetünk, melyik szoftvert/formátumot használjuk, melyik közösségi platformra megyünk.</li></ul>
+<h4>Összefoglalás</h4>
+<ul><li><b>Kulcsfogalmak</b>: játék, játékosok, stratégiák, kifizetések; legjobb válasz, domináns stratégia, Nash-egyensúly; fogolydilemma.</li>
+<li><b>Fogalmak</b>: társadalmi dilemma, Pareto-hatékonytalanság, potyautasság, ismételt interakció; kooperáció kontra egyéni ösztönzők az árulásra.</li></ul>
+<div class="box"><b>Vizsgára:</b> tudj 2×2-es mátrixból (1) domináns stratégiát keresni, (2) aláhúzással Nash-egyensúlyt találni (lehet 0, 1 vagy több), (3) Pareto-hatékonyságot és társadalmi optimumot ellenőrizni. Ismerd fel a fogolydilemma szerkezetét (domináns önző lépés, rossz egyensúly) és a koordinációs játékot (két egyensúly). Tudd, mi segíti a kooperációt: ismétlés, intézmények, normák, Ostrom.</div>`,
+en:`<h4>Practice: find the equilibrium!</h4>
+<p>Two students must choose a platform for a joint project:</p>
+${c15mat("Student A","Student B",["Platform X","Platform Y"],["Platform X","Platform Y"],[[[3,3],[0,0]],[[0,0],[2,2]]],["00","11"],{a:["00","11"],b:["00","11"]})}
+<ul><li>What are the best responses? How many Nash equilibria? Which outcomes are socially optimal? Which are Pareto efficient? Is this a social dilemma like the prisoners' dilemma?</li></ul>
+<h4>Answer</h4>
+<div class="calc">If B picks X, A's best is X (3 &gt; 0). If B picks Y, A's best is Y (2 &gt; 0). Same for B.<br>
+→ Each student's best response is to <b>match the other's platform</b>.<br>
+→ <b>Two Nash equilibria</b>: (X, X) and (Y, Y). Nobody has a dominant strategy.<br>
+Both prefer (X, X) (3 &gt; 2), but (Y, Y) is also <b>stable</b>: if the other picks Y, switching to X alone gives you 0.<br>
+Social optimum: (X, X) = 6. Pareto efficient: only (X, X) – from (Y, Y) both would gain at X.</div>
+<ul><li>This is <b>not a prisoners' dilemma</b>: there is no incentive to defect; the problem is <b>coordination</b> – choosing the same thing. Communication, convention or a “focal point” (e.g. “everyone uses X”) often solves it.</li>
+<li>Real examples: which side of the road to drive on, which software/format to use, which social platform to join.</li></ul>
+<h4>Summary</h4>
+<ul><li><b>Key terms</b>: game, players, strategies, payoffs; best response, dominant strategy, Nash equilibrium; prisoners' dilemma.</li>
+<li><b>Concepts</b>: social dilemma, Pareto inefficiency, free riding, repeated interaction; cooperation vs individual incentives to defect.</li></ul>
+<div class="box"><b>For the exam:</b> from a 2×2 matrix, (1) find dominant strategies, (2) find Nash equilibria by underlining (there can be 0, 1 or more), (3) check Pareto efficiency and the social optimum. Recognise the prisoners' dilemma structure (dominant selfish move, bad equilibrium) and the coordination game (two equilibria). Know what supports cooperation: repetition, institutions, norms, Ostrom.</div>`},
+terms:[
+{en:"Coordination game",hu:"koordinációs játék",def_hu:"Játék, ahol a játékosoknak ugyanazt érdemes választaniuk; több egyensúly lehet.",def_en:"A game where players gain by choosing the same thing; there may be several equilibria."},
+{en:"Multiple equilibria",hu:"többszörös egyensúly",def_hu:"Egy játéknak több Nash-egyensúlya is van.",def_en:"A game with more than one Nash equilibrium."},
+{en:"Focal point",hu:"fókuszpont",def_hu:"Kitüntetett, „természetes” választás, amely segíti a koordinációt.",def_en:"A salient, natural choice that helps coordination."}],
+quiz:c15Q([
+{type:"num",q:"Platform game: (X,X) = (3,3), (Y,Y) = (2,2), mismatches = (0,0). How many Nash equilibria are there?",a:2,tol:0,ex:"(X, X) and (Y, Y)."},
+{type:"mc",q:"In the platform game, each student's best response is to…",opts:["match the other's platform","always choose X","always choose Y"],a:0,ex:"0 for mismatching."},
+{type:"mc",q:"Which equilibrium is Pareto efficient?",opts:["(X, X) only","(Y, Y) only","Both"],a:0,ex:"From (Y, Y) both gain by moving to (X, X)."},
+{type:"mc",q:"Is the platform game a prisoners' dilemma?",opts:["No – it is a coordination problem","Yes","Only if played once"],a:0,ex:"No incentive to defect; just to coordinate."},
+{type:"mc",q:"Choosing which side of the road to drive on is an example of…",opts:["a coordination game","a prisoners' dilemma","adverse selection"],a:0,ex:"Two equilibria: left or right."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
