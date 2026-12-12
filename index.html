@@ -11389,6 +11389,632 @@ quiz:c19Q([
 {type:"mc",q:"Which is an argument that inequality reflects market imperfections?",opts:["Poor people lack access to credit","The rich save more","Higher returns spur innovation"],a:0,ex:"Imperfect credit markets."}])}
 ]});
 
+const c20arrow=`<defs><marker id="ar20" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2328"/></marker></defs>`;
+function c20axes(w,h,yl,xl){return `${c20arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar20)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar20)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c20Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+function c20elephant(l){const hu=l==="hu";const X=p=>60+p*3.7,Y=g=>200-g*2;
+const d=[[5,25],[10,30],[20,40],[30,55],[40,65],[50,75],[55,78],[60,72],[70,50],[75,30],[80,8],[85,5],[90,15],[95,30],[99,62]];
+let tk="";for(const p of [10,30,50,70,90])tk+=`<text x="${X(p)}" y="236" font-size="10" text-anchor="middle">${p}</text>`;for(const g of [0,20,40,60,80])tk+=`<text x="54" y="${Y(g)+4}" font-size="10" text-anchor="end">${g}%</text><line x1="60" y1="${Y(g)}" x2="440" y2="${Y(g)}" stroke="#e5e7eb"/>`;
+const pts=d.map(([p,g])=>X(p)+","+Y(g)).join(" ");
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${tk}${c20axes(470,260,hu?"Reáljövedelem-növekedés 1988–2008":"Real income growth 1988–2008",hu?"Globális jövedelmi percentilis":"Global income percentile")}
+<polyline points="${pts}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<circle cx="${X(55)}" cy="${Y(78)}" r="5" fill="#1d7a46"/><text x="${X(55)}" y="${Y(78)-10}" font-size="11" text-anchor="middle" fill="#1d7a46">A: ${hu?"ázsiai középosztály":"Asian middle class"}</text>
+<circle cx="${X(85)}" cy="${Y(5)}" r="5" fill="#b3261e"/><text x="452" y="${Y(5)+20}" font-size="11" text-anchor="end" fill="#b3261e">B: ${hu?"gazdag országok alsó-közép rétege":"rich-country lower middle"}</text>
+<circle cx="${X(99)}" cy="${Y(62)}" r="5" fill="#8a6100"/><text x="${X(99)-8}" y="${Y(62)-8}" font-size="11" text-anchor="end" fill="#8a6100">C: ${hu?"globális felső 1%":"global top 1%"}</text>
+</svg><figcaption>${hu?"Az „elefántgörbe” (sematikusan, Lakner–Milanovic nyomán): a világ jövedelmi eloszlásának percentilisei szerint mennyit nőtt a reáljövedelem 1988 és 2008 között. Nyertesek: a feltörekvő (főleg ázsiai) középosztály (A, az elefánt „háta”) és a globális elit (C, az „ormány” vége). Vesztesek: a gazdag országok alsó-középosztálya (B, a „mélypont”).":"The “elephant curve” (stylised, after Lakner–Milanovic): real income growth 1988–2008 by percentile of the world income distribution. Winners: the emerging (mainly Asian) middle class (A, the elephant’s back) and the global elite (C, the tip of the trunk). Losers: the lower middle class of rich countries (B, the dip)."}</figcaption></figure>`;}
+function c20share(l){const hu=l==="hu";const X=t=>60+t*4.6,Y=s=>220-s*360;
+let p=[];for(let t=0;t<=80;t++){const a=0.1*Math.pow(1.04,t),b=0.9*Math.pow(1.01,t);p.push(X(t)+","+Y(a/(a+b)))}
+let tk="";for(const t of [0,10,30,50,75])tk+=`<text x="${X(t)}" y="236" font-size="10" text-anchor="middle">${t}</text>`;for(const s of [0.1,0.2,0.3,0.4,0.5])tk+=`<text x="54" y="${Y(s)+4}" font-size="10" text-anchor="end">${Math.round(s*100)}%</text><line x1="60" y1="${Y(s)}" x2="440" y2="${Y(s)}" stroke="#e5e7eb"/>`;
+let dots="";for(const [t,s,lab] of [[10,0.13,"13%"],[30,0.21,"21%"],[50,0.324,"⅓"],[75,0.5,"50%"]])dots+=`<circle cx="${X(t)}" cy="${Y(s)}" r="5" fill="#b3261e"/><text x="${X(t)-8}" y="${Y(s)-8}" font-size="11" text-anchor="end" fill="#b3261e">${lab}</text>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${tk}${c20axes(470,260,hu?"Az ipar részesedése a GDP-ből":"Industry’s share of GDP",hu?"Évek":"Years")}
+<polyline points="${p.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>${dots}
+</svg><figcaption>${hu?"Kétszektoros modell: az ipar évi 4%-kal, a mezőgazdaság 1%-kal nő, az ipar induló részesedése 10%. Az ipar részesedése csak lassan nő: 10 év után ≈13%, 30 után ≈21%, 50 után ≈⅓, kb. 75 év után 50%.":"Two-sector model: industry grows 4% a year, agriculture 1%, industry starts at 10% of output. Its share rises only slowly: ≈13% after 10 years, ≈21% after 30, ≈⅓ after 50, 50% after about 75 years."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c20",n:20,
+title:{hu:"A gazdasági változás nyertesei és vesztesei",en:"The winners and losers from economic change"},
+intro:{hu:"Részletes kivonat: a globalizáció és a jólét – kik a vesztesek; az „elefántgörbe” és a globális egyenlőtlenség; melyik egyenlőtlenség számít (a születési hely); a migráció gazdasági hatásai, a globalizáció korlátai és a migráció politikája; a 19. századi tömeges kivándorlás (Írország, atlanti bérkonvergencia); a Heckscher–Ohlin-modell és a Stolper–Samuelson-tétel (kik nyernek és vesztenek a kereskedelemmel), a vesztesek kompenzálása; általános célú technológiák, kétszektoros növekedési számpélda ábrával, az elektromosság és az IT termelékenységi paradoxona, a mesterséges intelligencia hatása a GDP-re; az ipari forradalom nyertesei és vesztesei, a reálbér-vita; MI és a bérprémium; gazdaság–társadalom–politika visszacsatolás (konténer, vámok, Ming Kína, EU); a kurzus összefoglalása.",
+en:"Detailed summary: globalisation and well-being – who loses; the ‘elephant curve’ and global inequality; which inequality matters (place of birth); the economic impact of migration, limits to globalisation and the politics of migration; 19th-century mass migration (Ireland, Atlantic wage convergence); the Heckscher–Ohlin model and the Stolper–Samuelson result (who wins and loses from trade), compensating losers; general-purpose technologies, a two-sector growth example with a diagram, the productivity paradox of electricity and IT, AI’s effect on GDP; winners and losers of the Industrial Revolution, the real-wage debate; AI and the skill premium; the economy–society–politics feedback loop (container, tariffs, Ming China, the EU); course review."},
+blocks:[
+/* 0 */
+{title:{hu:"Globalizáció és jólét: kik nyernek, kik veszítenek?",en:"Globalisation and well-being: who wins, who loses?"},
+body:{
+hu:`<h4>Miről szól az utolsó előadás?</h4>
+<ul><li>A kurzus eddig azt követte, <b>hogyan és mikor</b> jött létre gazdasági növekedés.</li>
+<li>Ma: <b>kik a nyertesei és vesztesei</b> a gazdasági változásnak?</li>
+<li>Két tartósan aktuális téma: (1) <b>migráció és kereskedelem</b>; (2) <b>technológiai áttörések</b>.</li>
+<li>Mindkettő a növekedés alapja – de <b>jelentős felfordulással</b> is jár.</li></ul>
+<h4>Globalizáció és jólét – összefoglalás</h4>
+<ul><li>A <b>szabad kereskedelem</b> és az integrált világpiac <b>növeli az összjólétet</b> (komparatív előny, 8. előadás).</li>
+<li>A globalizáció a <b>konvergencia</b> és a globális egyenlőtlenség csökkenésének ereje lehet:
+<ul><li>a szegény országok munkásai gazdag országokba költözhetnek → <b>bérkonvergencia</b>;</li>
+<li>a <b>termékkereskedelem „megtestesíti”</b> az alacsony bérű országok munkáját (egy importált póló = a benne lévő kínai/bangladesi munka).</li></ul></li>
+<li>Ez az egyenlőtlenség-csökkenés azt is jelenti, hogy <b>vannak vesztesek</b>:
+<ul><li>azon ágazatok munkásai/tőketulajdonosai, amelyekre az ország <b>már nem specializálódik</b>;</li>
+<li>a <b>szűkös tényezők</b> tulajdonosai, akiknek most a világpiacon kell versenyezniük;</li>
+<li>pl. a <b>gazdag országok képzetlen munkásai</b>.</li></ul></li>
+<li>Szakpolitikai következmény: szükség lehet a kereskedelem <b>veszteseinek kompenzálására</b>, hogy elkerüljük a <b>politikai visszacsapást</b>.</li></ul>
+<div class="calc">„Megtestesült munka”: egy olasz cég 10 € helyett 4 €-ért gyárt pólót Bangladesben. Az olasz fogyasztó 6 €-t nyer darabonként; a bangladesi munkás munkát kap; az olasz textilmunkás viszont versenytársat kap – anélkül, hogy bárki átlépné a határt.</div>`,
+en:`<h4>What is the last lecture about?</h4>
+<ul><li>The course so far has tracked <b>how and when</b> economic growth occurred.</li>
+<li>Today: <b>who are the winners and losers</b> from economic change?</li>
+<li>Two themes of enduring relevance: (1) <b>migration and trade</b>; (2) <b>technological breakthroughs</b>.</li>
+<li>Both underpin growth – but they also bring <b>substantial disruption</b>.</li></ul>
+<h4>Globalisation and well-being – summary</h4>
+<ul><li><b>Free trade</b> and integrated global markets should <b>increase overall welfare</b> (comparative advantage, Lecture 8).</li>
+<li>Globalisation can be a force for <b>convergence</b> and lower global inequality:
+<ul><li>workers from poor economies can move to rich ones → <b>wage convergence</b>;</li>
+<li><b>trade in goods “embodies”</b> labour from low-wage countries (an imported T-shirt = the Chinese/Bangladeshi labour inside it).</li></ul></li>
+<li>This reduction in inequality means there are <b>losers</b>:
+<ul><li>workers/capital owners in sectors a country <b>no longer specialises in</b>;</li>
+<li>owners of <b>scarce factors</b> who now compete in global markets;</li>
+<li>e.g. <b>unskilled workers in rich economies</b>.</li></ul></li>
+<li>Policy implication: there may be a need to <b>compensate the losers</b> from trade to avoid <b>political backlash</b>.</li></ul>
+<div class="calc">“Embodied labour”: an Italian firm makes a T-shirt in Bangladesh for €4 instead of €10. The Italian consumer gains €6 per shirt; the Bangladeshi worker gets a job; but the Italian textile worker faces new competition – without anyone crossing a border.</div>`},
+terms:[
+{en:"Globalisation",hu:"globalizáció",def_hu:"A javak, tőke, munka és információ nemzetközi áramlásának bővülése.",def_en:"The expansion of international flows of goods, capital, labour and information."},
+{en:"Wage convergence",hu:"bérkonvergencia",def_hu:"A bérek közeledése az országok között.",def_en:"Wages moving closer together across countries."},
+{en:"Embodied labour",hu:"megtestesült munka",def_hu:"A termékben „rejlő” munka, amely a kereskedelemmel átlép a határon.",def_en:"Labour ‘contained’ in goods that crosses borders through trade."},
+{en:"Political backlash",hu:"politikai visszacsapás",def_hu:"A vesztesek politikai ellenreakciója (pl. protekcionizmus).",def_en:"Political reaction by the losers (e.g. protectionism)."},
+{en:"Compensation",hu:"kompenzáció",def_hu:"A nyertesek nyereségéből a vesztesek kárpótlása.",def_en:"Paying losers out of the winners’ gains."}],
+quiz:c20Q([
+{type:"mc",q:"According to the slides, free trade and integrated global markets should…",opts:["increase overall welfare","reduce overall welfare","have no effect"],a:0,ex:"But not everyone gains."},
+{type:"mc",q:"Which group is given as a typical loser from globalisation?",opts:["Unskilled workers in rich economies","Consumers in rich economies","Workers in poor economies"],a:0,ex:"Owners of a scarce factor."},
+{type:"mc",q:"What does it mean that trade ‘embodies’ labour?",opts:["Imported goods contain foreign labour, so workers compete without migrating","Workers are shipped with goods","Labour cannot be traded"],a:0,ex:"Factor competition via goods."},
+{type:"mc",q:"Why might governments compensate the losers from trade?",opts:["To avoid political backlash","Because trade reduces total welfare","To raise tariffs"],a:0,ex:"From the slides."},
+{type:"num",q:"A T-shirt costs €10 to make in Italy and €4 in Bangladesh. Consumer saving per shirt (€)?",a:6,tol:0,ex:"10 − 4."}])},
+/* 1 */
+{title:{hu:"Az elefántgörbe és a globális egyenlőtlenség: melyik egyenlőtlenség számít?",en:"The elephant curve and global inequality: which inequality matters?"},
+body:{
+hu:`<h4>A globalizáció harmadik hullámának nyertesei</h4>
+<p>Az előadás ábrái: hol élnek a világ gazdagjai (főleg a gazdag országokban), és az „<b>elefántgörbe</b>”, amely azt mutatja, hogy a világ jövedelmi eloszlásának egyes percentilisein mennyit nőtt a reáljövedelem.</p>
+${c20elephant("hu")}
+<ul><li><b>Relatív</b> nyereség (százalékban) vs <b>abszolút</b> nyereség (euróban): a 20% növekedés egy napi 2 $-os jövedelemnél napi 0,40 $; a felső 1% 60%-os növekedése egy évi 200 000 $-os jövedelemnél <b>120 000 $</b> évente. Abszolút értelemben a nyereség nagy része <b>a csúcsra</b> jutott.</li>
+<li>A <b>2008-as válság</b> után a világ növekedése „<b>szegénypárti</b>” (pro-poor) lett: az alsóbb percentilisek nőttek gyorsabban, a gazdag országok középosztálya stagnált.</li></ul>
+<h4>Melyik egyenlőtlenség számít?</h4>
+<ul><li>Az <b>életpálya-jövedelem legfontosabb meghatározója a születési hely</b>.</li>
+<li>Az USA-ban a <b>legszegényebb 16% fölötti</b> bármely reáljövedelem-növekedés <b>növeli</b> a globális egyenlőtlenséget (mert ők már a világ felső részén vannak).</li>
+<li>Norvégiában ez már a <b>legszegényebb 6% fölött</b> igaz.</li>
+<li>Indiában a <b>leggazdagabb 1% alatt</b> bármely növekedés <b>csökkenti</b> a globális egyenlőtlenséget.</li>
+<li>Ismétlés: az elmúlt 30 évben <b>felzárkózó növekedés</b> volt a „nyugati” gazdaságok és a világ többi része között (6–7. előadás).</li></ul>
+<div class="note"><b>Feszültség:</b> a <b>globális</b> és az <b>országon belüli</b> egyenlőtlenség ellentétes irányba mozoghat. A gazdag országok viszonylag szegényei is <b>gazdagok világ-mércével</b>. Ha az egyenlőtlenséget igazságtalannak tartjuk, akarjuk-e őket gazdagabbá tenni? Ha nem, miért nem? <b>Melyik egyenlőtlenség számít?</b></div>
+<div class="calc">Számpélda: egy amerikai munkás évi 25 000 $-t keres, egy indiai 2500 $-t. Ha az amerikai bére 10%-kal nő (+2500 $), a különbség 22 500-ról <b>25 000 $</b>-ra nő → globálisan nő az egyenlőtlenség, miközben az USA-n belül csökkenhet (ha az amerikai a hazai eloszlás alján van).</div>`,
+en:`<h4>Winners of the third wave of globalisation</h4>
+<p>The slides show where the world’s rich live (mostly in rich countries) and the “<b>elephant curve</b>”: how much real income grew at each percentile of the world income distribution.</p>
+${c20elephant("en")}
+<ul><li><b>Relative</b> gains (per cent) vs <b>absolute</b> gains (dollars): 20% growth on $2 a day is $0.40 a day; 60% growth for the top 1% on $200,000 a year is <b>$120,000</b> a year. In absolute terms most of the gains went <b>to the top</b>.</li>
+<li>After the <b>2008 crisis</b>, world growth has been “<b>pro-poor</b>”: lower percentiles grew faster, the rich-country middle class stagnated.</li></ul>
+<h4>Which inequality matters?</h4>
+<ul><li><b>Place of birth</b> is the <b>largest determinant</b> of lifetime income.</li>
+<li>In the US, any real income increase <b>above the poorest 16%</b> <b>adds</b> to global inequality (they are already near the top of the world).</li>
+<li>In Norway, this holds <b>above the poorest 6%</b>.</li>
+<li>In India, any increase <b>below the richest 1%</b> <b>reduces</b> global inequality.</li>
+<li>Recall: <b>catch-up growth</b> between wealthy “western” economies and the rest of the world over the past thirty years (Lectures 6–7).</li></ul>
+<div class="note"><b>A tension:</b> <b>global</b> and <b>within-country</b> inequality can move in opposite directions. Even the relatively poor in rich countries are <b>wealthy by world standards</b>. If we think inequality is inequitable, should we want to make them richer? If not, why not? <b>Which inequality matters?</b></div>
+<div class="calc">Example: a US worker earns $25,000 a year, an Indian worker $2,500. If the US wage rises 10% (+$2,500), the gap grows from $22,500 to <b>$25,000</b> → global inequality rises, while US inequality may fall (if this worker is at the bottom of the US distribution).</div>`},
+terms:[
+{en:"Elephant curve",hu:"elefántgörbe",def_hu:"A globális percentilisek reáljövedelem-növekedése 1988–2008; elefánt alakú.",def_en:"Real income growth by global percentile 1988–2008; elephant-shaped."},
+{en:"Percentile",hu:"percentilis",def_hu:"Az eloszlás 1%-os egysége (pl. 90. percentilis: a népesség 90%-a alatta van).",def_en:"A 1% slice of the distribution (90th percentile: 90% are below)."},
+{en:"Global inequality",hu:"globális egyenlőtlenség",def_hu:"A világ összes emberét egy eloszlásként tekintő egyenlőtlenség.",def_en:"Inequality treating all people in the world as one distribution."},
+{en:"Pro-poor growth",hu:"szegénypárti növekedés",def_hu:"Növekedés, amely az alacsonyabb jövedelműeknek gyorsabb.",def_en:"Growth that is faster for lower incomes."},
+{en:"Catch-up growth",hu:"felzárkózó növekedés",def_hu:"A szegényebb országok gyorsabb növekedése a gazdagokhoz közelítve.",def_en:"Faster growth of poorer countries closing the gap."}],
+quiz:c20Q([
+{type:"mc",q:"On the elephant curve, who were the big winners 1988–2008?",opts:["The emerging Asian middle class and the global top 1%","The lower middle class of rich countries","Nobody"],a:0,ex:"The back and the trunk tip."},
+{type:"mc",q:"Who is at the ‘dip’ of the elephant curve?",opts:["The lower middle class of rich countries","The global top 1%","The poorest 5%"],a:0,ex:"Little real income growth."},
+{type:"mc",q:"What is the largest determinant of lifetime income according to the slides?",opts:["Place of birth","Education","Gender"],a:0,ex:"Between-country gaps dominate."},
+{type:"num",q:"In the US, income growth above the poorest what % adds to global inequality?",a:16,tol:0,ex:"16% (Norway: 6%)."},
+{type:"mc",q:"Income growth for an Indian below the richest 1% will…",opts:["reduce global inequality","increase global inequality","have no effect"],a:0,ex:"Most Indians are below the global median."},
+{type:"num",q:"The top 1% earns $200,000 and its income grows 60%. Absolute gain ($)?",a:120000,tol:0,ex:"0.6 · 200,000."}])},
+/* 2 */
+{title:{hu:"A migráció gazdasági hatása és a globalizáció korlátai",en:"The economic impact of migration and the limits to globalisation"},
+body:{
+hu:`<h4>Miért mozognak a tényezők?</h4>
+<ul><li>Globalizált gazdaságban a tényezők oda mennek, ahol a <b>legmagasabb a hozamuk</b>:
+<ul><li>a <b>munka</b> az alacsony bérű helyekről a magas bérűek felé;</li>
+<li>a <b>tőke</b> oda, ahol magas a reálhozam.</li></ul></li>
+<li>Elvben ez <b>kiegyenlítő erő</b>:
+<ul><li><b>kivándorlás</b> a szegény országból → kisebb munkakínálat → <b>magasabb reálbér</b> ott;</li>
+<li><b>bevándorlás</b> a gazdag országba → nagyobb munkakínálat → <b>alacsonyabb reálbér</b> ott;</li>
+<li>a <b>tőke</b> az alacsony bérű országokba áramlik → ott <b>nő a reálbér</b>.</li></ul></li>
+<li>Mégis <b>nagy különbségek</b> maradnak az országok között. Miért?</li></ul>
+<div class="calc">Munkapiaci számpélda (gazdag ország): munkakereslet w = 100 − L, kínálat w = 20 + L → egyensúly: L = 40, <b>w = 60</b>.<br>
+20 egységnyi bevándorlás (kínálat jobbra: w = L): 100 − L = L → L = 50, <b>w = 50</b>.<br>
+A bér esik (a hazai munkásoknak rossz), de a foglalkoztatás és a termelés nő (a munkáltatóknak és fogyasztóknak jó).</div>
+<h4>A globalizáció korlátai</h4>
+<ul><li><b>Technológiai</b> korlátok:
+<ul><li><b>fizikai</b>: szállítási költség pénzben és időben;</li>
+<li><b>információs</b>: nehéz információt szerezni máshol lévő befektetési/munkalehetőségekről.</li></ul></li>
+<li><b>Politikai és kulturális</b> korlátok:
+<ul><li><b>jogi</b>: bevándorlási törvények, tőkekorlátozás;</li>
+<li><b>adók</b>: vámok, vízumköltségek;</li>
+<li><b>háború</b> és politikai bizonytalanság.</li></ul></li></ul>
+<h4>A migráció politikája</h4>
+<ul><li>Általában a munkaerő bevándorlása <b>növeli a termelést</b>:
+<ul><li>jobb erőforrás-elosztás a világban (gyakorlatilag piacok!);</li>
+<li>alacsonyabb bérek → alacsonyabb termékárak;</li>
+<li>megoldás az elöregedő társadalmak növekvő <b>eltartottsági rátájára</b>.</li></ul></li>
+<li>De <b>ki nyer és ki veszít?</b> Általában vitatott és <b>nehéz tesztelni</b>. A <b>19. századi</b> migráció hatalmas mérete miatt betekintést ad (következő blokk).</li>
+<li>Az előadás felmérésadatai jelentős <b>bevándorlásellenes hangulatot</b> mutatnak sok gazdag országban.</li></ul>
+<div class="calc">Eltartottsági ráta = (0–14 évesek + 65 év felettiek) / (15–64 évesek).<br>
+Pl. 30 millió eltartott, 50 millió munkaképes → 30/50 = <b>60%</b>. 5 millió munkaképes korú bevándorló: 30/55 ≈ <b>54,5%</b> → kevesebb eltartott jut egy dolgozóra.</div>`,
+en:`<h4>Why do factors move?</h4>
+<ul><li>In a globalised economy factors move to where they earn the <b>highest reward</b>:
+<ul><li><b>labour</b> from low-wage to high-wage areas;</li>
+<li><b>capital</b> to places with high real returns.</li></ul></li>
+<li>In principle this is an <b>equalising force</b>:
+<ul><li><b>emigration</b> from poor countries → lower labour supply → <b>higher real wages</b> there;</li>
+<li><b>immigration</b> into rich countries → higher labour supply → <b>lower real wages</b> there;</li>
+<li><b>capital</b> flows to low-wage countries → <b>higher real wages</b> there.</li></ul></li>
+<li>Yet <b>large discrepancies</b> remain across countries. Why?</li></ul>
+<div class="calc">Labour-market example (rich country): demand w = 100 − L, supply w = 20 + L → equilibrium L = 40, <b>w = 60</b>.<br>
+20 units of immigration (supply shifts right: w = L): 100 − L = L → L = 50, <b>w = 50</b>.<br>
+Wages fall (bad for native workers), but employment and output rise (good for employers and consumers).</div>
+<h4>Limits to globalisation</h4>
+<ul><li><b>Technological</b> limits:
+<ul><li><b>physical</b>: transport costs in money and time;</li>
+<li><b>informational</b>: hard to learn about investment/job opportunities elsewhere.</li></ul></li>
+<li><b>Political and cultural</b> barriers:
+<ul><li><b>legal</b>: migration law, capital controls;</li>
+<li><b>taxation</b>: tariffs, visa costs;</li>
+<li><b>war</b> and political uncertainty.</li></ul></li></ul>
+<h4>The politics of migration</h4>
+<ul><li>Generally, labour immigration should <b>increase production</b>:
+<ul><li>better allocation of resources across the world (markets in effect!);</li>
+<li>lower wages → lower costs of goods;</li>
+<li>a solution to rising <b>dependency ratios</b> in ageing populations.</li></ul></li>
+<li>But <b>who wins and who loses?</b> Generally controversial and <b>hard to test</b>. 19th-century migration, thanks to its huge scale, gives some insight (next block).</li>
+<li>The slides’ survey data show substantial <b>anti-migration sentiment</b> in many rich countries.</li></ul>
+<div class="calc">Dependency ratio = (ages 0–14 + 65+) / (ages 15–64).<br>
+E.g. 30 million dependants, 50 million of working age → 30/50 = <b>60%</b>. Add 5 million working-age immigrants: 30/55 ≈ <b>54.5%</b> → fewer dependants per worker.</div>`},
+terms:[
+{en:"Emigration / immigration",hu:"kivándorlás / bevándorlás",def_hu:"Egy országból való távozás / egy országba való érkezés.",def_en:"Leaving a country / arriving in a country."},
+{en:"Capital controls",hu:"tőkekorlátozás",def_hu:"A tőke határon átnyúló mozgásának korlátozása.",def_en:"Restrictions on cross-border movement of capital."},
+{en:"Transport costs",hu:"szállítási költségek",def_hu:"Az áruk/emberek mozgatásának pénz- és időköltsége.",def_en:"The money and time cost of moving goods/people."},
+{en:"Dependency ratio",hu:"eltartottsági ráta",def_hu:"Eltartottak (fiatalok + idősek) a munkaképes korúakhoz viszonyítva.",def_en:"Dependants (young + old) relative to the working-age population."},
+{en:"Real rate of return",hu:"reálhozam",def_hu:"A befektetés inflációval korrigált hozama.",def_en:"The inflation-adjusted return on investment."}],
+quiz:c20Q([
+{type:"mc",q:"In principle, emigration from a poor country will…",opts:["raise real wages there","lower real wages there","not affect wages"],a:0,ex:"Lower labour supply."},
+{type:"num",q:"Demand w = 100 − L, supply w = 20 + L. Equilibrium wage?",a:60,tol:0,ex:"L = 40, w = 60."},
+{type:"num",q:"After immigration supply becomes w = L (demand w = 100 − L). New wage?",a:50,tol:0,ex:"L = 50, w = 50."},
+{type:"mc",q:"Which is a POLITICAL barrier to globalisation?",opts:["Migration law","Transport costs","Lack of information"],a:0,ex:"Also tariffs, visa costs, war."},
+{type:"num",q:"30m dependants, 55m working age. Dependency ratio (%, 1 decimal)?",a:54.5,tol:0.1,ex:"30/55."},
+{type:"mc",q:"Why does 19th-century migration help us study the effects of migration?",opts:["Its huge scale should produce visible wage effects","There were no other factors","Data are perfect"],a:0,ex:"Huge flows."}])},
+/* 3 */
+{title:{hu:"A 19. századi tömeges kivándorlás: Írország és az atlanti bérkonvergencia",en:"19th-century mass migration: Ireland and Atlantic wage convergence"},
+body:{
+hu:`<h4>A 19. századi migráció</h4>
+<ul><li><b>60 millió ember</b> vándorolt az „Óvilágból” az „Újvilágba” <b>1820 és 1920</b> között – főleg az USA-ba, de Dél-Amerikába és a Brit Birodalmon belül is.</li>
+<li>Változó származási helyek: (1) eleinte <b>Egyesült Királyság + Németország</b>; (2) majd <b>Svédország</b> és más észak-európaiak; (3) <b>1880 után</b> dél- és kelet-európaiak.</li>
+<li>Fontos volt a migráció Európán és Észak-Amerikán <b>belül</b> is: az 1890-es években az olasz kivándorlók <b>fele európai</b> célországba ment; nagy áramlás Kanadából az USA-ba 1900 előtt.</li></ul>
+<h4>Várt hatások</h4>
+<ul><li>Az <b>Óvilágban</b>: kevesebb munkás ugyanannyi földre → csökken a <b>munka/föld arány</b> → <b>nő a reálbér</b>.</li>
+<li>Az <b>Újvilágban</b>: több munkás → nő a munka/föld arány → <b>csökken a reálbér</b>.</li>
+<li>Összességében: a reálbérek <b>konvergenciája</b> az országok között.</li></ul>
+<div class="calc">Munka/föld arány: Írország 1840-ben (sematikusan) 8 millió ember, 5 millió hektár → 1,6 fő/ha. 1900-ra 4,5 millió ember → 0,9 fő/ha → több föld jut egy munkásra → magasabb határtermék → magasabb bér (vö. Malthus, 4. előadás).</div>
+<h4>Az ír tapasztalat</h4>
+<ul><li>Az ír bérek az 1840-es évek és 1900 között a <b>brit bérek 60%-áról 90%-ára</b>, az <b>amerikai bérek 40%-áról 55%-ára</b> nőttek.</li>
+<li>A migráció hatását nehéz tesztelni, mert <b>más mobil tényezők</b> (tőke) vagy a <b>kereskedelem</b> hasonló hatású lehet.</li>
+<li><b>O’Rourke és Williamson</b> becslése: a migráció nélkül az ír mezőgazdasági bér <b>19–41%-kal alacsonyabb</b> lett volna (vagyis a migráció ennyivel emelte) <b>mobil tőke nélkül</b>, és <b>6–12%</b>-kal, ha a tőke is mobil; a nem mezőgazdasági béreknél <b>23–52%</b>, ill. <b>6–12%</b>.</li></ul>
+<div class="note">Miért kisebb a hatás mobil tőkével? Ha a munkások elmennek, a tőke is követheti őket (kivonul), így a megmaradók bére kevésbé nő.</div>
+<h4>Az atlanti tapasztalat</h4>
+<ul><li>A reálbérek <b>szórása 28%-kal csökkent</b> 1870 és 1910 között.</li>
+<li>A konvergencia <b>125%-a</b> tulajdonítható a migrációnak – vagyis migráció nélkül a bérkülönbségek <b>nőttek</b> volna.</li>
+<li>Ha figyelembe vesszük, hogy a tőkefelhalmozás <b>követheti</b> a migrációt, a migráció a konvergencia kb. <b>70%-át</b> magyarázza.</li></ul>
+<div class="calc">Mit jelent a 125%? A tényleges szóráscsökkenés 28 egység. A migráció önmagában 1,25 · 28 = <b>35 egység</b> csökkenést okozott; minden más együtt 28 − 35 = <b>−7</b>, vagyis <b>növelte</b> volna a szórást. 70%-nál: a migráció 0,7 · 28 ≈ <b>19,6</b> egységet magyaráz.</div>
+<p><b>Tágabb kérdés:</b> mit tegyenek az országok, ha a migráció növeli az összesített növekedést, de <b>csökkent egyes béreket</b> a célországban?</p>`,
+en:`<h4>19th-century migration</h4>
+<ul><li><b>60 million people</b> migrated from the “Old World” to the “New World” <b>between 1820 and 1920</b> – mainly to the US, but also to South America and within the British Empire.</li>
+<li>Changing origins: (1) first <b>UK + Germany</b>; (2) then <b>Sweden</b> and other Northern Europeans; (3) Southern and Eastern Europeans <b>after 1880</b>.</li>
+<li>Important migrations <b>within</b> Europe and North America too: in the 1890s <b>half</b> of Italian migrants went to European destinations; large flows from Canada to the US before 1900.</li></ul>
+<h4>Expected effects</h4>
+<ul><li>In the <b>Old World</b>: fewer workers on the same land → lower <b>labour–land ratio</b> → <b>higher real wages</b>.</li>
+<li>In the <b>New World</b>: more workers → higher labour–land ratio → <b>lower real wages</b>.</li>
+<li>Overall: <b>convergence</b> of real wages across countries.</li></ul>
+<div class="calc">Labour–land ratio: Ireland in 1840 (stylised) 8 million people, 5 million hectares → 1.6 per ha. By 1900, 4.5 million people → 0.9 per ha → more land per worker → higher marginal product → higher wages (cf. Malthus, Lecture 4).</div>
+<h4>The Irish experience</h4>
+<ul><li>Irish wages went from <b>60% to 90% of British wages</b> between the 1840s and 1900, and from <b>40% to 55% of US wages</b>.</li>
+<li>Testing the effect of migration is difficult, since <b>other mobile factors</b> (capital) or <b>trade</b> may have similar effects.</li>
+<li><b>O’Rourke and Williamson</b> estimate that migration raised the Irish agricultural wage by <b>19–41%</b> (without capital mobility) and <b>6–12%</b> with mobile capital; for non-farm wages <b>23–52%</b> and <b>6–12%</b> respectively.</li></ul>
+<div class="note">Why is the effect smaller with mobile capital? If workers leave, capital may follow (leave too), so wages of those who stay rise less.</div>
+<h4>The Atlantic experience</h4>
+<ul><li>Overall real wage <b>dispersion fell 28%</b> between 1870 and 1910.</li>
+<li><b>125%</b> of the convergence is attributable to migration – i.e. without migration, real wage gaps would have <b>widened</b>.</li>
+<li>If capital accumulation <b>follows</b> migration, migration accounts for about <b>70%</b> of the convergence.</li></ul>
+<div class="calc">What does 125% mean? The actual fall in dispersion is 28 units. Migration alone caused 1.25 · 28 = <b>35 units</b> of decline; everything else together contributed 28 − 35 = <b>−7</b>, i.e. would have <b>increased</b> dispersion. At 70%: migration explains 0.7 · 28 ≈ <b>19.6</b> units.</div>
+<p><b>Broader question:</b> what should countries do if migration raises overall growth but <b>reduces some wages</b> in destination countries?</p>`},
+terms:[
+{en:"Old World / New World",hu:"Óvilág / Újvilág",def_hu:"Európa / Amerika (és más gyarmati célterületek).",def_en:"Europe / the Americas (and other settler destinations)."},
+{en:"Labour–land ratio",hu:"munka/föld arány",def_hu:"Munkások száma egységnyi földre.",def_en:"Number of workers per unit of land."},
+{en:"Wage dispersion",hu:"bérszóródás",def_hu:"Mennyire térnek el egymástól a bérek (országok között).",def_en:"How far wages differ (across countries)."},
+{en:"Factor mobility",hu:"tényezőmobilitás",def_hu:"A munka és tőke helyváltoztatási képessége.",def_en:"The ability of labour and capital to move."}],
+quiz:c20Q([
+{type:"num",q:"How many millions migrated from the Old World to the New World 1820–1920?",a:60,tol:0,ex:"60 million."},
+{type:"mc",q:"What effect would migration have on real wages in the Old World?",opts:["Raise them (lower labour–land ratio)","Lower them","No effect"],a:0,ex:"Fewer workers per hectare."},
+{type:"num",q:"Irish wages as a % of British wages rose from 60% to what by 1900?",a:90,tol:0,ex:"60% → 90%."},
+{type:"num",q:"Real wage dispersion fell by what % between 1870 and 1910?",a:28,tol:0,ex:"28%."},
+{type:"mc",q:"‘125% of convergence attributable to migration’ means…",opts:["without migration, wage gaps would have widened","migration explained only part of convergence","wages diverged"],a:0,ex:"Other forces were pushing gaps wider."},
+{type:"mc",q:"Why are estimates of migration’s effect smaller when capital is mobile?",opts:["Capital can follow migrants, reducing the wage rise for stayers","Capital is fixed by law","Migrants bring land"],a:0,ex:"6–12% instead of 19–41%."}])},
+/* 4 */
+{title:{hu:"Miért specializálódnak az országok? A Heckscher–Ohlin-modell",en:"Why do countries specialise? The Heckscher–Ohlin model"},
+body:{
+hu:`<h4>Két magyarázat a komparatív előnyre</h4>
+<ul><li><b>Ricardo</b> (8. előadás): a komparatív előny abból fakad, hogy az országok <b>technológiája eltér</b>.</li>
+<li><b>Heckscher–Ohlin-modell</b>: más magyarázat:
+<ul><li>az országok <b>tényezőellátottsága</b> eltér: más mennyiségű <b>munka (L)</b> és <b>tőke (K)</b> áll rendelkezésükre;</li>
+<li>a termékek <b>eltérő arányban</b> használnak munkát és tőkét;</li>
+<li>az egyszerűség kedvéért: az országok <b>azonos technológiához</b> férnek hozzá.</li></ul></li>
+<li><b>Előrejelzés:</b> az országok azokat a termékeket <b>exportálják</b>, amelyek a náluk <b>relatíve bőséges tényezőt</b> használják intenzíven.</li></ul>
+<h4>Egyszerű példa</h4>
+<p>Két ország, két termék: a <b>gépek</b> relatíve több tőkét, a <b>ruházat</b> relatíve több munkát igényel.</p>
+<table class="t"><tr><th></th><th>Relatíve bőséges tényező</th><th>Várható export</th></tr>
+<tr><td>A ország</td><td>Tőke</td><td>Gépek</td></tr>
+<tr><td>B ország</td><td>Munka</td><td>Ruházat</td></tr></table>
+<p>A kulcs a <b>relatív</b> bőség: az <b>egy dolgozóra jutó tőke</b>, nem a tőke teljes mennyisége.</p>
+<div class="calc">Számpélda: <b>A ország</b>: K = 100, L = 50 → K/L = <b>2</b>. <b>B ország</b>: K = 300, L = 300 → K/L = <b>1</b>.<br>
+B-nek háromszor annyi tőkéje van, mégis <b>A a relatíve tőkebőséges</b> (több tőke jut egy dolgozóra) → A gépeket, B ruházatot exportál.</div>
+<ul><li>A kereskedelem lehetővé teszi, hogy az országok e különbségek szerint <b>specializálódjanak</b>.</li>
+<li>Példa a valóságból: Németország (sok tőke/dolgozó) gépeket és autókat exportál; Banglades (sok munka) ruhát.</li></ul>`,
+en:`<h4>Two explanations of comparative advantage</h4>
+<ul><li><b>Ricardo</b> (Lecture 8): comparative advantage arises because countries have <b>different technologies</b>.</li>
+<li>The <b>Heckscher–Ohlin model</b> offers another explanation:
+<ul><li>countries have different <b>factor endowments</b>: amounts of <b>labour (L)</b> and <b>capital (K)</b>;</li>
+<li>goods use labour and capital in <b>different proportions</b>;</li>
+<li>for simplicity, countries have access to the <b>same technology</b>.</li></ul></li>
+<li><b>Prediction:</b> countries tend to <b>export</b> goods that use their <b>relatively abundant factor</b> intensively.</li></ul>
+<h4>A simple example</h4>
+<p>Two countries, two goods: <b>machinery</b> uses relatively more capital, <b>clothing</b> relatively more labour.</p>
+<table class="t"><tr><th></th><th>Relatively abundant factor</th><th>Expected exports</th></tr>
+<tr><td>Country A</td><td>Capital</td><td>Machinery</td></tr>
+<tr><td>Country B</td><td>Labour</td><td>Clothing</td></tr></table>
+<p>The key is <b>relative</b> abundance: <b>capital per worker</b>, not the total amount of capital.</p>
+<div class="calc">Worked example: <b>Country A</b>: K = 100, L = 50 → K/L = <b>2</b>. <b>Country B</b>: K = 300, L = 300 → K/L = <b>1</b>.<br>
+B has three times as much capital, yet <b>A is relatively capital-abundant</b> (more capital per worker) → A exports machinery, B exports clothing.</div>
+<ul><li>Trade allows countries to <b>specialise</b> according to these differences.</li>
+<li>Real-world example: Germany (much capital per worker) exports machinery and cars; Bangladesh (much labour) exports clothing.</li></ul>`},
+terms:[
+{en:"Heckscher–Ohlin model",hu:"Heckscher–Ohlin-modell",def_hu:"A kereskedelmet a tényezőellátottság különbségeivel magyarázó modell.",def_en:"Model explaining trade by differences in factor endowments."},
+{en:"Factor endowment",hu:"tényezőellátottság",def_hu:"Egy ország munka-, tőke-, földkészlete.",def_en:"A country’s stock of labour, capital and land."},
+{en:"Relatively abundant factor",hu:"relatíve bőséges tényező",def_hu:"Az a tényező, amelyből a másik országhoz képest arányosan több van (pl. K/L).",def_en:"The factor a country has proportionally more of than the other (e.g. K/L)."},
+{en:"Capital-intensive",hu:"tőkeigényes",def_hu:"Relatíve sok tőkét használó termelés.",def_en:"Using relatively much capital."},
+{en:"Labour-intensive",hu:"munkaigényes",def_hu:"Relatíve sok munkát használó termelés.",def_en:"Using relatively much labour."}],
+quiz:c20Q([
+{type:"mc",q:"In Ricardo’s model, comparative advantage comes from differences in…",opts:["technology","factor endowments","tariffs"],a:0,ex:"H–O uses factor endowments."},
+{type:"mc",q:"Heckscher–Ohlin predicts countries export goods that use intensively their…",opts:["relatively abundant factor","relatively scarce factor","most expensive factor"],a:0,ex:"E.g. capital-abundant → machinery."},
+{type:"num",q:"Country A: K = 100, L = 50. Capital per worker?",a:2,tol:0,ex:"100/50."},
+{type:"mc",q:"A: K=100, L=50; B: K=300, L=300. Which is relatively capital-abundant?",opts:["A","B","Neither"],a:0,ex:"K/L 2 vs 1."},
+{type:"mc",q:"Same countries. What does B export?",opts:["Clothing (labour-intensive)","Machinery","Nothing"],a:0,ex:"B is relatively labour-abundant."}])},
+/* 5 */
+{title:{hu:"Kereskedelem: ki nyer és ki veszít? – Stolper–Samuelson",en:"Trade: who wins and who loses? – Stolper–Samuelson"},
+body:{
+hu:`<h4>A kereskedelem a tényezők iránti keresletet változtatja</h4>
+<p>A kereskedelem <b>növeli</b> az exportágazatokban intenzíven használt tényezők iránti <b>keresletet</b>.</p>
+<table class="t"><tr><th></th><th>Tőkebőséges ország</th><th>Munkabőséges ország</th></tr>
+<tr><td>Tőketulajdonosok</td><td><b>Nyernek</b></td><td>Veszítenek</td></tr>
+<tr><td>Munkások</td><td>Veszítenek</td><td><b>Nyernek</b></td></tr></table>
+<ul><li><b>Stolper–Samuelson-tétel</b>: az egyszerű modellben a <b>bőséges</b> tényező reálhozama <b>nő</b>, a <b>szűkös</b> tényezőé <b>csökken</b>.</li>
+<li>„<b>Kellemetlen igazság</b>”: a kereskedelem <b>veszteseket teremthet</b>, miközben az összjólétet növeli – nem mindenki jár jól.</li></ul>
+<div class="calc">Logika lépésben (tőkebőséges A ország): kereskedelem → A többet termel gépből, kevesebbet ruhából → a gépgyártás sok tőkét és kevés munkát kér, a ruhagyártás sok munkát „szabadít fel” → a <b>tőke iránti kereslet nő</b> (tőkehozam ↑), a <b>munka iránti relatíve csökken</b> (bér ↓).</div>
+<h4>Globalizáció, egyenlőtlenség, politika</h4>
+<ul><li>A <b>termékkereskedelem</b> akkor is versenyt teremt a termelési tényezők között, ha sem a munkás, sem a tőke <b>nem lépi át a határt</b> (vö. „megtestesült munka”, 0. blokk).</li>
+<li>A kereskedelemből származó nyereség <b>lehetséges alapot</b> ad a vesztesek kompenzálására – de a kompenzáció <b>nem automatikus</b>.</li></ul>
+<div class="calc">Kompenzáció: a kereskedelem a nyerteseknek 100, a veszteseknek −30 egységet hoz → összjólét <b>+70</b>.<br>
+Ha a nyertesektől 40-et elvonunk és a veszteseknek adjuk: nyertesek +60, vesztesek +10 → <b>mindenki jobban jár</b> (Pareto-javulás!). Ha ez nem történik meg, a vesztesek ellenzik a kereskedelmet → politikai visszacsapás.</div>
+<h4>A modell korlátai</h4>
+<p>Hasznos kiindulópont, <b>nem univerzális előrejelzés</b>:</p>
+<ul><li>a technológia, a készségek és az intézmények <b>eltérnek</b> az országok között;</li>
+<li>az alkalmazkodás <b>lassú és költséges</b>: a munkások nem mindig tudnak ágazatot váltani (egy textilmunkás nem lesz holnap gépészmérnök);</li>
+<li>a valós kereskedelem sok terméket, <b>részfeladatot</b> és <b>globális ellátási láncot</b> foglal magában.</li></ul>
+<p><b>Tágabb kérdés:</b> ki fölözi le a gazdasági változás nyereségét – és ki viseli a költségeit?</p>`,
+en:`<h4>Trade changes the demand for factors</h4>
+<p>Trade <b>increases demand</b> for the factors used intensively in export industries.</p>
+<table class="t"><tr><th></th><th>Capital-abundant country</th><th>Labour-abundant country</th></tr>
+<tr><td>Capital owners</td><td><b>Gain</b></td><td>Lose</td></tr>
+<tr><td>Workers</td><td>Lose</td><td><b>Gain</b></td></tr></table>
+<ul><li><b>Stolper–Samuelson result</b>: in the simple model, the real return to the <b>abundant</b> factor <b>rises</b>; the return to the <b>scarce</b> factor <b>falls</b>.</li>
+<li>An “<b>inconvenient truth</b>”: trade can <b>create losers</b> while raising total welfare – it does not benefit everyone.</li></ul>
+<div class="calc">The logic step by step (capital-abundant country A): trade → A makes more machinery, less clothing → machinery needs lots of capital and little labour, while shrinking clothing “releases” lots of labour → <b>demand for capital rises</b> (return on capital ↑), demand for labour falls relatively (wages ↓).</div>
+<h4>Globalisation, inequality and politics</h4>
+<ul><li><b>Goods trade</b> creates competition between factors even when workers and capital <b>do not cross borders</b> (cf. “embodied labour”, block 0).</li>
+<li>The gains from trade provide a <b>possible basis</b> for compensating losers – but compensation is <b>not automatic</b>.</li></ul>
+<div class="calc">Compensation: trade gives winners +100 and losers −30 → total welfare <b>+70</b>.<br>
+Take 40 from the winners and give it to the losers: winners +60, losers +10 → <b>everyone is better off</b> (a Pareto improvement!). If this does not happen, losers oppose trade → political backlash.</div>
+<h4>Limits of the model</h4>
+<p>A useful starting point, <b>not a universal prediction</b>:</p>
+<ul><li>technologies, skills and institutions <b>differ</b> across countries;</li>
+<li>adjustment can be <b>slow and costly</b>: workers cannot always move between sectors (a textile worker does not become an engineer tomorrow);</li>
+<li>real-world trade involves many products, <b>tasks</b> and <b>global supply chains</b>.</li></ul>
+<p><b>Broader question:</b> who captures the gains from economic change – and who bears the costs?</p>`},
+terms:[
+{en:"Stolper–Samuelson theorem",hu:"Stolper–Samuelson-tétel",def_hu:"Kereskedelemmel a bőséges tényező reálhozama nő, a szűkösé csökken.",def_en:"With trade, the real return to the abundant factor rises and to the scarce factor falls."},
+{en:"Scarce factor",hu:"szűkös tényező",def_hu:"Az a tényező, amelyből relatíve kevés van.",def_en:"The factor a country has relatively little of."},
+{en:"Gains from trade",hu:"kereskedelemből származó nyereség",def_hu:"Az összjólét növekedése a kereskedelem révén.",def_en:"The increase in total welfare due to trade."},
+{en:"Global supply chain",hu:"globális ellátási lánc",def_hu:"A termelés több országban zajló szakaszai.",def_en:"Production stages spread across several countries."},
+{en:"Adjustment costs",hu:"alkalmazkodási költségek",def_hu:"Az ágazatváltás, átképzés, költözés költségei.",def_en:"Costs of switching sectors, retraining, relocating."}],
+quiz:c20Q([
+{type:"mc",q:"In a capital-abundant country, trade makes…",opts:["capital owners gain and workers lose","workers gain and capital owners lose","everyone gain"],a:0,ex:"Stolper–Samuelson."},
+{type:"mc",q:"In a labour-abundant country, who gains from trade?",opts:["Workers","Capital owners","Nobody"],a:0,ex:"The abundant factor gains."},
+{type:"num",q:"Trade gives winners +100 and losers −30. Net change in total welfare?",a:70,tol:0,ex:"100 − 30."},
+{type:"num",q:"Winners give 40 to losers (who lost 30). What is the losers’ net position?",a:10,tol:0,ex:"−30 + 40 = +10."},
+{type:"mc",q:"According to the slides, compensation of losers is…",opts:["possible but not automatic","automatic","impossible"],a:0,ex:"Gains provide a basis."},
+{type:"mc",q:"Which is a limitation of the simple H–O model?",opts:["Workers cannot always move between sectors","Countries have identical endowments","Trade involves only one good"],a:0,ex:"Adjustment is slow and costly."}])},
+/* 6 */
+{title:{hu:"Általános célú technológiák: miért lassú a hatás a GDP-re?",en:"General-purpose technologies: why is the GDP effect slow?"},
+body:{
+hu:`<h4>Egymást követő technológiai forradalmak</h4>
+<p>Egyes technológiák a gazdaság egészében alkalmazhatók: <b>általános célú technológiák</b> (GPT).</p>
+<table class="t"><tr><th>Időszak</th><th>Technológia</th><th>Gazdasági átalakulás</th></tr>
+<tr><td>18. sz. vége–19. sz.</td><td>Gőz, gépesítés</td><td>Gyárak, textil, közlekedés</td></tr>
+<tr><td>19. sz. vége–20. sz. eleje</td><td>Elektromosság, motorok</td><td>Tömegtermelés, új gyárszervezés</td></tr>
+<tr><td>20. sz. vége</td><td>Számítógép, IT</td><td>Automatizálás, információfeldolgozás</td></tr>
+<tr><td>21. sz.</td><td>Mesterséges intelligencia</td><td>A szellemi munka lehetséges átszervezése</td></tr></table>
+<p><b>Kérdés:</b> egy új technológia feltalálása <b>azonnal</b> átalakítja a gazdaságot?</p>
+<h4>Növekedés az ipari forradalom idején – kétszektoros számpélda</h4>
+<p>A technológiai javulás <b>nem feltétlenül</b> járt gyors gazdasági növekedéssel. Két szektor:</p>
+<ul><li><b>ipar</b>: évi <b>4%</b> növekedés; <b>mezőgazdaság</b>: évi <b>1%</b>.</li>
+<li>Ha az ipar <b>kicsi</b> (az ipari forradalom előtt), az összesített növekedés is kicsi.</li></ul>
+<div class="calc">Az ipar a kibocsátás <b>10%-a</b>:<br>
+Összesített növekedés = 0,9 · 1% + 0,1 · 4% = <b>1,3%</b> (súlyozott átlag!).<br>
+10 év múlva az ipar részesedése: 0,1·1,04¹⁰ = 0,148; 0,9·1,01¹⁰ = 0,994 → 0,148/(0,148+0,994) ≈ <b>13%</b> → növekedés = 0,87·1 + 0,13·4 ≈ <b>1,39%</b>.<br>
+30 év után ≈ <b>21%</b>, 50 év után ≈ <b>egyharmad</b>, kb. <b>74–75 év</b> után a két szektor <b>egyforma</b> méretű.</div>
+${c20share("hu")}
+<ul><li>Az ipar <b>hozzájárulása</b> az összesített növekedéshez idővel <b>nő</b>.</li>
+<li><b>Kulcsgondolat:</b> egy kis szektor forradalmi javulása kezdetben <b>csak mérsékelt</b> hatással van a teljes GDP-re. Az ipari forradalom története nagyrészt <b>néhány kis szektor</b> fejlődése.</li></ul>`,
+en:`<h4>Successive technological revolutions</h4>
+<p>Some technologies have applications throughout the economy: <b>general-purpose technologies</b> (GPTs).</p>
+<table class="t"><tr><th>Period</th><th>Technologies</th><th>Economic transformation</th></tr>
+<tr><td>Late 18th–19th c.</td><td>Steam, mechanisation</td><td>Factories, textiles, transport</td></tr>
+<tr><td>Late 19th–early 20th c.</td><td>Electricity, engines</td><td>Mass production, new factory organisation</td></tr>
+<tr><td>Late 20th c.</td><td>Computers, IT</td><td>Automation, information processing</td></tr>
+<tr><td>21st c.</td><td>Artificial intelligence</td><td>Potential reorganisation of cognitive work</td></tr></table>
+<p><b>Question:</b> does inventing a new technology <b>immediately</b> transform the economy?</p>
+<h4>Growth during the Industrial Revolution – a two-sector example</h4>
+<p>Technological improvement was <b>not necessarily</b> associated with rapid growth. Two sectors:</p>
+<ul><li><b>industry</b> grows <b>4%</b> a year; <b>agriculture</b> <b>1%</b>.</li>
+<li>If industry is <b>small</b> (pre-Industrial Revolution), aggregate growth is small.</li></ul>
+<div class="calc">Industry is <b>10%</b> of output:<br>
+Aggregate growth = 0.9 · 1% + 0.1 · 4% = <b>1.3%</b> (a weighted average!).<br>
+After 10 years industry’s share: 0.1·1.04¹⁰ = 0.148; 0.9·1.01¹⁰ = 0.994 → 0.148/(0.148+0.994) ≈ <b>13%</b> → growth = 0.87·1 + 0.13·4 ≈ <b>1.39%</b>.<br>
+After 30 years ≈ <b>21%</b>, after 50 years ≈ <b>one third</b>, and after about <b>74–75 years</b> the sectors are <b>equal</b> in size.</div>
+${c20share("en")}
+<ul><li>Industry’s <b>contribution</b> to aggregate growth <b>increases</b> over time.</li>
+<li><b>Key insight:</b> revolutionary improvements in a small sector may initially have <b>only modest</b> effects on total GDP. Much of the Industrial Revolution is the story of advances in <b>a few small sectors</b>.</li></ul>`},
+terms:[
+{en:"General-purpose technology (GPT)",hu:"általános célú technológia",def_hu:"Az egész gazdaságban alkalmazható technológia (gőz, áram, IT, MI).",def_en:"A technology with applications throughout the economy (steam, electricity, IT, AI)."},
+{en:"Weighted average",hu:"súlyozott átlag",def_hu:"Átlag, ahol minden elem a részesedésével számít.",def_en:"An average where each item counts by its share."},
+{en:"Sector share",hu:"ágazati részesedés",def_hu:"Egy ágazat aránya a teljes kibocsátásban.",def_en:"A sector’s proportion of total output."},
+{en:"Mass production",hu:"tömegtermelés",def_hu:"Nagy mennyiségű, szabványosított termelés (futószalag).",def_en:"Large-scale standardised production (assembly line)."}],
+quiz:c20Q([
+{type:"num",q:"Industry (10% of output) grows 4%, agriculture (90%) grows 1%. Aggregate growth (%)?",a:1.3,tol:0.01,ex:"0.9·1 + 0.1·4."},
+{type:"num",q:"If industry’s share is 13%, aggregate growth (%, 2 decimals)?",a:1.39,tol:0.01,ex:"0.87·1 + 0.13·4."},
+{type:"num",q:"Industry is 50% of output (4% growth), agriculture 50% (1%). Aggregate growth (%)?",a:2.5,tol:0.01,ex:"0.5·4 + 0.5·1."},
+{type:"mc",q:"Roughly what share of the economy is industry after 50 years in the slides’ example?",opts:["One third","Half","13%"],a:0,ex:"13% (10 yrs), 21% (30), 1/3 (50)."},
+{type:"mc",q:"The key insight of the two-sector example is that…",opts:["a revolution in a small sector has modest effects on total GDP at first","technology never raises GDP","agriculture grows faster"],a:0,ex:"Growth is a weighted average."},
+{type:"mc",q:"Which technology is associated with mass production and new factory organisation?",opts:["Electricity","Steam","AI"],a:0,ex:"Late 19th–early 20th century."}])},
+/* 7 */
+{title:{hu:"Termelékenységi paradoxon: elektromosság, IT – és a mesterséges intelligencia",en:"The productivity paradox: electricity, IT – and AI"},
+body:{
+hu:`<h4>Az elektromosság: több, mint új energiaforrás</h4>
+<ul><li>A 19. századi gyárakban a gépeket gyakran egy <b>központi gőzgép</b> hajtotta (tengelyekkel, szíjakkal).</li>
+<li>Az elektromosság végül lehetővé tette, hogy minden gépnek <b>saját motorja</b> legyen.</li>
+<li>De a teljes haszonhoz a gyárakat <b>át kellett szervezni</b>: új elrendezés és gyártósorok, rugalmasabb gépelhelyezés, a munkaszervezés változása.</li>
+<li>A technológia <b>önmagában nem volt elég</b>; a nagy termelékenységi nyereség csak <b>fokozatosan</b> jelent meg (David, 1990).</li></ul>
+<h4>A termelékenységi paradoxon: elektromosság és IT</h4>
+<ul><li>Az 1980-as évekre a számítógépek egyre elterjedtebbek lettek – az aggregált termelékenységi növekedés mégis <b>kiábrándító</b> maradt („mindenhol látni a számítógépeket, csak a termelékenységi statisztikákban nem”).</li>
+<li><b>Paul David (1990)</b> a számítógépes forradalmat az elektrifikációhoz hasonlította. Fő érve:
+<ul><li>az új technológiák <b>kiegészítő beruházásokat</b> igényelnek;</li>
+<li>a cégeknek <b>át kell szervezniük</b> a termelést;</li>
+<li>a termelékenységi nyereség <b>évtizedekig</b> is eltarthat.</li></ul></li>
+<li>Az USA termelékenységi növekedése <b>1995 után gyorsult</b>, részben az IT-beruházások és technológiai javulás miatt (Oliner és Sichel, 2000).</li></ul>
+<h4>Átalakítja-e az MI a gazdasági növekedést?</h4>
+<ul><li>A generatív MI egyes tevékenységekben jelentősen növelheti a termelékenységet: <b>Brynjolfsson, Li és Raymond (2025)</b>: az MI-segítség <b>15%-kal</b> növelte az ügyfélszolgálati termelékenységet.</li>
+<li>De mennyivel nő a <b>GDP</b>?</li></ul>
+<div class="calc">Gyakorlat (az előadásból, feltételezett számokkal): a gazdaság 100 egységet termel; <b>egy szektor 10 egységet</b>; az MI ebben a szektorban <b>20%-kal</b> növeli a kibocsátást; semmi más nem változik.<br>
+ΔY = 0,20 × 10 = <b>2</b> → a GDP <b>2%-kal</b> nő, 100-ról 102-re.<br>
+Általánosan: <b>ΔY/Y = szektor részesedése × szektor növekedése</b> = 0,1 × 20% = 2%.</div>
+<div class="calc">Egyszeri szintemelkedés vs tartósan gyorsabb növekedés: ha a 2%-os emelkedés 10 év alatt valósul meg, az csak kb. <b>0,2 százalékpont</b> évente (1,02^(1/10) ≈ 1,002). Egy <b>egyszeri</b> GDP-növekedés nem ugyanaz, mint a <b>tartósan</b> gyorsabb növekedés.</div>
+<h4>MI: újabb termelékenységi paradoxon?</h4>
+<p>Miért nem hozhat a gyors MI-fejlődés azonnal gyors GDP-növekedést?</p>
+<ol><li><b>Gazdasági súly</b>: a javuló tevékenységek kezdetben a GDP <b>kis részét</b> teszik ki.</li>
+<li><b>Elterjedés (diffúzió)</b>: nem minden cég és munkás használja az MI-t.</li>
+<li><b>Kiegészítő beruházások</b>: a cégeknek át kell szervezniük a termelést és képezniük kell a munkásokat.</li>
+<li><b>Mérés</b>: egyes előnyöket nehéz megragadni a GDP-statisztikában (pl. ingyenes szolgáltatások).</li></ol>
+<p>Vita: hasonlít-e majd az MI az elektromosságra és az IT-ra? (David 1990; Brynjolfsson, Rock és Syverson 2021)</p>`,
+en:`<h4>Electricity: more than a new source of power</h4>
+<ul><li>In 19th-century factories machinery was often driven by a <b>central steam engine</b> (via shafts and belts).</li>
+<li>Electricity eventually allowed machines to have their <b>own motors</b>.</li>
+<li>But the full benefits required factories to be <b>reorganised</b>: new layouts and production lines, more flexible placement of machinery, changes in work organisation.</li>
+<li>The technology <b>alone was not sufficient</b>; large productivity gains emerged only <b>gradually</b> (David, 1990).</li></ul>
+<h4>The productivity paradox: electricity and IT</h4>
+<ul><li>By the 1980s computers were increasingly widespread – yet aggregate productivity growth remained <b>disappointing</b> (“you can see the computer age everywhere but in the productivity statistics”).</li>
+<li><b>Paul David (1990)</b> compared the computer revolution with electrification. His central argument:
+<ul><li>new technologies require <b>complementary investments</b>;</li>
+<li>firms need to <b>reorganise</b> production;</li>
+<li>productivity gains can take <b>decades</b> to emerge.</li></ul></li>
+<li>US productivity growth <b>accelerated after 1995</b>, partly reflecting IT investment and technological improvements (Oliner and Sichel, 2000).</li></ul>
+<h4>Will AI transform economic growth?</h4>
+<ul><li>Generative AI can substantially raise productivity in some activities: <b>Brynjolfsson, Li and Raymond (2025)</b>: AI assistance raised customer-support productivity by <b>15%</b>.</li>
+<li>But how much will <b>GDP</b> rise?</li></ul>
+<div class="calc">Exercise (from the slides, hypothetical numbers): an economy produces 100 units; <b>one sector produces 10</b>; AI raises that sector’s output by <b>20%</b>; nothing else changes.<br>
+ΔY = 0.20 × 10 = <b>2</b> → GDP rises by <b>2%</b>, from 100 to 102.<br>
+In general: <b>ΔY/Y = sector share × sector growth</b> = 0.1 × 20% = 2%.</div>
+<div class="calc">One-time level increase vs permanently faster growth: if the 2% gain happens over 10 years, that is only about <b>0.2 percentage points</b> a year (1.02^(1/10) ≈ 1.002). A <b>one-time</b> increase in GDP is not the same as <b>permanently</b> faster growth.</div>
+<h4>AI: another productivity paradox?</h4>
+<p>Why might rapid AI improvements not immediately generate rapid GDP growth?</p>
+<ol><li><b>Economic weight</b>: improved activities may initially be a <b>limited share</b> of GDP.</li>
+<li><b>Diffusion</b>: not every firm or worker adopts AI.</li>
+<li><b>Complementary investments</b>: firms must reorganise production and train workers.</li>
+<li><b>Measurement</b>: some benefits are hard to capture in GDP statistics (e.g. free services).</li></ol>
+<p>Discussion: is AI likely to resemble electricity and IT? (David 1990; Brynjolfsson, Rock and Syverson 2021)</p>`},
+terms:[
+{en:"Productivity paradox",hu:"termelékenységi paradoxon",def_hu:"Új technológia terjed, de az aggregált termelékenység alig nő.",def_en:"A new technology spreads but aggregate productivity barely rises."},
+{en:"Complementary investment",hu:"kiegészítő beruházás",def_hu:"Átszervezés, képzés, új eljárások, amelyek nélkül a technológia nem hasznosul.",def_en:"Reorganisation, training, new processes needed for a technology to pay off."},
+{en:"Diffusion",hu:"elterjedés (diffúzió)",def_hu:"Az új technológia fokozatos átvétele a cégek és emberek által.",def_en:"Gradual adoption of a new technology by firms and people."},
+{en:"Generative AI",hu:"generatív mesterséges intelligencia",def_hu:"Szöveget, képet, kódot előállító MI-rendszerek.",def_en:"AI systems that produce text, images, code."},
+{en:"Level effect vs growth effect",hu:"szinthatás vs növekedési hatás",def_hu:"Egyszeri GDP-emelkedés vs tartósan magasabb növekedési ütem.",def_en:"A one-off rise in GDP vs a permanently higher growth rate."}],
+quiz:c20Q([
+{type:"mc",q:"Why did electricity’s productivity gains emerge only gradually?",opts:["Factories had to be reorganised around the new technology","Electricity was too expensive forever","Steam engines were banned"],a:0,ex:"Complementary investments (David 1990)."},
+{type:"num",q:"GDP 100; one sector produces 10; AI raises that sector’s output by 20%. New GDP?",a:102,tol:0,ex:"ΔY = 0.2·10 = 2."},
+{type:"num",q:"A sector is 25% of GDP and its output rises 8%. GDP growth (%)?",a:2,tol:0,ex:"0.25 · 8 = 2."},
+{type:"num",q:"By how much did AI assistance raise customer-support productivity (Brynjolfsson, Li and Raymond) (%)?",a:15,tol:0,ex:"15%."},
+{type:"mc",q:"After which year did US productivity growth accelerate, partly due to IT?",opts:["1995","1970","2008"],a:0,ex:"Oliner and Sichel (2000)."},
+{type:"mc",q:"Which is NOT one of the slides’ reasons AI may not quickly raise GDP growth?",opts:["AI lowers the price level permanently to zero","Limited economic weight","Slow diffusion"],a:0,ex:"Weight, diffusion, complementary investment, measurement."}])},
+/* 8 */
+{title:{hu:"Kik nyertek az ipari forradalmon? A reálbér-vita – és az MI",en:"Who gained from the Industrial Revolution? The real-wage debate – and AI"},
+body:{
+hu:`<h4>Vissza az ipari forradalomhoz Nagy-Britanniában</h4>
+<ul><li>Az a kérdés, hogy <b>kinek</b> használt az ipari forradalom, egyidős a forradalommal – és ma is vitatott.</li>
+<li>Végül <b>egyértelmű, hogy a munkások is nyertek</b>: inkább élnél ma Nagy-Britanniában, vagy 1750-ben? De <b>nem világos, milyen gyorsan</b>.</li>
+<li>Nem csak gazdasági változás volt (társadalmi, kulturális, politikai is).</li></ul>
+<h4>Kinek kellett volna nyernie?</h4>
+<ul><li>A <b>magasan képzett kézművesek</b> tudását szinte egyik napról a másikra <b>helyettesítették</b>: az új technológia ugyanazt a feladatot töredék költségen végezte.</li>
+<li>Miért lehetett mégis jó a munkásoknak? Növekedés → <b>nagyobb munkakereslet</b> → magasabb bér; <b>olcsóbb termékek</b> mindenkinek; egészségügyi, orvosi fejlődés (elvben); <b>új termékek</b>.</li></ul>
+<h4>Nyertesek és vesztesek</h4>
+<ul><li>A radikális változásoknak általában vannak vesztesei – legalább <b>rövid távon</b>, még ha összességében pozitívak is.</li>
+<li>Nagy <b>vesztesek</b>: a gépekkel helyettesített képzett munkások, pl. a <b>takácsok</b>.</li>
+<li>Nagy <b>nyertesek</b>: az új <b>gyárosok</b> és (néha) a <b>feltalálók</b>.</li>
+<li>Egyébként kevésbé egyértelmű: az <b>árak csökkentek</b>; az <b>életkörülmények romlottak</b> (zsúfolt, egészségtelen városok); a <b>munkakörülmények</b> romlottak?; a <b>gyerekek</b> helyzete romlott (gyermekmunka)?</li></ul>
+<h4>Reálbérek Nagy-Britanniában – hosszú vita</h4>
+<ul><li>A nominálbért nehéz mérni; az árakat még nehezebb; azt, hogy <b>mit vásároltak</b> az emberek, még nehezebb.</li>
+<li>Vita az 1840 előtti trendről: <b>Lindert és Williamson (1983)</b>: a reálbér <b>megduplázódott</b> 1780–1850 között; <b>Feinstein</b>: csak kb. <b>30%-kal</b> nőtt.</li>
+<li>1840 után általános egyetértés, hogy nőtt: <b>Crafts és Mills</b>: <b>megduplázódott</b> 1840 és 1910 között.</li></ul>
+<div class="calc">Évi átlagos növekedés (képlet: (vég/kezdet)^(1/év) − 1):<br>
+Lindert–Williamson: 2^(1/70) − 1 ≈ <b>1,0%</b> évente.<br>
+Feinstein: 1,3^(1/70) − 1 ≈ <b>0,37%</b> évente.<br>
+Crafts–Mills: 2^(1/70) − 1 ≈ <b>1,0%</b> évente (1840–1910 szintén 70 év).<br>
+Feinstein szerint tehát egy munkás reálbére 70 év alatt alig nőtt – egy emberöltőn át szinte nem volt érezhető javulás.</div>
+<h4>Életszínvonal vagy életmód? (Thompson, 1963)</h4>
+<p>E. P. Thompson figyelmeztet: az <b>életszínvonal</b> (mennyiségek mérése) nem ugyanaz, mint az <b>életmód</b> (minőségek leírása). A statisztikusok azt mondják: „több teát, cukrot, húst, szappant fogyasztottak, tehát boldogabbak voltak”; a társadalomtörténészek: „az irodalmi források szerint boldogtalanok voltak, tehát romlott az életszínvonaluk”. Mindkét érvelés hiányos.</p>
+<h4>Modern takácsok? Verseny az oktatás és a technológia között: MI</h4>
+<ul><li>Ismétlés (19. előadás, Goldin és Katz): a <b>technológia</b> a különböző készségek iránti <b>keresletet</b>, az <b>oktatás</b> a <b>kínálatukat</b> változtatja; a „verseny” határozza meg a bér-egyenlőtlenséget.</li>
+<li>Történelmileg: a <b>gépesítés</b> a képzett kézműveseket (takácsokat) szorította ki; a <b>számítógépek</b> gyakran a <b>magasan képzettek</b> iránti keresletet növelték.</li>
+<li><b>Más lesz-e az MI?</b> Olyan feladatokat végezhet, amelyekhez korábban <b>felsőfokú végzettség</b> kellett – de a képzett és a képzetlen munkásokat is <b>termelékenyebbé</b> teheti.</li>
+<li><b>Kérdés:</b> növeli vagy csökkenti az MI a végzettség <b>bérprémiumát</b>? (Ha a diplomás munka iránti relatív kereslet csökken, a bérprémium-ábrán a D <b>balra</b> tolódik → w csökken.)</li></ul>`,
+en:`<h4>Back to the Industrial Revolution in Britain</h4>
+<ul><li>The question of <b>who</b> benefited from the Industrial Revolution is as old as the revolution itself – and still debated.</li>
+<li>Eventually it is <b>clear that workers benefited</b>: would you rather live in Britain now or in 1750? But it is <b>not clear how fast</b>.</li>
+<li>Not just an economic change (also social, cultural, political).</li></ul>
+<h4>Who would we expect to benefit?</h4>
+<ul><li><b>Highly skilled artisans</b> saw their skills essentially <b>replaced overnight</b>: new technologies did the same task at a fraction of the cost.</li>
+<li>So why would it be good for workers? Growth → <b>more demand for labour</b> → higher wages; <b>cheaper goods</b> for everyone; improvements in health and medicine (in theory); <b>new goods</b>.</li></ul>
+<h4>Winners and losers</h4>
+<ul><li>Radical changes generally have some losers, at least in the <b>short run</b>, even if positive in aggregate.</li>
+<li>Big <b>losers</b>: skilled workers replaced by machines, e.g. <b>weavers</b>.</li>
+<li>Big <b>winners</b>: the new <b>industrialists</b> and (sometimes) <b>inventors</b>.</li>
+<li>Otherwise less clear: <b>prices fell</b>; <b>living conditions worsened</b> (crowded, unhealthy cities); <b>working conditions</b> worsened?; <b>children</b> worse off (child labour)?</li></ul>
+<h4>Real wages in Britain – a long-running debate</h4>
+<ul><li>Measuring nominal wages is hard; measuring prices is harder; identifying <b>what people bought</b> is harder still.</li>
+<li>Debate about the trend before 1840: <b>Lindert and Williamson (1983)</b>: real wages <b>doubled</b> 1780–1850; <b>Feinstein</b>: only about <b>30%</b> growth.</li>
+<li>After 1840 there is general agreement that real wages rose: <b>Crafts and Mills</b>: they <b>doubled</b> between 1840 and 1910.</li></ul>
+<div class="calc">Average annual growth (formula: (end/start)^(1/years) − 1):<br>
+Lindert–Williamson: 2^(1/70) − 1 ≈ <b>1.0%</b> a year.<br>
+Feinstein: 1.3^(1/70) − 1 ≈ <b>0.37%</b> a year.<br>
+Crafts–Mills: 2^(1/70) − 1 ≈ <b>1.0%</b> a year (1840–1910 is also 70 years).<br>
+So on Feinstein’s numbers a worker’s real wage barely rose over 70 years – almost no noticeable improvement within a lifetime.</div>
+<h4>Standard of life or way of life? (Thompson, 1963)</h4>
+<p>E. P. Thompson warns that the <b>standard of life</b> (a measurement of quantities) is not the same as the <b>way of life</b> (a description of qualities). Statisticians argue “consumption of tea, sugar, meat and soap rose, so workers were happier”; social historians reply “literary sources show people were unhappy, so living standards must have fallen”. Both arguments are incomplete.</p>
+<h4>Modern-day weavers? The race between education and technology: AI</h4>
+<ul><li>Recall (Lecture 19, Goldin and Katz): <b>technology</b> changes the <b>demand</b> for different skills, <b>education</b> changes their <b>supply</b>; the “race” helps determine wage inequality.</li>
+<li>Historically: <b>mechanisation</b> displaced skilled artisans (weavers); <b>computers</b> often increased demand for <b>highly educated</b> workers.</li>
+<li><b>Will AI be different?</b> It can perform tasks previously requiring <b>advanced education</b> – but it can also make both skilled and unskilled workers <b>more productive</b>.</li>
+<li><b>Question:</b> will AI increase or reduce the <b>wage premium</b> for education? (If relative demand for graduate work falls, D shifts <b>left</b> on the skill-premium diagram → w falls.)</li></ul>`},
+terms:[
+{en:"Artisan",hu:"kézműves",def_hu:"Kézi munkával dolgozó, képzett iparos (pl. takács).",def_en:"A skilled craft worker (e.g. a weaver)."},
+{en:"Real wage",hu:"reálbér",def_hu:"A bér vásárlóereje (nominálbér/árszint).",def_en:"The purchasing power of the wage (nominal wage/price level)."},
+{en:"Displacement",hu:"kiszorítás",def_hu:"Munkások helyettesítése géppel/technológiával.",def_en:"Workers being replaced by machines/technology."},
+{en:"Standard of living",hu:"életszínvonal",def_hu:"Mérhető fogyasztás, jövedelem.",def_en:"Measurable consumption and income."},
+{en:"Industrialist",hu:"gyáros, iparos vállalkozó",def_hu:"Gyárat birtokló, működtető vállalkozó.",def_en:"An entrepreneur who owns and runs factories."}],
+quiz:c20Q([
+{type:"mc",q:"Who were the big losers of the Industrial Revolution according to the slides?",opts:["Skilled workers replaced by machines, e.g. weavers","Industrialists","Inventors"],a:0,ex:"Their skills were replaced overnight."},
+{type:"mc",q:"Lindert and Williamson (1983) found real wages 1780–1850…",opts:["doubled","rose only about 30%","fell"],a:0,ex:"Feinstein: about 30%."},
+{type:"num",q:"Real wages rise 30% over 70 years. Average annual growth (%, 2 decimals)?",a:0.37,tol:0.02,ex:"1.3^(1/70) − 1 ≈ 0.375%."},
+{type:"mc",q:"What do historians agree happened to real wages 1840–1910 (Crafts and Mills)?",opts:["They doubled","They fell","They stayed flat"],a:0,ex:"General agreement after 1840."},
+{type:"mc",q:"Thompson (1963) distinguishes standard of life from…",opts:["way of life","national income","the wage premium"],a:0,ex:"Quantities vs qualities."},
+{type:"mc",q:"If AI reduces relative demand for graduate work, the education wage premium would…",opts:["fall","rise","be unaffected"],a:0,ex:"D shifts left on the skill-premium diagram."}])},
+/* 9 */
+{title:{hu:"Gazdaság, társadalom, politika – és mit tanultunk a kurzuson?",en:"Economy, society, politics – and what have we learned?"},
+body:{
+hu:`<h4>MI: tanulságok a gazdaságtörténetből</h4>
+<ul><li>A technológiai áttörések <b>átalakíthatják a termelékenységet</b> – de az elterjedés, a beruházás és az átszervezés <b>időbe telik</b>.</li>
+<li>Átalakítják a különböző <b>készségek iránti keresletet</b> is: egyesek nyernek, mások kiszorulnak; az MI megkérdőjelezheti a végzettség történelmi <b>prémiumát</b>.</li>
+<li><b>Társadalmi és politikai</b> következményei vannak: egyenlőtlenség, foglalkoztatás, gazdasági bizonytalanság; igény oktatásra, szabályozásra, újraelosztásra.</li>
+<li>Ezek a válaszok alakítják majd, hogyan terjed el az MI, és <b>ki profitál</b> belőle végül.</li></ul>
+<h4>A nagy kép: gazdaság, társadalom és politika</h4>
+<div class="calc"><b>Gazdasági változás → társadalmi következmények → politikai válaszok → további gazdasági változás</b></div>
+<ul><li>A gazdasági változás <b>átalakítja a társadalmakat</b>: iparosodás, technológiai fejlődés, kereskedelem, növekedés; változó foglalkoztatás, bérek, egyenlőtlenség, migráció.</li>
+<li>Ezek az átalakulások <b>átformálják a politikát</b>: új érdekek, konfliktusok, koalíciók; igény védelemre, újraelosztásra, állami beavatkozásra.</li>
+<li>A politika pedig <b>visszahat a gazdaságra</b>: intézmények, vámok, oktatás, adózás, gazdaságpolitika → változó ösztönzők beruházásra, innovációra, termelésre és kereskedelemre.</li></ul>
+<h4>Vissza oda, ahonnan elindultunk…</h4>
+<ul><li><b>A szállítókonténer</b>: a zuhanó szállítási költségek átalakították a világkereskedelmet, a termelést és a foglalkoztatást.</li>
+<li><b>Egyenlőtlenség és migráció</b>: az integráció lehetőségeket, de új nyerteseket és veszteseket is teremtett.</li>
+<li><b>Trump, vámok és a globalizáció politikája</b>: a politikai döntések ma átformálják a nemzetközi gazdasági rendszert.</li></ul>
+<h4>MI: a következő politikai visszacsapás?</h4>
+<ul><li>A konténer olcsóvá tette a <b>feldolgozóipari</b> termékek kereskedelmét – ez átalakította a foglalkoztatást, az egyenlőtlenséget, végül a politikát.</li>
+<li>Az MI hasonlót tehet a <b>képzett szolgáltatásokkal</b>: mi lesz, ha a könyvelők, jogászok, programozók és más diplomások iránt csökken a kereslet?</li>
+<li>Új politikai koalíciók? Igény <b>szabályozásra, szakmai védelemre, újraelosztásra</b> – szemben az olcsóbb szolgáltatásokból profitáló cégekkel és fogyasztókkal.</li>
+<li>Lehetséges visszacsatolás: a szabályozás véd egyes munkahelyeket, de a <b>nagy, meglévő cégeknek</b> is kedvezhet → nagyobb gazdasági hatalomkoncentráció → további politikai nyomás.</li>
+<li>A tegnapi technológiai forradalom nyertesei lehetnek a holnapi <b>ellenzői</b>?</li></ul>
+<h4>Európa lesz az MI Ming Kínája?</h4>
+<ul><li><b>Ming Kína, 15. század</b>: jelentős technológiai és kereskedelmi hatalom – de politikai döntések <b>leállították</b> az állami tengeri expedíciókat.</li>
+<li><b>Az EU, 21. század</b>: magát „<b>szabályozási nagyhatalomnak</b>” nevezi; szabályozza az MI-t a kockázatok korlátozására és a jogok védelmére. De a megfelelési költségek <b>visszafoghatják</b> az innovációt és a technológia átvételét?</li>
+<li>Ördögi kör: szabályozás → lassabb innováció → gyengébb növekedés → relatív hanyatlás → politikai bizonytalanság → további protekcionizmus.</li>
+<li>Vagy erényes kör: hatékony szabályozás → nagyobb <b>bizalom</b> → szélesebb elterjedés és <b>közös nyereség</b>.</li>
+<li>Más történelmi párhuzamok: az <b>Orosz Birodalom</b> (területi terjeszkedés, stagnáló gazdaság); a <b>Szovjetunió</b> (alacsony egyenlőtlenség, magas műszaki tudás, bürokrácia, technológiai lemaradás); a <b>19. századi Németország</b> (piaci integráció, műszaki oktatás, új iparágakat támogató intézmények → követőből innovátor; növekvő gazdasági és katonai hatalom).</li>
+<li><b>A kérdés Európának:</b> létrehozhatnak-e a közös szabályok elég nagy piacot az innováció támogatásához – vagy a szabályozás a meglévő érdekeket védi a jövő rovására?</li></ul>
+<h4>Mit tanultunk a kurzuson?</h4>
+<ul><li><b>A döntések és az ösztönzők számítanak</b>: szűkösség, alternatív költség, stratégiai interakció.</li>
+<li><b>A gazdasági növekedés átalakította az emberi társadalmakat</b>: technológia, specializáció, tőke, intézmények – de a növekedés időben és térben <b>nagyon egyenetlen</b>.</li>
+<li><b>A piacok erősek, de tökéletlenek</b>: externáliák, közjavak, válságok, piaci erő; az állam javíthat az eredményeken, de <b>kudarcot is vallhat</b>.</li>
+<li><b>Az elosztás is számít</b>, nem csak a termelés: kinek használ a növekedés és a változás? Egy gazdagabb társadalom szükségszerűen jobb is?</li>
+<li>A közgazdasági modellek segítenek megérteni a világot, de mindig mérlegelni kell, hogy <b>érvényesek-e a feltevések</b>.</li></ul>
+<div class="box"><b>Vizsgára:</b> a globalizáció nyertesei/vesztesei és a kompenzáció logikája; az <b>elefántgörbe</b> (A, B, C pontok); „melyik egyenlőtlenség számít” (USA 16%, Norvégia 6%, India 1%); a migráció hatása a bérekre (munka/föld arány; ír bérek 60→90% brit, 40→55% amerikai; atlanti szórás −28%, 125% / 70%); <b>Heckscher–Ohlin</b> (relatív bőség: K/L!) és <b>Stolper–Samuelson</b> táblázat; GPT-k; <b>kétszektoros számpélda</b> (0,9·1 + 0,1·4 = 1,3%; 13% / 21% / ⅓ / ~74 év); termelékenységi paradoxon (David 1990); <b>MI-gyakorlat</b> (ΔY = 0,2 × 10 = 2 → 2%); az ipari forradalom nyertesei/vesztesei és a reálbér-vita (Lindert–Williamson vs Feinstein vs Crafts–Mills).</div>`,
+en:`<h4>AI: lessons from economic history</h4>
+<ul><li>Technological breakthroughs can <b>transform productivity</b> – but diffusion, investment and reorganisation <b>take time</b>.</li>
+<li>They also transform the <b>demand for different skills</b>: some workers gain, others face displacement; AI may challenge the historical <b>premium on education</b>.</li>
+<li>These changes have <b>social and political</b> consequences: inequality, employment, economic insecurity; demands for education, regulation and redistribution.</li>
+<li>Those responses will shape how AI is adopted and <b>who ultimately benefits</b>.</li></ul>
+<h4>The big picture: economics, society and politics</h4>
+<div class="calc"><b>Economic change → social outcomes → political responses → further economic change</b></div>
+<ul><li>Economic change <b>transforms societies</b>: industrialisation, technological progress, trade, growth; changing employment, wages, inequality, migration.</li>
+<li>These transformations <b>reshape politics</b>: new interests, conflicts, coalitions; demands for protection, redistribution, government intervention.</li>
+<li>Politics in turn <b>reshapes the economy</b>: institutions, tariffs, education, taxation, economic policy → changing incentives for investment, innovation, production and trade.</li></ul>
+<h4>Back to where we started…</h4>
+<ul><li><b>The shipping container</b>: falling transport costs transformed global trade, production and employment.</li>
+<li><b>Inequality and migration</b>: integration created opportunities, but also new winners and losers.</li>
+<li><b>Trump, tariffs and the politics of globalisation</b>: political decisions are now reshaping the international economic system.</li></ul>
+<h4>AI: the next political backlash?</h4>
+<ul><li>The container made it much cheaper to trade <b>manufactured goods</b> – transforming employment, inequality and eventually politics.</li>
+<li>AI may do something similar for <b>skilled services</b>: what if accountants, lawyers, programmers and other graduates face falling demand for their skills?</li>
+<li>New political coalitions? Demands for <b>regulation, professional protection and redistribution</b> – opposed by firms and consumers benefiting from cheaper services.</li>
+<li>A possible feedback loop: regulation protects some jobs but may also favour <b>large incumbent firms</b> → greater concentration of economic power → further political pressure.</li>
+<li>Could yesterday’s winners from technological revolution become tomorrow’s <b>opponents</b>?</li></ul>
+<h4>Will Europe become the Ming China of AI?</h4>
+<ul><li><b>Ming China, 15th century</b>: a major technological and commercial power – but political decisions <b>curtailed</b> state-sponsored maritime expeditions.</li>
+<li><b>The EU, 21st century</b>: a self-proclaimed “<b>regulatory superpower</b>”; it regulates AI to limit risks and protect rights. But could compliance costs <b>discourage</b> innovation and slow adoption?</li>
+<li>Vicious circle: regulation → slower innovation → weaker growth → relative decline → political insecurity → further protectionism.</li>
+<li>Or a virtuous circle: effective regulation → greater <b>trust</b> → wider adoption and <b>shared gains</b>.</li>
+<li>Other historical parallels: the <b>Russian Empire</b> (territorial expansion, stagnant economy); the <b>Soviet Union</b> (low inequality, high technical skills, bureaucratic, lagging technologically); <b>19th-century Germany</b> (market integration, technical education, institutions supporting new industries → from follower to innovator; growing economic and military power).</li>
+<li><b>The question for Europe:</b> can common rules create a market large enough to support innovation – or will regulation protect existing interests at the expense of the future?</li></ul>
+<h4>What have we learned in this course?</h4>
+<ul><li><b>Choices and incentives matter</b>: scarcity, opportunity costs, strategic interaction.</li>
+<li><b>Economic growth has transformed human societies</b>: technology, specialisation, capital, institutions – but growth has been <b>very uneven</b> across time and space.</li>
+<li><b>Markets are powerful but imperfect</b>: externalities, public goods, crises, market power; governments can improve outcomes but can <b>also fail</b>.</li>
+<li><b>Distribution matters</b> as well as production: who benefits from growth and change? Is a richer society necessarily a better society?</li>
+<li>Economic models help us understand the world, but we must always consider whether the <b>assumptions apply</b>.</li></ul>
+<div class="box"><b>For the exam:</b> winners/losers from globalisation and the logic of compensation; the <b>elephant curve</b> (points A, B, C); “which inequality matters” (US 16%, Norway 6%, India 1%); migration and wages (labour–land ratio; Irish wages 60→90% of British, 40→55% of US; Atlantic dispersion −28%, 125% / 70%); <b>Heckscher–Ohlin</b> (relative abundance: K/L!) and the <b>Stolper–Samuelson</b> table; GPTs; the <b>two-sector example</b> (0.9·1 + 0.1·4 = 1.3%; 13% / 21% / ⅓ / ~74 years); the productivity paradox (David 1990); the <b>AI exercise</b> (ΔY = 0.2 × 10 = 2 → 2%); winners/losers of the Industrial Revolution and the real-wage debate (Lindert–Williamson vs Feinstein vs Crafts–Mills).</div>`},
+terms:[
+{en:"Shipping container",hu:"szállítókonténer",def_hu:"Szabványos doboz, amely drasztikusan csökkentette a szállítási költséget.",def_en:"A standard box that drastically cut transport costs."},
+{en:"Incumbent firm",hu:"meglévő (inkumbens) cég",def_hu:"A piacon már jelen lévő, bejáratott vállalat.",def_en:"An established firm already in the market."},
+{en:"Regulatory superpower",hu:"szabályozási nagyhatalom",def_hu:"Az EU önmeghatározása: szabályaival globálisan hat.",def_en:"The EU’s self-image: its rules have global reach."},
+{en:"Compliance costs",hu:"megfelelési költségek",def_hu:"A szabályok betartásának költségei a cégek számára.",def_en:"The costs firms bear to follow regulations."},
+{en:"Feedback loop",hu:"visszacsatolási hurok",def_hu:"Az okozat visszahat az okra (gazdaság ↔ politika).",def_en:"The effect feeds back into the cause (economy ↔ politics)."}],
+quiz:c20Q([
+{type:"mc",q:"Which sequence summarises the course’s ‘big picture’?",opts:["Economic change → social outcomes → political responses → further economic change","Politics → nothing","Technology → fixed outcomes"],a:0,ex:"A feedback loop."},
+{type:"mc",q:"The shipping container mainly made cheaper the trade in…",opts:["manufactured goods","skilled services","land"],a:0,ex:"AI may do the same for skilled services."},
+{type:"mc",q:"What decision of Ming China is used as a warning for the EU?",opts:["Curtailing state-sponsored maritime expeditions","Adopting the gold standard","Building railways"],a:0,ex:"Political decisions stopped a technological lead."},
+{type:"mc",q:"Which is a possible VIRTUOUS circle of AI regulation?",opts:["Effective regulation → greater trust → wider adoption and shared gains","Regulation → slower innovation → decline","Protectionism → insecurity"],a:0,ex:"From the slides."},
+{type:"mc",q:"Which historical case went ‘from technological follower to innovator’?",opts:["19th-century Germany","The Russian Empire","Ming China"],a:0,ex:"Technical education and institutions."},
+{type:"mc",q:"A key lesson of the course about economic models is that…",opts:["we must always check whether the assumptions apply","they are always correct","they ignore incentives"],a:0,ex:"Final slide."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
