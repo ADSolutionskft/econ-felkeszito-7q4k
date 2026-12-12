@@ -389,7 +389,7 @@ function qkey(lid,bi,qi,round){return lid+"|"+bi+"|"+qi+"|"+round}
 function blockDone(les,bi,round){const b=les.blocks[bi];return b.quiz.every((_,qi)=>S.q[qkey(les.id,bi,qi,round)]);}
 function roundDone(les,round){return les.blocks.every((_,bi)=>blockDone(les,bi,round));}
 function lessonProgress(les){let t=0,d=0;for(const r of ["hu","en"])les.blocks.forEach((b,bi)=>b.quiz.forEach((_,qi)=>{t++;if(S.q[qkey(les.id,bi,qi,r)])d++}));return t?d/t:0}
-function currentRound(les){return roundDone(les,"hu")?"en":"hu"}
+function currentRound(les){if(S.lang==="en")return "en";if(S.lang==="hu")return "hu";return roundDone(les,"hu")?"en":"hu"}
 
 /* ---------- rendering ---------- */
 function setLang(v){S.lang=v;save();document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.body.classList.toggle("parallel",v==="both");if(v!=="both")document.getElementById("pLang").value=v;render();}
@@ -451,7 +451,8 @@ function lessonHTML(les){
     if(!blockDone(les,bi,round))unlocked=false;
   });
   if(roundDone(les,"hu")&&roundDone(les,"en"))h+=`<div class="card done">🎉 ${en?"Lecture complete in both languages!":"Az előadás mindkét nyelven kész!"}</div>`;
-  else if(roundDone(les,"hu"))h+=`<div class="card"><b>✓ ${en?"Hungarian round complete.":"A magyar kör kész."}</b> ${en?"Now the same questions in English — the sections above are open again for the English round.":"Most jön ugyanez angolul: a fenti szakaszok kvízei angol nyelven újra kitölthetők."}</div>`;
+  else if(roundDone(les,"hu")&&round==="hu")h+=`<div class="card"><b>✓ A magyar kör kész.</b> Most jön ugyanez angolul: kattints fent az <b>English</b> gombra, és a kvízek angolul jelennek meg.</div>`;
+  else if(roundDone(les,"en")&&round==="en")h+=`<div class="card"><b>✓ English round complete.</b> Switch to <b>Magyar</b> at the top to do the Hungarian round too.</div>`;
   return h;
 }
 function quizHTML(les,b,bi,round){
