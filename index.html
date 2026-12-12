@@ -1793,6 +1793,760 @@ opts:{hu:["Munkamegtakarító technológiákat (könyvnyomtatás, lőfegyverek)"
 ex:{hu:"Tényezőhelyettesítés.",en:"Factor substitution."}}]}
 ]});
 
+const c05arrow=`<defs><marker id="ar5" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c05race(l){const T=l==="hu"?["Index (kiinduló = 100), log. skála","év","termelékenység (A): évi 2%","népesség (N): évi 1%","jövedelem/fő: évi ≈1%"]:["Index (start = 100), log scale","year","productivity (A): 2% a year","population (N): 1% a year","income per person: ≈1% a year"];
+const X=t=>60+t*3.6,Y=v=>210-Math.log(v/100)*95;const line=(g,c)=>`<polyline points="${[...Array(101).keys()].map(t=>X(t)+","+Y(100*Math.pow(1+g,t))).join(" ")}" fill="none" stroke="${c}" stroke-width="3"/>`;
+return `<figure><svg viewBox="0 0 470 250" width="100%" style="max-width:470px">${c05arrow}<line x1="60" y1="210" x2="450" y2="210" stroke="#1f2328" marker-end="url(#ar5)"/><line x1="60" y1="210" x2="60" y2="15" stroke="#1f2328" marker-end="url(#ar5)"/>
+${line(0.02,"#1d7a46")}${line(0.01,"#b3261e")}${line(0.0099,"#1d5fa8").replace('stroke-width="3"','stroke-width="2" stroke-dasharray="6 4"')}
+${[0,25,50,75,100].map(t=>`<text x="${X(t)}" y="226" text-anchor="middle" font-size="11">${t}</text>`).join("")}
+<text x="66" y="22" font-size="12">${T[0]}</text><text x="450" y="244" text-anchor="end" font-size="12">${T[1]}</text>
+<text x="${X(100)}" y="${Y(724)-8}" text-anchor="end" font-size="12" fill="#1d7a46">${T[2]}</text><text x="${X(100)}" y="${Y(270)+22}" text-anchor="end" font-size="12" fill="#b3261e">${T[3]}</text><text x="${X(30)}" y="${Y(100)-6}" font-size="12" fill="#1d5fa8">${T[4]}</text></svg>
+<figcaption class="note">${l==="hu"?"Ha a technológia tartósan gyorsabban nő, mint a népesség, a jövedelem/fő is tartósan nő: 100 év alatt A kb. 7,2-szeres, N kb. 2,7-szeres, a jövedelem/fő kb. 2,7-szeres.":"If technology keeps growing faster than population, income per person keeps rising: over 100 years A grows about 7.2 times, N about 2.7 times, income per person about 2.7 times."}</figcaption></figure>`;}
+function c05kremer(l){const T=l==="hu"?["több ember","több ötlet","jobb technológia","nagyobb eltartható népesség"]:["more people","more ideas","better technology","larger sustainable population"];
+const P=[[235,40],[400,130],[235,220],[70,130]];
+return `<figure><svg viewBox="-35 0 540 260" width="100%" style="max-width:500px">${c05arrow}
+${P.map((p,i)=>`<rect x="${p[0]-95}" y="${p[1]-18}" width="190" height="36" rx="10" fill="#eef3fb" stroke="#1d5fa8"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="13">${T[i]}</text>`).join("")}
+<path d="M315,50 Q380,60 395,108" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#ar5)"/><path d="M395,152 Q380,205 318,214" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#ar5)"/>
+<path d="M155,214 Q90,205 75,152" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#ar5)"/><path d="M75,108 Q90,60 152,50" fill="none" stroke="#1f2328" stroke-width="2" marker-end="url(#ar5)"/></svg>
+<figcaption class="note">${l==="hu"?"Kremer öngerjesztő köre: a technológiai fejlődés endogén, a népesség nagysága hajtja. Elég sűrű világban a kör egyre gyorsabban forog.":"Kremer's self-reinforcing loop: technological change is endogenous, driven by population size. Once the world is dense enough, the loop spins faster and faster."}</figcaption></figure>`;}
+function c05cost(l){const V=[35.00,31.28,27.94,18.22],R=[16.88,16.88,16.88,16.70];const N=l==="hu"?["kézi","jenny","Arkwright","glasgow-i gyár"]:["hand","jenny","Arkwright","Glasgow mill"],YR=[1760,1775,1784,1836];
+const T=l==="hu"?["Átlagos teljes költség (penny/font fonal)","nyersgyapot","feldolgozás"]:["Average total cost (pence per lb of yarn)","raw cotton","processing"];
+const X=i=>80+i*95,Y=v=>215-v*4.6;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px"><line x1="60" y1="215" x2="450" y2="215" stroke="#1f2328"/>
+${V.map((v,i)=>`<rect x="${X(i)}" y="${Y(R[i])}" width="60" height="${R[i]*4.6}" fill="#c9b27a"/><rect x="${X(i)}" y="${Y(v)}" width="60" height="${(v-R[i])*4.6}" fill="#1d5fa8"/><text x="${X(i)+30}" y="${Y(v)-6}" text-anchor="middle" font-size="12" font-weight="bold">${l==="hu"?v.toFixed(2).replace(".",","):v.toFixed(2)}</text><text x="${X(i)+30}" y="231" text-anchor="middle" font-size="11">${N[i]}</text><text x="${X(i)+30}" y="245" text-anchor="middle" font-size="11">${YR[i]}</text>`).join("")}
+<text x="60" y="16" font-size="12">${T[0]}</text><rect x="345" y="70" width="12" height="12" fill="#c9b27a"/><text x="363" y="81" font-size="12">${T[1]}</text><rect x="345" y="88" width="12" height="12" fill="#1d5fa8"/><text x="363" y="99" font-size="12">${T[2]}</text></svg>
+<figcaption class="note">${l==="hu"?"Allen (2009) adatai: a nyersgyapot ára alig változott, a feldolgozás költsége viszont 18,12-ről 1,52 pennyre, vagyis kb. 92%-kal esett.":"Allen (2009): the cost of raw cotton hardly changed, but the processing cost fell from 18.12 to 1.52 pence, about 92%."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c05",n:5,
+title:{hu:"Innováció és az ipari forradalom",en:"Innovation and the Industrial Revolution"},
+intro:{hu:"Részletes kivonat: ismétlés (Malthus, termelési függvény), kitörés a malthusi csapdából (tartós technológiai fejlődés, tőke, demográfiai átmenet), Kremer elmélete, mi volt a brit ipari forradalom (nyolc „forradalom”), a nagy találmányok (gyapot, gőz), és három magyarázat: Mokyr (ipari felvilágosodás), Allen (kiváltott innováció), intézmények.",
+en:"Detailed summary: recap (Malthus, production function), escaping the Malthusian trap (sustained technological progress, capital, demographic transition), Kremer's theory, what the British Industrial Revolution was (eight “revolutions”), the great inventions (cotton, steam), and three explanations: Mokyr (Industrial Enlightenment), Allen (induced innovation), institutions."},
+blocks:[
+/* 0 */
+{title:{hu:"Ismétlés: a malthusi csapda és a növekedés modellje",en:"Recap: the Malthusian trap and the growth model"},
+body:{
+hu:`<p><b>A mai óra:</b> folytatjuk a gazdasági növekedést. Még egy kicsit Malthus; mit értünk <b>„modern gazdasági növekedés”</b> alatt; hogyan modellezzük a növekedés meghatározó tényezőit; és mi volt a (brit) <b>ipari forradalom</b>: több, egymásba kapcsolódó forradalom.</p>
+<div class="box"><b>A „hokiütő” (Clark):</b> 1750 előtt nagyon lassú világgazdasági növekedés, utána hirtelen felfutás, folyamatos technológiai fejlődéssel.</div>
+<div class="calc" data-say="A termelési függvény: nagy Y egyenlő A szorozva F-fel, ahol F a tőke, a munka és a föld függvénye. A kibocsátás két okból nőhet: több inputot használunk, vagy ugyanannyi inputból többet termelünk, vagyis nő az A, a technológia.">
+<b>Y = A · F(K, L, Z)</b> &nbsp; (K = tőke, L = munka, Z = föld, A = teljes tényezőtermelékenység)<br>
+A kibocsátás nőhet, mert (1) <b>több inputot</b> használunk, vagy (2) <b>ugyanannyi inputból többet</b> termelünk (A nő: technológiai javulás).</div>
+<ul><li><b>A növekedése</b> a „Solow-maradék”: a kibocsátás-növekedésnek az a része, amit a tőke, a munka és a föld változása nem magyaráz („tudatlanságunk mértéke”).</li>
+<li><b>Életszínvonal:</b> az egy főre jutó kibocsátás, y = Y ÷ N. Ha csak a népesség nő, a teljes kibocsátás nőhet, de az életszínvonal nem.</li>
+<li><b>Termelékenység-javulás vagy tőkemélyítés?</b> A modern gazdaságban a föld (Z) elhanyagolható, de a <b>humántőkét</b> (képzett munkaerő) hozzá kell venni. A tőke jövedelemrészesedése elég állandó; a kibocsátás-növekedésnek csak 14–35%-át magyarázza a tőkeállomány változása (Clark). <b>A technológiai fejlődés a döntő.</b></li></ul>
+<p><b>A malthusi logika (ismétlés):</b> egy technológiai javulás átmenetileg növeli a bért, de a népesség nő, és a bér visszaesik a létminimumra. Angliában ez a minta a 18. század végén megszűnt: a népesség <b>és</b> a bérek is nőni kezdtek.</p>
+<div class="box"><b>Összegzés:</b> 1750 előtt nagyon lassú növekedés, utána hirtelen felfutás. Egyszerű keret: a termelést termelési tényezőkre és a technológia szintjére (TFP) bontjuk. Egy földre épülő gazdaságot elemeztünk: ez a malthusi csapda. <b>Most:</b> a modern gazdasági növekedés, és mi volt a (brit) ipari forradalom, amely nem csak gazdasági forradalom volt.</div>`,
+en:`<p><b>Today:</b> we continue with economic growth. A little more on Malthus; what is meant by <b>“modern economic growth”</b>; how we can model the determinants of growth; and what the (British) <b>Industrial Revolution</b> was: multiple interlocking revolutions.</p>
+<div class="box"><b>The “hockey stick” (Clark):</b> very slow world economic growth before around 1750, then a sudden take-off with continuous technological improvement.</div>
+<div class="calc" data-say="The production function: Y equals A times F of capital, labour and land. Output can grow for two reasons: we use more inputs, or we produce more from the same inputs, that is, A, technology, increases.">
+<b>Y = A · F(K, L, Z)</b> &nbsp; (K = capital, L = labour, Z = land, A = total factor productivity)<br>
+Output can increase because (1) we use <b>more inputs</b>, or (2) we produce <b>more from the same inputs</b> (A rises: technological improvement).</div>
+<ul><li><b>Growth in A</b> is the “Solow residual”: the part of output growth not explained by changes in capital, labour and land (“a measure of our ignorance”).</li>
+<li><b>Living standards:</b> output per capita, y = Y ÷ N. If only population grows, total output can rise without living standards rising.</li>
+<li><b>Productivity improvement or capital deepening?</b> In modern economies land (Z) can be ignored, but <b>human capital</b> (skilled labour) must be added. The capital share of income is fairly constant; only 14–35% of output growth is explained by changes in the capital stock (Clark). <b>Technological development is what matters.</b></li></ul>
+<p><b>The Malthusian logic (recap):</b> a technology improvement raises wages temporarily, but population grows and wages fall back to subsistence. In England this pattern ended in the late 18th century: population <b>and</b> wages both began to rise.</p>
+<div class="box"><b>Summary:</b> very slow growth before 1750, then a sudden take-off. A simple framework: decompose production into factors of production and the level of technology (TFP). We analysed an economy based on land: the Malthusian trap. <b>Next:</b> modern economic growth, and what the (British) Industrial Revolution was, which was not just an economic revolution.</div>`},
+terms:[
+{en:"Modern economic growth",hu:"modern gazdasági növekedés",def_hu:"Tartós, évről évre folytatódó növekedés az egy főre jutó jövedelemben (kb. 1750 után).",def_en:"Sustained, year-after-year growth in income per person (from about 1750)."},
+{en:"Capital deepening",hu:"tőkemélyítés",def_hu:"Az egy munkásra jutó tőke növekedése.",def_en:"An increase in capital per worker."}],
+quiz:[
+{type:"mc",q:{hu:"Mi a két forrása a kibocsátás növekedésének a termelési függvény szerint?",en:"According to the production function, what are the two sources of output growth?"},
+opts:{hu:["Több input, vagy több termelés ugyanannyi inputból (A nő)","Magasabb árak és több pénz","Több adó és több állami kiadás"],en:["More inputs, or more output from the same inputs (A rises)","Higher prices and more money","More taxes and more government spending"]},a:0,
+ex:{hu:"Inputok vagy technológia.",en:"Inputs or technology."}},
+{type:"mc",q:{hu:"Clark szerint a kibocsátás-növekedésnek mekkora részét magyarázza a tőke?",en:"According to Clark, what share of output growth does capital explain?"},
+opts:{hu:["14–35%-át","Kb. 80%-át","Semennyit"],en:["14–35%","About 80%","None"]},a:0,
+ex:{hu:"A többi technológia (TFP).",en:"The rest is technology (TFP)."}},
+{type:"mc",q:{hu:"Mi változott Angliában a 18. század végén a malthusi mintához képest?",en:"What changed in England in the late 18th century compared with the Malthusian pattern?"},
+opts:{hu:["A népesség és a bérek is nőni kezdtek","A népesség csökkenni kezdett","A bérek csökkenni kezdtek"],en:["Both population and wages began to rise","Population began to fall","Wages began to fall"]},a:0,
+ex:{hu:"Malthus szerint ez nem lehetséges hosszú távon.",en:"According to Malthus this is impossible in the long run."}}]},
+/* 1 */
+{title:{hu:"Kitörés a csapdából I: a rejtély és a tartós technológiai fejlődés",en:"Escaping the trap I: the puzzle and sustained technological progress"},
+body:{
+hu:`<div class="box"><b>A rejtély:</b> az ipari forradalom után valami figyelemre méltó történik: a népesség <b>tovább nő</b>, de a bérek és az egy főre jutó jövedelem végül <b>tartósan emelkedni</b> kezd. Hogyan nőhet hosszú távon a népesség és a bér <b>egyszerre</b>? A malthusi modell logikailag konzisztens, de az előrejelzései a feltevéseitől függenek. <b>Kérdés:</b> mi változik a gazdaságban, ami lehetővé teszi az életszínvonal tartós növekedését?</div>
+<p><b>A malthusi feltevések (ismétlés):</b> (1) fordított kapcsolat a népesség és a bér között (csökkenő határhozadék); (2) magasabb bér → alacsonyabb halandóság; (3) magasabb bér → több születés. Ha az előrejelzés hibás, valamelyik feltevésnek változnia kellett.</p>
+<div class="calc" data-say="A csökkenő határhozadék ismétlése: rögzített föld és tőke mellett egy munkással tíz, kettővel tizenöt, hárommal tizennyolc, néggyel tizenkilenc egység a termelés. A második munkás öttel, a harmadik hárommal, a negyedik csak eggyel növeli. Mivel a föld rögzített, a növekedést korlátozza, hacsak nem tudjuk a tőkét is növelni: ehhez tőkeigényes technológiákat kell feltalálni vagy elérni.">
+<b>Csökkenő határhozadék (ismétlés):</b> Z = 1, K = 1 mellett L = 1, 2, 3, 4 → Y = 10, 15, 18, 19.<br>
+A 2. munkás +5-öt, a 3. +3-at, a 4. már csak +1-et tesz hozzá.<br>
+<b>Mivel a föld rögzített, a növekedés korlátozott</b>, hacsak nem tudjuk a <b>tőkét</b> is növelni: ehhez tőkeigényes technológiákat kell feltalálni vagy elérni.</div>
+<h4>Első változás: a technológiai fejlődés tartóssá válik</h4>
+<p>A malthusi modellben egy <b>egyszeri</b> technológiai javulás átmenetileg növeli a bért, végül pedig nagyobb népességhez vezet. De mi van, ha a technológia <b>folyamatosan</b> javul? Akkor a termelékenység <b>gyorsabban nőhet, mint a népesség</b>, és a bérek akkor is nőhetnek, ha a népesség is nő.</p>
+<div class="calc" data-say="Számpélda: ha a termelékenység évi két százalékkal, a népesség évi egy százalékkal nő, akkor az egy főre jutó jövedelem körülbelül évi egy százalékkal nő. Pontosabban egy egész nulla kettő osztva egy egész nulla eggyel, mínusz egy, ez nulla egész kilencvenkilenc század százalék. Száz év alatt ez körülbelül két egész hét tizedszeres életszínvonalat jelent.">
+<b>Számpélda:</b> termelékenység: +2%/év, népesség: +1%/év<br>
+Jövedelem/fő növekedése ≈ 2% − 1% = <b>≈ 1%/év</b> (pontosan 1,02 ÷ 1,01 − 1 ≈ 0,99%)<br>
+100 év alatt: 1,01<sup>100</sup> ≈ <b>2,7-szeres</b> életszínvonal, miközben a népesség is 2,7-szeresére nőtt.</div>
+${c05race("hu")}
+<p>Ez újabb kérdést vet fel: <b>miért vált a technológiai fejlődés gyorsabbá és tartóssá?</b></p>
+<h4>A négy ipari forradalom</h4>
+<ol><li>A <b>brit ipari forradalom</b>: textilipar és gőz.</li>
+<li>A 19. század vége – 20. század eleje: <b>tömegtermelés</b>, <b>villamosítás</b>.</li>
+<li>A 20. század vége: <b>automatizálás</b>, <b>információtechnológia</b>.</li>
+<li>A 21. század eleje: <b>robotizáció</b>, <b>mesterséges intelligencia</b>.</li></ol>`,
+en:`<div class="box"><b>The puzzle:</b> after the Industrial Revolution something remarkable happens: population <b>continues to grow</b>, but wages and income per capita eventually begin to <b>rise persistently</b>. How can both population and wages rise in the long run <b>at the same time</b>? The Malthusian model is logically consistent, but its predictions depend on its assumptions. <b>Question:</b> what changes in the economy to make sustained growth in living standards possible?</div>
+<p><b>The Malthusian assumptions (recap):</b> (1) an inverse relationship between population and wages (diminishing marginal returns); (2) higher wages → lower mortality; (3) higher wages → more births. If the prediction is wrong, one of the assumptions must have changed.</p>
+<div class="calc" data-say="Recap of diminishing returns: with land and capital fixed, output is 10 with one worker, 15 with two, 18 with three, 19 with four. The second worker adds 5, the third 3, the fourth only 1. Because land is fixed, growth is constrained unless we can also increase capital: this requires inventing or accessing capital-based technologies.">
+<b>Diminishing returns (recap):</b> with Z = 1, K = 1: L = 1, 2, 3, 4 → Y = 10, 15, 18, 19.<br>
+The 2nd worker adds +5, the 3rd +3, the 4th only +1.<br>
+<b>Land is fixed, so growth is constrained</b> unless we can also increase <b>capital</b>: this requires inventing or accessing capital-based technologies.</div>
+<h4>First change: technological progress becomes sustained</h4>
+<p>In the Malthusian model a <b>one-off</b> technological improvement raises wages temporarily and eventually leads to a larger population. But what if technology <b>keeps</b> improving? Then productivity can <b>grow faster than population</b>, and wages can rise even as population grows.</p>
+<div class="calc" data-say="Numerical example: if productivity grows by 2 percent a year and population by 1 percent a year, income per person grows by about 1 percent a year. More precisely, 1.02 divided by 1.01, minus 1, is 0.99 percent. Over 100 years this means living standards about 2.7 times higher.">
+<b>Numerical example:</b> productivity: +2% a year, population: +1% a year<br>
+Growth of income per person ≈ 2% − 1% = <b>≈ 1% a year</b> (exactly 1.02 ÷ 1.01 − 1 ≈ 0.99%)<br>
+Over 100 years: 1.01<sup>100</sup> ≈ <b>2.7 times</b> higher living standards, while population has also grown 2.7 times.</div>
+${c05race("en")}
+<p>This raises another question: <b>why did technological progress become faster and more sustained?</b></p>
+<h4>The four industrial revolutions</h4>
+<ol><li>The <b>British Industrial Revolution</b>: textiles and steam.</li>
+<li>Late 19th – early 20th century: <b>mass production</b>, <b>electrification</b>.</li>
+<li>Late 20th century: <b>automation</b>, <b>information technology</b>.</li>
+<li>Early 21st century: <b>robotisation</b>, <b>artificial intelligence</b>.</li></ol>`},
+terms:[
+{en:"Sustained technological progress",hu:"tartós technológiai fejlődés",def_hu:"Folyamatos, nem egyszeri termelékenység-javulás; gyorsabb lehet a népességnövekedésnél.",def_en:"Continuous, not one-off, productivity improvement; it can outpace population growth."},
+{en:"Mass production",hu:"tömegtermelés",def_hu:"Szabványos termékek nagy tételben, futószalagon (2. ipari forradalom).",def_en:"Standardised goods in large volumes, on assembly lines (2nd industrial revolution)."},
+{en:"Electrification",hu:"villamosítás",def_hu:"Az elektromos áram elterjedése az iparban és a háztartásokban.",def_en:"The spread of electric power in industry and households."}],
+quiz:[
+{type:"num",q:{hu:"A termelékenység évi 3%-kal, a népesség évi 1%-kal nő. Kb. hány százalékkal nő évente a jövedelem/fő?",en:"Productivity grows 3% a year and population 1% a year. By roughly what percent does income per person grow each year?"},a:2,tol:0.1,
+hint:{hu:"3 − 1",en:"3 − 1"},ex:{hu:"Kb. 2% (pontosan 1,03 ÷ 1,01 − 1 ≈ 1,98%).",en:"About 2% (exactly 1.03 ÷ 1.01 − 1 ≈ 1.98%)."}},
+{type:"mc",q:{hu:"Mi a „rejtély” az ipari forradalom után?",en:"What is the “puzzle” after the Industrial Revolution?"},
+opts:{hu:["A népesség és a bérek hosszú távon egyszerre nőnek","A népesség csökken","A technológia nem fejlődik"],en:["Population and wages rise together in the long run","Population falls","Technology stops improving"]},a:0,
+ex:{hu:"Malthus szerint ez nem lehetséges.",en:"According to Malthus this is impossible."}},
+{type:"mc",q:{hu:"Melyik ipari forradalomhoz tartozik a villamosítás?",en:"Which industrial revolution does electrification belong to?"},
+opts:{hu:["A másodikhoz (19. sz. vége – 20. sz. eleje)","Az elsőhöz (brit)","A negyedikhez (MI)"],en:["The second (late 19th – early 20th century)","The first (British)","The fourth (AI)"]},a:0,
+ex:{hu:"Tömegtermelés és villamosítás.",en:"Mass production and electrification."}},
+{type:"mc",q:{hu:"Mi kell ahhoz, hogy a bérek a népesség növekedése mellett is nőjenek?",en:"What is needed for wages to rise even as population grows?"},
+opts:{hu:["A termelékenység gyorsabban nőjön, mint a népesség","Egyszeri technológiai javulás","Több föld"],en:["Productivity must grow faster than population","A one-off technology improvement","More land"]},a:0,
+ex:{hu:"Tartós technológiai fejlődés.",en:"Sustained technological progress."}}]},
+/* 2 */
+{title:{hu:"Kitörés a csapdából II: tőke és népesség",en:"Escaping the trap II: capital and population"},
+body:{
+hu:`<h4>Második változás: a termelés kevésbé függ a földtől</h4>
+<p>Agrárgazdaságban a <b>föld (Z) rögzített</b>: ha több munkás dolgozik ugyanazon a földön, a határtermék csökken. Az ipari termelés viszont egyre inkább a <b>tőkére (K)</b> épül: gépek, gyárak, infrastruktúra (utak, csatornák, vasút).</p>
+<div class="box"><b>A kulcskülönbség:</b> a földet nem lehet „gyártani”, a <b>tőkét viszont fel lehet halmozni</b> (újratermelhető). Több tőke mellett ugyanaz a munkás többet termel, így a termelést már nem köti meg ugyanúgy egy rögzített tényező. A tartós technológiai fejlődéssel együtt ez teszi lehetővé, hogy az egy főre jutó jövedelem tartósan nőjön.</div>
+<div class="calc" data-say="Egyszerű példa. Agrárgazdaságban a föld mindig egy egység. Ha a munkások száma kétszeresére nő, a termelés csak kevesebb mint kétszeresére nő, ezért az egy főre jutó termelés csökken. Ha viszont a munkásokkal együtt a tőke is kétszeresére nő, például kétszer annyi gép és gyár épül, akkor a termelés is nagyjából kétszeresére nőhet, és az egy főre jutó termelés nem csökken.">
+<b>Példa – miért számít, hogy a tőke bővíthető?</b><br>
+Agrárgazdaság: Z = 1 (rögzített), L: 1 → 2 ⇒ Y kevesebb, mint kétszeres ⇒ <b>Y/L csökken</b>.<br>
+Ipari gazdaság: L: 1 → 2 <b>és</b> K: 1 → 2 (kétszer annyi gép, gyár) ⇒ Y nagyjából kétszeres ⇒ <b>Y/L nem csökken</b>.<br>
+Ha ráadásul A (technológia) is nő, akkor <b>Y/L nő</b>.</div>
+<h4>Harmadik változás: a jövedelem és a népesség kapcsolata megváltozik</h4>
+<p>Malthus feltevései: magasabb bér ⇒ alacsonyabb halandóság, és magasabb bér ⇒ több születés. Az ipari forradalom után:</p>
+<ol><li><b>Először a halandóság csökken</b>, ezért a népesség gyorsan nő (a születések száma még magas).</li>
+<li><b>Később a termékenység is csökken</b>: ez a <b>demográfiai átmenet</b>. A magasabb jövedelem már <b>nem jár feltétlenül több gyerekkel</b>, így a népességnövekedés nem „nyeli el” ugyanúgy a technológiai fejlődés hasznát.</li></ol>
+<p class="note">Fontos időzítés: a demográfiai átmenet <b>az első (brit) ipari forradalom után</b> következik be, de a későbbi iparosodási hullámoknál fontos lehet.</p>
+<h4>Összefoglalás: három nagy változás</h4>
+<table class="t"><tr><th>Változás</th><th>Mit tesz?</th><th>Mikor?</th></tr>
+<tr><td>1. Tartós technológiai fejlődés</td><td>A termelékenység folyamatosan nő</td><td>Korai iparosodás</td></tr>
+<tr><td>2. Újratermelhető tőke</td><td>Nem köt a rögzített föld</td><td>Korai iparosodás</td></tr>
+<tr><td>3. Alacsonyabb termékenység</td><td>A népesség nem nyeli el a növekedést</td><td>Később</td></tr></table>
+<p>Ezek <b>nem egyszerre</b> történnek: a korai iparosodásban a technológia és a tőkefelhalmozás gyorsul, később a demográfiai változás segít fenntartani a növekvő jövedelmet.</p>
+<div class="box"><b>Két nagy kérdés marad:</b> (1) Miért gyorsult fel a technológiai fejlődés? (2) Miért éppen <b>Nagy-Britanniában</b> kezdődött az iparosodás?</div>`,
+en:`<h4>Second change: production becomes less dependent on land</h4>
+<p>In an agricultural economy <b>land (Z) is fixed</b>: more workers on the same land means diminishing marginal returns. Industrial production, however, increasingly relies on <b>capital (K)</b>: machines, factories, infrastructure (roads, canals, railways).</p>
+<div class="box"><b>The key difference:</b> land cannot be “produced”, but <b>capital can be accumulated</b> (it is reproducible). With more capital, the same worker produces more, so production is no longer constrained in the same way by a fixed factor. Combined with sustained technological progress, this makes sustained growth in income per capita possible.</div>
+<div class="calc" data-say="A simple example. In an agricultural economy land is always 1 unit. If the number of workers doubles, output less than doubles, so output per person falls. But if capital doubles together with the workers, for example twice as many machines and factories are built, output can roughly double too, and output per person does not fall.">
+<b>Example – why does it matter that capital can be expanded?</b><br>
+Agricultural economy: Z = 1 (fixed), L: 1 → 2 ⇒ Y less than doubles ⇒ <b>Y/L falls</b>.<br>
+Industrial economy: L: 1 → 2 <b>and</b> K: 1 → 2 (twice as many machines, factories) ⇒ Y roughly doubles ⇒ <b>Y/L does not fall</b>.<br>
+If A (technology) also grows, <b>Y/L rises</b>.</div>
+<h4>Third change: the relationship between income and population changes</h4>
+<p>Malthus's assumptions: higher wages ⇒ lower mortality, and higher wages ⇒ more births. After the Industrial Revolution:</p>
+<ol><li><b>First mortality falls</b>, so population grows rapidly (births are still high).</li>
+<li><b>Later fertility also falls</b>: this is the <b>demographic transition</b>. Higher incomes <b>no longer necessarily mean more children</b>, so population growth no longer absorbs the gains from technological progress in the same way.</li></ol>
+<p class="note">Important timing: the demographic transition occurs <b>after the first (British) Industrial Revolution</b>, but may be important for later industrialisation episodes.</p>
+<h4>Summary: three major changes</h4>
+<table class="t"><tr><th>Change</th><th>What does it do?</th><th>When?</th></tr>
+<tr><td>1. Sustained technological progress</td><td>Productivity keeps growing</td><td>Early industrialisation</td></tr>
+<tr><td>2. Reproducible capital</td><td>No longer tied to fixed land</td><td>Early industrialisation</td></tr>
+<tr><td>3. Lower fertility</td><td>Population no longer absorbs growth</td><td>Later</td></tr></table>
+<p>These do <b>not happen all at once</b>: in early industrialisation technological progress and capital accumulation accelerate; later, demographic change helps sustain rising income per capita.</p>
+<div class="box"><b>Two big questions remain:</b> (1) Why did technological progress accelerate? (2) Why did industrialisation begin in <b>Britain</b>?</div>`},
+terms:[
+{en:"Capital accumulation",hu:"tőkefelhalmozás",def_hu:"A gépek, gyárak, infrastruktúra állományának növelése; a földdel szemben bővíthető.",def_en:"Increasing the stock of machines, factories and infrastructure; unlike land, it can be expanded."},
+{en:"Reproducible capital",hu:"újratermelhető tőke",def_hu:"Olyan termelési tényező, amelyet elő lehet állítani (pl. gép), szemben a rögzített földdel.",def_en:"A factor of production that can be produced (e.g. a machine), unlike fixed land."},
+{en:"Demographic transition",hu:"demográfiai átmenet",def_hu:"Előbb a halandóság, később a termékenység csökken; a magasabb jövedelem már nem jár több gyerekkel.",def_en:"First mortality, later fertility falls; higher income no longer means more children."},
+{en:"Fertility",hu:"termékenység",def_hu:"Az egy nőre jutó születések száma.",def_en:"The number of births per woman."},
+{en:"Mortality",hu:"halandóság",def_hu:"A halálozások gyakorisága a népességben.",def_en:"The frequency of deaths in the population."}],
+quiz:[
+{type:"mc",q:{hu:"Miben különbözik a tőke a földtől?",en:"How does capital differ from land?"},
+opts:{hu:["A tőkét fel lehet halmozni, a föld rögzített","A tőke rögzített, a földet bővíteni lehet","Nincs különbség"],en:["Capital can be accumulated, land is fixed","Capital is fixed, land can be expanded","There is no difference"]},a:0,
+ex:{hu:"A tőke újratermelhető (gépek, gyárak).",en:"Capital is reproducible (machines, factories)."}},
+{type:"mc",q:{hu:"Mi történik a demográfiai átmenet során először?",en:"What happens first in the demographic transition?"},
+opts:{hu:["A halandóság csökken","A termékenység csökken","A népesség csökken"],en:["Mortality falls","Fertility falls","Population falls"]},a:0,
+ex:{hu:"Először a halandóság csökken (gyors népességnövekedés), később a termékenység.",en:"First mortality falls (rapid population growth), later fertility."}},
+{type:"mc",q:{hu:"Mikor következett be a demográfiai átmenet Nagy-Britanniában?",en:"When did the demographic transition occur in Britain?"},
+opts:{hu:["Az első ipari forradalom után","Az első ipari forradalom előtt","A fekete halál idején"],en:["After the first Industrial Revolution","Before the first Industrial Revolution","At the time of the Black Death"]},a:0,
+ex:{hu:"A korai iparosodást a technológia és a tőke hajtotta.",en:"Early industrialisation was driven by technology and capital."}},
+{type:"text",q:{hu:"Hogyan nevezzük azt a folyamatot, amikor előbb a halandóság, majd a termékenység is csökken? (két szó)",en:"What do we call the process where first mortality and then fertility falls? (two words)"},
+a:{hu:["demográfiai átmenet","demografiai atmenet"],en:["demographic transition"]},
+ex:{hu:"Demográfiai átmenet.",en:"Demographic transition."}}]},
+/* 3 */
+{title:{hu:"Kremer: népesség és technológiai fejlődés",en:"Kremer: population and technological change"},
+body:{
+hu:`<p><b>Az ipari forradalom</b> jelentette a tartós termelékenység-javulás kezdetét, emellett volt némi <b>tőkefelhalmozás</b> is (új gépek). Hogy megértsük a változást, azt kell megértenünk, <b>miért</b> történt ez: ki használta még a technológiát, mikor, és miért éppen Nagy-Britanniában?</p>
+<div class="box"><b>A kérdés:</b> miért 1750 körül kezdődik a folyamatos termelékenység-növekedés, kb. <b>12 000 évvel</b> a letelepedett földművelés kezdete után?</div>
+<h4>Kremer modellje (1993): „Népességnövekedés és technológiai változás, i. e. 1 millió – 1990”</h4>
+<ul><li>A kiindulópont a <b>malthusi</b> kapcsolat: a népesség növekedési ütemét a rendelkezésre álló technológia határozza meg.</li>
+<li><b>DE:</b> a technológiai változást maga a <b>népesség hajtja</b>, vagyis a technológia <b>endogén</b> (a modellen belülről magyarázott), nem a „semmiből” jön.</li>
+<li>Több ember ⇒ több ötlet (több feltaláló) ⇒ jobb technológia ⇒ nagyobb eltartható népesség ⇒ még több ötlet … és így tovább.</li></ul>
+${c05kremer("hu")}
+<div class="calc" data-say="Szemléltető példa: tegyük fel, hogy minden tízezer emberből évente egy hasznos ötlet születik. Egymillió embernél ez évi száz ötlet, tízmillió embernél már évi ezer. Ha a jobb technológia nagyobb népességet tud eltartani, a növekedés önmagát gyorsítja.">
+<b>Szemléltető példa (kitalált számok):</b> minden 10 000 emberből évente 1 hasznos ötlet születik.<br>
+1 millió ember ⇒ évi 100 ötlet; 10 millió ember ⇒ évi <b>1000 ötlet</b>.<br>
+Jobb technológia ⇒ több eltartható ember ⇒ még több ötlet: a növekedés <b>önmagát gyorsítja</b>.</div>
+<p><b>Összességében:</b> nagy népességsűrűség ⇒ gyors növekedés. A modell az iparosodást <b>világszinten</b>, endogén módon jósolja meg: amint a világ elég sűrűvé vált, több lett az ötlet. Kremer 1. ábrája azt mutatja, hogy a világnépesség <b>növekedési üteme</b> hosszú távon a népesség <b>nagyságával</b> együtt nőtt.</p>
+<p class="note">Kremer modellje azt magyarázza, miért gyorsult fel a technológia <b>a világban</b>, de azt nem, hogy <b>miért éppen Nagy-Britanniában</b> és miért éppen akkor. Ehhez meg kell néznünk, mi is volt pontosan az ipari forradalom.</p>`,
+en:`<p><b>The Industrial Revolution</b> marked the start of sustained productivity improvements, and there was also some <b>capital accumulation</b> (new machines). To understand the change we need to understand <b>why</b> this happened: who else started using this technology, when, and why in Britain?</p>
+<div class="box"><b>The question:</b> why does consistent productivity growth start around 1750, about <b>12,000 years</b> after the start of settled agriculture?</div>
+<h4>Kremer's model (1993): “Population Growth and Technological Change: One Million B.C. to 1990”</h4>
+<ul><li>The starting point is the <b>Malthusian</b> relationship: the growth rate of population is defined by the available technology.</li>
+<li><b>BUT:</b> technological change is <b>driven by population</b>, i.e. technology is <b>endogenous</b> (explained inside the model), it does not come “out of nowhere”.</li>
+<li>More people ⇒ more ideas (more inventors) ⇒ better technology ⇒ larger sustainable population ⇒ even more ideas … and so on.</li></ul>
+${c05kremer("en")}
+<div class="calc" data-say="Illustrative example: suppose that every ten thousand people produce one useful idea a year. With one million people that is one hundred ideas a year, with ten million people one thousand a year. If better technology can support a larger population, growth accelerates itself.">
+<b>Illustrative example (invented numbers):</b> every 10,000 people produce 1 useful idea a year.<br>
+1 million people ⇒ 100 ideas a year; 10 million people ⇒ <b>1,000 ideas a year</b>.<br>
+Better technology ⇒ more people can be supported ⇒ even more ideas: growth <b>accelerates itself</b>.</div>
+<p><b>Overall:</b> large population density ⇒ high growth. The model predicts industrialisation <b>at the world level</b>, endogenously: once the world became dense enough, there were more ideas. Kremer's Figure 1 shows that the <b>growth rate</b> of world population rose over the long run together with the <b>size</b> of the population.</p>
+<p class="note">Kremer's model explains why technology accelerated <b>in the world</b>, but not <b>why in Britain</b> and why just then. For that we need to look at what the Industrial Revolution actually was.</p>`},
+terms:[
+{en:"Endogenous technology",hu:"endogén technológia",def_hu:"A technológiai fejlődést a modell belülről magyarázza (pl. a népesség hajtja).",def_en:"Technological progress explained within the model (e.g. driven by population)."},
+{en:"Population density",hu:"népsűrűség",def_hu:"Az egy területegységre jutó lakosok száma.",def_en:"The number of inhabitants per unit of area."},
+{en:"Settled agriculture",hu:"letelepedett földművelés",def_hu:"Az állandó lakóhelyhez kötött földművelés (kb. 12 000 éve kezdődött).",def_en:"Farming tied to permanent settlements (began about 12,000 years ago)."}],
+quiz:[
+{type:"mc",q:{hu:"Kremer szerint mi hajtja a technológiai változást?",en:"According to Kremer, what drives technological change?"},
+opts:{hu:["A népesség (több ember, több ötlet)","A királyi rendeletek","A véletlen"],en:["Population (more people, more ideas)","Royal decrees","Chance"]},a:0,
+ex:{hu:"A technológia endogén: a népesség hajtja.",en:"Technology is endogenous: driven by population."}},
+{type:"mc",q:{hu:"Mit jelent, hogy a technológia „endogén”?",en:"What does it mean that technology is “endogenous”?"},
+opts:{hu:["A modellen belülről magyarázzuk","Kívülről, magyarázat nélkül jön","Soha nem változik"],en:["It is explained within the model","It comes from outside, unexplained","It never changes"]},a:0,
+ex:{hu:"Endogén = belső, a modell magyarázza.",en:"Endogenous = internal, explained by the model."}},
+{type:"num",q:{hu:"Ha 10 000 emberenként évi 1 ötlet születik, hány ötlet születik évente 5 millió embernél?",en:"If every 10,000 people produce 1 idea a year, how many ideas a year do 5 million people produce?"},a:500,tol:0,
+hint:{hu:"5 000 000 ÷ 10 000",en:"5,000,000 ÷ 10,000"},ex:{hu:"500 ötlet.",en:"500 ideas."}},
+{type:"mc",q:{hu:"Mit NEM magyaráz meg Kremer modellje?",en:"What does Kremer's model NOT explain?"},
+opts:{hu:["Miért éppen Nagy-Britanniában kezdődött az iparosodás","Miért gyorsult a technológia világszinten","A népesség és az ötletek kapcsolatát"],en:["Why industrialisation began in Britain","Why technology accelerated at the world level","The link between population and ideas"]},a:0,
+ex:{hu:"A modell világszintű; a brit „miért” más magyarázatot kíván.",en:"The model is world-level; the British “why” needs other explanations."}}]},
+/* 4 */
+{title:{hu:"Mi volt a (brit) ipari forradalom?",en:"What was the (British) Industrial Revolution?"},
+body:{
+hu:`<div class="box"><b>Meghatározás:</b> változások sorozata, amely Nagy-Britanniában kb. <b>1760 és 1830 között</b> zajlott, és <b>visszafordíthatatlanul</b> átalakította a brit gazdaságot és társadalmat.</div>
+<p>Perkin (1969) történész szavaival (szabadon): forradalom volt abban, ahogyan az ember hozzáfér a megélhetés eszközeihez és uralja a környezetét; kiutat nyitott a természet „zsarnoksága és szűkmarkúsága” alól.</p>
+<h4>Gazdasági és társadalmi változások</h4>
+<table class="t"><tr><th>Gazdasági változások</th><th>Társadalmi változások</th></tr>
+<tr><td>A földre épülő gazdaságból a <b>tőkére</b> épülő gazdaság</td><td>A család összetétele és a <b>termékenységi döntések</b></td></tr>
+<tr><td>Kapitalista munkaviszonyok (bérmunka)</td><td>A <b>nők és gyerekek</b> helyzete otthon és a munkában</td></tr>
+<tr><td>Az első tartós termelékenység-javulás</td><td>Készségek és <b>tömegoktatás</b></td></tr>
+<tr><td>Fontos technológiai áttörések</td><td>Kapcsolat a politikai és vallási intézményekkel</td></tr></table>
+<h4>Allen (2017): egymást erősítő forradalmak</h4>
+<ol><li>Technológiai</li><li>Demográfiai</li><li>Városi (urbanizáció)</li><li>Mezőgazdasági</li><li>Kereskedelmi</li><li>Közlekedési</li><li>Pénzügyi</li><li>Energia</li></ol>
+<p>Ezek közül sok <b>már 1760 előtt elkezdődött</b>. Együtt mutatják, hogyan épült fel a modern gazdaság sok eleme.</p>
+<h4>A demográfiai forradalom</h4>
+<p>Nagy-Britannia népessége <b>1650 és 1750 között</b> nagyjából állandó volt, kb. <b>6,5 millió</b>. Utána gyors növekedés: <b>10,5 millió (1800)</b>, <b>20,8 millió (1850)</b>, <b>37 millió (1900)</b>, <b>50 millió (1950)</b>.</p>
+<div class="calc" data-say="Számoljuk ki az éves növekedési ütemet! Ezerhétszázötven és ezernyolcszáz között a népesség hat és fél millióról tíz és fél millióra nőtt, ez egy egész hatvankétszeres növekedés ötven év alatt. Az éves ütem körülbelül nulla egész kilencvenhat század százalék. Ezernyolcszáz és ezernyolcszázötven között tíz és fél millióról húsz egész nyolc tized millióra nőtt, ez majdnem kétszeres, évente körülbelül egy egész harmincnyolc század százalék. Ökölszabály: hetvenes szabály szerint egy egész négy tized százalékos ütemnél a népesség körülbelül ötven év alatt duplázódik.">
+<b>Számolás – éves növekedési ütem:</b><br>
+1750–1800: 6,5 → 10,5 millió ⇒ 10,5 ÷ 6,5 ≈ 1,62-szeres 50 év alatt ⇒ (1,62)<sup>1/50</sup> − 1 ≈ <b>0,96%/év</b><br>
+1800–1850: 10,5 → 20,8 millió ⇒ ≈ 1,98-szoros ⇒ ≈ <b>1,38%/év</b><br>
+Ellenőrzés a 70-es szabállyal: 70 ÷ 1,4 ≈ 50 év alatt duplázódik ✓</div>
+<h4>A városi forradalom (urbanizáció)</h4>
+<p>Az angol népesség hány százaléka élt legalább <b>5000 fős</b> városban?</p>
+<table class="t"><tr><th>Év</th><th>1500</th><th>1750</th><th>1850</th><th>1910</th></tr><tr><td>Városlakók aránya</td><td>7%</td><td>23%</td><td>50%</td><td>75%</td></tr></table>
+<p class="note">A diák képei: Birmingham 1732-ben és Bradford (Yorkshire) 1873-ban – a gyárkémények tengere jól mutatja a változást.</p>`,
+en:`<div class="box"><b>Definition:</b> a set of changes that occurred in Britain between about <b>1760 and 1830</b> that <b>irreversibly</b> altered Britain's economy and society.</div>
+<p>In the words of the historian Perkin (1969), paraphrased: it was a revolution in people's access to the means of life and in their control of their environment; it opened a way out of the “tyranny and niggardliness” of nature.</p>
+<h4>Economic and social changes</h4>
+<table class="t"><tr><th>Economic changes</th><th>Social changes</th></tr>
+<tr><td>From an economy dominated by land to one dominated by <b>capital</b></td><td>Family make-up and <b>fertility decisions</b></td></tr>
+<tr><td>Capitalist labour relations (wage labour)</td><td>Status of <b>women and children</b> at home and in the workforce</td></tr>
+<tr><td>The first consistent and permanent productivity improvements</td><td>Skills and <b>mass education</b></td></tr>
+<tr><td>Important technological breakthroughs</td><td>Interactions with political and religious institutions</td></tr></table>
+<h4>Allen (2017): multiple reinforcing revolutions</h4>
+<ol><li>Technological</li><li>Demographic</li><li>Urban</li><li>Agricultural</li><li>Commercial</li><li>Transportation</li><li>Financial</li><li>Energy</li></ol>
+<p>Many of these <b>began before 1760</b>. Together they show the construction of many elements of the modern economy.</p>
+<h4>The demographic revolution</h4>
+<p>The population of Great Britain was roughly constant at about <b>6.5 million between 1650 and 1750</b>. Then rapid growth: <b>10.5 million (1800)</b>, <b>20.8 million (1850)</b>, <b>37 million (1900)</b>, <b>50 million (1950)</b>.</p>
+<div class="calc" data-say="Let's compute the annual growth rate. Between 1750 and 1800 population grew from 6.5 million to 10.5 million, a 1.62-fold increase in 50 years. The annual rate is about 0.96 percent. Between 1800 and 1850 it grew from 10.5 to 20.8 million, almost a doubling, about 1.38 percent a year. Rule of thumb: by the rule of 70, at 1.4 percent a year population doubles in about 50 years.">
+<b>Calculation – annual growth rate:</b><br>
+1750–1800: 6.5 → 10.5 million ⇒ 10.5 ÷ 6.5 ≈ 1.62 times in 50 years ⇒ (1.62)<sup>1/50</sup> − 1 ≈ <b>0.96% a year</b><br>
+1800–1850: 10.5 → 20.8 million ⇒ ≈ 1.98 times ⇒ ≈ <b>1.38% a year</b><br>
+Check with the rule of 70: 70 ÷ 1.4 ≈ doubles in 50 years ✓</div>
+<h4>The urban revolution</h4>
+<p>What share of the English population lived in towns and cities of at least <b>5,000 people</b>?</p>
+<table class="t"><tr><th>Year</th><th>1500</th><th>1750</th><th>1850</th><th>1910</th></tr><tr><td>Urban share</td><td>7%</td><td>23%</td><td>50%</td><td>75%</td></tr></table>
+<p class="note">Pictures on the slides: Birmingham in 1732 and Bradford (Yorkshire) in 1873 – the sea of factory chimneys shows the change.</p>`},
+terms:[
+{en:"Industrial Revolution",hu:"ipari forradalom",def_hu:"Kb. 1760–1830 közötti brit változássorozat, amely visszafordíthatatlanul átalakította a gazdaságot és társadalmat.",def_en:"Changes in Britain c. 1760–1830 that irreversibly transformed the economy and society."},
+{en:"Urbanisation",hu:"urbanizáció (városiasodás)",def_hu:"A városokban élők arányának növekedése.",def_en:"The rise in the share of people living in towns and cities."},
+{en:"Wage labour",hu:"bérmunka",def_hu:"Munkavégzés munkáltatónak bérért cserébe (kapitalista munkaviszony).",def_en:"Working for an employer in exchange for a wage (capitalist labour relation)."},
+{en:"Mass education",hu:"tömegoktatás",def_hu:"Az oktatás kiterjesztése a népesség széles rétegeire.",def_en:"Extending education to broad layers of the population."}],
+quiz:[
+{type:"mc",q:{hu:"Mikor zajlott nagyjából a brit ipari forradalom?",en:"Roughly when did the British Industrial Revolution take place?"},
+opts:{hu:["1760–1830","1500–1600","1900–1950"],en:["1760–1830","1500–1600","1900–1950"]},a:0,
+ex:{hu:"Kb. 1760 és 1830 között.",en:"About 1760 to 1830."}},
+{type:"num",q:{hu:"Hány „forradalmat” sorol fel Allen (2017)?",en:"How many “revolutions” does Allen (2017) list?"},a:8,tol:0,
+hint:{hu:"Technológiai, demográfiai, városi …",en:"Technological, demographic, urban …"},ex:{hu:"Nyolcat.",en:"Eight."}},
+{type:"num",q:{hu:"Az angol népesség hány százaléka élt városban 1750-ben?",en:"What percent of the English population lived in towns in 1750?"},a:23,tol:0,
+hint:{hu:"1500: 7%, 1850: 50%",en:"1500: 7%, 1850: 50%"},ex:{hu:"23%.",en:"23%."}},
+{type:"mc",q:{hu:"Mekkora volt Nagy-Britannia népessége 1650 és 1750 között?",en:"What was Britain's population between 1650 and 1750?"},
+opts:{hu:["Kb. 6,5 millió, nagyjából állandó","Kb. 20 millió","Gyorsan nőtt 1 millióról"],en:["About 6.5 million, roughly constant","About 20 million","Grew fast from 1 million"]},a:0,
+ex:{hu:"Utána gyorsult a növekedés (1800: 10,5 millió).",en:"Growth then accelerated (1800: 10.5 million)."}},
+{type:"mc",q:{hu:"Melyik TÁRSADALMI változás az alábbiak közül?",en:"Which of these is a SOCIAL change?"},
+opts:{hu:["A nők és gyerekek helyzete a munkában","Kapitalista munkaviszonyok","Technológiai áttörések"],en:["The status of women and children in the workforce","Capitalist labour relations","Technological breakthroughs"]},a:0,
+ex:{hu:"A többi gazdasági változás.",en:"The others are economic changes."}}]},
+/* 5 */
+{title:{hu:"A többi forradalom: mezőgazdaság, kereskedelem, közlekedés, pénzügy, energia",en:"The other revolutions: agriculture, commerce, transport, finance, energy"},
+body:{
+hu:`<h4>Mezőgazdasági forradalom</h4>
+<p>A városi forradalom miatt a gazdaságoknak <b>több élelmet</b> kellett előállítaniuk a munkaerő <b>kisebb hányadával</b>. A mezőgazdaságban dolgozók aránya <b>1500 és 1800 között 74%-ról 35%-ra</b> esett.</p>
+<ul><li>Magasabb gabonahozamok, termelékenyebb mezőgazdaság.</li>
+<li>Jobb <b>vetésforgó</b> és <b>szelektív állattenyésztés</b>.</li>
+<li><b>Bekerítések</b> (enclosures) és nagyobb, hatékonyabb birtokok (?) – a kérdőjel a dián: vitatott, mennyire számított.</li>
+<li>Nagyobb támaszkodás a <b>külkereskedelemre</b>.</li></ul>
+<div class="calc" data-say="Mit jelent ez? Ezerötszázban száz emberből hetvennégy dolgozott a mezőgazdaságban, és ők etettek mindenkit: egy földműves körülbelül egy egész három tized embert tartott el. Ezernyolcszázban száz emberből csak harmincöt, tehát egy földműves körülbelül két egész kilenc tized embert tartott el, vagyis több mint kétszer annyit.">
+<b>Mit jelent ez?</b> Hány embert etet egy földműves (kereskedelem nélkül)?<br>
+1500: 100 ÷ 74 ≈ <b>1,35 ember</b><br>
+1800: 100 ÷ 35 ≈ <b>2,9 ember</b> ⇒ több mint kétszer annyi.</div>
+<h4>Kereskedelmi forradalom</h4>
+<ul><li>A kivitel és behozatal <b>1500 után</b> egyre fontosabb lett.</li>
+<li>1700-ra Anglia nagy mennyiségben exportált <b>gyapjútextilt, vasárut</b> és más iparcikkeket; egyre több fűszert, cukrot, dohányt és trópusi terméket is forgalmazott.</li>
+<li>Az ipari forradalmat gyorsan növekvő <b>iparcikk-export</b> követte, ami <b>nyers gyapot</b> és <b>élelmiszer</b> behozatalát tette szükségessé (az ipari munkások etetésére).</li></ul>
+<h4>Közlekedési forradalom</h4>
+<p>Korábban láttuk, hogy a jobb hajók és a navigáció csökkentették a szállítási költségeket. Nagy-Britanniában a <b>belföldi</b> szállítás is olcsóbb lett az új <b>csatornahálózat</b> és a jobb <b>utak</b> miatt. Később a <b>gőzerő</b> (vasút, gőzhajó) tovább csökkentette a költségeket.</p>
+<h4>Pénzügyi forradalom</h4>
+<ul><li>A kereskedelem növekedéséhez több <b>kereskedelmi hitel</b> kellett.</li>
+<li>Jogi változások lehetővé tették, hogy a <b>föld fedezetként</b> szolgáljon hosszú lejáratú hitelekhez (<b>jelzálog</b>).</li>
+<li>A <b>Bank of England</b> (Angol Bank) megalapítása az <b>1690-es években</b> lehetővé tette az államadósság újrafinanszírozását.</li></ul>
+<h4>Energiaforradalom</h4>
+<p><b>1600 előtt</b> a <b>fa</b> volt a fő energiaforrás. London növekedésével a fa ára emelkedett, és kifejlődött a <b>szénipar</b>. A brit ipar így <b>olcsó szénhez</b> jutott – ez később Allen magyarázatában kulcsszerepet kap.</p>`,
+en:`<h4>Agricultural revolution</h4>
+<p>Because of the urban revolution, farms had to supply <b>more food</b> with a <b>smaller proportion</b> of the labour force. The share of the population in agriculture fell from <b>74% to 35% between 1500 and 1800</b>.</p>
+<ul><li>Higher grain yields and more productive agriculture.</li>
+<li>Better <b>crop rotation</b> and <b>selective breeding</b>.</li>
+<li><b>Enclosures</b> and moves to larger, more efficient farms (?) – the question mark on the slide: it is debated how much this mattered.</li>
+<li>Greater reliance on <b>foreign trade</b>.</li></ul>
+<div class="calc" data-say="What does this mean? In 1500, 74 out of 100 people worked in agriculture and fed everyone: one farmer supported about 1.35 people. In 1800 only 35 out of 100, so one farmer supported about 2.9 people, more than twice as many.">
+<b>What does this mean?</b> How many people does one farmer feed (without trade)?<br>
+1500: 100 ÷ 74 ≈ <b>1.35 people</b><br>
+1800: 100 ÷ 35 ≈ <b>2.9 people</b> ⇒ more than twice as many.</div>
+<h4>Commercial revolution</h4>
+<ul><li>Exports and imports became increasingly important <b>after 1500</b>.</li>
+<li>By 1700 England exported large volumes of <b>wool textiles, iron goods</b> and other manufactures, and traded growing amounts of spices, sugar, tobacco and tropical produce.</li>
+<li>The Industrial Revolution was followed by rapidly growing <b>manufacturing exports</b>, which required imports of <b>raw cotton</b> and <b>food</b> (to feed the industrial workforce).</li></ul>
+<h4>Transportation revolution</h4>
+<p>We saw before that better ships and navigation reduced transport costs. In Britain <b>inland</b> shipping costs also fell thanks to the new <b>canal system</b> and improved <b>roads</b>. Later <b>steam power</b> (railways, steamships) reduced costs further.</p>
+<h4>Financial revolution</h4>
+<ul><li>Growing commerce required an expansion of <b>trade credit</b>.</li>
+<li>Legal changes allowed <b>land to be used as security</b> for long-term loans (<b>mortgages</b>).</li>
+<li>The founding of the <b>Bank of England</b> in the <b>1690s</b> allowed the refunding of the national debt.</li></ul>
+<h4>Energy revolution</h4>
+<p><b>Before 1600</b>, <b>wood</b> was the largest energy source. As London expanded, wood prices rose and the <b>coal industry</b> developed. British manufacturing thus had access to <b>low-cost coal</b> – this becomes key in Allen's explanation later.</p>`},
+terms:[
+{en:"Crop rotation",hu:"vetésforgó",def_hu:"A növénykultúrák évenkénti váltogatása ugyanazon a földön a talaj termőképességéért.",def_en:"Alternating crops on the same land each year to keep the soil fertile."},
+{en:"Selective breeding",hu:"szelektív tenyésztés",def_hu:"A legjobb tulajdonságú állatok kiválasztása szaporításra.",def_en:"Choosing the animals with the best traits for breeding."},
+{en:"Enclosures",hu:"bekerítések",def_hu:"A közös legelők és szántók magánbirtokká alakítása Angliában.",def_en:"Turning common fields and pastures into private holdings in England."},
+{en:"Trade credit",hu:"kereskedelmi hitel",def_hu:"Halasztott fizetés kereskedők között.",def_en:"Deferred payment between traders."},
+{en:"Mortgage",hu:"jelzálog(hitel)",def_hu:"Ingatlannal (pl. földdel) fedezett hosszú lejáratú hitel.",def_en:"A long-term loan secured by property (e.g. land)."},
+{en:"Canal",hu:"csatorna",def_hu:"Mesterséges vízi út, olcsó belföldi szállításhoz.",def_en:"An artificial waterway for cheap inland transport."}],
+quiz:[
+{type:"mc",q:{hu:"Hogyan változott a mezőgazdaságban dolgozók aránya 1500 és 1800 között?",en:"How did the share of the population in agriculture change between 1500 and 1800?"},
+opts:{hu:["74%-ról 35%-ra esett","35%-ról 74%-ra nőtt","Nem változott"],en:["Fell from 74% to 35%","Rose from 35% to 74%","Did not change"]},a:0,
+ex:{hu:"Kevesebb földműves etetett több embert.",en:"Fewer farmers fed more people."}},
+{type:"num",q:{hu:"Ha a népesség 25%-a dolgozik a mezőgazdaságban, hány embert etet egy földműves?",en:"If 25% of the population works in agriculture, how many people does one farmer feed?"},a:4,tol:0,
+hint:{hu:"100 ÷ 25",en:"100 ÷ 25"},ex:{hu:"4 embert.",en:"4 people."}},
+{type:"mc",q:{hu:"Mikor alapították a Bank of Englandet?",en:"When was the Bank of England founded?"},
+opts:{hu:["Az 1690-es években","1830-ban","1500 körül"],en:["In the 1690s","In 1830","Around 1500"]},a:0,
+ex:{hu:"A pénzügyi forradalom része.",en:"Part of the financial revolution."}},
+{type:"mc",q:{hu:"Mi volt a fő energiaforrás 1600 előtt?",en:"What was the main energy source before 1600?"},
+opts:{hu:["Fa","Szén","Gőz"],en:["Wood","Coal","Steam"]},a:0,
+ex:{hu:"A drágülő fa miatt fejlődött ki a szénipar.",en:"Rising wood prices led to the coal industry."}},
+{type:"mc",q:{hu:"Mi csökkentette a belföldi szállítási költségeket Nagy-Britanniában?",en:"What reduced inland transport costs in Britain?"},
+opts:{hu:["Csatornák, jobb utak, később vasút","A föld bekerítése","A Bank of England"],en:["Canals, better roads, later railways","Enclosures","The Bank of England"]},a:0,
+ex:{hu:"Közlekedési forradalom.",en:"Transportation revolution."}}]},
+/* 6 */
+{title:{hu:"A technológiai forradalom: a gyapot",en:"The technological revolution: cotton"},
+body:{
+hu:`<p>Híres iskolai mondás: <i>„1760 körül a kütyük hulláma söpört végig Anglián.”</i></p>
+<ul><li><b>Gyapot:</b> fonó jenny (spinning jenny), repülő vetélő.</li>
+<li><b>Közlekedés:</b> gőzgép és gőzhajók.</li>
+<li><b>Energia / vas:</b> kavarásos acélgyártás (puddling) és hengerlés.</li>
+<li><b>Gyártás:</b> gyári rendszer és munkamegosztás.</li></ul>
+<div class="box">Eric Hobsbawm: <i>„Aki ipari forradalmat mond, gyapotot mond.”</i> A 18. század közepén Nagy-Britannia még <b>kis gyapotgyártó</b> volt, eltörpült <b>Bengália</b> (India) mellett.</div>
+<h4>Hogyan készül a pamutfonal és -szövet?</h4>
+<ol><li>A gyapotot <b>megtisztítják</b>, eltávolítják a szennyeződést.</li>
+<li><b>Kártolás</b>: a szálakat egy irányba fésülik.</li>
+<li>A szálakból laza köteg készül (<b>előfonal</b>, „roving”), ezt <b>fonják</b> fonallá.</li>
+<li>A fonalat <b>szövik</b> szövetté.</li></ol>
+<h4>A nagy találmányok a fonásban</h4>
+<ul><li><b>1764 – Hargreaves fonó jennyje:</b> egy munkás egyszerre sok orsót hajt; a <b>tőke/munka arányt 70-szeresére</b> növelte (Allen, 2009).</li>
+<li><b>Richard Arkwright</b> találmánysorozata a durva pamut költségét <b>kb. 20%-kal</b> csökkentette a kézi módszerhez képest: <b>vízikeret</b> (water frame, 1769), <b>kártológép</b> (1775), <b>pamutfonó gyár</b> (1776).</li>
+<li><b>1778 – Crompton fonógépe (mule, „öszvér”)</b>: a vízikeret és a jenny legjobb tulajdonságait ötvözte, sokkal <b>finomabb</b> (magasabb finomsági számú) fonalat tett lehetővé.</li></ul>
+<h4>A pamut költsége az idő során (Allen, 2009) – penny / font (kb. 0,45 kg) fonal</h4>
+<table class="t" data-say="Táblázat: a pamut átlagos teljes költsége ezerhétszázhatvanban kézi módszerrel harmincöt egység, ezerhétszázhetvenötben a jennyvel harmincegy egész huszonnyolc század, ezerhétszáznyolcvannégyben az Arkwright-gyárban huszonhét egész kilencvennégy század, ezernyolcszázharminchatban a glasgow-i integrált gyárban tizennyolc egész huszonkét század. A nyers gyapot ára végig körülbelül tizenhét egység maradt. A fonás költsége hét egységről a jennyvel két egész harminchárom századra esett, a glasgow-i gyárban pedig nulla egész harmincnégy századra."><tr><th></th><th>Kézi (1760)</th><th>Jenny (1775)</th><th>Arkwright (1784)</th><th>Glasgow (1836)</th></tr>
+<tr><td>Nyers gyapot</td><td>16,88</td><td>16,88</td><td>16,88</td><td>16,70</td></tr>
+<tr><td>Előkészítés</td><td>1,40</td><td>1,40</td><td>0,82</td><td>0,02</td></tr>
+<tr><td>Kártolás</td><td>5,60</td><td>5,60</td><td>1,87</td><td>0,14</td></tr>
+<tr><td>Fonás</td><td>7,00</td><td>2,33</td><td>2,57</td><td>0,34</td></tr>
+<tr><td>Motollálás, kötegelés</td><td>0,47</td><td>0,47</td><td>1,07</td><td>0</td></tr>
+<tr><td>Kézműves és egyéb</td><td>0</td><td>0</td><td>1,12</td><td>0</td></tr>
+<tr><td>Adminisztráció</td><td>2,72</td><td>2,72</td><td>0,41</td><td>0,02</td></tr>
+<tr><td>Anyagok</td><td>0</td><td>0</td><td>1,20</td><td>0,53</td></tr>
+<tr><td>Tőke</td><td>0,93</td><td>1,88</td><td>2,00</td><td>0,47</td></tr>
+<tr><td><b>Átlagos teljes költség</b></td><td><b>35,00</b></td><td><b>31,28</b></td><td><b>27,94</b></td><td><b>18,22</b></td></tr></table>
+${c05cost("hu")}
+<div class="calc" data-say="Számoljuk ki a költségcsökkenést! A jennyvel harmincegy egész huszonnyolc osztva harmincöttel, mínusz egy, ez körülbelül mínusz tíz egész hat tized százalék. Az Arkwright-gyárral mínusz húsz egész két tized százalék, a glasgow-i gyárral mínusz negyvenhét egész kilenc tized százalék. A fonás költsége a jennyvel hét egységről két egész harminchárom századra esett, ez mínusz hatvanhét százalék. A nyers gyapot nélküli feldolgozási költség tizennyolc egész tizenkét századról egy egész ötvenkét századra esett, ez körülbelül mínusz kilencvenkét százalék. Figyeld meg: a jennyvel a tőkeköltség nőtt, a munkaköltség viszont jobban csökkent.">
+<b>Költségcsökkenés a kézi módszerhez (35,00) képest:</b><br>
+Jenny: 31,28 ÷ 35 − 1 ≈ <b>−10,6%</b><br>
+Arkwright: 27,94 ÷ 35 − 1 ≈ <b>−20,2%</b> (a dián: kb. 20%)<br>
+Glasgow: 18,22 ÷ 35 − 1 ≈ <b>−47,9%</b><br>
+Csak a fonás (jenny): 7,00 → 2,33 ⇒ <b>−67%</b><br>
+Feldolgozás nyers gyapot nélkül: (35 − 16,88) = 18,12 → (18,22 − 16,70) = 1,52 ⇒ <b>≈ −92%</b><br>
+Figyeld meg: a jennyvel a <b>tőkeköltség nőtt</b> (0,93 → 1,88), de a <b>munkaköltség</b> (fonás) sokkal jobban csökkent – tipikus munkamegtakarító találmány.</div>`,
+en:`<p>A famous schoolboy phrase: <i>“About 1760 a wave of gadgets swept over England.”</i></p>
+<ul><li><b>Cotton:</b> spinning jenny, flying shuttle.</li>
+<li><b>Transport:</b> steam engine and steamboats.</li>
+<li><b>Energy / iron:</b> puddling and rolling.</li>
+<li><b>Manufacturing:</b> the factory system and division of labour.</li></ul>
+<div class="box">Eric Hobsbawm: <i>“Whoever says Industrial Revolution says cotton.”</i> In the mid-18th century Britain was a <b>small producer</b>, dwarfed by <b>Bengal</b> (India).</div>
+<h4>How is cotton yarn and cloth made?</h4>
+<ol><li>The cotton is <b>cleaned</b> and debris removed.</li>
+<li><b>Carding</b>: the fibres are combed into alignment.</li>
+<li>A loose strand of fibres (<b>roving</b>) is made and then <b>spun</b> into yarn.</li>
+<li>The yarn is <b>woven</b> into cloth.</li></ol>
+<h4>The great inventions in spinning</h4>
+<ul><li><b>1764 – Hargreaves' spinning jenny:</b> one worker drives many spindles at once; it raised the <b>capital-labour ratio 70-fold</b> (Allen, 2009).</li>
+<li><b>Richard Arkwright's</b> series of inventions reduced the cost of coarse cotton by <b>about 20%</b> compared with hand methods: the <b>water frame</b> (1769), the <b>carding machine</b> (1775), the <b>cotton mill</b> (1776).</li>
+<li><b>1778 – Crompton's mule</b>: combined the best of the water frame and the jenny, allowing much <b>higher-count</b> (finer) yarn.</li></ul>
+<h4>Change in the cost of cotton over time (Allen, 2009) – pence per pound of yarn</h4>
+<table class="t" data-say="Table: the average total cost of cotton was 35 units by hand in 1760, 31.28 with the jenny in 1775, 27.94 in Arkwright's mill in 1784 and 18.22 in the Glasgow integrated mill in 1836. The price of raw cotton stayed at about 17 units throughout. The cost of spinning fell from 7 units to 2.33 with the jenny, and to 0.34 in the Glasgow mill."><tr><th></th><th>Hand (1760)</th><th>Jenny (1775)</th><th>Arkwright (1784)</th><th>Glasgow (1836)</th></tr>
+<tr><td>Raw cotton</td><td>16.88</td><td>16.88</td><td>16.88</td><td>16.70</td></tr>
+<tr><td>Preparatory</td><td>1.40</td><td>1.40</td><td>0.82</td><td>0.02</td></tr>
+<tr><td>Carding</td><td>5.60</td><td>5.60</td><td>1.87</td><td>0.14</td></tr>
+<tr><td>Spinning</td><td>7.00</td><td>2.33</td><td>2.57</td><td>0.34</td></tr>
+<tr><td>Reeling and bundling</td><td>0.47</td><td>0.47</td><td>1.07</td><td>0</td></tr>
+<tr><td>Craft and other</td><td>0</td><td>0</td><td>1.12</td><td>0</td></tr>
+<tr><td>Admin</td><td>2.72</td><td>2.72</td><td>0.41</td><td>0.02</td></tr>
+<tr><td>Materials</td><td>0</td><td>0</td><td>1.20</td><td>0.53</td></tr>
+<tr><td>Capital</td><td>0.93</td><td>1.88</td><td>2.00</td><td>0.47</td></tr>
+<tr><td><b>Average total cost</b></td><td><b>35.00</b></td><td><b>31.28</b></td><td><b>27.94</b></td><td><b>18.22</b></td></tr></table>
+${c05cost("en")}
+<div class="calc" data-say="Let's compute the cost reduction. With the jenny, 31.28 divided by 35, minus 1, is about minus 10.6 percent. With Arkwright's mill minus 20.2 percent, with the Glasgow mill minus 47.9 percent. The cost of spinning fell from 7 to 2.33 with the jenny, minus 67 percent. Processing cost without raw cotton fell from 18.12 to 1.52, about minus 92 percent. Notice: with the jenny capital cost rose, but labour cost fell by more.">
+<b>Cost reduction relative to the hand method (35.00):</b><br>
+Jenny: 31.28 ÷ 35 − 1 ≈ <b>−10.6%</b><br>
+Arkwright: 27.94 ÷ 35 − 1 ≈ <b>−20.2%</b> (slide: about 20%)<br>
+Glasgow: 18.22 ÷ 35 − 1 ≈ <b>−47.9%</b><br>
+Spinning only (jenny): 7.00 → 2.33 ⇒ <b>−67%</b><br>
+Processing without raw cotton: (35 − 16.88) = 18.12 → (18.22 − 16.70) = 1.52 ⇒ <b>≈ −92%</b><br>
+Notice: with the jenny <b>capital cost rose</b> (0.93 → 1.88), but <b>labour cost</b> (spinning) fell by much more – a typical labour-saving invention.</div>`},
+terms:[
+{en:"Spinning jenny",hu:"fonó jenny (sokorsós fonógép)",def_hu:"Hargreaves 1764-es gépe; egy munkás egyszerre sok orsót hajt.",def_en:"Hargreaves' 1764 machine; one worker drives many spindles at once."},
+{en:"Water frame",hu:"vízikeret (vízhajtású fonógép)",def_hu:"Arkwright 1769-es, vízerővel hajtott fonógépe.",def_en:"Arkwright's water-powered spinning machine of 1769."},
+{en:"Mule",hu:"mule fonógép (Crompton)",def_hu:"Crompton 1778-as gépe; a jenny és a vízikeret ötvözete, finom fonalhoz.",def_en:"Crompton's 1778 machine combining jenny and water frame, for fine yarn."},
+{en:"Carding",hu:"kártolás",def_hu:"A szálak egy irányba fésülése fonás előtt.",def_en:"Combing fibres into alignment before spinning."},
+{en:"Capital-labour ratio",hu:"tőke/munka arány",def_hu:"Az egy munkásra jutó tőke (gépek) mennyisége.",def_en:"The amount of capital (machines) per worker."},
+{en:"Labour-saving invention",hu:"munkamegtakarító találmány",def_hu:"Olyan újítás, amely munkát vált ki tőkével.",def_en:"An innovation that replaces labour with capital."}],
+quiz:[
+{type:"mc",q:{hu:"Ki találta fel a fonó jennyt és mikor?",en:"Who invented the spinning jenny and when?"},
+opts:{hu:["Hargreaves, 1764","Arkwright, 1769","Crompton, 1778"],en:["Hargreaves, 1764","Arkwright, 1769","Crompton, 1778"]},a:0,
+ex:{hu:"Arkwright: vízikeret, Crompton: mule.",en:"Arkwright: water frame, Crompton: mule."}},
+{type:"num",q:{hu:"Hányszorosára növelte a jenny a tőke/munka arányt (Allen)?",en:"By what factor did the jenny raise the capital-labour ratio (Allen)?"},a:70,tol:0,
+hint:{hu:"Nagyon nagy szám",en:"A very large number"},ex:{hu:"70-szeresére.",en:"70-fold."}},
+{type:"num",q:{hu:"A fonás költsége 7,00-ról 2,33-ra esett. Hány százalékkal csökkent? (egész számra kerekítve)",en:"Spinning cost fell from 7.00 to 2.33. By how many percent did it fall? (round to a whole number)"},a:67,tol:1,
+hint:{hu:"(7 − 2,33) ÷ 7",en:"(7 − 2.33) ÷ 7"},ex:{hu:"4,67 ÷ 7 ≈ 0,667 ⇒ kb. 67%.",en:"4.67 ÷ 7 ≈ 0.667 ⇒ about 67%."}},
+{type:"num",q:{hu:"A teljes költség 35,00-ról 18,22-re esett (1760 → 1836). Hány százalékkal csökkent? (egészre kerekítve)",en:"Total cost fell from 35.00 to 18.22 (1760 → 1836). By how many percent? (round to a whole number)"},a:48,tol:1,
+hint:{hu:"(35 − 18,22) ÷ 35",en:"(35 − 18.22) ÷ 35"},ex:{hu:"16,78 ÷ 35 ≈ 0,479 ⇒ kb. 48%.",en:"16.78 ÷ 35 ≈ 0.479 ⇒ about 48%."}},
+{type:"mc",q:{hu:"Melyik költségtétel NEM csökkent a gépesítéssel 1836-ig érdemben?",en:"Which cost item did NOT fall much with mechanisation up to 1836?"},
+opts:{hu:["A nyers gyapot","A fonás","A kártolás"],en:["Raw cotton","Spinning","Carding"]},a:0,
+ex:{hu:"16,88 → 16,70: a megtakarítás a feldolgozásban volt.",en:"16.88 → 16.70: the savings were in processing."}},
+{type:"mc",q:{hu:"Ki mondta: „Aki ipari forradalmat mond, gyapotot mond”?",en:"Who said: “Whoever says Industrial Revolution says cotton”?"},
+opts:{hu:["Eric Hobsbawm","Joel Mokyr","Thomas Malthus"],en:["Eric Hobsbawm","Joel Mokyr","Thomas Malthus"]},a:0,
+ex:{hu:"Hobsbawm, történész.",en:"Hobsbawm, historian."}}]},
+/* 7 */
+{title:{hu:"Szövés, gőz – és miért éppen Nagy-Britannia? Mokyr",en:"Weaving, steam – and why Britain? Mokyr"},
+body:{
+hu:`<h4>Találmányok a szövésben</h4>
+<ul><li><b>John Kay repülő vetélője (1734)</b>: a szövőszék vetélőjét egy rántással át lehetett lőni, így gyorsabb lett a szövés (és nőtt a fonal iránti kereslet – ez is ösztönözte a fonógépeket).</li>
+<li><b>Edmund Cartwright gépi szövőszéke (1785)</b>: a szövés gépesítése.</li></ul>
+<h4>A gőzerő</h4>
+<ul><li><b>Thomas Newcomen és James Watt</b> gőzgépei.</li>
+<li>Newcomen találmánya <b>közvetlen kapcsolat a tudománnyal</b>: annak a felismerésnek az alkalmazása, hogy <b>a légkörnek súlya van</b> (légnyomás).</li>
+<li>Nagy <b>kutatás-fejlesztési</b> projekt volt, amely befektetést igényelt.</li></ul>
+<h4>Miért éppen Nagy-Britannia?</h4>
+<p>A történelem egyik legnagyobb kérdése: <b>miért Nagy-Britannia? Miért a 18. század? Miért nem korábban vagy máshol?</b> Rengeteg elmélet van; három fő magyarázatot nézünk meg:</p>
+<table class="t"><tr><th>Magyarázat</th><th>Kulcsszó</th><th>Oldal</th></tr>
+<tr><td>1. Tudás, készségek, felvilágosodás (<b>Mokyr</b>)</td><td>Ipari felvilágosodás</td><td>Az innováció <b>kínálata</b></td></tr>
+<tr><td>2. Gazdasági ösztönzők (<b>Allen</b>)</td><td>Indukált innováció</td><td>Az innováció <b>kereslete</b></td></tr>
+<tr><td>3. <b>Intézmények</b></td><td>Tulajdonjogok, jogérvényesítés</td><td>A háttérkörnyezet</td></tr></table>
+<p class="note">Ezek a magyarázatok <b>nem zárják ki egymást</b>!</p>
+<h4>Mokyr: az ipari felvilágosodás</h4>
+<div class="box"><b>Ipari felvilágosodás</b> (Industrial Enlightenment): a felvilágosodásnak az a része, amely hitt abban, hogy az <b>anyagi haladás és a gazdasági növekedés</b> elérhető a természeti jelenségek <b>megismerésével</b>, és azzal, hogy ezt a tudást <b>elérhetővé teszik</b> azok számára, akik a termelésben hasznosíthatják.</div>
+<ul><li>Hit abban, hogy a természet megértése anyagi haladáshoz vezet.</li>
+<li>Nagyobb hangsúly a <b>kísérletezésen</b>, a <b>mérésen</b> és a rendszeres vizsgálódáson.</li>
+<li>A tudás <b>hozzáférhetőbb</b> lett, és könnyebben alkalmazták a termelésben ⇒ olyan <b>kultúra</b>, amely bátorította a technológiai kísérletezést és fejlesztést.</li></ul>
+<p><b>Hogyan kapcsolódik a felvilágosodás a találmányokhoz?</b></p>
+<ul><li><b>Társadalmi hálózatok</b>: levelezés tudósok és iparosok között; <b>Royal Society</b>, tudományos előadások, könyvek, folyóiratok.</li>
+<li>A <b>tudományos módszer</b> alkalmazása a technológiára, kísérletezés útján.</li>
+<li>„<b>Felülről</b>” jövő mozgalom: egy kis, képzett és írástudó csoport, nem „alulról”.</li></ul>
+<p>Mokyr (1993) szerint (szabadon): a változásokat elindító találmányok nagyrészt <b>gyakorlati, ügyes „bütykölők”</b> (tinkerers) mechanikai érzékének termékei voltak; a tudomány inkább a <b>kulturális és szellemi hátteret</b> adta nekik.</p>
+<h4>Kritikák (Clark)</h4>
+<ol><li>A felvilágosodás <b>egész Európára</b> kiterjedt: akkor miért Nagy-Britannia?</li>
+<li>Miért tartott <b>kb. 100 évig</b>, amíg a tudományos forradalomból technológiai változás lett?</li>
+<li>Kevés egyértelmű bizonyíték van a tudomány és a tényleges <b>feltalálók</b> közötti kapcsolatra.</li>
+<li>Nem ad <b>végső okot</b>: miért Európában volt felvilágosodás, és nem Kínában? Miért nem i. sz. 1000-ben?</li>
+<li>Általában nehéz <b>oksági mechanizmust</b> azonosítani.</li></ol>`,
+en:`<h4>Inventions in weaving</h4>
+<ul><li><b>John Kay's flying shuttle (1734)</b>: the shuttle could be shot across the loom with one pull, so weaving became faster (and demand for yarn rose – which also encouraged spinning machines).</li>
+<li><b>Edmund Cartwright's power loom (1785)</b>: the mechanisation of weaving.</li></ul>
+<h4>Steam power</h4>
+<ul><li>The steam engines of <b>Thomas Newcomen and James Watt</b>.</li>
+<li>Newcomen's invention was a <b>direct link from science</b>: the application of the idea that <b>the atmosphere has weight</b> (air pressure).</li>
+<li>It was a major <b>R&amp;D</b> project requiring investment.</li></ul>
+<h4>Why did the Industrial Revolution happen in Britain?</h4>
+<p>One of the biggest questions in history: <b>why Britain? Why the 18th century? Why not earlier, or somewhere else?</b> There are many theories; we look at three broad explanations:</p>
+<table class="t"><tr><th>Explanation</th><th>Key idea</th><th>Side</th></tr>
+<tr><td>1. Knowledge, skills, Enlightenment (<b>Mokyr</b>)</td><td>Industrial Enlightenment</td><td>The <b>supply</b> of innovation</td></tr>
+<tr><td>2. Economic incentives (<b>Allen</b>)</td><td>Induced innovation</td><td>The <b>demand</b> for innovation</td></tr>
+<tr><td>3. <b>Institutions</b></td><td>Property rights, enforcement</td><td>The background environment</td></tr></table>
+<p class="note">These explanations are <b>not necessarily mutually exclusive</b>!</p>
+<h4>Mokyr: the Industrial Enlightenment</h4>
+<div class="box"><b>Industrial Enlightenment</b>: that part of the Enlightenment which believed that <b>material progress and economic growth</b> could be achieved by increasing human <b>knowledge of natural phenomena</b> and <b>making this knowledge accessible</b> to those who could use it in production.</div>
+<ul><li>Belief that understanding nature could lead to material progress.</li>
+<li>Greater emphasis on <b>experimentation</b>, <b>measurement</b> and systematic inquiry.</li>
+<li>Knowledge became <b>more accessible</b> and more readily applied to production ⇒ a <b>culture</b> that encouraged technological experimentation and improvement.</li></ul>
+<p><b>How does the Enlightenment link to the inventions?</b></p>
+<ul><li><b>Social networks</b>: correspondence between scientists and industrialists; the <b>Royal Society</b>, scientific lectures, books and journals.</li>
+<li>Applying the <b>scientific method</b> to technology through experimentation.</li>
+<li>A movement <b>from above</b>: a small group of highly trained, literate men, rather than from below.</li></ul>
+<p>Mokyr (1993), paraphrased: the inventions that set the changes in motion were largely the product of the mechanical intuition of brilliant but basically empirical <b>“tinkerers”</b>; science mainly provided the <b>cultural and intellectual background</b> for them.</p>
+<h4>Criticisms (Clark)</h4>
+<ol><li>The Enlightenment was a <b>Europe-wide</b> phenomenon: why Britain?</li>
+<li>Why did it take <b>about 100 years</b> for the Scientific Revolution to lead to technological change?</li>
+<li>Little clear evidence of a link between science and the actual <b>inventors</b>.</li>
+<li>It gives no <b>ultimate cause</b>: why was the Enlightenment in Europe, not China? Why not in 1000 AD?</li>
+<li>Generally it is difficult to identify a <b>causal mechanism</b>.</li></ol>`},
+terms:[
+{en:"Flying shuttle",hu:"repülő vetélő",def_hu:"John Kay 1734-es találmánya, amely gyorsította a szövést.",def_en:"John Kay's 1734 invention that sped up weaving."},
+{en:"Power loom",hu:"gépi szövőszék",def_hu:"Cartwright 1785-ös gépe, a szövés gépesítése.",def_en:"Cartwright's 1785 machine mechanising weaving."},
+{en:"Steam engine",hu:"gőzgép",def_hu:"Newcomen és Watt gépe; a gőz (légnyomás) erejét munkává alakítja.",def_en:"Newcomen's and Watt's engine converting steam (air pressure) into work."},
+{en:"Industrial Enlightenment",hu:"ipari felvilágosodás",def_hu:"Mokyr fogalma: a természet megismerése és a tudás terjesztése anyagi haladást hoz.",def_en:"Mokyr's concept: knowing nature and spreading knowledge brings material progress."},
+{en:"Tinkerer",hu:"bütykölő, gyakorlati feltaláló",def_hu:"Kísérletező, gyakorlati érzékű mesterember-feltaláló.",def_en:"A practical, experimenting craftsman-inventor."},
+{en:"Research and development (R&D)",hu:"kutatás-fejlesztés (K+F)",def_hu:"Új tudás és termékek létrehozására fordított befektetés.",def_en:"Investment in creating new knowledge and products."}],
+quiz:[
+{type:"mc",q:{hu:"Mokyr magyarázata az innováció melyik oldalát hangsúlyozza?",en:"Which side of innovation does Mokyr's explanation emphasise?"},
+opts:{hu:["A kínálatát (tudás, kultúra)","A keresletét (bérek, árak)","Csak az intézményeket"],en:["Supply (knowledge, culture)","Demand (wages, prices)","Only institutions"]},a:0,
+ex:{hu:"Allen a keresleti oldal.",en:"Allen is the demand side."}},
+{type:"mc",q:{hu:"Melyik tudományos felismerésre épült Newcomen gőzgépe?",en:"Which scientific idea was Newcomen's steam engine based on?"},
+opts:{hu:["A légkörnek súlya van","A Föld gömbölyű","Az energia megmarad"],en:["The atmosphere has weight","The Earth is round","Energy is conserved"]},a:0,
+ex:{hu:"Közvetlen kapcsolat a tudománnyal.",en:"A direct link from science."}},
+{type:"mc",q:{hu:"Melyik NEM kritika az ipari felvilágosodás elméletével szemben?",en:"Which is NOT a criticism of the Industrial Enlightenment idea?"},
+opts:{hu:["A bérek Nagy-Britanniában alacsonyak voltak","A felvilágosodás egész Európára kiterjedt","Kevés bizonyíték a tudomány és a feltalálók kapcsolatára"],en:["Wages in Britain were low","The Enlightenment was Europe-wide","Little evidence linking science and inventors"]},a:0,
+ex:{hu:"Ráadásul a bérek magasak voltak (Allen).",en:"In fact wages were high (Allen)."}},
+{type:"mc",q:{hu:"Mikor találta fel John Kay a repülő vetélőt?",en:"When did John Kay invent the flying shuttle?"},
+opts:{hu:["1734","1785","1764"],en:["1734","1785","1764"]},a:0,
+ex:{hu:"1785: Cartwright gépi szövőszéke; 1764: jenny.",en:"1785: Cartwright's power loom; 1764: jenny."}},
+{type:"text",q:{hu:"Melyik tudós társaság neve szerepel a diákon a tudósok és iparosok hálózataként? (két szó, angolul)",en:"Which scientific society is named on the slides as a network of scientists and industrialists? (two words)"},
+a:{hu:["royal society"],en:["royal society","the royal society"]},
+ex:{hu:"Royal Society.",en:"The Royal Society."}}]},
+/* 8 */
+{title:{hu:"Allen: indukált innováció – magas bérek, olcsó szén",en:"Allen: induced innovation – high wages, cheap coal"},
+body:{
+hu:`<p>Robert Allen másfajta magyarázatot ad: <b>gazdasági ösztönzők</b>. Nagy-Britannia két fontos szempontból szokatlan volt:</p>
+<ol><li>A <b>bérek viszonylag magasak</b> voltak (Allen 6.1. ábrája: a londoni reálbérek magasabbak, mint pl. Firenzében, Bécsben, Delhiben vagy Pekingben).</li>
+<li>Az <b>energia, különösen a szén, viszonylag olcsó</b> volt a fontos ipari térségekben (Allen 6.2. ábrája: Newcastle-ben a legolcsóbb az energia).</li></ol>
+<div class="box"><b>Indukált innováció:</b> a technológiai változás <b>iránya</b> a gazdasági ösztönzőkre (a <b>relatív tényezőárakra</b>) reagál. Magas bér ⇒ a <b>munkamegtakarító</b> találmányok jövedelmezőbbek; olcsó energia ⇒ a <b>szenet és gépeket</b> használó technológiák éri meg.</div>
+<h4>Miért számítanak a relatív árak? – Számpélda</h4>
+<p>Vegyünk egy találmányt, amely <b>10 munkást 1 géppel</b> (+1 kezelővel) helyettesít, tehát <b>9 munkást takarít meg</b>. A gép éves költsége (kamat, kopás, szén) <b>60 egység</b>. Mindenhol ugyanaz a gép – megéri-e?</p>
+<table class="t" data-say="Szemléltető, kitalált számok. Nagy-Britanniában a munkás éves bére tíz egység, kilenc munkás megtakarítása kilencven egység, a gép hatvanba kerül, a nyereség plusz harminc, ezért megéri. Franciaországban a bér öt egység, a megtakarítás negyvenöt, a gép hatvan, a veszteség mínusz tizenöt, nem éri meg. Indiában a bér két egység, a megtakarítás tizennyolc, a veszteség mínusz negyvenkettő, nem éri meg."><tr><th>Ország (kitalált számok)</th><th>Éves bér / munkás</th><th>Megtakarítás (9 munkás)</th><th>Gép költsége</th><th>Nyereség</th><th>Megéri?</th></tr>
+<tr><td>Nagy-Britannia</td><td>10</td><td>90</td><td>60</td><td><b>+30</b></td><td>✔ Igen</td></tr>
+<tr><td>Franciaország</td><td>5</td><td>45</td><td>60</td><td><b>−15</b></td><td>✘ Nem</td></tr>
+<tr><td>India</td><td>2</td><td>18</td><td>60</td><td><b>−42</b></td><td>✘ Nem</td></tr></table>
+<div class="calc" data-say="A gép akkor éri meg, ha a megtakarított bérek nagyobbak, mint a gép költsége: kilencszer a bér nagyobb, mint hatvan, vagyis a bér nagyobb, mint hat egész hét tized. Ha ráadásul a szén olcsó, a gép költsége is kisebb, így a küszöb is alacsonyabb.">
+<b>Szabály:</b> a gép megéri, ha 9 × bér &gt; 60 ⇒ <b>bér &gt; 60 ÷ 9 ≈ 6,7</b>.<br>
+Olcsó szén ⇒ olcsóbb gépüzemeltetés ⇒ <b>alacsonyabb küszöb</b>. Nagy-Britanniában mindkét feltétel teljesült.</div>
+<p>A feltalálóknak tehát érdemes olyan technológiát kifejleszteni, amely a <b>drága</b> tényezőt takarítja meg. Ez segít megmagyarázni, miért Nagy-Britanniában fejlesztettek ki <b>először</b> bizonyos technológiákat. <b>Kérdés:</b> de megmagyarázza-e, miért <b>éppen akkor</b> gyorsult fel a technológiai fejlődés?</p>
+<h4>Az indukált innováció kritikái</h4>
+<ul><li><b>Miért a hirtelen változás?</b> Nem volt-e a szén évszázadok óta olcsó és a bér magas?</li>
+<li>A szén azért volt olcsó, mert alacsonyak voltak a szállítási költségek – ez pedig <b>maga is az iparosodás következménye</b>.</li>
+<li>Más országok is hozzájuthattak szénhez <b>kereskedelem</b> útján.</li>
+<li>Miért nem tudnak a feltalálók <b>előre tekinteni</b>? Tényleg megmagyarázza ez Nagy-Britannia és Európa különbségét?</li></ul>
+<h4>Mokyr, Kelly, Ó Gráda: a műszaki készségek</h4>
+<p>Az iparosodáshoz nemcsak ösztönzők kellettek, hanem <b>műszaki képesség</b> is a gépek megépítéséhez, átalakításához és javításához.</p>
+<ul><li>Nagy-Britannia <b>északi régióiban</b> magasan képzett mechanikusok koncentrálódtak.</li>
+<li>Ezekben a régiókban a bérek <b>kezdetben alacsonyak</b> voltak, és csak később nőttek jelentősen ⇒ a magas bér <b>nem magyarázza</b> egyértelműen a Nagy-Britannián belüli növekedést.</li>
+<li>Kelly, Mokyr és Ó Gráda (2014): Nagy-Britannia korai előnye a mechanikai készségekben a <b>protestáns bevándorlásból</b> és a <b>humántőkét támogató intézményekből</b> fakadt.</li></ul>`,
+en:`<p>Robert Allen offers a different explanation: <b>economic incentives</b>. Britain was unusual in two important ways:</p>
+<ol><li><b>Wages were relatively high</b> (Allen's Figure 6.1: real wages in London were higher than e.g. in Florence, Vienna, Delhi or Beijing).</li>
+<li><b>Energy, particularly coal, was relatively cheap</b> in important industrial areas (Allen's Figure 6.2: energy was cheapest in Newcastle).</li></ol>
+<div class="box"><b>Induced innovation:</b> the <b>direction</b> of technological change responds to economic incentives (<b>relative factor prices</b>). High wages ⇒ <b>labour-saving</b> inventions are more profitable; cheap energy ⇒ technologies that use <b>coal and machinery</b> pay off.</div>
+<h4>Why do relative prices matter? – Numerical example</h4>
+<p>Take an invention that replaces <b>10 workers with 1 machine</b> (+1 operator), so it <b>saves 9 workers</b>. The machine's annual cost (interest, wear, coal) is <b>60 units</b>. The machine is the same everywhere – is it worth it?</p>
+<table class="t" data-say="Illustrative, invented numbers. In Britain the annual wage is 10 units, saving 9 workers saves 90, the machine costs 60, profit plus 30, so it pays off. In France the wage is 5, saving 45, the machine 60, a loss of minus 15, not worth it. In India the wage is 2, saving 18, a loss of minus 42, not worth it."><tr><th>Country (invented numbers)</th><th>Annual wage / worker</th><th>Saving (9 workers)</th><th>Machine cost</th><th>Profit</th><th>Worth it?</th></tr>
+<tr><td>Britain</td><td>10</td><td>90</td><td>60</td><td><b>+30</b></td><td>✔ Yes</td></tr>
+<tr><td>France</td><td>5</td><td>45</td><td>60</td><td><b>−15</b></td><td>✘ No</td></tr>
+<tr><td>India</td><td>2</td><td>18</td><td>60</td><td><b>−42</b></td><td>✘ No</td></tr></table>
+<div class="calc" data-say="The machine pays off if the wages saved exceed the cost of the machine: 9 times the wage greater than 60, so the wage must be greater than 6.7. If coal is also cheap, the machine costs less, so the threshold is lower too.">
+<b>Rule:</b> the machine pays off if 9 × wage &gt; 60 ⇒ <b>wage &gt; 60 ÷ 9 ≈ 6.7</b>.<br>
+Cheap coal ⇒ cheaper to run machines ⇒ <b>lower threshold</b>. In Britain both conditions held.</div>
+<p>So inventors have incentives to develop technologies that save <b>expensive</b> inputs. This helps explain why certain technologies were developed in Britain <b>first</b>. <b>Question:</b> but does it explain why technological progress accelerated <b>precisely when</b> it did?</p>
+<h4>Criticisms of induced innovation</h4>
+<ul><li><b>Why the sudden change?</b> Weren't coal prices low and wages high for centuries?</li>
+<li>Coal was cheap because of low transport costs – which was <b>itself a consequence of industrialisation</b>.</li>
+<li>Other countries had access to coal through <b>trade</b>.</li>
+<li>Why can't inventors <b>look ahead</b>? Does this really explain Britain versus Europe?</li></ul>
+<h4>Mokyr, Kelly, Ó Gráda: technical skills</h4>
+<p>Industrialisation required not only incentives to innovate, but also the <b>technical capacity</b> to build, adapt and improve machinery.</p>
+<ul><li>Britain's <b>northern regions</b> had accumulated concentrations of highly skilled mechanics.</li>
+<li>These regions had <b>relatively low initial wages</b> and only later experienced substantial wage growth ⇒ high wages do <b>not obviously explain</b> growth within Britain.</li>
+<li>Kelly, Mokyr and Ó Gráda (2014): Britain had early advantages in mechanical skills because of <b>Protestant immigration</b> and <b>human-capital-supporting institutions</b>.</li></ul>`},
+terms:[
+{en:"Induced innovation",hu:"indukált innováció",def_hu:"A technológiai változás iránya a relatív tényezőárakra reagál (Allen).",def_en:"The direction of technological change responds to relative factor prices (Allen)."},
+{en:"Relative factor prices",hu:"relatív tényezőárak",def_hu:"A termelési tényezők (munka, tőke, energia) árainak aránya.",def_en:"The ratio of the prices of factors of production (labour, capital, energy)."},
+{en:"High-wage economy",hu:"magasbér-gazdaság",def_hu:"Olyan gazdaság, ahol a (reál)bérek nemzetközi összevetésben magasak; Anglia az ipari forradalom előtt.",def_en:"An economy with internationally high (real) wages; England before the IR."},
+{en:"Technical skills",hu:"műszaki készségek",def_hu:"A gépek megépítéséhez, javításához szükséges gyakorlati tudás.",def_en:"Practical knowledge needed to build and repair machines."},
+{en:"Human capital",hu:"humántőke",def_hu:"Az emberek tudása, készségei, egészsége, amely növeli a termelékenységet.",def_en:"People's knowledge, skills and health that raise productivity."}],
+quiz:[
+{type:"mc",q:{hu:"Allen szerint mely két tényező tette különlegessé Nagy-Britanniát?",en:"According to Allen, which two factors made Britain special?"},
+opts:{hu:["Magas bérek és olcsó szén","Alacsony bérek és drága szén","Sok föld és kevés ember"],en:["High wages and cheap coal","Low wages and expensive coal","Much land and few people"]},a:0,
+ex:{hu:"Ezek ösztönözték a munkamegtakarító, szénhasználó technológiákat.",en:"These encouraged labour-saving, coal-using technologies."}},
+{type:"num",q:{hu:"Egy gép évi 80 egységbe kerül, és 8 munkást takarít meg. Minimum mekkora éves bérnél éri meg? (egész)",en:"A machine costs 80 a year and saves 8 workers. At what minimum annual wage does it pay off? (whole number)"},a:10,tol:0,
+hint:{hu:"8 × bér = 80",en:"8 × wage = 80"},ex:{hu:"10 egység felett éri meg.",en:"It pays off above 10 units."}},
+{type:"num",q:{hu:"A gép évi 60 egység, 9 munkást takarít meg, a bér 8. Mekkora az éves nyereség?",en:"The machine costs 60 a year, saves 9 workers, the wage is 8. What is the annual profit?"},a:12,tol:0,
+hint:{hu:"9 × 8 − 60",en:"9 × 8 − 60"},ex:{hu:"72 − 60 = 12.",en:"72 − 60 = 12."}},
+{type:"mc",q:{hu:"Melyik kritika szól az indukált innováció ellen?",en:"Which criticism applies to induced innovation?"},
+opts:{hu:["A bérek és a szénárak évszázadok óta hasonlók voltak – miért hirtelen?","A felvilágosodás egész Európára kiterjedt","A szabadalmakat ritkán használták"],en:["Wages and coal prices had been similar for centuries – why suddenly?","The Enlightenment was Europe-wide","Patents were rarely used"]},a:0,
+ex:{hu:"A másik kettő más elméletek kritikája.",en:"The other two criticise other theories."}},
+{type:"mc",q:{hu:"Kelly, Mokyr és Ó Gráda szerint honnan ered Nagy-Britannia mechanikai készségelőnye?",en:"According to Kelly, Mokyr and Ó Gráda, where did Britain's mechanical skill advantage come from?"},
+opts:{hu:["Protestáns bevándorlás és humántőkét támogató intézmények","A magas bérekből","A gyarmatokról"],en:["Protestant immigration and human-capital-supporting institutions","High wages","The colonies"]},a:0,
+ex:{hu:"Az északi régiókban kezdetben alacsonyak voltak a bérek.",en:"Wages in the northern regions were initially low."}}]},
+/* 9 */
+{title:{hu:"Intézmények: kamatlábak, szabadalmak, békebírák – összefoglalás",en:"Institutions: interest rates, patents, Justices of the Peace – summary"},
+body:{
+hu:`<p>A harmadik magyarázat az <b>intézményeket</b> hangsúlyozza. Emlékeztető – North (1990): <i>az intézmények a társadalom „játékszabályai”, az ember alkotta korlátok, amelyek az emberi interakciót alakítják.</i> Ösztönzőket teremtenek arra, hogy befektessünk új vállalkozásokba és technológiákba, feltaláljunk és kísérletezzünk, kereskedjünk és piacra lépjünk.</p>
+<p>A hagyományos magyarázatok: <b>tulajdonjogok és szabadalmak</b>, valamint a <b>képviseleti kormányzás</b> és a <b>dicsőséges forradalom</b> (1688–89). De hogyan működtek az intézmények a gyakorlatban? (És: ilyen tág definíció mennyire használható oksági mechanizmusként?)</p>
+<h4>Modell: a dicsőséges forradalom és a kamatlábak</h4>
+<p>Egy vállalkozó (E) <b>100 fontot</b> szeretne kölcsönkérni egy nemestől (N) új technológiába. Egy év múlva visszafizeti <b>r</b> kamattal. De a király <b>p valószínűséggel kisajátítja</b> a vállalkozó vagyonát, és akkor nem tud fizetni.</p>
+<ul><li>Ha a nemes <b>nem ad kölcsön</b>: biztosan 100 fontja marad.</li>
+<li>Ha <b>kölcsönad</b>: (1 − p) valószínűséggel 100·(1 + r) fontot kap vissza, p valószínűséggel 0-t.</li></ul>
+<div class="calc" data-say="Levezetés. A nemes akkor ad kölcsön, ha a várható visszafizetés több, mint száz font: egy mínusz p, szorozva száz szorozva egy plusz r, nagyobb, mint száz. Mindkét oldalt elosztjuk százzal: egy mínusz p, szorozva egy plusz r, nagyobb, mint egy. Átrendezve: r nagyobb, mint p osztva egy mínusz p-vel. Ezt nevezzük küszöbkamatnak, r felülvonással. Ha a kisajátítás valószínűsége csökken, a küszöbkamat is csökken: olcsóbb lesz a hitel.">
+<b>Levezetés:</b><br>
+Kölcsönad, ha: (1 − p) · 100 · (1 + r) &gt; 100<br>
+÷100: (1 − p)(1 + r) &gt; 1 ⇒ 1 + r &gt; 1 ÷ (1 − p)<br>
+⇒ <b>r &gt; r̄ = p ÷ (1 − p)</b> (küszöbkamat)<br>
+<b>p csökken ⇒ r̄ csökken</b>: kisebb kisajátítási kockázat ⇒ olcsóbb hitel.</div>
+<div class="calc" data-say="Két eset, a kamat mindkettőben tíz százalék. Első eset: p tíz százalék. A küszöb nulla egész egy osztva nulla egész kilenccel, ez tizenegy egész egy tized százalék, ami több mint tíz, tehát a nemes nem ad kölcsön. Ellenőrzés: nulla egész kilenc szer száztíz, az kilencvenkilenc font, kevesebb mint száz. Második eset: p öt százalék. A küszöb nulla egész nulla öt osztva nulla egész kilencvenöttel, ez öt egész huszonhat század százalék, ami kevesebb mint tíz, tehát kölcsönad. Ellenőrzés: nulla egész kilencvenöt szer száztíz, az száznégy egész öt tized font, több mint száz.">
+<b>1. eset:</b> r = 10%, p = 10% ⇒ r̄ = 0,1 ÷ 0,9 ≈ <b>11,1%</b> &gt; 10% ⇒ <b>NEM ad kölcsön</b>. (Ellenőrzés: 0,9 × 110 = 99 &lt; 100)<br>
+<b>2. eset:</b> r = 10%, p = 5% ⇒ r̄ = 0,05 ÷ 0,95 ≈ <b>5,3%</b> &lt; 10% ⇒ <b>kölcsönad</b>. (Ellenőrzés: 0,95 × 110 = 104,5 &gt; 100)</div>
+<p>Az elképzelés: a dicsőséges forradalom után a parlament korlátozta a királyt ⇒ kisebb lett a kisajátítás kockázata ⇒ olcsóbb tőke ⇒ több befektetés az új technológiába.</p>
+<h4>Az „intézményi” magyarázat kritikái</h4>
+<ol><li>Tényleg hozamot értek el a feltalálók?</li>
+<li>Sok feltaláló <b>nem tudta megvédeni</b> a szabadalmát.</li>
+<li>A szabadalmi rendszert csak a 19. század későbbi részéig <b>ritkán</b> használták.</li>
+<li>A profitok alacsonyak maradtak: Clark szerint a haszon nagy része az <b>alacsonyabb árakban</b> a fogyasztókhoz került, mert a brit ipar nagyon versenyző volt. A dicsőséges forradalom 1689-ben volt – miért tartott ilyen sokáig az ipari forradalomig?</li>
+<li>Szabadalmak és képviseleti intézmények <b>máshol is</b> léteztek (Firenze, Holland Köztársaság).</li></ol>
+<h4>Besley, Bogart, Chapman, Palma (2026): a békebírák</h4>
+<p>Érv: a központi kormányzatra figyelés elfedi a <b>decentralizált jogi szereplők</b> szerepét. A helyi elitek <b>békebíróként</b> (Justices of the Peace, JP) kulcsfontosságú jogi és igazgatási kapacitást biztosítottak. Ez segítette Nagy-Britanniát abban, hogy <b>kiaknázza széntelepeit</b>, mert védte a humántőke fejlődését és a <b>szerződések érvényesítését</b>. Az ábra: ahol 1700-ban <b>több békebíró</b> volt egy megyében (pl. Lancashire, Middlesex), ott 1700 és 1800 között jobban nőtt a népsűrűség.</p>
+<div class="box"><b>Összefoglalás:</b> az ipari forradalom a <b>tartós technológiai fejlődés kezdete</b>, leghíresebben a gyapotiparban, de sok iparágat érintett. Az innováció <b>kereslete</b>: tényezőárak és indukált innováció (Allen). <b>Kínálata</b>: kultúra és ipari felvilágosodás (Mokyr). A kettőt nehéz szétválasztani: pl. a magas bér mindkettőre hat.<br>
+<b>Vizsgára:</b> ipari felvilágosodás; az ipari forradalom mint egymást erősítő forradalmak; Anglia mint magas (reál)bérű gazdaság az ipari forradalom előtt; kitörés a malthusi csapdából (innováció és tőkemélyítés); indukált innováció; kultúra és műszaki készségek; intézmények.</div>`,
+en:`<p>A third explanation emphasises <b>institutions</b>. Recall North (1990): <i>institutions are the “rules of the game” in a society, the humanly devised constraints that shape human interaction.</i> They create incentives to invest in new businesses and technologies, to invent and experiment, to trade and enter markets.</p>
+<p>Traditional explanations: <b>property rights and patents</b>, and <b>representative government</b> and the <b>Glorious Revolution</b> (1688–89). But how did institutions actually operate in practice? (And: how useful is such a broad definition as a causal mechanism?)</p>
+<h4>Model: the Glorious Revolution and interest rates</h4>
+<p>An entrepreneur (E) wants to borrow <b>£100</b> from a noble (N) to invest in new technology. He promises to repay in a year with interest rate <b>r</b>. But the King may <b>expropriate</b> the entrepreneur's assets <b>with probability p</b>, and then he cannot repay.</p>
+<ul><li>If the noble <b>does not lend</b>: he has £100 for sure.</li>
+<li>If he <b>lends</b>: with probability (1 − p) he gets 100·(1 + r), with probability p he gets 0.</li></ul>
+<div class="calc" data-say="Derivation. The noble lends if the expected repayment exceeds 100 pounds: 1 minus p, times 100 times 1 plus r, greater than 100. Divide both sides by 100: 1 minus p, times 1 plus r, greater than 1. Rearranging: r greater than p divided by 1 minus p. We call this the threshold interest rate, r bar. If the probability of expropriation falls, the threshold rate falls too: borrowing becomes cheaper.">
+<b>Derivation:</b><br>
+Lend if: (1 − p) · 100 · (1 + r) &gt; 100<br>
+÷100: (1 − p)(1 + r) &gt; 1 ⇒ 1 + r &gt; 1 ÷ (1 − p)<br>
+⇒ <b>r &gt; r̄ = p ÷ (1 − p)</b> (threshold rate)<br>
+<b>p falls ⇒ r̄ falls</b>: lower expropriation risk ⇒ lower borrowing costs.</div>
+<div class="calc" data-say="Two cases, with the interest rate at 10 percent in both. Case 1: p is 10 percent. The threshold is 0.1 divided by 0.9, which is 11.1 percent, more than 10, so the noble does not lend. Check: 0.9 times 110 is 99 pounds, less than 100. Case 2: p is 5 percent. The threshold is 0.05 divided by 0.95, which is 5.26 percent, less than 10, so he lends. Check: 0.95 times 110 is 104.5 pounds, more than 100.">
+<b>Case 1:</b> r = 10%, p = 10% ⇒ r̄ = 0.1 ÷ 0.9 ≈ <b>11.1%</b> &gt; 10% ⇒ <b>does NOT lend</b>. (Check: 0.9 × 110 = 99 &lt; 100)<br>
+<b>Case 2:</b> r = 10%, p = 5% ⇒ r̄ = 0.05 ÷ 0.95 ≈ <b>5.3%</b> &lt; 10% ⇒ <b>lends</b>. (Check: 0.95 × 110 = 104.5 &gt; 100)</div>
+<p>The idea: after the Glorious Revolution Parliament constrained the King ⇒ lower expropriation risk ⇒ cheaper capital ⇒ more investment in new technology.</p>
+<h4>Criticisms of the “institutions” story</h4>
+<ol><li>Did inventors really make returns?</li>
+<li>Many inventors were <b>not able to protect</b> their patents.</li>
+<li>Use of the patent system remained <b>infrequent</b> until later in the 19th century.</li>
+<li>Profits remained low: Clark argues most benefits were passed on in <b>lower prices</b> because British industry was highly competitive. The Glorious Revolution was in 1689 – why did it take so long for the Industrial Revolution?</li>
+<li>Patents and representative institutions <b>existed elsewhere</b> too (Florence, the Dutch Republic).</li></ol>
+<h4>Besley, Bogart, Chapman, Palma (2026): the Justices of the Peace</h4>
+<p>Argument: focusing on central government overlooks the key role of <b>decentralised legal actors</b>. Local elites, acting as <b>Justices of the Peace</b> (JPs), supplied critical legal and administrative capacity. This supported Britain's ability to <b>exploit its coal deposits</b> by protecting human capital development and <b>contract enforcement</b>. The figure: counties with <b>more JPs in 1700</b> (e.g. Lancashire, Middlesex) saw higher growth in population density between 1700 and 1800.</p>
+<div class="box"><b>Summary:</b> the Industrial Revolution was the <b>start of sustained technological progress</b>, most famously in cotton, but it affected a wide range of industries. The <b>demand</b> for inventions: factor prices and induced innovation (Allen). The <b>supply</b>: culture and the Industrial Enlightenment (Mokyr). They cannot easily be disentangled: e.g. high wages affect both.<br>
+<b>For the exam:</b> the Industrial Enlightenment; the IR as multiple interlocking revolutions; England as a high (real) wage economy before the IR; breaking out of the Malthusian trap (innovation and capital deepening); induced innovation; culture and technical skills; institutions.</div>`},
+terms:[
+{en:"Institutions",hu:"intézmények",def_hu:"A társadalom „játékszabályai”, ember alkotta korlátok (North, 1990).",def_en:"The “rules of the game” of a society, humanly devised constraints (North, 1990)."},
+{en:"Expropriation",hu:"kisajátítás",def_hu:"Ha az állam (király) elveszi a magántulajdont.",def_en:"When the state (King) seizes private property."},
+{en:"Glorious Revolution",hu:"dicsőséges forradalom",def_hu:"1688–89, a parlament korlátozta a király hatalmát Angliában.",def_en:"1688–89, Parliament constrained the King's power in England."},
+{en:"Patent",hu:"szabadalom",def_hu:"Ideiglenes kizárólagos jog egy találmány hasznosítására.",def_en:"A temporary exclusive right to exploit an invention."},
+{en:"Threshold interest rate",hu:"küszöbkamat",def_hu:"A legkisebb kamat, amelynél még megéri kölcsönadni: r̄ = p ÷ (1 − p).",def_en:"The lowest rate at which lending pays: r̄ = p ÷ (1 − p)."},
+{en:"Justice of the Peace",hu:"békebíró",def_hu:"Helyi elitből kinevezett bíró-igazgatási tisztviselő Angliában.",def_en:"A local-elite official with judicial and administrative duties in England."},
+{en:"Contract enforcement",hu:"szerződések érvényesítése",def_hu:"Annak biztosítása, hogy a szerződéseket betartsák.",def_en:"Ensuring that contracts are honoured."}],
+quiz:[
+{type:"num",q:{hu:"A kisajátítás valószínűsége p = 20%. Mekkora a küszöbkamat r̄ (%)?",en:"The probability of expropriation is p = 20%. What is the threshold rate r̄ (%)?"},a:25,tol:0.1,
+hint:{hu:"0,2 ÷ 0,8",en:"0.2 ÷ 0.8"},ex:{hu:"0,2 ÷ 0,8 = 0,25 ⇒ 25%.",en:"0.2 ÷ 0.8 = 0.25 ⇒ 25%."}},
+{type:"mc",q:{hu:"r = 10%, p = 10%. Kölcsönad-e a nemes?",en:"r = 10%, p = 10%. Does the noble lend?"},
+opts:{hu:["Nem, mert r̄ ≈ 11,1% > 10%","Igen, mert r = p","Igen, mert r̄ ≈ 5,3%"],en:["No, because r̄ ≈ 11.1% > 10%","Yes, because r = p","Yes, because r̄ ≈ 5.3%"]},a:0,
+ex:{hu:"0,9 × 110 = 99 < 100.",en:"0.9 × 110 = 99 < 100."}},
+{type:"num",q:{hu:"r = 10%, p = 5%: mekkora a nemes várható visszafizetése 100 font kölcsön után (font)?",en:"r = 10%, p = 5%: what is the noble's expected repayment on a £100 loan (£)?"},a:104.5,tol:0.05,
+hint:{hu:"0,95 × 110",en:"0.95 × 110"},ex:{hu:"104,5 font > 100 ⇒ kölcsönad.",en:"£104.5 > 100 ⇒ he lends."}},
+{type:"mc",q:{hu:"Mi történik a küszöbkamattal, ha a kisajátítás kockázata csökken?",en:"What happens to the threshold rate when expropriation risk falls?"},
+opts:{hu:["Csökken (olcsóbb hitel)","Nő","Nem változik"],en:["It falls (cheaper credit)","It rises","It does not change"]},a:0,
+ex:{hu:"r̄ = p ÷ (1 − p) nő p-vel.",en:"r̄ = p ÷ (1 − p) rises with p."}},
+{type:"mc",q:{hu:"Besley és szerzőtársai szerint kik biztosítottak kulcsfontosságú helyi jogi kapacitást?",en:"According to Besley and co-authors, who supplied key local legal capacity?"},
+opts:{hu:["A békebírák (Justices of the Peace)","A Bank of England","A Royal Society"],en:["The Justices of the Peace","The Bank of England","The Royal Society"]},a:0,
+ex:{hu:"Helyi elitek békebíróként.",en:"Local elites as JPs."}},
+{type:"mc",q:{hu:"Melyik NEM kritika az intézményi magyarázattal szemben?",en:"Which is NOT a criticism of the institutions story?"},
+opts:{hu:["A bérek magasak voltak","Sok feltaláló nem tudta megvédeni a szabadalmát","Szabadalmak Firenzében és Hollandiában is voltak"],en:["Wages were high","Many inventors could not protect their patents","Patents also existed in Florence and the Dutch Republic"]},a:0,
+ex:{hu:"A magas bér Allen magyarázata, nem kritika.",en:"High wages is Allen's explanation, not a criticism."}}]},
+/* 10 */
+{title:{hu:"Kiegészítő anyag (nem vizsgaanyag)",en:"Additional material (not exam material)"},
+body:{
+hu:`<p class="note">Ez a rész a diák „Additional Slides” részét foglalja össze, háttérként.</p>
+<h4>Az ipari felvilágosodás próbája (Allen, 2009)</h4>
+<ul><li>Allen adatbázist készített <b>79 feltalálóról</b> a 17–18. századból: <b>10 „makrofeltaláló”</b> és <b>69</b> alacsonyabb szintű.</li>
+<li>Hánynak volt „felvilágosodás-kapcsolata”? <b>Kb. 50%-nak</b>, iparáganként eltérően; sokan <b>munkáscsaládból</b> jöttek.</li>
+<li>Mennyire volt fontos a <b>kísérletezés</b>? Nagyon, de mennyire volt új? Allen szerint a 18. század és a korábbi korok különbsége <b>mennyiségi, nem minőségi</b> volt.</li></ul>
+<h4>Mi hajtotta a készségek és az oktatás változását?</h4>
+<ol><li>A <b>magas bérek</b>: nőtt a tanulás ösztönzése.</li>
+<li>A kereskedelmi gazdaság több levelezést igényelt ⇒ nagyobb az oktatás hozama.</li>
+<li>A <b>könyvnyomtatás</b> csökkentette a tanulás költségét, és nőtt a haszna (egyre nagyobb „közösségi háló”).</li></ol>
+<p>De a bérek a <b>fekete halál után</b> is magasak voltak – akkor miért nem akkor? Talán kulturális változás, egy <b>fordulópont</b>, vagy intézményi változás (nagyobb ösztönző a feltalálásra).</p>
+<h4>Egy másik kínálati oldali magyarázat</h4>
+<ul><li>Nagy-Britannia fejlődése adta az innováció alapját: <b>városi növekedés</b> (ötletek cseréje), magas <b>írás-olvasási és számolási</b> készség.</li>
+<li>A feltalálók jellemzően <b>nem a mezőgazdaságból</b> jöttek; a feltalálóvá válás esélye a társadalmi helyzettől függött.</li></ul>
+<div class="calc" data-say="Számpélda: a napszámosok és zsellérek a népesség több mint ötven százalékát adták, de a feltalálóknak csak három százalékát. Ha a feltalálók a népességgel arányosan oszlanának meg, ötven százaléknak kellene lennie. Ez körülbelül tizenhétszeres alulreprezentáltság.">
+<b>Alulreprezentáltság:</b> napszámosok és zsellérek: a népesség <b>&gt; 50%-a</b>, a feltalálók <b>3%-a</b>.<br>
+Arányos esetben ~50% lenne ⇒ 50 ÷ 3 ≈ <b>17-szer</b> kevesebb feltaláló közülük, mint várnánk.</div>
+<h4>De Vries: a „szorgalmi forradalom” (Industrious Revolution)</h4>
+<p>A forradalom <b>keresleti oldalára</b> összpontosít, ellenpontként Allen kínálati oldali, mikroszintű magyarázatához. Angliában, de Északnyugat-Európa nagy részén és a gyarmati Amerikában is a háztartások olyan döntéseket hoztak, amelyek <b>növelték a piacra vitt áruk és munka kínálatát</b>, és a <b>piaci javak iránti keresletet</b>: növekvő törekvések és változó ízlés, <b>keményebb és több munka</b>, vágy az új fogyasztási cikkek iránt.</p>`,
+en:`<p class="note">This part summarises the “Additional Slides”, as background.</p>
+<h4>A test of the Industrial Enlightenment (Allen, 2009)</h4>
+<ul><li>Allen built a database of <b>79 inventors</b> from the 17th and 18th centuries: <b>10 “macro-inventors”</b> and <b>69</b> lower-tier inventors.</li>
+<li>How many had “Enlightenment” connections? <b>Around 50%</b>, varying by industry; many came from <b>working-class backgrounds</b>.</li>
+<li>How important was <b>experimentation</b>? Very, but how novel was it? Allen: the difference between the 18th century and earlier periods was <b>quantitative rather than qualitative</b>.</li></ul>
+<h4>What drove the changes in skills and education?</h4>
+<ol><li><b>High wages</b>: the incentive to get educated increased.</li>
+<li>A commercial economy required more correspondence ⇒ higher returns to education.</li>
+<li>The <b>printing press</b> reduced the cost of learning and increased its benefit (a growing “social network”).</li></ol>
+<p>But wages were high (or higher) <b>after the Black Death</b> too – so why not then? Perhaps cultural change, a <b>tipping point</b>, or a change in institutions (greater incentive to invent).</p>
+<h4>An alternative supply-side story</h4>
+<ul><li>Britain's development provided the basis for innovation: <b>urban growth</b> (sharing ideas), high <b>literacy and numeracy</b>.</li>
+<li>Inventors tended to come from <b>outside agriculture</b>; the likelihood of becoming an inventor depended on status.</li></ul>
+<div class="calc" data-say="Numerical example: labourers and cottagers made up over 50 percent of the population but only 3 percent of inventors. If inventors were spread in proportion to the population, it would be 50 percent. That is about 17 times under-representation.">
+<b>Under-representation:</b> labourers and cottagers: <b>&gt; 50%</b> of the population, <b>3%</b> of inventors.<br>
+In proportion it would be ~50% ⇒ 50 ÷ 3 ≈ <b>17 times</b> fewer inventors from this group than expected.</div>
+<h4>De Vries: the Industrious Revolution</h4>
+<p>Focuses on the <b>demand side</b> of the revolution, as a counterpoint to Allen's supply-side, micro-level story. In England, but also across much of North-Western Europe and colonial America, households made decisions that <b>increased the supply of marketed goods and labour</b> and the <b>demand for market goods</b>: growing aspirations and changing tastes, <b>harder and more work</b>, and a desire for new consumer goods.</p>`},
+terms:[
+{en:"Macro-inventor",hu:"makrofeltaláló",def_hu:"Alapvető, új irányt nyitó találmány szerzője.",def_en:"The author of a fundamental, path-breaking invention."},
+{en:"Literacy and numeracy",hu:"írás-olvasási és számolási készség",def_hu:"Az írni-olvasni és számolni tudás.",def_en:"The ability to read, write and count."},
+{en:"Industrious Revolution",hu:"szorgalmi forradalom",def_hu:"De Vries: a háztartások többet dolgoztak, hogy több piaci terméket vásárolhassanak.",def_en:"De Vries: households worked more to buy more market goods."},
+{en:"Cottager",hu:"zsellér",def_hu:"Kis házzal, kevés vagy semennyi földdel bíró vidéki munkás.",def_en:"A rural labourer with a cottage and little or no land."}],
+quiz:[
+{type:"num",q:{hu:"Hány feltalálót gyűjtött össze Allen az adatbázisában?",en:"How many inventors did Allen collect in his database?"},a:79,tol:0,
+hint:{hu:"10 makro + 69",en:"10 macro + 69"},ex:{hu:"79.",en:"79."}},
+{type:"mc",q:{hu:"Allen szerint miben különbözött a 18. századi kísérletezés a korábbitól?",en:"According to Allen, how did 18th-century experimentation differ from earlier?"},
+opts:{hu:["Mennyiségileg, nem minőségileg","Minőségileg teljesen új volt","Semmiben"],en:["Quantitatively, not qualitatively","It was qualitatively completely new","Not at all"]},a:0,
+ex:{hu:"Több volt belőle, de nem volt alapvetően új.",en:"There was more of it, but it was not fundamentally new."}},
+{type:"mc",q:{hu:"De Vries „szorgalmi forradalma” melyik oldalra fókuszál?",en:"Which side does De Vries's “Industrious Revolution” focus on?"},
+opts:{hu:["A keresleti oldalra (háztartások döntései)","A kínálati oldalra (feltalálók)","Az intézményekre"],en:["The demand side (household decisions)","The supply side (inventors)","Institutions"]},a:0,
+ex:{hu:"Több munka, több fogyasztás.",en:"More work, more consumption."}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
