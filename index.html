@@ -5313,6 +5313,758 @@ ex:{hu:"A szereplőknek van idejük alkalmazkodni.",en:"Agents have time to adju
 ex:{hu:"Price elasticity.",en:"Árrugalmasság."}}]}
 ]});
 
+function c10elast(l){const hu=l==="hu";
+const panel=(ox,title,lines,qlab)=>{const X=q=>ox+30+(q-40)*1.7,Y=p=>200-(p-900)*0.25;
+let s=`<line x1="${ox+30}" y1="200" x2="${ox+215}" y2="200" stroke="#1f2328"/><line x1="${ox+30}" y1="200" x2="${ox+30}" y2="20" stroke="#1f2328"/>
+<text x="${ox+122}" y="14" font-size="12" text-anchor="middle" font-weight="bold">${title}</text>
+<line x1="${X(40)}" y1="${Y(1200)}" x2="${X(150)}" y2="${Y(1200)}" stroke="#1f2328" stroke-dasharray="6 4"/>
+<line x1="${X(40)}" y1="${Y(1500)}" x2="${X(100)}" y2="${Y(1500)}" stroke="#999" stroke-dasharray="3 3"/>
+<text x="${ox+26}" y="${Y(1500)+4}" font-size="10" text-anchor="end">1500</text><text x="${ox+26}" y="${Y(1200)+4}" font-size="10" text-anchor="end">1200</text>`;
+s+=`<svg x="${ox+30}" y="20" width="187" height="180" viewBox="${ox+30} 20 187 180">`;for(const L of lines){s+=`<line x1="${X(L[0])}" y1="${Y(L[1])}" x2="${X(L[2])}" y2="${Y(L[3])}" stroke="${L[4]}" stroke-width="2.5" ${L[5]?'stroke-dasharray="7 4"':''}/>`;}s+=`</svg>`;
+for(const q of qlab){s+=`<line x1="${X(q)}" y1="${Y(1200)}" x2="${X(q)}" y2="200" stroke="#888" stroke-dasharray="2 3"/><text x="${X(q)}" y="214" font-size="10" text-anchor="middle">${q}</text>`;}
+return s;};
+// supply panel: fixed demand (gray), steep supply through (100,1500),(90,1200); flat through (100,1500),(60,1200)
+const sp=panel(10,hu?"Kínálat rugalmassága":"Supply responsiveness",[[60,2700,140,300,"#1d5fa8",0],[85,1050,112,1860,"#b3261e",0],[48,1110,140,1800,"#b3261e",1]],[60,90]);
+const dp=panel(250,hu?"Kereslet rugalmassága":"Demand responsiveness",[[60,300,140,2700,"#b3261e",0],[88,1860,115,1050,"#1d5fa8",0],[48,1890,148,1140,"#1d5fa8",1]],[110,140]);
+return `<figure><svg viewBox="0 0 490 230" width="100%" style="max-width:490px">${sp}${dp}</svg>
+<figcaption class="note">${hu?"Ugyanaz a kiinduló egyensúly (100 lakás, 1500 $) és ugyanaz az 1200 dolláros plafon. Bal: meredek (rugalmatlan) kínálatnál 90 lakást kínálnak, laposabb (rugalmasabb, szaggatott) kínálatnál csak 60-at. Jobb: meredek keresletnél 110-et keresnek, laposabb (szaggatott) keresletnél 140-et. Bármelyik rugalmasabb görbe nagyobb hiányt okoz.":"Same initial equilibrium (100 apartments, $1,500) and the same $1,200 cap. Left: with steep (inelastic) supply 90 apartments are offered, with flatter (more elastic, dashed) supply only 60. Right: with steep demand 110 are sought, with flatter (dashed) demand 140. Either more elastic curve makes the shortage larger."}</figcaption></figure>`;}
+function c10sub(l){const hu=l==="hu";const X=q=>60+q*5.6,Y=p=>220-p*4;
+const d=q=>50-q/2,s=q=>10+q/2,s2=q=>q/2;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c10axes(470,260,hu?"Ár (P)":"Price (P)",hu?"Mennyiség (Q)":"Quantity (Q)")}
+<rect x="${X(0)}" y="${Y(35)}" width="${X(50)-X(0)}" height="${Y(25)-Y(35)}" fill="#f6e3b4"/>
+<polygon points="${X(40)},${Y(30)} ${X(50)},${Y(35)} ${X(50)},${Y(25)}" fill="#f4c7c3"/>
+<line x1="${X(0)}" y1="${Y(d(0))}" x2="${X(70)}" y2="${Y(d(70))}" stroke="#1d5fa8" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(s(0))}" x2="${X(70)}" y2="${Y(s(70))}" stroke="#b3261e" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(s2(0))}" x2="${X(70)}" y2="${Y(s2(70))}" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="7 4"/>
+<line x1="${X(0)}" y1="${Y(30)}" x2="${X(40)}" y2="${Y(30)}" stroke="#999" stroke-dasharray="3 3"/><line x1="${X(40)}" y1="${Y(30)}" x2="${X(40)}" y2="${Y(0)}" stroke="#999" stroke-dasharray="3 3"/>
+<line x1="${X(50)}" y1="${Y(35)}" x2="${X(50)}" y2="${Y(0)}" stroke="#555" stroke-dasharray="3 3"/>
+<text x="56" y="${Y(35)+4}" font-size="10" text-anchor="end">35</text><text x="56" y="${Y(30)+4}" font-size="10" text-anchor="end">30</text><text x="56" y="${Y(25)+4}" font-size="10" text-anchor="end">25</text>
+<text x="${X(40)}" y="234" font-size="11" text-anchor="middle">40</text><text x="${X(50)}" y="234" font-size="11" text-anchor="middle">50</text>
+<text x="${X(22)}" y="${Y(30)+4}" font-size="11" text-anchor="middle">${hu?"támogatás költsége 500":"subsidy cost 500"}</text>
+<text x="${X(51)}" y="${Y(31)}" font-size="11" fill="#b3261e">DWL 50</text>
+<text x="${X(68)}" y="${Y(d(68))-6}" font-size="12" fill="#1d5fa8">D</text><text x="${X(66)}" y="${Y(s(66))-6}" font-size="12" fill="#b3261e">S</text><text x="${X(58)}" y="${Y(s2(58))+18}" font-size="12" fill="#b3261e">S − 10</text></svg>
+<figcaption class="note">${hu?"10 egységnyi termelői támogatás a Qd = 100 − 2P, Qs = −20 + 2P piacon. A kínálati görbe 10-zel lefelé tolódik (szaggatott). A vevők 25-öt fizetnek, az eladók 35-öt kapnak, Q = 50. Sárga: az állam kiadása (10 · 50 = 500), piros: holtteher-veszteség (½ · 10 · 10 = 50).":"A producer subsidy of 10 in the market Qd = 100 − 2P, Qs = −20 + 2P. The supply curve shifts down by 10 (dashed). Buyers pay 25, sellers receive 35, Q = 50. Yellow: government spending (10 · 50 = 500), red: deadweight loss (½ · 10 · 10 = 50)."}</figcaption></figure>`;}
+function c10cf(l){const hu=l==="hu";const X=q=>60+q*5.6,Y=p=>220-p*4;
+const d=q=>50-q/2,s=q=>10+q/2;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c10axes(470,260,hu?"Ár (P)":"Price (P)",hu?"Mennyiség (Q)":"Quantity (Q)")}
+<line x1="${X(0)}" y1="${Y(d(0))}" x2="${X(75)}" y2="${Y(d(75))}" stroke="#1d5fa8" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(s(0))}" x2="${X(75)}" y2="${Y(s(75))}" stroke="#b3261e" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(40)}" x2="${X(72)}" y2="${Y(40)}" stroke="#1d7a46" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="${X(0)}" y1="${Y(20)}" x2="${X(72)}" y2="${Y(20)}" stroke="#7a3ea8" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="${X(20)}" y1="${Y(40)}" x2="${X(60)}" y2="${Y(40)}" stroke="#1d7a46" stroke-width="5" opacity=".45"/>
+<line x1="${X(20)}" y1="${Y(20)}" x2="${X(60)}" y2="${Y(20)}" stroke="#7a3ea8" stroke-width="5" opacity=".45"/>
+<text x="${X(40)}" y="${Y(40)-6}" font-size="11" text-anchor="middle" fill="#1d7a46">${hu?"árminimum 40: többlet 40":"price floor 40: surplus 40"}</text>
+<text x="${X(40)}" y="${Y(20)+15}" font-size="11" text-anchor="middle" fill="#7a3ea8">${hu?"ármaximum 20: hiány 40":"price ceiling 20: shortage 40"}</text>
+<circle cx="${X(40)}" cy="${Y(30)}" r="4" fill="#1f2328"/><text x="${X(42)}" y="${Y(30)+4}" font-size="11">E (40; 30)</text>
+<text x="56" y="${Y(40)+4}" font-size="10" text-anchor="end">40</text><text x="56" y="${Y(30)+4}" font-size="10" text-anchor="end">30</text><text x="56" y="${Y(20)+4}" font-size="10" text-anchor="end">20</text>
+<text x="${X(20)}" y="234" font-size="11" text-anchor="middle">20</text><text x="${X(40)}" y="234" font-size="11" text-anchor="middle">40</text><text x="${X(60)}" y="234" font-size="11" text-anchor="middle">60</text>
+<text x="${X(68)}" y="${Y(d(68))-8}" font-size="12" fill="#1d5fa8">D</text><text x="${X(70)}" y="${Y(s(70))-6}" font-size="12" fill="#b3261e">S</text></svg>
+<figcaption class="note">${hu?"Ugyanaz a piac (egyensúly: P = 30, Q = 40). Ármaximum 20-on: 60-at keresnek, de csak 20-at kínálnak (hiány 40). Árminimum 40-en: 60-at kínálnak, de csak 20-at vesznek meg (többlet 40). Mindkét esetben csak 20 egység cserél gazdát.":"The same market (equilibrium P = 30, Q = 40). A price ceiling of 20: 60 demanded but only 20 supplied (shortage 40). A price floor of 40: 60 supplied but only 20 bought (surplus 40). In both cases only 20 units are traded."}</figcaption></figure>`;}
+const c10arrow=`<defs><marker id="ar10" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c10axes(w,h,yl,xl){return `${c10arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar10)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar10)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c10poke(l){const hu=l==="hu";const X=q=>60+q*85,Y=p=>220-p*14;
+const D=[10,8,6,2],S=[2,6,7.5,9],St=S.map(s=>s+4);const step=(A)=>{let s="";A.forEach((p,i)=>{s+=`${X(i)},${Y(p)} ${X(i+1)},${Y(p)} `;if(i<3)s+=`${X(i+1)},${Y(A[i+1])} `;});return s;};
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c10axes(470,260,hu?"Ár ($)":"Price ($)",hu?"Kártyák száma":"Number of cards")}
+<rect x="${X(0)}" y="${Y(10)}" width="85" height="${14}" fill="#cfe0f5"/><rect x="${X(0)}" y="${Y(9)}" width="85" height="${4*14}" fill="#f6e3b4"/><rect x="${X(0)}" y="${Y(5)}" width="85" height="${3*14}" fill="#cfead8"/>
+<rect x="${X(1)}" y="${Y(8)}" width="85" height="${2*14}" fill="#f4c7c3"/>
+<polyline points="${step(D)}" fill="none" stroke="#1d5fa8" stroke-width="3"/><polyline points="${step(S)}" fill="none" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4"/><polyline points="${step(St.map(v=>Math.min(v,14.5)))}" fill="none" stroke="#b3261e" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(9)}" x2="${X(4.4)}" y2="${Y(9)}" stroke="#1f2328" stroke-dasharray="5 4"/><text x="${X(4.4)}" y="${Y(9)-5}" font-size="12" text-anchor="end">P = 9</text>
+<text x="${X(0.5)}" y="${Y(9.35)}" font-size="10" text-anchor="middle">CS 1</text><text x="${X(0.5)}" y="${Y(6.8)}" font-size="10" text-anchor="middle">${hu?"adó 4":"tax 4"}</text><text x="${X(0.5)}" y="${Y(3.3)}" font-size="10" text-anchor="middle">PS 3</text>
+<text x="${X(1.5)}" y="${Y(6.9)}" font-size="10" text-anchor="middle">DWL 2</text>
+<text x="${X(2.5)}" y="${Y(11.5)+14}" font-size="10" fill="#b3261e" text-anchor="middle">${hu?"WTA + 4 adó":"WTA + $4 tax"}</text>
+<text x="56" y="${Y(9)+4}" font-size="11" text-anchor="end">9</text><text x="56" y="${Y(5)+4}" font-size="11" text-anchor="end">5</text>
+${[1,2,3,4].map(q=>`<text x="${X(q)}" y="234" font-size="11" text-anchor="middle">${q}</text>`).join("")}</svg>
+<figcaption class="note">${hu?"Kék: kereslet (WTP). Szaggatott piros: eredeti kínálat (WTA). Folytonos piros: kínálat a 4 dolláros adóval (WTA + 4). Az új ár 9, csak 1 kártya cserél gazdát: Ricky többlete 1, Anna többlete 3, az adó 4; a Sarah–Bob csere (2) elveszett: ez a holtteher-veszteség.":"Blue: demand (WTP). Dashed red: original supply (WTA). Solid red: supply with the $4 tax (WTA + 4). The new price is 9 and only 1 card is traded: Ricky's surplus 1, Anna's surplus 3, tax 4; the Sarah–Bob trade (2) is lost: this is the deadweight loss."}</figcaption></figure>`;}
+function c10fuel(l){const hu=l==="hu";const X=q=>60+(q-60)*8,Y=p=>220-(p-0.9)*170;
+const d=q=>1.5-0.03*(q-100),s=q=>1.5+0.02*(q-100);
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c10axes(470,260,hu?"Ár ($/gallon)":"Price ($/gallon)",hu?"Mennyiség (milliárd gallon)":"Quantity (billion gallons)")}
+<rect x="${X(60)}" y="${Y(1.8)}" width="${X(90)-X(60)}" height="${Y(1.3)-Y(1.8)}" fill="#f6e3b4"/>
+<polygon points="${X(90)},${Y(1.8)} ${X(100)},${Y(1.5)} ${X(90)},${Y(1.3)}" fill="#f4c7c3"/>
+<line x1="${X(78)}" y1="${Y(d(78))}" x2="${X(108)}" y2="${Y(d(108))}" stroke="#1d5fa8" stroke-width="3"/><line x1="${X(72)}" y1="${Y(s(72))}" x2="${X(110)}" y2="${Y(s(110))}" stroke="#b3261e" stroke-width="3"/>
+<line x1="${X(60)}" y1="${Y(1.5)}" x2="${X(100)}" y2="${Y(1.5)}" stroke="#777" stroke-dasharray="3 3"/>
+<text x="${X(75)}" y="${Y(1.8)-5}" font-size="11" text-anchor="middle">${hu?"vevők fizetnek 1,80":"buyers pay 1.80"}</text><text x="${X(75)}" y="${Y(1.3)+13}" font-size="11" text-anchor="middle">${hu?"eladók kapnak 1,30":"sellers get 1.30"}</text>
+<text x="${X(75)}" y="${Y(1.55)+4}" font-size="11" text-anchor="middle">${hu?"adóbevétel 45 mrd $":"tax revenue $45bn"}</text>
+<text x="${X(101)}" y="${Y(1.74)}" font-size="11" fill="#b3261e">DWL ${hu?"2,5":"2.5"}</text>
+<text x="${X(106)}" y="${Y(d(106))+14}" font-size="12" fill="#1d5fa8">D</text><text x="${X(108)}" y="${Y(s(108))-6}" font-size="12" fill="#b3261e">S</text>
+<text x="56" y="${Y(1.8)+4}" font-size="10" text-anchor="end">1,80</text><text x="56" y="${Y(1.5)+4}" font-size="10" text-anchor="end">1,50</text><text x="56" y="${Y(1.3)+4}" font-size="10" text-anchor="end">1,30</text>
+<text x="${X(90)}" y="234" font-size="11" text-anchor="middle">90</text><text x="${X(100)}" y="234" font-size="11" text-anchor="middle">100</text>
+<line x1="${X(90)}" y1="${Y(1.8)}" x2="${X(90)}" y2="${Y(0.9)}" stroke="#555" stroke-dasharray="3 3"/></svg>
+<figcaption class="note">${hu?"0,50 dolláros üzemanyagadó (sematikus). Az adó „éket” ver a vevők által fizetett (1,80) és az eladók által kapott (1,30) ár közé. A sárga téglalap az adóbevétel (0,50 · 90 = 45 mrd $), a piros háromszög a holtteher-veszteség (½ · 0,50 · 10 = 2,5 mrd $).":"A $0.50 fuel tax (schematic). The tax drives a “wedge” between the price buyers pay (1.80) and the price sellers receive (1.30). The yellow rectangle is tax revenue (0.50 · 90 = $45bn), the red triangle the deadweight loss (½ · 0.50 · 10 = $2.5bn)."}</figcaption></figure>`;}
+function c10rent(l){const hu=l==="hu";const X=q=>60+q*2.6,Y=p=>220-p*0.07;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c10axes(470,260,hu?"Havi bérleti díj ($)":"Monthly rent ($)",hu?"Kiadott lakások":"Apartments rented")}
+<polygon points="${X(0)},${Y(3000)} ${X(0)},${Y(1200)} ${X(80)},${Y(1200)} ${X(80)},${Y(1800)}" fill="#cfe0f5"/>
+<polygon points="${X(0)},${Y(1200)} ${X(0)},${Y(0)} ${X(80)},${Y(1200)}" fill="#cfead8"/>
+<polygon points="${X(80)},${Y(1800)} ${X(100)},${Y(1500)} ${X(80)},${Y(1200)}" fill="#f4c7c3"/>
+<line x1="${X(8)}" y1="${Y(2880)}" x2="${X(140)}" y2="${Y(900)}" stroke="#1d5fa8" stroke-width="3"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(150)}" y2="${Y(2250)}" stroke="#b3261e" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(1200)}" x2="${X(135)}" y2="${Y(1200)}" stroke="#1f2328" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="${X(30)}" y="${Y(1200)-5}" font-size="11">${hu?"díjplafon 1200":"rent cap 1,200"}</text>
+<line x1="${X(0)}" y1="${Y(1500)}" x2="${X(100)}" y2="${Y(1500)}" stroke="#999" stroke-dasharray="3 3"/>
+<text x="${X(100)}" y="234" font-size="11" text-anchor="middle">100</text><text x="${X(80)}" y="234" font-size="11" text-anchor="middle">80</text><text x="${X(120)}" y="234" font-size="11" text-anchor="middle">120</text>
+<line x1="${X(120)}" y1="${Y(1200)}" x2="${X(120)}" y2="${Y(0)}" stroke="#555" stroke-dasharray="3 3"/><line x1="${X(80)}" y1="${Y(1200)}" x2="${X(80)}" y2="${Y(0)}" stroke="#555" stroke-dasharray="3 3"/>
+<text x="${X(100)}" y="${Y(1200)+28}" font-size="11" text-anchor="middle" fill="#b3261e">${hu?"hiány: 40":"shortage: 40"}</text>
+<text x="${X(25)}" y="${Y(1750)}" font-size="11" fill="#1d5fa8">CS 96 000</text><text x="${X(18)}" y="${Y(500)}" font-size="11" fill="#1d7a46">PS 48 000</text><text x="${X(104)}" y="${Y(1850)}" font-size="11" fill="#b3261e">DWL 6000</text>
+<text x="${X(132)}" y="${Y(1000)}" font-size="12" fill="#1d5fa8">D</text><text x="${X(140)}" y="${Y(2100)}" font-size="12" fill="#b3261e">S</text>
+<text x="56" y="${Y(1500)+4}" font-size="10" text-anchor="end">1500</text><text x="56" y="${Y(1200)+4}" font-size="10" text-anchor="end">1200</text></svg>
+<figcaption class="note">${hu?"Lakbérplafon (szemléltető lineáris görbék: kereslet P = 3000 − 15Q, kínálat P = 15Q). 1200 dolláron 80 lakást kínálnak, de 120-at keresnek: 40 lakás hiányzik. Kék: fogyasztói többlet (ha a legtöbbre értékelők kapják a lakást), zöld: termelői többlet, piros: holtteher-veszteség.":"Rent cap (illustrative linear curves: demand P = 3000 − 15Q, supply P = 15Q). At $1,200, 80 apartments are offered but 120 are sought: a shortage of 40. Blue: consumer surplus (if those who value apartments most get them), green: producer surplus, red: deadweight loss."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c10",n:10,
+title:{hu:"Kormányzati beavatkozás a kereslet–kínálat modellben",en:"Government policy in the supply and demand model"},
+intro:{hu:"Részletes kivonat: összehasonlító statika és jólételemzés; miért és hogyan avatkozik be az állam (adók, támogatások, ármaximum, árminimum); adó a Pokémon-piacon és a holtteher-veszteség; az üzemanyagadó jóléti hatásai – számít-e, ki fizeti be az adót?; a lakbérplafon hatásai (hiány, átcsoportosítás, holtteher-veszteség, minőség); támogatások, ármaximumok, árminimumok; ÁFA és holtteher-veszteség.",
+en:"Detailed summary: comparative statics and welfare analysis; why and how governments intervene (taxes, subsidies, price ceilings, price floors); a tax in the Pokémon market and deadweight loss; the welfare effects of fuel taxes – does it matter who pays the tax?; the effects of rent caps (shortage, transfer, deadweight loss, quality); subsidies, price ceilings, price floors; VAT and deadweight loss."},
+blocks:[
+/* 0 */
+{title:{hu:"Ismétlés; összehasonlító statika és jólételemzés",en:"Recap; comparative statics and welfare analysis"},
+body:{
+hu:`<h4>Ismétlés: kereslet és kínálat</h4>
+<ul><li>A piac <b>egyensúlyban</b> van, ha <b>kereslet = kínálat</b>. Ha D &gt; S → túlkereslet, az ár emelkedik; ha S &gt; D → túlkínálat, az ár csökken.</li>
+<li><b>Termelői többlet</b>: az ár, amit a cég kap, mínusz az ár, amit még elfogadott volna. <b>Fogyasztói többlet</b>: amit a fogyasztó még kifizetett volna, mínusz amit fizet.</li>
+<li><b>Összehasonlító statika</b> (ceteris paribus): keresleti sokkok (ízlés, jövedelem, más árak), kínálati sokkok (költség, technológia) – és a <b>gazdaságpolitika</b> hatása, például adóké.</li></ul>
+<h4>Mire jó a kereslet–kínálat modell?</h4>
+<ul><li>Megérthetjük a piaci <b>változások</b> hatását:
+<ul><li>exogén sokkok a keresletben és/vagy a kínálatban;</li>
+<li>hogyan hatna egy <b>gazdaságpolitikai beavatkozás</b> a piacra?</li></ul></li>
+<li><b>Összehasonlító statika:</b> hogyan változik az <b>egyensúly</b>, ha változik a piaci környezet? „Statika”: az egyensúlyi pontról szól, <b>nem</b> arról a dinamikus folyamatról, ahogyan oda eljutunk.</li>
+<li><b>Jólételemzés:</b> hogyan hat egy változás – különösen egy beavatkozás – a <b>teljes jólétre</b>? Gyakran inkább a <b>fogyasztói</b> jólétre figyelünk, mint a termelőire.</li></ul>
+<div class="box"><b>A mai óra kérdése:</b> mi történik az árral, a mennyiséggel és a többlet <b>megoszlásával</b>, ha az állam adót vet ki, támogat, vagy maximális/minimális árat ír elő? És mekkora a <b>holtteher-veszteség</b>?</div>`,
+en:`<h4>Recap: demand and supply</h4>
+<ul><li>A market is <b>in equilibrium</b> when <b>demand = supply</b>. If D &gt; S → excess demand, the price rises; if S &gt; D → excess supply, the price falls.</li>
+<li><b>Producer surplus</b>: the price the firm receives minus the price it would have accepted. <b>Consumer surplus</b>: what the consumer would have paid minus what they pay.</li>
+<li><b>Comparative statics</b> (ceteris paribus): demand shocks (taste, income, other prices), supply shocks (cost, technology) – and the effect of <b>policy</b>, e.g. taxes.</li></ul>
+<h4>Why is the model of demand and supply useful?</h4>
+<ul><li>It helps us understand the effects of <b>changes</b> in the market:
+<ul><li>exogenous shocks to demand and/or supply;</li>
+<li>how would a <b>policy intervention</b> affect the market?</li></ul></li>
+<li><b>Comparative statics:</b> how does <b>equilibrium</b> change in response to a change in the market environment? “Statics”: it is about the equilibrium point, <b>not</b> the dynamic process of how we get there.</li>
+<li><b>Welfare analysis:</b> how does a change – particularly an intervention – affect <b>total welfare</b>? Often we focus on <b>consumer</b> welfare rather than producer welfare.</li></ul>
+<div class="box"><b>Today's question:</b> what happens to price, quantity and the <b>distribution</b> of surplus when government levies a tax, pays a subsidy, or sets a maximum/minimum price? And how big is the <b>deadweight loss</b>?</div>`},
+terms:[
+{en:"Welfare analysis",hu:"jólételemzés",def_hu:"Annak vizsgálata, hogyan változik a teljes (fogyasztói + termelői) többlet.",def_en:"Studying how total (consumer + producer) surplus changes."},
+{en:"Total welfare",hu:"teljes jólét",def_hu:"Fogyasztói + termelői többlet (+ adóbevétel, − támogatási költség).",def_en:"Consumer + producer surplus (+ tax revenue, − subsidy cost)."},
+{en:"Statics",hu:"statika",def_hu:"Az egyensúlyi pontok összehasonlítása, nem az odavezető folyamat.",def_en:"Comparing equilibrium points, not the process of getting there."}],
+quiz:[
+{type:"mc",q:{hu:"Mit vizsgál az összehasonlító statika?",en:"What do comparative statics study?"},
+opts:{hu:["Hogyan változik az egyensúly egy változás hatására","Hogyan jut el a piac lépésről lépésre az egyensúlyig","Az egyes vállalatok könyvelését"],en:["How equilibrium changes after a change","How the market moves step by step to equilibrium","Individual firms' accounts"]},a:0,
+ex:{hu:"A dinamikus folyamattal nem foglalkozik.",en:"It ignores the dynamic process."}},
+{type:"mc",q:{hu:"Mit vizsgál a jólételemzés?",en:"What does welfare analysis study?"},
+opts:{hu:["Hogyan hat egy változás a teljes többletre","Csak az állam bevételét","Csak az árat"],en:["How a change affects total surplus","Only government revenue","Only the price"]},a:0,
+ex:{hu:"Fogyasztói + termelői többlet (+ adó).",en:"Consumer + producer surplus (+ tax)."}},
+{type:"mc",q:{hu:"Mi a fogyasztói többlet?",en:"What is consumer surplus?"},
+opts:{hu:["Amennyit még kifizetett volna, mínusz amennyit fizet","Az eladó nyeresége","Az adó összege"],en:["What they would have paid minus what they pay","The seller's profit","The amount of tax"]},a:0,
+ex:{hu:"WTP − ár.",en:"WTP − price."}}]},
+/* 1 */
+{title:{hu:"Miért és hogyan avatkozik be az állam a piacokba?",en:"Why and how do governments intervene in markets?"},
+body:{
+hu:`<h4>Miért avatkozik be az állam?</h4>
+<ul><li>A versenypiacok képesek <b>összehangolni</b> a gazdasági tevékenységet, és jelentős <b>kereskedelmi nyereséget</b> teremtenek.</li>
+<li>Bizonyos feltevések mellett a versenyegyensúly <b>maximalizálja a teljes többletet</b>.</li>
+<li>Mégis van ok a beavatkozásra:
+<ul><li><b>Hatékonyság</b>: a piacok nem mindig hoznak társadalmilag kívánatos eredményt (<b>piaci kudarcok</b>, például szennyezés).</li>
+<li><b>Méltányosság</b>: még a hatékony piaci eredményt is tarthatjuk <b>igazságtalannak, egyenlőtlennek</b>.</li>
+<li><b>Állami bevétel</b>: az államnak forrás kell a közszolgáltatásokra (iskola, kórház, utak).</li></ul></li>
+<li>De a beavatkozásnak <b>ára</b> van: megváltoztatja az árakat, a mennyiségeket és a kereskedelmi nyereség <b>megoszlását</b>.</li>
+<li>Kérdés: lehet-e, hogy egy politika <b>egyeseknek használ</b>, miközben <b>csökkenti</b> a teljes gazdasági többletet? (Igen – ezt látjuk ma.)</li></ul>
+<h4>A beavatkozás négy típusa</h4>
+<table class="t"><tr><th>Eszköz</th><th>Mi ez?</th><th>Példák</th></tr>
+<tr><td><b>Adó</b></td><td>befizetés az államnak egy termék vagy ügylet után</td><td>üzemanyagadó, ÁFA</td></tr>
+<tr><td><b>Támogatás (szubvenció)</b></td><td>állami kifizetés, amely a termelést vagy a fogyasztást ösztönzi</td><td>mezőgazdasági támogatás, elektromos autók</td></tr>
+<tr><td><b>Ármaximum (árplafon)</b></td><td>a legmagasabb törvényes ár</td><td>lakbérszabályozás</td></tr>
+<tr><td><b>Árminimum (árpadló)</b></td><td>a legalacsonyabb törvényes ár</td><td>mezőgazdasági ártámogatás, minimálbér</td></tr></table>
+<div class="box"><b>Vezérfonal:</b> minden eszköznél ugyanazt kérdezzük: (1) mi lesz az ár(ak)kal? (2) mi lesz a mennyiséggel? (3) hogyan oszlik meg a többlet a vevők, az eladók és az állam között? (4) mekkora a holtteher-veszteség?</div>
+<p class="note">Magyar példák: a benzin jövedéki adója és ÁFA-ja (adó), az elektromosautó-vásárlási támogatás (szubvenció), a 2021–23-as üzemanyag-ársapka (ármaximum), a minimálbér (árminimum).</p>`,
+en:`<h4>Why do governments intervene?</h4>
+<ul><li>Competitive markets can <b>coordinate</b> economic activity and generate substantial <b>gains from trade</b>.</li>
+<li>Under certain assumptions, competitive equilibrium <b>maximises total surplus</b>.</li>
+<li>But there are reasons to intervene:
+<ul><li><b>Efficiency</b>: markets do not always produce socially desirable outcomes (<b>market failures</b>, e.g. pollution).</li>
+<li><b>Equity</b>: even efficient market outcomes may be considered <b>unfair or unequal</b>.</li>
+<li><b>Public revenue</b>: governments need resources to finance public services (schools, hospitals, roads).</li></ul></li>
+<li>However, interventions involve <b>trade-offs</b>: they change prices, quantities and the <b>distribution</b> of gains from trade.</li>
+<li>Question: can a policy <b>benefit some people</b> while <b>reducing</b> total economic surplus? (Yes – we will see this today.)</li></ul>
+<h4>Four types of intervention</h4>
+<table class="t"><tr><th>Tool</th><th>What is it?</th><th>Examples</th></tr>
+<tr><td><b>Tax</b></td><td>a payment to the government on goods or transactions</td><td>fuel taxes, VAT</td></tr>
+<tr><td><b>Subsidy</b></td><td>a government payment that encourages production or consumption</td><td>agricultural subsidies, electric vehicles</td></tr>
+<tr><td><b>Price ceiling</b></td><td>a maximum legal price</td><td>rent controls</td></tr>
+<tr><td><b>Price floor</b></td><td>a minimum legal price</td><td>agricultural price supports, minimum wages</td></tr></table>
+<div class="box"><b>Common thread:</b> for every tool we ask the same: (1) what happens to the price(s)? (2) to the quantity? (3) how is surplus split between buyers, sellers and the government? (4) how big is the deadweight loss?</div>
+<p class="note">Everyday examples: excise duty and VAT on petrol (tax), purchase grants for electric cars (subsidy), temporary fuel price caps (ceiling), the minimum wage (floor).</p>`},
+terms:[
+{en:"Market failure",hu:"piaci kudarc",def_hu:"Amikor a piac nem hoz társadalmilag kívánatos (hatékony) eredményt.",def_en:"When the market fails to produce a socially desirable (efficient) outcome."},
+{en:"Equity",hu:"méltányosság",def_hu:"Az eredmények igazságos elosztása.",def_en:"The fair distribution of outcomes."},
+{en:"Tax",hu:"adó",def_hu:"Befizetés az államnak egy termék vagy ügylet után.",def_en:"A payment to the government on goods or transactions."},
+{en:"Price ceiling",hu:"ármaximum (árplafon)",def_hu:"A legmagasabb törvényesen kérhető ár.",def_en:"The maximum legal price."},
+{en:"Price floor",hu:"árminimum (árpadló)",def_hu:"A legalacsonyabb törvényesen kérhető ár.",def_en:"The minimum legal price."},
+{en:"Rent control",hu:"lakbérszabályozás",def_hu:"A lakbérek felső határának előírása.",def_en:"Setting an upper limit on rents."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik NEM a beavatkozás indoka a tananyag szerint?",en:"Which is NOT a reason for intervention in the course?"},
+opts:{hu:["A vállalatok profitjának maximalizálása","Hatékonyság (piaci kudarcok)","Méltányosság","Állami bevétel"],en:["Maximising firms' profits","Efficiency (market failures)","Equity","Public revenue"]},a:0,
+ex:{hu:"A három indok: hatékonyság, méltányosság, bevétel.",en:"The three reasons: efficiency, equity, revenue."}},
+{type:"mc",q:{hu:"Mi a lakbérszabályozás?",en:"What is rent control?"},
+opts:{hu:["Ármaximum","Árminimum","Támogatás"],en:["A price ceiling","A price floor","A subsidy"]},a:0,
+ex:{hu:"Legmagasabb törvényes lakbér.",en:"A maximum legal rent."}},
+{type:"mc",q:{hu:"Mi a minimálbér?",en:"What is a minimum wage?"},
+opts:{hu:["Árminimum a munkaerőpiacon","Ármaximum","Adó"],en:["A price floor in the labour market","A price ceiling","A tax"]},a:0,
+ex:{hu:"A munka legalacsonyabb törvényes ára.",en:"The lowest legal price of labour."}},
+{type:"mc",q:{hu:"Lehet-e, hogy egy politika egyeseknek használ, de a teljes többletet csökkenti?",en:"Can a policy benefit some people while reducing total surplus?"},
+opts:{hu:["Igen","Nem, soha","Csak ha nincs adó"],en:["Yes","No, never","Only if there is no tax"]},a:0,
+ex:{hu:"Például a lakbérplafon: a bérlők egy része nyer, de holtteher-veszteség keletkezik.",en:"E.g. a rent cap: some tenants gain, but there is deadweight loss."}}]},
+/* 2 */
+{title:{hu:"Adó a Pokémon-piacon",en:"A tax in the Pokémon market"},
+body:{
+hu:`<h4>Emlékeztető: a kiinduló piac</h4>
+<table class="t"><tr><th>Vevő</th><th>WTP ($)</th><th>Eladó</th><th>WTA ($)</th></tr>
+<tr><td>Ricky</td><td>10</td><td>Anna</td><td>2</td></tr><tr><td>Sarah</td><td>8</td><td>Bob</td><td>6</td></tr>
+<tr><td>Tom</td><td>6</td><td>Charlie</td><td>7,5</td></tr><tr><td>Ursula</td><td>2</td><td>Diana</td><td>9</td></tr></table>
+<p>Adó nélkül: ár <b>7</b>, mennyiség <b>2</b>, teljes többlet <b>10</b> (fogyasztói 4 + termelői 6).</p>
+<h4>Megadóztatjuk a Pokémont</h4>
+<ul><li>Egy politikus szerint a Pokémon fegyveres bűnözést okoz. A „megoldás”: minden <b>eladó</b> ügyletenként <b>4 dollár adót</b> fizet.</li>
+<li>Mi történik? Az eladónak most az ár − 4 marad, ezért csak akkor ad el, ha <b>ár − 4 ≥ WTA</b>, vagyis <b>ár ≥ WTA + 4</b>.</li>
+<li>Az „adóval megnövelt” elfogadási árak: Anna 6, Bob 10, Charlie 11,5, Diana 13.</li></ul>
+<table class="t"><tr><th>Ár ($)</th><th>Vevők (WTP ≥ ár)</th><th>Q<sub>D</sub></th><th>Eladók (WTA + 4 ≤ ár)</th><th>Q<sub>S</sub></th></tr>
+<tr><td>8</td><td>R, S</td><td>2</td><td>A</td><td>1</td></tr>
+<tr><td><b>9</b></td><td>R</td><td><b>1</b></td><td>A</td><td><b>1</b></td></tr>
+<tr><td>10</td><td>R</td><td>1</td><td>A, B</td><td>2</td></tr></table>
+<p>Most <b>csak egy kártya</b> kel el, <b>9 dolláros</b> áron: Anna eladja Rickynek. Figyeld meg: a <b>vevő magasabb árat fizet</b> (7 → 9), pedig az adót az <b>eladó</b> fizeti be!</p>
+${c10poke("hu")}
+<h4>Az új többlet</h4>
+<div class="calc">Ricky WTP-je 10, 9-et fizet: többlete <b>1</b> → fogyasztói többlet = 1.<br>
+Anna WTA-ja 2, 9-et kap, de 4 adót fizet, így 5 marad neki: többlete 5 − 2 = <b>3</b> → termelői többlet = 3.<br>
+Többlet összesen: 1 + 3 = 4. Adóbevétel: 4 (egy eladott kártya után).<br>
+Többlet + adó = 4 + 4 = <b>8</b>. Adó nélkül <b>10</b> volt → <b>holtteher-veszteség = 2</b>.</div>`,
+en:`<h4>Reminder: the initial market</h4>
+<table class="t"><tr><th>Buyer</th><th>WTP ($)</th><th>Seller</th><th>WTA ($)</th></tr>
+<tr><td>Ricky</td><td>10</td><td>Anna</td><td>2</td></tr><tr><td>Sarah</td><td>8</td><td>Bob</td><td>6</td></tr>
+<tr><td>Tom</td><td>6</td><td>Charlie</td><td>7.5</td></tr><tr><td>Ursula</td><td>2</td><td>Diana</td><td>9</td></tr></table>
+<p>Without a tax: price <b>7</b>, quantity <b>2</b>, total surplus <b>10</b> (consumer 4 + producer 6).</p>
+<h4>Taxing Pokémon</h4>
+<ul><li>A politician suggests that Pokémon causes gun crime. The “solution”: all <b>sellers</b> have to pay a <b>$4 tax</b> on every transaction.</li>
+<li>What happens? A seller now keeps price − 4, so sells only if <b>price − 4 ≥ WTA</b>, i.e. <b>price ≥ WTA + 4</b>.</li>
+<li>The “tax-inclusive” acceptance prices: Anna 6, Bob 10, Charlie 11.5, Diana 13.</li></ul>
+<table class="t"><tr><th>Price ($)</th><th>Buyers (WTP ≥ price)</th><th>Q<sub>D</sub></th><th>Sellers (WTA + 4 ≤ price)</th><th>Q<sub>S</sub></th></tr>
+<tr><td>8</td><td>R, S</td><td>2</td><td>A</td><td>1</td></tr>
+<tr><td><b>9</b></td><td>R</td><td><b>1</b></td><td>A</td><td><b>1</b></td></tr>
+<tr><td>10</td><td>R</td><td>1</td><td>A, B</td><td>2</td></tr></table>
+<p>Now <b>only one card</b> is sold, at a price of <b>$9</b>: Anna sells to Ricky. Note: the <b>consumer pays a higher price</b> (7 → 9), even though the <b>seller</b> pays the tax!</p>
+${c10poke("en")}
+<h4>The new surplus</h4>
+<div class="calc">Ricky's WTP was 10, she paid 9: her surplus is <b>1</b> → consumer surplus = 1.<br>
+Anna's WTA was 2, she received 9 but paid 4 tax, keeping 5: her surplus is 5 − 2 = <b>3</b> → producer surplus = 3.<br>
+Total surplus: 1 + 3 = 4. Tax revenue: 4 (for the one card sold).<br>
+Surplus + tax = 4 + 4 = <b>8</b>. Without the tax it was <b>10</b> → <b>deadweight loss = 2</b>.</div>`},
+terms:[
+{en:"Tax-inclusive price",hu:"adóval növelt ár",def_hu:"Az az ár, amelyre az eladónak szüksége van, hogy az adó után is megérje eladni (WTA + adó).",def_en:"The price a seller needs so that selling still pays after tax (WTA + tax)."},
+{en:"Tax revenue",hu:"adóbevétel",def_hu:"Adó egységenként szorozva az eladott mennyiséggel.",def_en:"Tax per unit times quantity sold."}],
+quiz:[
+{type:"num",q:{hu:"A 4 dolláros adó után mennyi lesz a Pokémon-kártya piaci ára?",en:"After the $4 tax, what is the market price of the Pokémon card?"},a:9,tol:0,
+hint:{hu:"Ahol 1 vevő és 1 eladó van",en:"Where there is 1 buyer and 1 seller"},ex:{hu:"9 dollár: Ricky vesz, Anna elad.",en:"$9: Ricky buys, Anna sells."}},
+{type:"num",q:{hu:"Hány kártya kel el az adó után?",en:"How many cards are sold after the tax?"},a:1,tol:0,
+hint:{hu:"Sarah és Bob kiesik",en:"Sarah and Bob drop out"},ex:{hu:"Egy.",en:"One."}},
+{type:"num",q:{hu:"Mennyi Anna többlete az adó után? (kap 9-et, fizet 4 adót, WTA 2)",en:"What is Anna's surplus after the tax? (receives 9, pays 4 tax, WTA 2)"},a:3,tol:0,
+hint:{hu:"9 − 4 − 2",en:"9 − 4 − 2"},ex:{hu:"3.",en:"3."}},
+{type:"num",q:{hu:"Mekkora a holtteher-veszteség? (előtte 10, utána többlet 4 + adó 4)",en:"How large is the deadweight loss? (before 10, after surplus 4 + tax 4)"},a:2,tol:0,
+hint:{hu:"10 − 8",en:"10 − 8"},ex:{hu:"2: a Sarah–Bob csere többlete (8 − 6).",en:"2: the surplus of the Sarah–Bob trade (8 − 6)."}},
+{type:"mc",q:{hu:"Ki fizet magasabb árat az adó miatt, ha az adót az eladók fizetik be?",en:"Who pays a higher price because of the tax, if sellers remit it?"},
+opts:{hu:["A vevő is (7 → 9)","Senki","Csak az eladó"],en:["The buyer too (7 → 9)","Nobody","Only the seller"]},a:0,
+ex:{hu:"Az adó terhe megoszlik.",en:"The burden of the tax is shared."}}]},
+/* 3 */
+{title:{hu:"Az adóék és a holtteher-veszteség általában",en:"The tax wedge and deadweight loss in general"},
+body:{
+hu:`<h4>Összefoglalva a Pokémon-példát</h4>
+<ul><li>Az adó <b>„éket” ver</b> a piaci ár (amit a vevő fizet) és aközé, amit az eladó ténylegesen megkap.</li>
+<li>Adó előtt <b>két</b> csere volt, utána <b>egy</b>. A piaci ár 7-ről 9-re nőtt.</li></ul>
+<table class="t"><tr><th></th><th>Adó előtt</th><th>Adó után</th></tr>
+<tr><td>Ricky többlete</td><td>10 − 7 = 3</td><td>10 − 9 = 1</td></tr>
+<tr><td>Anna többlete</td><td>7 − 2 = 5</td><td>9 − 4 − 2 = 3</td></tr>
+<tr><td>Adóbevétel</td><td>0</td><td>4</td></tr>
+<tr><td><b>Ricky–Anna csere összesen</b></td><td><b>8</b></td><td><b>1 + 3 + 4 = 8</b></td></tr>
+<tr><td>Sarah–Bob csere</td><td>(8 − 7) + (7 − 6) = 2</td><td><b>elmarad: 0</b></td></tr></table>
+<ul><li>A létrejövő cserénél a többlet + adó <b>nem változik</b> (8 = 8): az adó csak <b>átcsoportosít</b> a vevőtől és az eladótól az államhoz.</li>
+<li><b>De!</b> A másik csere többlete <b>elveszik</b>: nem lehet megadóztatni egy olyan cserét, amely <b>létre sem jön</b>. ⇒ Ez a <b>holtteher-veszteség</b>.</li></ul>
+<h4>Általánosítás a keresleti és kínálati görbékre</h4>
+<ul><li>A keresleti görbe alatti terület az összes fogyasztó <b>fizetési hajlandóságát</b> mutatja.</li>
+<li>A kínálati görbe alatti terület az összes eladó <b>elfogadási hajlandóságát</b> (költségét) mutatja.</li>
+<li>Ahol a kereslet a kínálat felett van, ott a csere <b>kölcsönösen előnyös</b>. Az ÁFA és hasonló adók miatt ezek egy része <b>nem jön létre</b> → holtteher-veszteség.</li>
+<li>Egyenes görbéknél a holtteher-veszteség egy <b>háromszög</b>: <b>DWL = ½ · adó · (a mennyiség csökkenése)</b>.</li></ul>
+<div class="box"><b>Kulcsmondat a vizsgára:</b> „Az adó éket ver a vevő által fizetett és az eladó által kapott ár közé; a létrejövő ügyleteken csak átcsoportosít, de az elmaradó, kölcsönösen előnyös ügyletek többlete elvész – ez a holtteher-veszteség.”</div>`,
+en:`<h4>To recap the Pokémon example</h4>
+<ul><li>The tax creates a <b>“wedge”</b> between the market price (what the buyer pays) and the amount the seller actually receives.</li>
+<li>Initially there were <b>two</b> trades, after the tax <b>one</b>. The market price went from 7 to 9.</li></ul>
+<table class="t"><tr><th></th><th>Before tax</th><th>After tax</th></tr>
+<tr><td>Ricky's surplus</td><td>10 − 7 = 3</td><td>10 − 9 = 1</td></tr>
+<tr><td>Anna's surplus</td><td>7 − 2 = 5</td><td>9 − 4 − 2 = 3</td></tr>
+<tr><td>Tax revenue</td><td>0</td><td>4</td></tr>
+<tr><td><b>Ricky–Anna trade total</b></td><td><b>8</b></td><td><b>1 + 3 + 4 = 8</b></td></tr>
+<tr><td>Sarah–Bob trade</td><td>(8 − 7) + (7 − 6) = 2</td><td><b>does not happen: 0</b></td></tr></table>
+<ul><li>For the trade that still occurs, surplus + tax <b>does not change</b> (8 = 8): the tax only <b>transfers</b> from buyer and seller to the government.</li>
+<li><b>But!</b> The surplus from the other trade is <b>lost</b>: we cannot tax a trade that <b>does not occur</b>. ⇒ There is a <b>deadweight loss</b>.</li></ul>
+<h4>Generalising to demand and supply curves</h4>
+<ul><li>The area under the demand curve captures the <b>willingness to pay</b> of all consumers in the market.</li>
+<li>The area under the supply curve captures the <b>willingness to accept</b> (cost) of all sellers.</li>
+<li>Where demand is above supply, trade is <b>mutually beneficial</b>. VAT or similar taxes mean that some of these trades <b>don't occur</b> → deadweight loss.</li>
+<li>With straight-line curves the deadweight loss is a <b>triangle</b>: <b>DWL = ½ · tax · (fall in quantity)</b>.</li></ul>
+<div class="box"><b>Key sentence for the exam:</b> “A tax drives a wedge between the price buyers pay and the price sellers receive; on trades that still happen it only transfers surplus, but the surplus from mutually beneficial trades that no longer happen is lost – this is the deadweight loss.”</div>`},
+terms:[
+{en:"Tax wedge",hu:"adóék",def_hu:"A vevő által fizetett és az eladó által kapott ár különbsége; egyenlő az adóval.",def_en:"The gap between the price buyers pay and the price sellers receive; equals the tax."},
+{en:"Transfer",hu:"átcsoportosítás (transzfer)",def_hu:"Többlet átkerülése egyik szereplőtől a másikhoz; a teljes jólétet nem csökkenti.",def_en:"Surplus moving from one party to another; it does not reduce total welfare."},
+{en:"Mutually beneficial trade",hu:"kölcsönösen előnyös csere",def_hu:"Olyan csere, ahol a vevő WTP-je nagyobb az eladó WTA-jánál.",def_en:"A trade where the buyer's WTP exceeds the seller's WTA."}],
+quiz:[
+{type:"mc",q:{hu:"Mi az adóék?",en:"What is the tax wedge?"},
+opts:{hu:["A vevő által fizetett és az eladó által kapott ár különbsége","Az adóbevétel és a profit különbsége","A kereslet és a kínálat metszéspontja"],en:["The gap between the price buyers pay and sellers receive","The gap between tax revenue and profit","The intersection of demand and supply"]},a:0,
+ex:{hu:"Pontosan az adó nagysága.",en:"Exactly the size of the tax."}},
+{type:"mc",q:{hu:"Honnan ered a holtteher-veszteség?",en:"Where does the deadweight loss come from?"},
+opts:{hu:["Az elmaradó, kölcsönösen előnyös cserékből","Az adóbevételből","A létrejövő cserék magasabb árából"],en:["From mutually beneficial trades that no longer happen","From tax revenue","From the higher price on trades that happen"]},a:0,
+ex:{hu:"A létrejövő cseréknél az adó csak átcsoportosít.",en:"On trades that happen, the tax only transfers."}},
+{type:"num",q:{hu:"Egyenes görbék, adó 6, a mennyiség 50-ről 40-re csökken. Mekkora a holtteher-veszteség?",en:"Straight-line curves, tax 6, quantity falls from 50 to 40. How large is the deadweight loss?"},a:30,tol:0,
+hint:{hu:"½ · 6 · 10",en:"½ · 6 · 10"},ex:{hu:"½ · 6 · 10 = 30.",en:"½ · 6 · 10 = 30."}},
+{type:"mc",q:{hu:"A Ricky–Anna cserénél mennyi a többlet + adó az adó előtt és után?",en:"For the Ricky–Anna trade, what is surplus + tax before and after the tax?"},
+opts:{hu:["8 és 8","8 és 4","10 és 8"],en:["8 and 8","8 and 4","10 and 8"]},a:0,
+ex:{hu:"Csak átcsoportosítás.",en:"Only a transfer."}}]},
+/* 4 */
+{title:{hu:"Az üzemanyagadó jóléti hatásai: a vevők fizetik be",en:"The welfare effects of a fuel tax: paid by buyers"},
+body:{
+hu:`<h4>A feladat</h4>
+<ul><li>Kiinduló egyensúly: <b>1,50 dollár/gallon</b> és <b>100 milliárd gallon</b>.</li>
+<li>Két külön eset: (1) <b>0,50 dolláros adó</b> gallononként, amit a <b>vevők</b> fizetnek be; (2) ugyanez, de az <b>eladók</b> fizetik be.</li>
+<li>Mindkettőnél: mi lesz az árakkal, a mennyiséggel, a fogyasztói és termelői többlettel és az adóbevétellel?</li></ul>
+<h4>Adó előtt: a kereskedelem nyeresége</h4>
+<ul><li><b>Fogyasztói többlet</b>: a kereslet alatti, a piaci ár feletti terület a forgalmazott mennyiségig.</li>
+<li><b>Termelői többlet</b>: a kínálat feletti, a piaci ár alatti terület.</li>
+<li>A teljes többlet a kettő összege; a kiinduló egyensúly a <b>viszonyítási alap</b>.</li></ul>
+<h4>0,50 dolláros adó, amelyet a vevők fizetnek</h4>
+<ul><li>Az adó minden mennyiségnél 0,50 dollárral <b>csökkenti</b> azt, amennyit a vevők az eladóknak hajlandók fizetni → az eladók által kapott árban kifejezett keresleti görbe <b>0,50-dal lejjebb tolódik</b>.</li>
+<li>Új egyensúly: a mennyiség <b>90 milliárd gallonra</b> esik. Az eladók <b>1,30</b>-at kapnak, a vevők az adóval együtt <b>1,80</b>-at fizetnek.</li>
+<li>A két ár különbsége a <b>0,50 dolláros ék</b>. A vevők <b>0,30-dal többet</b> fizetnek, az eladók <b>0,20-dal kevesebbet</b> kapnak.</li></ul>
+${c10fuel("hu")}
+<h4>Ki mit kap? – számolás</h4>
+<div class="calc">Adóbevétel = adó · új mennyiség = 0,50 · 90 = <b>45 milliárd $</b> (a téglalap a két ár között).<br>
+Holtteher-veszteség = ½ · 0,50 · (100 − 90) = ½ · 0,50 · 10 = <b>2,5 milliárd $</b> (a háromszög).<br>
+A fogyasztói többlet csökkenése: 0,30 · (90 + 100)/2 = 0,30 · 95 = <b>28,5 milliárd $</b>.<br>
+A termelői többlet csökkenése: 0,20 · 95 = <b>19 milliárd $</b>.<br>
+Ellenőrzés: 28,5 + 19 = 47,5 = 45 (adóbevétel) + 2,5 (holtteher-veszteség) ✓.</div>
+<p>Az adó <b>mindkét</b> többletet csökkenti. Ennek egy része állami <b>bevétel</b> lesz, a maradék <b>holtteher-veszteség</b>.</p>`,
+en:`<h4>The question</h4>
+<ul><li>Initial equilibrium: <b>$1.50 per gallon</b> and <b>100 billion gallons</b>.</li>
+<li>Two separate cases: (1) a <b>$0.50 tax</b> per gallon paid by <b>buyers</b>; (2) the same, paid by <b>sellers</b>.</li>
+<li>For each: what happens to prices, quantity, consumer and producer surplus, and tax revenue?</li></ul>
+<h4>Before the tax: gains from trade</h4>
+<ul><li><b>Consumer surplus</b>: the area below demand and above the market price, up to the quantity traded.</li>
+<li><b>Producer surplus</b>: the area above supply and below the market price.</li>
+<li>Total surplus is their sum; the initial equilibrium is our <b>benchmark</b>.</li></ul>
+<h4>A $0.50 tax paid by buyers</h4>
+<ul><li>The tax <b>reduces</b> buyers' willingness to pay to sellers by $0.50 at every quantity → the demand curve expressed in prices received by sellers <b>shifts down by 0.50</b>.</li>
+<li>New equilibrium: quantity falls to <b>90 billion gallons</b>. Sellers receive <b>$1.30</b>; buyers pay <b>$1.80</b> including the tax.</li>
+<li>The difference between the two prices is the <b>$0.50 wedge</b>. Buyers pay <b>$0.30 more</b> than before; sellers receive <b>$0.20 less</b>.</li></ul>
+${c10fuel("en")}
+<h4>Who gets what? – calculation</h4>
+<div class="calc">Tax revenue = tax · new quantity = 0.50 · 90 = <b>$45 billion</b> (the rectangle between the two prices).<br>
+Deadweight loss = ½ · 0.50 · (100 − 90) = ½ · 0.50 · 10 = <b>$2.5 billion</b> (the triangle).<br>
+Fall in consumer surplus: 0.30 · (90 + 100)/2 = 0.30 · 95 = <b>$28.5 billion</b>.<br>
+Fall in producer surplus: 0.20 · 95 = <b>$19 billion</b>.<br>
+Check: 28.5 + 19 = 47.5 = 45 (tax revenue) + 2.5 (deadweight loss) ✓.</div>
+<p>The tax reduces <b>both</b> surpluses. Part of this becomes government <b>revenue</b>; the rest is <b>deadweight loss</b>.</p>`},
+terms:[
+{en:"Fuel tax",hu:"üzemanyagadó",def_hu:"Az üzemanyag minden egysége után fizetett adó.",def_en:"A tax paid on every unit of fuel."},
+{en:"Price paid by buyers",hu:"vevői ár",def_hu:"Amit a vevő összesen fizet (adóval együtt).",def_en:"What the buyer pays in total (including tax)."},
+{en:"Price received by sellers",hu:"eladói (termelői) ár",def_hu:"Amit az eladó az adó után ténylegesen megkap.",def_en:"What the seller actually keeps after tax."}],
+quiz:[
+{type:"num",q:{hu:"Mennyi az adóbevétel (adó 0,50 $, új mennyiség 90 milliárd gallon), milliárd dollárban?",en:"What is tax revenue (tax $0.50, new quantity 90 billion gallons), in $ billion?"},a:45,tol:0,
+hint:{hu:"0,50 · 90",en:"0.50 · 90"},ex:{hu:"45 milliárd $.",en:"$45 billion."}},
+{type:"num",q:{hu:"Mekkora a holtteher-veszteség milliárd dollárban?",en:"How large is the deadweight loss, in $ billion?"},a:2.5,tol:0.01,
+hint:{hu:"½ · 0,50 · 10",en:"½ · 0.50 · 10"},ex:{hu:"2,5 milliárd $.",en:"$2.5 billion."}},
+{type:"num",q:{hu:"Mennyivel fizetnek többet a vevők gallononként (dollárban)?",en:"How much more do buyers pay per gallon (in $)?"},a:0.3,tol:0.001,
+hint:{hu:"1,80 − 1,50",en:"1.80 − 1.50"},ex:{hu:"0,30 $.",en:"$0.30."}},
+{type:"mc",q:{hu:"Hová tolódik a (vevők által fizetett) keresleti görbe az eladói árban kifejezve, ha a vevők fizetik be az adót?",en:"Where does the demand curve (in prices received by sellers) shift if buyers pay the tax?"},
+opts:{hu:["0,50-dal lefelé","0,50-dal felfelé","Nem mozdul"],en:["Down by 0.50","Up by 0.50","It does not move"]},a:0,
+ex:{hu:"A vevők 0,50-dal kevesebbet hajlandók az eladónak adni.",en:"Buyers are willing to give sellers 0.50 less."}},
+{type:"num",q:{hu:"Mennyivel csökken a termelői többlet (milliárd $)? Az eladói ár 0,20-dal csökken, a mennyiség 100-ról 90-re.",en:"By how much does producer surplus fall ($ billion)? The seller price falls 0.20, quantity from 100 to 90."},a:19,tol:0.01,
+hint:{hu:"0,20 · (90 + 100)/2",en:"0.20 · (90 + 100)/2"},ex:{hu:"0,20 · 95 = 19.",en:"0.20 · 95 = 19."}}]},
+/* 5 */
+{title:{hu:"Számít-e, ki fizeti be az adót? Az adóteher megoszlása",en:"Does it matter who pays the tax? Tax incidence"},
+body:{
+hu:`<h4>0,50 dolláros adó, amelyet az eladók fizetnek</h4>
+<ul><li>Az eladóknak most minden mennyiségnél <b>0,50-dal többet</b> kell kapniuk a vevőktől, hogy fedezzék az adót → a vevői árban kifejezett kínálati görbe <b>0,50-dal felfelé</b> tolódik.</li>
+<li>Új egyensúly: <b>90 milliárd gallon</b>. A vevők <b>1,80</b>-at fizetnek; az eladóknak az adó befizetése után <b>1,30</b> marad.</li>
+<li>A két ár különbsége ismét <b>0,50</b>. A vevők 0,30-dal többet fizetnek, az eladók 0,20-dal kevesebbet kapnak – <b>pontosan ugyanaz</b>, mint az előbb.</li>
+<li>A többlet-területek <b>azonosak</b> a vevői adó esetével: adóbevétel 45 milliárd, holtteher-veszteség 2,5 milliárd dollár.</li></ul>
+<table class="t"><tr><th></th><th>Adó a vevőkön</th><th>Adó az eladókon</th></tr>
+<tr><td>A vevők által fizetett ár</td><td>1,80 $</td><td>1,80 $</td></tr>
+<tr><td>Az eladók által kapott ár</td><td>1,30 $</td><td>1,30 $</td></tr>
+<tr><td>Mennyiség (milliárd gallon)</td><td>90</td><td>90</td></tr>
+<tr><td>Adóbevétel</td><td>45 milliárd $</td><td>45 milliárd $</td></tr>
+<tr><td>Holtteher-veszteség</td><td>2,5 milliárd $</td><td>2,5 milliárd $</td></tr></table>
+<h4>A tanulság</h4>
+<ul><li>Az, hogy <b>jogilag</b> ki köteles befizetni az adót, csak azt változtatja meg, <b>melyik görbét toljuk el</b> az ábrán – a <b>végső gazdasági eredményt nem</b>.</li>
+<li>Hogy ki viseli az adó nagyobb részét (<b>adóteher-megoszlás, incidencia</b>), az a kereslet és a kínálat <b>relatív érzékenységén (rugalmasságán)</b> múlik, nem azon, ki utalja az államnak a pénzt.</li>
+<li>Szabály: az adó nagyobb része azt az oldalt terheli, amelyik <b>kevésbé rugalmas</b> (nehezebben tud „kitérni”).</li></ul>
+<div class="calc">Az üzemanyag-példában: a vevők viselik 0,30 / 0,50 = <b>60%</b>-ot, az eladók 0,20 / 0,50 = <b>40%</b>-ot.<br>
+A sematikus görbék meredeksége: kereslet −0,03 $ / milliárd gallon, kínálat +0,02 $ / milliárd gallon. A kereslet a meredekebb (kevésbé rugalmas) → a vevők viselik a nagyobb részt.<br>
+Arányszabály: vevők terhe / eladók terhe = |kereslet meredeksége| / kínálat meredeksége = 0,03 / 0,02 = 1,5 = 0,30 / 0,20 ✓.</div>
+<div class="box"><b>Gyakori vizsgacsapda:</b> „Ha az eladókra vetjük ki az adót, a vevők nem járnak rosszul” – <b>hamis</b>. Láttuk a Pokémon-piacon is: az eladók fizették be, mégis 7-ről 9-re nőtt a vevői ár.</div>`,
+en:`<h4>A $0.50 tax paid by sellers</h4>
+<ul><li>Sellers now need <b>$0.50 more</b> from buyers at every quantity to cover the tax → the supply curve expressed in prices paid by buyers <b>shifts up by 0.50</b>.</li>
+<li>New equilibrium: <b>90 billion gallons</b>. Buyers pay <b>$1.80</b>; sellers keep <b>$1.30</b> after paying the tax.</li>
+<li>The two prices differ by <b>$0.50</b> again. Buyers pay $0.30 more, sellers receive $0.20 less – <b>exactly the same</b> as before.</li>
+<li>The surplus areas are <b>identical</b> to the buyer-tax case: tax revenue $45 billion, deadweight loss $2.5 billion.</li></ul>
+<table class="t"><tr><th></th><th>Tax on buyers</th><th>Tax on sellers</th></tr>
+<tr><td>Price paid by buyers</td><td>$1.80</td><td>$1.80</td></tr>
+<tr><td>Price received by sellers</td><td>$1.30</td><td>$1.30</td></tr>
+<tr><td>Quantity (billion gallons)</td><td>90</td><td>90</td></tr>
+<tr><td>Tax revenue</td><td>$45 billion</td><td>$45 billion</td></tr>
+<tr><td>Deadweight loss</td><td>$2.5 billion</td><td>$2.5 billion</td></tr></table>
+<h4>The lesson</h4>
+<ul><li>The <b>legal obligation</b> to remit the tax changes <b>which curve we shift</b> on the diagram, but <b>not the final economic outcome</b>.</li>
+<li>Who bears more of the tax (<b>tax incidence</b>) depends on the <b>relative responsiveness (elasticity)</b> of demand and supply, not on who sends the payment to the government.</li>
+<li>Rule: the larger share of the tax falls on the side that is <b>less elastic</b> (finds it harder to “get away”).</li></ul>
+<div class="calc">In the fuel example: buyers bear 0.30 / 0.50 = <b>60%</b>, sellers 0.20 / 0.50 = <b>40%</b>.<br>
+Slopes of the schematic curves: demand −0.03 $ per billion gallons, supply +0.02. Demand is steeper (less elastic) → buyers bear the larger share.<br>
+Ratio rule: buyers' burden / sellers' burden = |demand slope| / supply slope = 0.03 / 0.02 = 1.5 = 0.30 / 0.20 ✓.</div>
+<div class="box"><b>Common exam trap:</b> “If the tax is levied on sellers, buyers are not hurt” – <b>false</b>. We saw it in the Pokémon market too: sellers paid the tax, yet the buyer's price rose from 7 to 9.</div>`},
+terms:[
+{en:"Tax incidence",hu:"adóteher-megoszlás (incidencia)",def_hu:"Hogy az adó terhe valójában hogyan oszlik meg a vevők és az eladók között.",def_en:"How the burden of a tax is actually shared between buyers and sellers."},
+{en:"Legal incidence",hu:"jogi adóalany",def_hu:"Aki törvény szerint befizeti az adót; ez nem határozza meg a gazdasági terhet.",def_en:"Who legally remits the tax; it does not determine the economic burden."},
+{en:"Elasticity",hu:"rugalmasság",def_hu:"Mennyire érzékeny a mennyiség az ár változására.",def_en:"How sensitive quantity is to a change in price."}],
+quiz:[
+{type:"mc",q:{hu:"Ha az üzemanyagadót a vevők helyett az eladók fizetik be, mi változik?",en:"If the fuel tax is paid by sellers instead of buyers, what changes?"},
+opts:{hu:["Semmi a végeredményben, csak az eltolt görbe","A vevők kevesebbet fizetnek","Nagyobb lesz a holtteher-veszteség"],en:["Nothing in the outcome, only which curve shifts","Buyers pay less","Deadweight loss gets bigger"]},a:0,
+ex:{hu:"1,80 / 1,30 / 90 mindkét esetben.",en:"1.80 / 1.30 / 90 in both cases."}},
+{type:"num",q:{hu:"Az adó hány százalékát viselik a vevők az üzemanyag-példában?",en:"What percentage of the tax do buyers bear in the fuel example?"},a:60,tol:0,
+hint:{hu:"0,30 / 0,50",en:"0.30 / 0.50"},ex:{hu:"60%.",en:"60%."}},
+{type:"mc",q:{hu:"Mitől függ, ki viseli az adó nagyobb részét?",en:"What determines who bears more of the tax?"},
+opts:{hu:["A kereslet és a kínálat relatív rugalmasságától","Attól, ki utalja az államnak","Az adó nevétől"],en:["The relative elasticity of demand and supply","Who sends the money to the state","The name of the tax"]},a:0,
+ex:{hu:"A kevésbé rugalmas oldal visel többet.",en:"The less elastic side bears more."}},
+{type:"mc",q:{hu:"Az inzulin kereslete nagyon rugalmatlan. Ki viseli egy inzulinadó nagyobb részét?",en:"Demand for insulin is very inelastic. Who bears most of a tax on insulin?"},
+opts:{hu:["A vevők","Az eladók","Egyenlően oszlik meg mindig"],en:["Buyers","Sellers","Always split equally"]},a:0,
+ex:{hu:"Nem tudnak kitérni az adó elől.",en:"They cannot avoid the tax."}}]},
+/* 6 */
+{title:{hu:"A lakbérplafon jóléti hatásai",en:"The welfare effects of a rent cap"},
+body:{
+hu:`<h4>A feladat</h4>
+<ul><li>Kiindulás: a havi lakbér <b>1500 dollár</b>, <b>100 lakást</b> adnak ki.</li>
+<li>Az állam <b>1200 dolláros</b> maximális lakbért ír elő.</li>
+<li>Mi lesz a keresett és a kínált mennyiséggel és a lakások elosztásával? Ki nyer, ki veszít? Mi lesz a teljes többlettel?</li></ul>
+<h4>A plafon előtt</h4>
+<ul><li>A versenyegyensúlyban 100 lakást adnak ki. Ebben a stilizált példában a fogyasztói és a termelői többlet <b>egyaránt 75 000 dollár</b> havonta.</li></ul>
+<div class="calc">Az ábra egyenesei: kereslet P = 3000 − 15Q, kínálat P = 15Q.<br>
+Fogyasztói többlet: ½ · 100 · (3000 − 1500) = <b>75 000</b>. Termelői többlet: ½ · 100 · (1500 − 0) = <b>75 000</b>. Összesen 150 000.</div>
+<h4>Kötő (binding) lakbérplafon</h4>
+<ul><li>A plafon az egyensúlyi lakbér <b>alatt</b> van, ezért <b>köt</b>: a bérbeadók nem kérhetnek 1200-nál többet.</li>
+<li>1200 dolláron a bérbeadók <b>80</b> lakást kínálnak (1200 = 15Q → Q = 80), a bérlők <b>120</b>-at keresnek (1200 = 3000 − 15Q → Q = 120). A kiadott lakások száma nem lehet több a kínált 80-nál.</li>
+<li><b>40 lakás hiányzik.</b> A modell nem mondja meg, a 120 érdeklődőből <b>melyik 80</b> kapja meg a lakást.</li></ul>
+${c10rent("hu")}
+<h4>Ki mit kap?</h4>
+<div class="calc">A továbbra is kiadott 80 lakásnál az alacsonyabb lakbér havi 300 · 80 = <b>24 000 dollárt</b> csoportosít át a bérbeadóktól a bérlőkhöz. Ez önmagában <b>nem</b> holtteher-veszteség.<br>
+Fogyasztói többlet (ha a legtöbbre értékelő 80 bérlő kapja a lakást): a kereslet 80-nál 3000 − 1200 = 1800, így ½ · 80 · (3000 − 1800) + 80 · (1800 − 1200) = 48 000 + 48 000 = <b>96 000</b>.<br>
+Termelői többlet: ½ · 80 · 1200 = <b>48 000</b> (75 000-ről).<br>
+Holtteher-veszteség (a piros háromszög: kölcsönösen előnyös bérlések, amelyek elmaradnak): ½ · (100 − 80) · (1800 − 1200) = ½ · 20 · 600 = <b>6 000</b>.<br>
+Együtt 96 000 + 48 000 = <b>144 000</b> a korábbi 150 000 helyett.</div>
+<table class="t"><tr><th></th><th>Plafon előtt</th><th>Plafonnal</th></tr>
+<tr><td>Havi lakbér</td><td>1 500 $</td><td>1 200 $</td></tr><tr><td>Kiadott lakások</td><td>100</td><td>80</td></tr>
+<tr><td>Fogyasztói többlet</td><td>75 000 $</td><td>96 000 $</td></tr><tr><td>Termelői többlet</td><td>75 000 $</td><td>48 000 $</td></tr>
+<tr><td>Teljes többlet</td><td>150 000 $</td><td>144 000 $</td></tr><tr><td>Holtteher-veszteség</td><td>–</td><td>6 000 $</td></tr></table>
+<p class="note">Ezek a számok feltételezik, hogy a lakásokat azok kapják, akik a legtöbbre értékelik, és figyelmen kívül hagyják a várakozást, a keresési költséget és a minőség változását. Ha a lakások másképp oszlanak el, a tényleges nyereség kisebb, a holtteher-veszteség nagyobb lehet.</p>`,
+en:`<h4>The question</h4>
+<ul><li>Initially, rent is <b>$1,500 per month</b> and <b>100 apartments</b> are rented.</li>
+<li>The government sets a <b>maximum rent of $1,200</b>.</li>
+<li>What happens to quantity demanded, quantity supplied and the allocation of apartments? Who gains and loses? What happens to total surplus?</li></ul>
+<h4>Before the rent cap</h4>
+<ul><li>At the competitive equilibrium, 100 apartments are rented. In this stylised example, consumer and producer surplus are <b>each $75,000</b> per month.</li></ul>
+<div class="calc">The lines in the figure: demand P = 3000 − 15Q, supply P = 15Q.<br>
+Consumer surplus: ½ · 100 · (3000 − 1500) = <b>75,000</b>. Producer surplus: ½ · 100 · (1500 − 0) = <b>75,000</b>. Total 150,000.</div>
+<h4>A binding rent cap</h4>
+<ul><li>The ceiling is <b>below</b> the equilibrium rent, so it is <b>binding</b>: landlords cannot charge more than $1,200.</li>
+<li>At $1,200 landlords offer <b>80</b> apartments (1200 = 15Q → Q = 80), while tenants demand <b>120</b> (1200 = 3000 − 15Q → Q = 120). The number rented cannot exceed the 80 supplied.</li>
+<li>There is a <b>shortage of 40 apartments</b>. The model does not determine <b>which 80</b> of the prospective tenants get them.</li></ul>
+${c10rent("en")}
+<h4>Who gets what?</h4>
+<div class="calc">For the 80 apartments still rented, the lower rent transfers 300 · 80 = <b>$24,000</b> per month from landlords to tenants. This is <b>not</b> itself deadweight loss.<br>
+Consumer surplus (if the 80 tenants with the highest willingness to pay get the apartments): demand at 80 is 3000 − 1200 = 1800, so ½ · 80 · (3000 − 1800) + 80 · (1800 − 1200) = 48,000 + 48,000 = <b>96,000</b>.<br>
+Producer surplus: ½ · 80 · 1200 = <b>48,000</b> (down from 75,000).<br>
+Deadweight loss (the red triangle: mutually beneficial rentals that no longer occur): ½ · (100 − 80) · (1800 − 1200) = ½ · 20 · 600 = <b>6,000</b>.<br>
+Together 96,000 + 48,000 = <b>144,000</b> instead of 150,000.</div>
+<table class="t"><tr><th></th><th>Before cap</th><th>With rent cap</th></tr>
+<tr><td>Rent per month</td><td>$1,500</td><td>$1,200</td></tr><tr><td>Apartments rented</td><td>100</td><td>80</td></tr>
+<tr><td>Consumer surplus</td><td>$75,000</td><td>$96,000</td></tr><tr><td>Producer surplus</td><td>$75,000</td><td>$48,000</td></tr>
+<tr><td>Total surplus</td><td>$150,000</td><td>$144,000</td></tr><tr><td>Deadweight loss</td><td>–</td><td>$6,000</td></tr></table>
+<p class="note">These figures assume the apartments go to the tenants who value them most, and ignore waiting, search costs and changes in quality. If apartments are allocated differently, actual gains from trade can be smaller and deadweight loss larger.</p>`},
+terms:[
+{en:"Binding price ceiling",hu:"kötő ármaximum",def_hu:"Az egyensúlyi ár alatti plafon, amely ténylegesen korlátozza az árat.",def_en:"A ceiling below the equilibrium price that actually constrains the price."},
+{en:"Shortage",hu:"hiány",def_hu:"A keresett mennyiség meghaladja a kínáltat.",def_en:"Quantity demanded exceeds quantity supplied."},
+{en:"Allocation",hu:"elosztás",def_hu:"Ki kapja meg a szűkös jószágot (például a lakást).",def_en:"Who gets the scarce good (e.g. the apartment)."},
+{en:"Search cost",hu:"keresési költség",def_hu:"A megfelelő termék (lakás) megtalálására fordított idő és pénz.",def_en:"Time and money spent finding a suitable good (apartment)."}],
+quiz:[
+{type:"num",q:{hu:"Hány lakás hiányzik az 1200 dolláros plafonnál?",en:"How many apartments are missing at the $1,200 cap?"},a:40,tol:0,
+hint:{hu:"120 − 80",en:"120 − 80"},ex:{hu:"40.",en:"40."}},
+{type:"num",q:{hu:"Mekkora a havi átcsoportosítás a bérbeadóktól a bérlőkhöz (dollár)?",en:"How large is the monthly transfer from landlords to tenants ($)?"},a:24000,tol:0,
+hint:{hu:"300 · 80",en:"300 · 80"},ex:{hu:"24 000 $.",en:"$24,000."}},
+{type:"num",q:{hu:"Mekkora a holtteher-veszteség (dollár)?",en:"How large is the deadweight loss ($)?"},a:6000,tol:0,
+hint:{hu:"½ · 20 · 600",en:"½ · 20 · 600"},ex:{hu:"6 000 $.",en:"$6,000."}},
+{type:"mc",q:{hu:"Miért lehet a valós holtteher-veszteség nagyobb 6000-nél?",en:"Why might the real deadweight loss be larger than 6,000?"},
+opts:{hu:["Mert a lakásokat nem feltétlenül a legtöbbre értékelők kapják, és van keresési költség","Mert a plafon növeli a kínálatot","Mert nő az adóbevétel"],en:["Because apartments may not go to those who value them most, and there are search costs","Because the cap increases supply","Because tax revenue rises"]},a:0,
+ex:{hu:"A 6000 a legjobb esetet feltételezi.",en:"6,000 assumes the best case."}},
+{type:"mc",q:{hu:"Mikor köt egy ármaximum?",en:"When is a price ceiling binding?"},
+opts:{hu:["Ha az egyensúlyi ár alatt van","Ha az egyensúlyi ár felett van","Mindig"],en:["When it is below the equilibrium price","When it is above the equilibrium price","Always"]},a:0,
+ex:{hu:"Felette nem hatna semmire.",en:"Above it, it would have no effect."}}]},
+/* 7 */
+{title:{hu:"Lakbérplafon: rugalmasság, minőség, elosztás",en:"Rent caps: elasticities, quality and allocation"},
+body:{
+hu:`<h4>Mi van, ha a rugalmasságok mások?</h4>
+<p>Maradjunk az előző példánál: a kiinduló egyensúly <b>100 lakás, 1500 $</b>, a plafon <b>1200 $</b>. A kérdés: mennyire <b>reagálnak</b> a bérbeadók és a bérlők az ár csökkenésére?</p>
+<table class="t"><tr><th></th><th>Meredek (rugalmatlan) görbe</th><th>Lapos (rugalmas) görbe</th></tr>
+<tr><td>Kínálat: kiadott lakások 1200 $-nál</td><td>90</td><td>60</td></tr>
+<tr><td>Kereslet: keresett lakások 1200 $-nál</td><td>110</td><td>140</td></tr></table>
+<ul><li><b>Rugalmasabb kínálat:</b> a bérbeadók erősebben reagálnak (pl. rövid távú turistakiadásra váltanak, eladják a lakást, nem építenek újat) → a kínált mennyiség <b>jobban esik</b>.</li>
+<li><b>Rugalmasabb kereslet:</b> az olcsóbb lakbér miatt többen akarnak önállóan lakni (pl. fiatalok elköltöznek otthonról, kevesebb a lakótárs) → a keresett mennyiség <b>jobban nő</b>.</li>
+<li>Bármelyik görbe rugalmasabb (a másikat változatlanul hagyva), a <b>hiány nagyobb</b>.</li></ul>
+${c10elast("hu")}
+<div class="calc">Hiány = keresett mennyiség − kínált mennyiség<br>
+Meredek kínálat + az alap (meredek) kereslet: 110 − 90 = <b>20</b><br>
+Lapos kínálat + meredek kereslet: 110 − 60 = <b>50</b><br>
+Meredek kínálat + lapos kereslet: 140 − 90 = <b>50</b><br>
+Mindkettő lapos: 140 − 60 = <b>80</b></div>
+<div class="note">Hosszú távon a görbék általában <b>rugalmasabbak</b> (több idő van alkalmazkodni: építeni, eladni, költözni), ezért a lakbérplafon okozta hiány idővel jellemzően <b>nő</b>.</div>
+<h4>Beruházás a lakásminőségbe</h4>
+<ul><li>A bérbeadó nemcsak azt dönti el, <b>hány</b> lakást ad ki, hanem azt is, mennyit költ <b>karbantartásra, felújításra, fejlesztésre</b>.</li>
+<li>Ha a jobb minőséget <b>nem lehet magasabb lakbérben</b> érvényesíteni, egy kötő plafon <b>csökkenti a minőségbe fektetés megtérülését</b>.</li>
+<li>Idővel egyes tulajdonosok <b>elhalaszthatják a karbantartást</b>, kevesebbet fejlesztenek, vagy a plafon alá <b>nem eső</b> lakásokba fektetnek.</li>
+<li>Ez <b>nem automatikus</b>: függ a szabályozás kialakításától, a karbantartási kötelezettségektől, az ellenőrzéstől és attól, hogy a felújításokat lehet-e díjemeléssel elismerni.</li></ul>
+<h4>Ki kapja meg a lakást? – az elosztás problémája</h4>
+<ul><li>Az előző blokk számai (CS 96 000, DWL 6000) azt feltételezték, hogy a 80 lakást pont azok kapják, akik <b>a legtöbbre értékelik</b>.</li>
+<li>A valóságban, ha az ár nem oszt el, valami más fog: <b>sorban állás, várólista, keresgélés, ismeretség, szerencse</b>, esetleg „kulcspénz” (illegális ráfizetés).</li>
+<li>A keresés <b>ideje és költsége</b> is a lakbér-megtakarításból „eszik”. Ha a lakás ráadásul rosszabb állapotú, a bérlő tényleges nyeresége <b>kisebb</b>, mint amit az alacsonyabb lakbér mutat.</li></ul>
+<div class="box"><b>Az órai kérdés:</b> Hogyan változik az alacsonyabb lakbér előnye, ha a lakást nehezebb megtalálni vagy rosszabbul tartják karban?<br><b>Válasz:</b> csökken. A bérlőnek a lakbér-megtakarításból le kell vonnia a keresés idejét/költségét és a gyengébb minőség miatti értékcsökkenést; a holtteher-veszteség pedig nagyobb lehet a 6000 dolláros „legjobb esetnél”.</div>`,
+en:`<h4>What if elasticities differ?</h4>
+<p>Stay with the previous example: the initial equilibrium is <b>100 apartments at $1,500</b>, the cap is <b>$1,200</b>. The question: how strongly do landlords and tenants <b>respond</b> to the lower price?</p>
+<table class="t"><tr><th></th><th>Steep (inelastic) curve</th><th>Flat (elastic) curve</th></tr>
+<tr><td>Supply: apartments offered at $1,200</td><td>90</td><td>60</td></tr>
+<tr><td>Demand: apartments sought at $1,200</td><td>110</td><td>140</td></tr></table>
+<ul><li><b>More elastic supply:</b> landlords react more strongly (e.g. switch to short-term tourist rentals, sell the flat, don't build new ones) → quantity supplied <b>falls further</b>.</li>
+<li><b>More elastic demand:</b> cheaper rent makes more people want to live on their own (e.g. young people move out, fewer roommates) → quantity demanded <b>rises further</b>.</li>
+<li>Either curve being more elastic (holding the other fixed) makes the <b>shortage larger</b>.</li></ul>
+${c10elast("en")}
+<div class="calc">Shortage = quantity demanded − quantity supplied<br>
+Steep supply + baseline (steep) demand: 110 − 90 = <b>20</b><br>
+Flat supply + steep demand: 110 − 60 = <b>50</b><br>
+Steep supply + flat demand: 140 − 90 = <b>50</b><br>
+Both flat: 140 − 60 = <b>80</b></div>
+<div class="note">In the long run curves are usually <b>more elastic</b> (more time to adjust: build, sell, move), so the shortage caused by a rent cap typically <b>grows</b> over time.</div>
+<h4>Investment in housing quality</h4>
+<ul><li>Landlords choose not only <b>how many</b> apartments to offer, but also how much to spend on <b>maintenance, renovations and improvements</b>.</li>
+<li>If improvements <b>cannot be reflected in higher rents</b>, a binding cap may <b>reduce the financial return to investing in quality</b>.</li>
+<li>Over time some owners may <b>defer maintenance</b>, reduce upgrades, or redirect investment toward housing <b>not subject</b> to the cap.</li>
+<li>These effects are <b>not automatic</b>: they depend on how rent regulation is designed, maintenance obligations, enforcement, and incentives for improvements.</li></ul>
+<h4>Who gets the apartment? – the allocation problem</h4>
+<ul><li>The numbers in the previous block (CS 96,000, DWL 6,000) assumed the 80 apartments go to the tenants who <b>value them most</b>.</li>
+<li>In reality, if price does not allocate, something else will: <b>queues, waiting lists, searching, connections, luck</b>, or even “key money” (illegal side payments).</li>
+<li>The <b>time and cost of searching</b> eat into the rent savings. If the flat is also less well maintained, the tenant's real gain is <b>smaller</b> than the lower rent suggests.</li></ul>
+<div class="box"><b>The lecture question:</b> How might the benefit of lower rent change if an apartment becomes harder to find or less well maintained?<br><b>Answer:</b> it shrinks. Tenants must subtract the search time/cost and the lost value from lower quality from their rent savings; and deadweight loss can be larger than the $6,000 “best case”.</div>`},
+terms:[
+{en:"Elastic supply",hu:"rugalmas kínálat",def_hu:"A kínált mennyiség erősen reagál az ár változására (lapos kínálati görbe).",def_en:"Quantity supplied responds strongly to price changes (flat supply curve)."},
+{en:"Maintenance",hu:"karbantartás",def_hu:"A lakás állapotának megőrzésére fordított kiadás.",def_en:"Spending to keep a dwelling in good condition."},
+{en:"Search costs",hu:"keresési költségek",def_hu:"Az idő és pénz, amit egy (pl. lakás) megtalálására kell fordítani.",def_en:"The time and money spent finding something (e.g. an apartment)."},
+{en:"Allocation",hu:"elosztás (allokáció)",def_hu:"Annak módja, hogy ki jut hozzá a szűkös jószághoz.",def_en:"The way it is decided who gets a scarce good."}],
+quiz:[
+{type:"num",q:{hu:"Kiinduló egyensúly 100 lakás, plafon 1200 $. Lapos kínálatnál 60 lakást kínálnak, meredek keresletnél 110-et keresnek. Mekkora a hiány?",en:"Initial equilibrium 100 apartments, cap $1,200. With flat supply 60 are offered, with steep demand 110 are sought. How large is the shortage?"},a:50,tol:0,
+hint:{hu:"110 − 60",en:"110 − 60"},ex:{hu:"50 lakás hiányzik.",en:"50 apartments are missing."}},
+{type:"num",q:{hu:"Ha mindkét görbe lapos (60 kínált, 140 keresett), mekkora a hiány?",en:"If both curves are flat (60 offered, 140 sought), how large is the shortage?"},a:80,tol:0,
+hint:{hu:"140 − 60",en:"140 − 60"},ex:{hu:"80.",en:"80."}},
+{type:"mc",q:{hu:"Hogyan hat a kínálat rugalmassága a lakbérplafon okozta hiányra?",en:"How does supply elasticity affect the shortage caused by a rent cap?"},
+opts:{hu:["Rugalmasabb kínálat → nagyobb hiány","Rugalmasabb kínálat → kisebb hiány","Nincs hatása"],en:["More elastic supply → larger shortage","More elastic supply → smaller shortage","No effect"]},a:0,
+ex:{hu:"A kínált mennyiség jobban esik.",en:"Quantity supplied falls further."}},
+{type:"mc",q:{hu:"Miért nőhet a hiány idővel?",en:"Why might the shortage grow over time?"},
+opts:{hu:["Mert hosszú távon a kínálat és a kereslet is rugalmasabb","Mert a plafon idővel automatikusan emelkedik","Mert nő az adóbevétel"],en:["Because in the long run both supply and demand are more elastic","Because the cap rises automatically over time","Because tax revenue rises"]},a:0,
+ex:{hu:"Több idő van alkalmazkodni.",en:"There is more time to adjust."}},
+{type:"mc",q:{hu:"Miért fektethetnek kevesebbet a bérbeadók a lakásminőségbe kötő plafon mellett?",en:"Why might landlords invest less in quality under a binding cap?"},
+opts:{hu:["Mert a jobb minőséget nem tudják magasabb lakbérben érvényesíteni","Mert a plafon tiltja a felújítást","Mert a bérlők nem kérnek jobb minőséget"],en:["Because they cannot recover better quality through higher rent","Because the cap bans renovation","Because tenants don't want better quality"]},a:0,
+ex:{hu:"Csökken a beruházás megtérülése (de ez a szabályozás kialakításától függ).",en:"The return on investment falls (though this depends on regulation design)."}},
+{type:"mc",q:{hu:"Ha a lakást nehezebb megtalálni és rosszabb állapotú, a bérlő tényleges nyeresége…",en:"If the apartment is harder to find and worse maintained, the tenant's real gain…"},
+opts:{hu:["kisebb, mint a lakbér-megtakarítás","nagyobb, mint a lakbér-megtakarítás","pontosan a lakbér-megtakarítás"],en:["is smaller than the rent saving","is larger than the rent saving","equals the rent saving exactly"]},a:0,
+ex:{hu:"Le kell vonni a keresés költségét és a minőségromlást.",en:"Search costs and lower quality must be subtracted."}}]},
+/* 8 */
+{title:{hu:"Támogatás, ármaximum, árminimum – számolással",en:"Subsidies, price ceilings, price floors – with calculations"},
+body:{
+hu:`<p>Mindhárom eszközt a 9. előadás ismert piacán számoljuk: <b>Qd = 100 − 2P</b>, <b>Qs = −20 + 2P</b>; egyensúly <b>P* = 30, Q* = 40</b>, CS = PS = 400, összesen 800.</p>
+<h4>1. Támogatás (szubvenció)</h4>
+<ul><li>A <b>támogatás</b> az állam kifizetése, amely a termelést vagy a fogyasztást ösztönzi – a „negatív adó”.</li>
+<li>A termelőnek fizetett támogatás a kínálati görbét <b>lefelé (jobbra)</b> tolja.</li>
+<li>A fogyasztói ár <b>csökken</b>, a termelő által kapott összeg <b>nő</b>, az egyensúlyi mennyiség <b>nő</b>.</li>
+<li>A támogatás <b>pénzbe kerül</b> az államnak, és – mint az adó – <b>hatékonytalanságot</b> okozhat; de javíthat a helyzeten, ha a jószágnak <b>külső haszna</b> van (externália).</li></ul>
+<div class="calc"><b>Példa: egységenként 10 támogatás a termelőnek.</b><br>
+A termelő a vevő által fizetett P-n felül 10-et kap: Qs = −20 + 2(P + 10) = <b>2P</b><br>
+Egyensúly: 100 − 2P = 2P → 4P = 100 → <b>P(vevő) = 25</b>; Q = 2 · 25 = <b>50</b><br>
+Termelő kap: 25 + 10 = <b>35</b><br>
+Az állam kiadása: 10 · 50 = <b>500</b><br>
+Új CS: ½ · 50 · (50 − 25) = 625 (+225) &nbsp; Új PS: ½ · 50 · (35 − 10) = 625 (+225)<br>
+Nyereség összesen 450, de a költség 500 → <b>holtteher-veszteség = 50</b> = ½ · 10 · (50 − 40)</div>
+${c10sub("hu")}
+<div class="note">Miért veszteség? A 40. és 50. egység közötti egységek előállítási költsége (S görbe) <b>nagyobb</b>, mint amennyire a vevők értékelik (D görbe) – ezeket csak a támogatás miatt állítják elő.</div>
+<div class="box"><b>Miért támogatja az állam az elektromos autókat vagy az oktatást?</b> Mert <b>külső hasznuk</b> van: tisztább levegő, kisebb kibocsátás; a képzettebb ember a társadalomnak is hasznos (termelékenység, innováció, kevesebb bűnözés). A piac ezekből <b>túl keveset</b> állítana elő, a támogatás ezt korrigálhatja.</div>
+<h4>2. Ármaximum (árplafon)</h4>
+<ul><li>A legmagasabb <b>törvényes ár</b>. Csak akkor <b>köt</b>, ha az egyensúlyi ár <b>alatt</b> van → <b>hiány</b>: keresett &gt; kínált mennyiség.</li>
+<li>Egyes fogyasztók jól járnak (olcsóbb), mások viszont <b>nem jutnak hozzá</b>.</li>
+<li>Példák: <b>lakbérszabályozás</b>, <b>vészhelyzeti ársapkák</b> (pl. üzemanyag, élelmiszer).</li></ul>
+<div class="calc"><b>Példa: ármaximum P = 20.</b><br>
+Qd = 100 − 2 · 20 = <b>60</b>; Qs = −20 + 2 · 20 = <b>20</b> → hiány = 60 − 20 = <b>40</b><br>
+Csak 20 egység cserél gazdát. (Ha a legtöbbre értékelők kapják:) CS = 500, PS = 100, összesen 600 → <b>DWL = 800 − 600 = 200</b> = ½ · (40 − 20) · (40 − 20)</div>
+<h4>3. Árminimum</h4>
+<ul><li>A legalacsonyabb <b>törvényes ár</b>. Csak akkor köt, ha az egyensúlyi ár <b>felett</b> van → <b>többlet</b>: kínált &gt; keresett mennyiség.</li>
+<li>Egyes eladók jól járnak (magasabb ár), de <b>kevesebb egység</b> kel el.</li>
+<li>Példák: <b>mezőgazdasági ártámogatás</b>, <b>minimálbér</b> (a munkapiac további bonyodalmakat hoz).</li></ul>
+<div class="calc"><b>Példa: árminimum P = 40.</b><br>
+Qd = 100 − 80 = <b>20</b>; Qs = −20 + 80 = <b>60</b> → többlet = 60 − 20 = <b>40</b><br>
+Ha az állam <b>garantálja</b> a 40-es árat és felvásárolja a többletet: költség = 40 · 40 = <b>1600</b> (és a felvásárolt árut tárolni vagy megsemmisíteni kell).</div>
+${c10cf("hu")}
+<div class="box"><b>Órai kérdések:</b><br>
+• <i>Ha a lakbérszabályozás olcsóbbá teszi a lakást, miért nehezebb lakást találni?</i> Mert az alacsonyabb áron többen keresnek és kevesebbet kínálnak: hiány alakul ki.<br>
+• <i>Mi történik, ha az állam az egyensúlyi ár felett garantál árat a gazdáknak?</i> Többet termelnek, mint amennyit a vevők megvesznek: többlet keletkezik, amit az államnak fel kell vásárolnia (költséges), és túltermelés jön létre („vajhegyek”, „bortavak” az EU-ban).</div>`,
+en:`<p>We compute all three tools on the familiar market from Lecture 9: <b>Qd = 100 − 2P</b>, <b>Qs = −20 + 2P</b>; equilibrium <b>P* = 30, Q* = 40</b>, CS = PS = 400, total 800.</p>
+<h4>1. Subsidy</h4>
+<ul><li>A <b>subsidy</b> is a payment from the government that encourages production or consumption – a “negative tax”.</li>
+<li>A subsidy paid to producers shifts the supply curve <b>downward (to the right)</b>.</li>
+<li>The price paid by consumers <b>falls</b>, the amount received by producers <b>rises</b>, the equilibrium quantity <b>increases</b>.</li>
+<li>Subsidies <b>cost the government money</b>. Like taxes, they can create <b>inefficiencies</b>, although they may improve outcomes when there are <b>external benefits</b>.</li></ul>
+<div class="calc"><b>Example: a subsidy of 10 per unit paid to producers.</b><br>
+Producers receive 10 on top of the buyer's price P: Qs = −20 + 2(P + 10) = <b>2P</b><br>
+Equilibrium: 100 − 2P = 2P → 4P = 100 → <b>P(buyers) = 25</b>; Q = 2 · 25 = <b>50</b><br>
+Producers receive: 25 + 10 = <b>35</b><br>
+Government spending: 10 · 50 = <b>500</b><br>
+New CS: ½ · 50 · (50 − 25) = 625 (+225) &nbsp; New PS: ½ · 50 · (35 − 10) = 625 (+225)<br>
+Total gain 450, but cost 500 → <b>deadweight loss = 50</b> = ½ · 10 · (50 − 40)</div>
+${c10sub("en")}
+<div class="note">Why a loss? Units 40 to 50 cost more to produce (S curve) than buyers value them (D curve) – they are produced only because of the subsidy.</div>
+<div class="box"><b>Why might governments subsidize electric vehicles or education?</b> Because they have <b>external benefits</b>: cleaner air, lower emissions; a more educated person benefits society too (productivity, innovation, less crime). The market would produce <b>too little</b> of these, and a subsidy can correct that.</div>
+<h4>2. Price ceiling</h4>
+<ul><li>The maximum <b>legal price</b>. It is <b>binding</b> only if set <b>below</b> the equilibrium price → <b>shortage</b>: quantity demanded &gt; quantity supplied.</li>
+<li>Some consumers benefit from lower prices, but others <b>may be unable to purchase</b> the good.</li>
+<li>Examples: <b>rent controls</b>, <b>limits on prices during emergencies</b>.</li></ul>
+<div class="calc"><b>Example: price ceiling P = 20.</b><br>
+Qd = 100 − 2 · 20 = <b>60</b>; Qs = −20 + 2 · 20 = <b>20</b> → shortage = 60 − 20 = <b>40</b><br>
+Only 20 units are traded. (If they go to those who value them most:) CS = 500, PS = 100, total 600 → <b>DWL = 800 − 600 = 200</b> = ½ · (40 − 20) · (40 − 20)</div>
+<h4>3. Price floor</h4>
+<ul><li>The minimum <b>legal price</b>. Binding only if set <b>above</b> the equilibrium price → <b>surplus</b>: quantity supplied &gt; quantity demanded.</li>
+<li>Some sellers benefit from higher prices, but <b>fewer units</b> may be sold.</li>
+<li>Examples: <b>agricultural price supports</b>, <b>minimum wages</b> (labour markets introduce additional complications).</li></ul>
+<div class="calc"><b>Example: price floor P = 40.</b><br>
+Qd = 100 − 80 = <b>20</b>; Qs = −20 + 80 = <b>60</b> → surplus = 60 − 20 = <b>40</b><br>
+If the government <b>guarantees</b> the price of 40 and buys the surplus: cost = 40 · 40 = <b>1,600</b> (and the goods bought must be stored or destroyed).</div>
+${c10cf("en")}
+<div class="box"><b>Lecture questions:</b><br>
+• <i>If rent controls make apartments cheaper, why might finding an apartment become more difficult?</i> Because at the lower price more people search and fewer flats are offered: a shortage arises.<br>
+• <i>What happens if the government guarantees farmers a price above the market equilibrium?</i> They produce more than buyers purchase: a surplus appears that the government must buy (costly), leading to overproduction (“butter mountains”, “wine lakes” in the EU).</div>`},
+terms:[
+{en:"Subsidy",hu:"támogatás (szubvenció)",def_hu:"Állami kifizetés, amely a termelést vagy a fogyasztást ösztönzi.",def_en:"A government payment that encourages production or consumption."},
+{en:"Price ceiling",hu:"ármaximum (árplafon)",def_hu:"A legmagasabb törvényes ár; ha az egyensúly alatt van, hiányt okoz.",def_en:"The maximum legal price; below equilibrium it causes a shortage."},
+{en:"Price floor",hu:"árminimum",def_hu:"A legalacsonyabb törvényes ár; ha az egyensúly felett van, többletet okoz.",def_en:"The minimum legal price; above equilibrium it causes a surplus."},
+{en:"Shortage",hu:"hiány",def_hu:"A keresett mennyiség nagyobb a kínáltnál.",def_en:"Quantity demanded exceeds quantity supplied."},
+{en:"Surplus (excess supply)",hu:"többlet (túlkínálat)",def_hu:"A kínált mennyiség nagyobb a keresettnél.",def_en:"Quantity supplied exceeds quantity demanded."},
+{en:"External benefit",hu:"külső haszon (pozitív externália)",def_hu:"Olyan haszon, amely nem a vevőnél, hanem másoknál jelentkezik.",def_en:"A benefit that falls on others rather than on the buyer."},
+{en:"Minimum wage",hu:"minimálbér",def_hu:"A munka törvényes legalacsonyabb ára – árminimum a munkapiacon.",def_en:"The legal minimum price of labour – a price floor in the labour market."}],
+quiz:[
+{type:"num",q:{hu:"Qd = 100 − 2P, Qs = −20 + 2P, egységenként 10 termelői támogatás. Mennyit fizetnek a vevők?",en:"Qd = 100 − 2P, Qs = −20 + 2P, a producer subsidy of 10 per unit. What price do buyers pay?"},a:25,tol:0,
+hint:{hu:"Qs = −20 + 2(P + 10) = 2P; 100 − 2P = 2P",en:"Qs = −20 + 2(P + 10) = 2P; 100 − 2P = 2P"},ex:{hu:"P = 25, a termelő 35-öt kap, Q = 50.",en:"P = 25, producers get 35, Q = 50."}},
+{type:"num",q:{hu:"Mennyibe kerül a támogatás az államnak (10 · Q)?",en:"How much does the subsidy cost the government (10 · Q)?"},a:500,tol:0,
+hint:{hu:"Q = 50",en:"Q = 50"},ex:{hu:"10 · 50 = 500.",en:"10 · 50 = 500."}},
+{type:"num",q:{hu:"Mekkora a támogatás holtteher-vesztesége?",en:"What is the deadweight loss of the subsidy?"},a:50,tol:0,
+hint:{hu:"½ · 10 · (50 − 40)",en:"½ · 10 · (50 − 40)"},ex:{hu:"50: a CS+PS 450-nel nő, de a költség 500.",en:"50: CS+PS rise by 450, but the cost is 500."}},
+{type:"num",q:{hu:"Ármaximum P = 20 ugyanezen a piacon. Mekkora a hiány?",en:"Price ceiling P = 20 in the same market. How large is the shortage?"},a:40,tol:0,
+hint:{hu:"Qd = 60, Qs = 20",en:"Qd = 60, Qs = 20"},ex:{hu:"60 − 20 = 40.",en:"60 − 20 = 40."}},
+{type:"num",q:{hu:"Árminimum P = 40. Mekkora a többlet?",en:"Price floor P = 40. How large is the surplus?"},a:40,tol:0,
+hint:{hu:"Qs = 60, Qd = 20",en:"Qs = 60, Qd = 20"},ex:{hu:"60 − 20 = 40.",en:"60 − 20 = 40."}},
+{type:"num",q:{hu:"Ha az állam a 40-es árminimum mellett felvásárolja a többletet, mennyibe kerül ez neki?",en:"If the government buys the surplus at the floor price of 40, how much does it cost?"},a:1600,tol:0,
+hint:{hu:"40 egység · 40",en:"40 units · 40"},ex:{hu:"1600.",en:"1,600."}},
+{type:"mc",q:{hu:"Mikor köt egy árminimum?",en:"When is a price floor binding?"},
+opts:{hu:["Ha az egyensúlyi ár felett van","Ha az egyensúlyi ár alatt van","Mindig"],en:["When it is above the equilibrium price","When it is below the equilibrium price","Always"]},a:0,
+ex:{hu:"Alatta nem hatna semmire.",en:"Below it, it would have no effect."}},
+{type:"mc",q:{hu:"Miért lehet indokolt az elektromos autók támogatása?",en:"Why might subsidising electric vehicles be justified?"},
+opts:{hu:["Mert külső hasznuk van (kisebb kibocsátás)","Mert a támogatásnak sosincs holtteher-vesztesége","Mert csökkenti az állam kiadásait"],en:["Because they have external benefits (lower emissions)","Because subsidies never cause deadweight loss","Because it reduces government spending"]},a:0,
+ex:{hu:"Externália esetén a támogatás javíthat a piaci eredményen.",en:"With externalities a subsidy can improve the market outcome."}},
+{type:"text",q:{hu:"Hogy mondjuk angolul: ármaximum? (két szó)",en:"What is the Hungarian term for price ceiling? (or type the English term)"},a:{hu:["price ceiling","price cap"],en:["ármaximum","armaximum","árplafon","arplafon","price ceiling"]},
+ex:{hu:"price ceiling",en:"ármaximum / árplafon"}}]},
+/* 9 */
+{title:{hu:"ÁFA és holtteher-veszteség; összefoglalás",en:"VAT and deadweight loss; summary"},
+body:{
+hu:`<h4>ÁFA és holtteher-veszteség</h4>
+<ul><li>Az <b>ÁFA</b> (általános forgalmi adó, angolul VAT) az ár <b>százalékában</b> számolt adó (Magyarországon az általános kulcs 27%, Olaszországban 22%). A logika ugyanaz, mint az egységnyi adónál: <b>éket</b> ver a vevői és az eladói ár közé.</li>
+<li>A létrejövő ügyleteken az ÁFA csak <b>átcsoportosít</b> (a vevőtől és az eladótól az államhoz), de egyes <b>kölcsönösen előnyös cserék nem jönnek létre</b> → holtteher-veszteség.</li></ul>
+<h4>Hogyan nő a veszteség az adó nagyságával? – számolás</h4>
+<div class="calc">Piac: Qd = 100 − 2P, Qs = −20 + 2P; t egységnyi adó (a vevő P-t fizet, az eladó P − t-t kap).<br>
+100 − 2P = −20 + 2(P − t) → 4P = 120 + 2t → <b>P = 30 + t/2</b>, <b>Q = 40 − t</b><br>
+Adóbevétel = t · (40 − t); &nbsp; DWL = ½ · t · t</div>
+<table class="t"><tr><th>Adó (t)</th><th>Q</th><th>Adóbevétel</th><th>DWL</th></tr>
+<tr><td>0</td><td>40</td><td>0</td><td>0</td></tr>
+<tr><td>5</td><td>35</td><td>175</td><td>12,5</td></tr>
+<tr><td>10</td><td>30</td><td>300</td><td>50</td></tr>
+<tr><td>20</td><td>20</td><td>400</td><td>200</td></tr>
+<tr><td>30</td><td>10</td><td>300</td><td>450</td></tr></table>
+<ul><li>Az adó <b>kétszerese</b> (10 → 20) a holtteher-veszteséget <b>négyszeresére</b> növeli (50 → 200): a DWL az adó <b>négyzetével</b> arányos.</li>
+<li>A bevétel viszont <b>nem nő arányosan</b>: 20 fölött már csökken (30-nál 300) – túl magas adónál a cserék nagy része elmarad.</li>
+<li>Tanulság: <b>sok kis adó</b> (széles adóalap, alacsony kulcs) általában kisebb veszteséggel jár, mint kevés nagy adó.</li>
+<li>Minél <b>rugalmasabb</b> a kereslet vagy a kínálat, annál jobban esik a mennyiség, annál <b>nagyobb</b> a holtteher-veszteség.</li></ul>
+<h4>Összefoglalás</h4>
+<ul><li><b>Piaci egyensúly:</b> a kereslet–kínálat modell; egyensúlyban kereslet = kínálat.</li>
+<li><b>Exogén sokkok</b> a keresletben és a kínálatban (költség, kereslet) → összehasonlító statika: hogyan változik az ár és a mennyiség.</li>
+<li><b>Jólét:</b> fogyasztói többlet (WTP − ár) + termelői többlet (ár − WTA/költség); versenypiaci egyensúlyban a teljes többlet maximális.</li>
+<li><b>Adó:</b> ék a két ár között; adóbevétel = adó · új mennyiség; holtteher-veszteség = ½ · adó · ΔQ. Nem számít, ki fizeti be: a teher a <b>rugalmasságoktól</b> függ (a rugalmatlanabb fél viseli a nagyobb részét).</li>
+<li><b>Ármaximum</b> (pl. lakbérplafon): hiány, átcsoportosítás a bérbeadóktól a bérlőkhöz, holtteher-veszteség; a valóságban még keresési költség, rossz elosztás, minőségromlás.</li>
+<li><b>Árminimum</b>: többlet; <b>támogatás</b>: nagyobb mennyiség, állami kiadás, holtteher-veszteség (de externáliáknál indokolt lehet).</li></ul>
+<div class="box"><b>Vizsgán erre számíts (fogalmak):</b><br>
+• kereslet, kínálat, piaci egyensúly – egyensúly kiszámítása két egyenletből;<br>
+• termelői és fogyasztói többlet – háromszögterületek (½ · alap · magasság);<br>
+• összehasonlító statika: adózás, ármaximum, piaci hatékonyság;<br>
+• holtteher-veszteség – rajzold be és számold ki.<br>
+<b>Tipikus feladat:</b> adott Qd és Qs, t adó → új vevői és eladói ár, mennyiség, adóbevétel, CS, PS, DWL; vagy plafon/minimum → hiány/többlet.</div>`,
+en:`<h4>VAT and deadweight loss</h4>
+<ul><li><b>VAT</b> (value-added tax) is a tax calculated as a <b>percentage</b> of the price (standard rate 27% in Hungary, 22% in Italy). The logic is the same as with a per-unit tax: it drives a <b>wedge</b> between the buyer's and the seller's price.</li>
+<li>On trades that still happen, VAT only <b>transfers</b> surplus (from buyers and sellers to the government), but some <b>mutually beneficial trades don't occur</b> → deadweight loss.</li></ul>
+<h4>How does the loss grow with the size of the tax? – calculation</h4>
+<div class="calc">Market: Qd = 100 − 2P, Qs = −20 + 2P; a tax of t per unit (buyers pay P, sellers receive P − t).<br>
+100 − 2P = −20 + 2(P − t) → 4P = 120 + 2t → <b>P = 30 + t/2</b>, <b>Q = 40 − t</b><br>
+Tax revenue = t · (40 − t); &nbsp; DWL = ½ · t · t</div>
+<table class="t"><tr><th>Tax (t)</th><th>Q</th><th>Tax revenue</th><th>DWL</th></tr>
+<tr><td>0</td><td>40</td><td>0</td><td>0</td></tr>
+<tr><td>5</td><td>35</td><td>175</td><td>12.5</td></tr>
+<tr><td>10</td><td>30</td><td>300</td><td>50</td></tr>
+<tr><td>20</td><td>20</td><td>400</td><td>200</td></tr>
+<tr><td>30</td><td>10</td><td>300</td><td>450</td></tr></table>
+<ul><li><b>Doubling</b> the tax (10 → 20) <b>quadruples</b> the deadweight loss (50 → 200): DWL grows with the <b>square</b> of the tax.</li>
+<li>Revenue does <b>not grow proportionally</b>: above 20 it actually falls (300 at 30) – with a very high tax most trades disappear.</li>
+<li>Lesson: <b>many small taxes</b> (broad base, low rate) usually cause less loss than a few large ones.</li>
+<li>The more <b>elastic</b> demand or supply, the more quantity falls and the <b>larger</b> the deadweight loss.</li></ul>
+<h4>Summary</h4>
+<ul><li><b>Market equilibrium:</b> the model of demand and supply; in equilibrium demand = supply.</li>
+<li><b>Exogenous shocks</b> to demand and supply (cost, demand) → comparative statics: how price and quantity change.</li>
+<li><b>Welfare:</b> consumer surplus (WTP − price) + producer surplus (price − WTA/cost); in competitive equilibrium total surplus is maximised.</li>
+<li><b>Tax:</b> a wedge between two prices; tax revenue = tax · new quantity; deadweight loss = ½ · tax · ΔQ. It doesn't matter who remits it: the burden depends on <b>elasticities</b> (the less elastic side bears more).</li>
+<li><b>Price ceiling</b> (e.g. rent cap): shortage, transfer from landlords to tenants, deadweight loss; in reality also search costs, misallocation, lower quality.</li>
+<li><b>Price floor</b>: surplus; <b>subsidy</b>: higher quantity, government spending, deadweight loss (but may be justified with externalities).</li></ul>
+<div class="box"><b>Expect this in the exam (concepts):</b><br>
+• demand, supply and market equilibrium – solving for equilibrium from two equations;<br>
+• producer and consumer surplus – triangle areas (½ · base · height);<br>
+• comparative statics: taxation, price caps, and market efficiency;<br>
+• deadweight loss – draw it and calculate it.<br>
+<b>Typical problem:</b> given Qd and Qs and a tax t → new buyer and seller prices, quantity, tax revenue, CS, PS, DWL; or a ceiling/floor → shortage/surplus.</div>`},
+terms:[
+{en:"Value-added tax (VAT)",hu:"általános forgalmi adó (ÁFA)",def_hu:"Az ár százalékában kivetett fogyasztási adó.",def_en:"A consumption tax levied as a percentage of the price."},
+{en:"Tax base",hu:"adóalap",def_hu:"Az, amire az adót kivetik (pl. az eladások értéke).",def_en:"What the tax is levied on (e.g. the value of sales)."},
+{en:"Tax rate",hu:"adókulcs",def_hu:"Az adó mértéke (pl. 27%).",def_en:"The size of the tax (e.g. 27%)."},
+{en:"Exogenous shock",hu:"exogén (külső) sokk",def_hu:"A modellen kívülről érkező változás, amely eltolja a keresletet vagy a kínálatot.",def_en:"A change from outside the model that shifts demand or supply."}],
+quiz:[
+{type:"num",q:{hu:"Qd = 100 − 2P, Qs = −20 + 2P, t = 20 egységnyi adó. Mekkora az új mennyiség?",en:"Qd = 100 − 2P, Qs = −20 + 2P, a tax of t = 20 per unit. What is the new quantity?"},a:20,tol:0,
+hint:{hu:"Q = 40 − t",en:"Q = 40 − t"},ex:{hu:"Q = 20; a vevők 40-et fizetnek, az eladók 20-at kapnak.",en:"Q = 20; buyers pay 40, sellers receive 20."}},
+{type:"num",q:{hu:"Mekkora ennél a 20-as adónál az adóbevétel?",en:"What is the tax revenue with this tax of 20?"},a:400,tol:0,
+hint:{hu:"20 · 20",en:"20 · 20"},ex:{hu:"400.",en:"400."}},
+{type:"num",q:{hu:"És a holtteher-veszteség?",en:"And the deadweight loss?"},a:200,tol:0,
+hint:{hu:"½ · 20 · 20",en:"½ · 20 · 20"},ex:{hu:"200 – négyszerese a 10-es adó 50-es veszteségének.",en:"200 – four times the loss of 50 with a tax of 10."}},
+{type:"mc",q:{hu:"Ha az adót megduplázzuk, a holtteher-veszteség (egyenes görbéknél)…",en:"If the tax is doubled, the deadweight loss (with linear curves)…"},
+opts:{hu:["négyszeresére nő","kétszeresére nő","nem változik"],en:["quadruples","doubles","does not change"]},a:0,
+ex:{hu:"A DWL az adó négyzetével arányos.",en:"DWL is proportional to the square of the tax."}},
+{type:"mc",q:{hu:"Miért okoz az ÁFA holtteher-veszteséget?",en:"Why does VAT cause deadweight loss?"},
+opts:{hu:["Mert egyes kölcsönösen előnyös cserék nem jönnek létre","Mert az adóbevétel elvész","Mert csökkenti a kínálati görbét"],en:["Because some mutually beneficial trades don't occur","Because the tax revenue is lost","Because it lowers the supply curve"]},a:0,
+ex:{hu:"Az adóbevétel nem veszteség, csak átcsoportosítás.",en:"Tax revenue is not a loss, only a transfer."}},
+{type:"mc",q:{hu:"Kire esik az adó terhének nagyobb része?",en:"Who bears the larger share of a tax burden?"},
+opts:{hu:["A rugalmatlanabb oldalra","Arra, aki befizeti","Mindig a fogyasztóra"],en:["The less elastic side","Whoever remits it","Always the consumer"]},a:0,
+ex:{hu:"Nem számít, ki fizeti be – a rugalmasság dönt.",en:"Who remits it doesn't matter – elasticity decides."}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
