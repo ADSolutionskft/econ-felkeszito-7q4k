@@ -9514,6 +9514,554 @@ quiz:c16Q([
 {type:"mc",q:"According to the lecture, evidence of fairness in experiments means we should…",opts:["ask what is in the payoff, not abandon game theory","abandon game theory","ignore experiments"],a:0,ex:"Models simplify on purpose."}])}
 ]});
 
+const c17arrow=`<defs><marker id="ar17" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2328"/></marker></defs>`;
+function c17axes(w,h,yl,xl){return `${c17arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar17)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar17)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c17Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+function c17tax(l){const hu=l==="hu";const X=y=>60+y*6,Y=r=>220-r*4;
+const avg=y=>y<=10?0:y<=30?20*(y-10)/y:(4+0.4*(y-30))/y*100*10/10;
+let pts=[];for(let y=1;y<=62;y+=1){let a=y<=10?0:y<=30?20*(y-10)/y:(400+40*(y-30))/y;pts.push(X(y)+","+Y(a))}
+let tk="";for(const y of [10,30,50])tk+=`<text x="${X(y)}" y="236" font-size="10" text-anchor="middle">${y}k</text>`;for(const r of [20,40])tk+=`<text x="54" y="${Y(r)+4}" font-size="10" text-anchor="end">${r}%</text><line x1="60" y1="${Y(r)}" x2="440" y2="${Y(r)}" stroke="#e5e7eb"/>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${tk}${c17axes(470,260,hu?"Adókulcs":"Tax rate",hu?"Jövedelem (€)":"Income (€)")}
+<path d="M${X(0)},${Y(0)} L${X(10)},${Y(0)} L${X(10)},${Y(20)} L${X(30)},${Y(20)} L${X(30)},${Y(40)} L${X(62)},${Y(40)}" fill="none" stroke="#b3261e" stroke-width="3"/>
+<polyline points="${pts.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<circle cx="${X(50)}" cy="${Y(24)}" r="5" fill="#1d5fa8"/><text x="${X(50)}" y="${Y(24)+18}" font-size="11" text-anchor="middle" fill="#1d5fa8">24%</text>
+<text x="${X(40)}" y="${Y(40)-8}" font-size="11" fill="#b3261e">${hu?"határadókulcs":"marginal rate"}</text>
+<text x="${X(33)}" y="${Y(9)}" font-size="11" fill="#1d5fa8">${hu?"átlagos adókulcs":"average rate"}</text>
+</svg><figcaption>${hu?"Sávos adó: 0–10 ezer € 0%, 10–30 ezer € 20%, 30 ezer € felett 40%. A határadókulcs lépcsőzetesen nő (progresszív); az átlagos kulcs mindig alatta marad – 50 ezer €-nál 24%.":"Bracketed tax: €0–10k at 0%, €10–30k at 20%, above €30k at 40%. The marginal rate rises in steps (progressive); the average rate always stays below it – 24% at €50k."}</figcaption></figure>`;}
+function c17adas(l,mode){const hu=l==="hu";
+const ln=(x1,y1,x2,y2,c,da,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w||2.5}" ${da?'stroke-dasharray="7 4"':''}/>`;
+const lab=(x,y,t,c,a)=>`<text x="${x}" y="${y}" font-size="11" fill="${c}" ${a?'text-anchor="'+a+'"':''}>${t}</text>`;
+let s=ln(250,30,250,220,"#1f2328",0,2)+lab(254,40,"LRAS","#1f2328");
+s+=ln(90,200,410,60,"#1d7a46")+lab(412,72,"SRAS","#1d7a46");
+const ad0=mode==="base";
+s+=ln(90,60,410,200,mode==="base"?"#1d5fa8":"#1d5fa8",!ad0)+lab(412,198,mode==="base"?"AD":mode==="neg"?"AD₀":"AD₂","#1d5fa8");
+if(!ad0){s+=ln(70,82,340,200,"#b3261e")+lab(300,168,"AD₁","#b3261e");
+s+=`<circle cx="215" cy="145" r="5" fill="#b3261e"/>`+lab(205,140,"E₁","#b3261e","end")+ln(215,145,215,220,"#555",1,1)+lab(215,236,"Y₁","#555","middle");}
+if(mode==="stim")s+=`<line x1="300" y1="196" x2="318" y2="170" stroke="#8a6100" stroke-width="1.5" marker-end="url(#ar17)"/>`+lab(262,214,hu?"fiskális / monetáris ösztönzés":"fiscal / monetary stimulus","#8a6100");
+s+=`<circle cx="250" cy="130" r="5" fill="#1d5fa8"/>`+lab(240,122,mode==="stim"?"E₂":"E₀","#1d5fa8","end")+lab(250,236,"Y*","#1f2328","middle")+ln(60,130,250,130,"#555",1,1)+lab(54,134,"P*","#1f2328","end");
+const cap={base:hu?"Hosszú távú egyensúly: az AD, az SRAS és a függőleges LRAS a potenciális kibocsátásnál (Y*) metszik egymást.":"Long-run equilibrium: AD, SRAS and the vertical LRAS meet at potential output (Y*).",
+neg:hu?"Negatív keresleti sokk (pl. összeomlik a fogyasztói bizalom): az AD balra tolódik (AD₁), a kibocsátás Y* alá esik (Y₁), az árszint csökken.":"Negative demand shock (e.g. consumer confidence collapses): AD shifts left (AD₁), output falls below Y* (Y₁), the price level falls.",
+stim:hu?"Keresletélénkítés: magasabb G, adócsökkentés vagy alacsonyabb kamat visszatolja a keresletet AD₁-ről AD₂-re, és a kibocsátás visszatér Y*-hoz.":"Demand management: higher G, tax cuts or lower interest rates shift demand back from AD₁ to AD₂, and output returns to Y*."}[mode];
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c17axes(470,260,hu?"Árszint (P)":"Price level (P)",hu?"Reál-GDP (Y)":"Real GDP (Y)")}${s}</svg><figcaption>${cap}</figcaption></figure>`;}
+LESSONS.push({
+id:"c17",n:17,
+title:{hu:"Az állam és a gazdaság",en:"Government and the economy"},
+intro:{hu:"Részletes kivonat: mit csinál az állam a gazdaságban – bevételek (közvetlen és közvetett adók, ÁFA-számítás, progresszív és regresszív adó, átlagos és határadókulcs), hitelfelvétel (deficit, államkötvény, adósság), kiadások és az állam hosszú távú növekedése; makroökonómiai alapfogalmak: növekedés, infláció (CPI, deflátor), munkanélküliség (ILO, ráták képlettel); a makropolitika céljai és eszközei; miért baj az infláció és kit hogyan érint (Wolff 2023); munkanélküliség és üzleti ciklus; Y = C + I + G + X − M; az AD–AS modell ábrákkal; önkorrigáló-e a gazdaság (klasszikus vs keynesi); fiskális és monetáris politika, automatikus stabilizátorok.",
+en:"Detailed summary: what government does in the economy – revenue (direct and indirect taxes, a VAT calculation, progressive vs regressive taxes, average vs marginal rates), borrowing (deficits, bonds, debt), spending and the long-run growth of government; macro concepts: growth, inflation (CPI, deflator), unemployment (ILO, rates with formulas); goals and tools of macro policy; why inflation matters and whom it affects (Wolff 2023); unemployment and the business cycle; Y = C + I + G + X − M; the AD–AS model with diagrams; is the economy self-correcting (classical vs Keynesian); fiscal and monetary policy, automatic stabilisers."},
+blocks:[
+/* 0 */
+{title:{hu:"A kurzus íve és mit csinál az állam?",en:"Course overview and what governments do"},
+body:{
+hu:`<h4>Hol tartunk a kurzusban?</h4>
+<ul><li>(1) <b>Hosszú távú gazdasági növekedés</b>: „nagy magyarázatok” (intézmények, földrajz); Malthustól az ipari forradalomig; konvergencia és divergencia.</li>
+<li>(2) Hogyan (kellene) <b>működjenek a piacok</b>, és hogyan vallanak kudarcot: kereslet–kínálat, egyensúly, komparatív statika; piaci kudarc és állami beavatkozás.</li>
+<li>(3) <b>Stratégiai interakció</b> és játékelmélet.</li>
+<li>(4) <b>Makrogazdasági politika</b> ← innen folytatjuk.</li></ul>
+<h4>Ismétlés: állami beavatkozás a piacokon</h4>
+<ul><li>Számos indok: <b>hatékonyság</b> és <b>méltányosság</b>; alapvető szükséglet a jó <b>tulajdonjogok és szerződés-kikényszerítés</b>; sokféle kudarc, amelyet „javítani” kellhet; de vajon kisebb-e a piaci kudarc, mint az állami?</li>
+<li>Eddig <b>mikroökonómiai</b> fókusz volt. Az állam a <b>makrogazdaság irányításában</b> és a <b>szociális védőháló</b> biztosításában is szerepet játszik.</li></ul>
+<h4>Mit csinál az állam? – a rövid válasz</h4>
+<div class="calc">(1) <b>Bevételt szerez</b>: adók és hitelfelvétel.<br>(2) <b>Pénzt költ</b>: közjavak, szabályozás, transzferek.</div>
+<div class="calc">Költségvetési azonosság: <b>kiadás = adóbevétel + hitelfelvétel</b>.<br>
+Példa: kiadás 500 milliárd €, adóbevétel 470 milliárd € → a hiányt, <b>30 milliárd €-t</b> hitelből kell fedezni.</div>`,
+en:`<h4>Where are we in the course?</h4>
+<ul><li>(1) <b>Long-run economic growth</b>: “big explanations” (institutions, geography); from Malthus to the Industrial Revolution; convergence and divergence.</li>
+<li>(2) How markets (are supposed to) <b>work</b> and how they fail: demand and supply, equilibrium, comparative statics; market failure and government intervention.</li>
+<li>(3) <b>Strategic interaction</b> and game theory.</li>
+<li>(4) <b>Macroeconomic policy</b> ← we start here.</li></ul>
+<h4>Recap: government intervention in markets</h4>
+<ul><li>Several rationales: <b>efficiency</b> and <b>equity</b>; a baseline need for good <b>property rights and contract enforcement</b>; a range of failures that may need “fixing”; but is market failure smaller than government failure?</li>
+<li>So far the focus was <b>microeconomic</b>. Government also manages the <b>macroeconomy</b> and provides a <b>social safety net</b>.</li></ul>
+<h4>What do governments do? – the short answer</h4>
+<div class="calc">(1) <b>Raise revenue</b>: taxes and borrowing.<br>(2) <b>Spend money</b>: public goods, regulation, transfers.</div>
+<div class="calc">Budget identity: <b>spending = tax revenue + borrowing</b>.<br>
+Example: spending €500bn, tax revenue €470bn → the gap of <b>€30bn</b> must be borrowed.</div>`},
+terms:[
+{en:"Macroeconomic policy",hu:"makrogazdasági politika",def_hu:"A gazdaság egészére irányuló állami döntések.",def_en:"Government decisions aimed at the economy as a whole."},
+{en:"Transfers",hu:"transzferek (jövedelem-átutalások)",def_hu:"Ellenszolgáltatás nélküli állami kifizetések, pl. nyugdíj, segély.",def_en:"Government payments with no service in return, e.g. pensions, benefits."},
+{en:"Social safety net",hu:"szociális védőháló",def_hu:"Az állami ellátások, amelyek megvédenek a súlyos szegénységtől.",def_en:"State provisions protecting against severe hardship."}],
+quiz:c17Q([
+{type:"mc",q:"The two broad ways governments raise revenue are…",opts:["taxation and borrowing","printing money and tariffs only","transfers and regulation"],a:0,ex:"Tax and borrowing."},
+{type:"num",q:"Spending €500bn, tax revenue €470bn. How much must be borrowed (€bn)?",a:30,tol:0,ex:"500 − 470 = 30."},
+{type:"mc",q:"Which is a form of government spending?",opts:["Transfers such as pensions","Income tax","Selling bonds"],a:0,ex:"Public goods, regulation, transfers."}])},
+/* 1 */
+{title:{hu:"Adók: közvetlen és közvetett, az ÁFA működése",en:"Taxes: direct and indirect, how VAT works"},
+body:{
+hu:`<h4>Közvetlen adók</h4>
+<ul><li>Az adózó <b>közvetlenül</b> fizeti az adóhatóságnak.</li>
+<li>Pl. jövedelem-, vagyon-, nyereség- (társasági) adó, árfolyamnyereség-adó.</li>
+<li>Viszonylag <b>nehéz beszedni</b>; nagyjából <b>kevésbé torzító</b> (emlékezz az első jóléti tételre!).</li></ul>
+<h4>Közvetett adók</h4>
+<ul><li>Közvetítőkön keresztül jut az államhoz – <b>tranzakciókra</b> kivetett adók.</li>
+<li>Viszonylag <b>könnyű beszedni</b>; nagyjából <b>torzítóbb</b> (holtteher-veszteség, lásd ÁFA, 10. és 13. óra).</li></ul>
+<table class="t"><tr><th>Fajta</th><th>Leírás</th></tr>
+<tr><td><b>ÁFA</b> (Olaszországban IVA)</td><td>a beszerzési lánc különböző pontjain, a <b>hozzáadott érték</b> alapján vetik ki</td></tr>
+<tr><td><b>Vámok</b></td><td>importált termékekre (érték, mennyiség vagy fix díj alapján)</td></tr>
+<tr><td><b>Fogyasztási adó</b> (USA: sales tax)</td><td>a fogyasztó fizeti a vásárláskor</td></tr>
+<tr><td><b>Jövedéki adó</b></td><td>konkrét, általában nem kívánatosnak tartott termékekre: alkohol, üzemanyag, cigaretta</td></tr></table>
+<h4>Kidolgozott példa: ÁFA a beszerzési láncban (22%-os kulcs)</h4>
+<table class="t"><tr><th>Szereplő</th><th>Eladási ár (nettó)</th><th>Hozzáadott érték</th><th>Befizetett ÁFA (22%)</th></tr>
+<tr><td>Gazda (búza)</td><td>100 €</td><td>100 €</td><td>22 €</td></tr>
+<tr><td>Malom (liszt)</td><td>150 €</td><td>50 €</td><td>11 €</td></tr>
+<tr><td>Pék (kenyér)</td><td>250 €</td><td>100 €</td><td>22 €</td></tr>
+<tr><td><b>Összesen</b></td><td></td><td><b>250 €</b></td><td><b>55 €</b></td></tr></table>
+<div class="calc">Ellenőrzés: 22% · 250 € (a végső nettó ár) = <b>55 €</b>. A fogyasztó 305 €-t fizet; az állam ugyanannyit kap, mintha csak a végső eladásnál szedné be, de a beszedés <b>több lépcsőben</b> történik (mindenki a saját hozzáadott értéke után fizet, a beszerzéseire jutó ÁFA-t levonja) – így nehezebb kijátszani.</div>`,
+en:`<h4>Direct taxes</h4>
+<ul><li>Paid <b>directly</b> to the tax authority by the taxpayer.</li>
+<li>E.g. taxes on income, wealth, profit (corporation tax), capital gains.</li>
+<li>Relatively <b>difficult to collect</b>; broadly <b>less distortionary</b> (remember the first welfare theorem!).</li></ul>
+<h4>Indirect taxes</h4>
+<ul><li>Paid to government via intermediaries – taxes on <b>transactions</b>.</li>
+<li>Relatively <b>easy to collect</b>; broadly <b>more distortionary</b> (deadweight loss, see VAT in Classes 10 and 13).</li></ul>
+<table class="t"><tr><th>Type</th><th>Description</th></tr>
+<tr><td><b>VAT</b> (IVA in Italy)</td><td>levied at different points of the supply chain, based on the <b>value added</b></td></tr>
+<tr><td><b>Import tariffs / customs duties</b></td><td>taxes on imported products (on value, volume or a fixed charge)</td></tr>
+<tr><td><b>Consumption tax</b> (US sales tax)</td><td>paid by consumers at the point of purchase</td></tr>
+<tr><td><b>Excise taxes</b></td><td>on specific goods normally seen as undesirable: alcohol, fuel, cigarettes</td></tr></table>
+<h4>Worked example: VAT along the supply chain (22% rate)</h4>
+<table class="t"><tr><th>Seller</th><th>Net selling price</th><th>Value added</th><th>VAT paid (22%)</th></tr>
+<tr><td>Farmer (wheat)</td><td>€100</td><td>€100</td><td>€22</td></tr>
+<tr><td>Mill (flour)</td><td>€150</td><td>€50</td><td>€11</td></tr>
+<tr><td>Baker (bread)</td><td>€250</td><td>€100</td><td>€22</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>€250</b></td><td><b>€55</b></td></tr></table>
+<div class="calc">Check: 22% · €250 (final net price) = <b>€55</b>. The consumer pays €305; the state receives the same as if it taxed only the final sale, but collection happens <b>in stages</b> (each firm pays on its own value added, deducting VAT on its purchases) – harder to evade.</div>`},
+terms:[
+{en:"Direct tax",hu:"közvetlen adó",def_hu:"Az adózó közvetlenül fizeti (jövedelem-, nyereség-, vagyonadó).",def_en:"Paid directly by the taxpayer (income, profit, wealth taxes)."},
+{en:"Indirect tax",hu:"közvetett adó",def_hu:"Tranzakciókra kivetett adó, közvetítőn keresztül (ÁFA, vám, jövedéki adó).",def_en:"A tax on transactions collected via intermediaries (VAT, tariffs, excise)."},
+{en:"Value Added Tax (VAT)",hu:"általános forgalmi adó (ÁFA)",def_hu:"A beszerzési lánc minden lépcsőjén a hozzáadott érték után fizetett adó.",def_en:"A tax on value added at each stage of the supply chain."},
+{en:"Tariff / customs duty",hu:"vám",def_hu:"Importált termékekre kivetett adó.",def_en:"A tax on imported goods."},
+{en:"Excise tax",hu:"jövedéki adó",def_hu:"Adó konkrét termékekre (alkohol, üzemanyag, dohány).",def_en:"A tax on specific goods (alcohol, fuel, tobacco)."},
+{en:"Corporation tax",hu:"társasági adó",def_hu:"A vállalati nyereséget terhelő adó.",def_en:"A tax on company profits."}],
+quiz:c17Q([
+{type:"mc",q:"Income tax is…",opts:["a direct tax","an indirect tax","a tariff"],a:0,ex:"Paid directly by the taxpayer."},
+{type:"mc",q:"Which is generally easier to collect?",opts:["Indirect taxes","Direct taxes","Wealth taxes"],a:0,ex:"Collected through intermediaries at transactions."},
+{type:"num",q:"VAT 22%. A mill buys wheat for €100 and sells flour for €150 (net). How much VAT does the mill pay on its value added (€)?",a:11,tol:0,ex:"22% · 50 = 11."},
+{type:"num",q:"Same chain: total VAT collected when the final net price is €250 (€)?",a:55,tol:0,ex:"22% · 250 = 55."},
+{type:"mc",q:"A tax on cigarettes is an example of…",opts:["an excise tax","a corporation tax","a capital gains tax"],a:0,ex:"Excise on specific, often undesirable goods."}])},
+/* 2 */
+{title:{hu:"Progresszív és regresszív adó; átlagos és határadókulcs",en:"Progressive and regressive taxes; average and marginal rates"},
+body:{
+hu:`<h4>Kit terhel jobban az adó?</h4>
+<ul><li><b>Regresszív</b>: a szegényebbek a jövedelmük <b>nagyobb hányadát</b> fizetik adóként.</li>
+<li><b>Arányos</b> (proporcionális): mindenki ugyanakkora hányadot fizet.</li>
+<li><b>Progresszív</b>: a gazdagabbak fizetik a jövedelmük nagyobb hányadát.</li></ul>
+<h4>Átlagos és határadókulcs – fontos különbség!</h4>
+<div class="calc"><b>Átlagos adókulcs</b> = összes befizetett adó / összes jövedelem<br>
+<b>Határadókulcs</b> = a következő egységnyi jövedelemre fizetett adókulcs („a határon”)</div>
+<ul><li>Progresszív jövedelemadónál a <b>határadókulcs nő</b> a jövedelemmel; regresszívnél csökken.</li></ul>
+<h4>Kidolgozott példa – sávos adó</h4>
+<div class="calc">Sávok: 0–10 000 € → 0%; 10 000–30 000 € → 20%; 30 000 € felett → 40%.<br>
+Jövedelem: <b>50 000 €</b>.<br>
+1. sáv: 10 000 · 0% = 0 €<br>
+2. sáv: 20 000 · 20% = 4 000 €<br>
+3. sáv: 20 000 · 40% = 8 000 €<br>
+Összes adó: <b>12 000 €</b> → <b>átlagos kulcs = 12 000 / 50 000 = 24%</b>; <b>határkulcs = 40%</b> (a következő 1 € után 0,40 € adó).</div>
+${c17tax("hu")}
+<div class="note">Gyakori tévhit: „ha a magasabb sávba lépek, az egész jövedelmem után többet fizetek”. Nem! A magasabb kulcs <b>csak a sávhatár feletti részre</b> vonatkozik – ezért a nettó jövedelem sosem csökken a fizetésemeléstől.</div>
+<div class="note">Az ÁFA jellemzően <b>regresszív</b> a jövedelemhez mérve: a szegényebbek jövedelmük nagyobb részét költik el fogyasztásra, így nagyobb hányadát fizetik ÁFA-ként.</div>`,
+en:`<h4>Whom does the tax burden fall on?</h4>
+<ul><li><b>Regressive</b>: poorer citizens pay a <b>higher share</b> of their income in tax.</li>
+<li><b>Proportional</b>: everyone pays the same share.</li>
+<li><b>Progressive</b>: richer citizens pay a higher share of their income.</li></ul>
+<h4>Average vs marginal tax rates – an important distinction!</h4>
+<div class="calc"><b>Average tax rate</b> = total tax paid / total income<br>
+<b>Marginal tax rate</b> = the rate paid on the next unit of income (“at the margin”)</div>
+<ul><li>With a progressive income tax the <b>marginal rate rises</b> with income; with a regressive one it falls.</li></ul>
+<h4>Worked example – a bracketed tax</h4>
+<div class="calc">Brackets: €0–10,000 → 0%; €10,000–30,000 → 20%; above €30,000 → 40%.<br>
+Income: <b>€50,000</b>.<br>
+Bracket 1: 10,000 · 0% = €0<br>
+Bracket 2: 20,000 · 20% = €4,000<br>
+Bracket 3: 20,000 · 40% = €8,000<br>
+Total tax: <b>€12,000</b> → <b>average rate = 12,000 / 50,000 = 24%</b>; <b>marginal rate = 40%</b> (the next €1 is taxed at €0.40).</div>
+${c17tax("en")}
+<div class="note">A common myth: “if I move into a higher bracket, I pay more on all my income”. No! The higher rate applies <b>only to the part above the threshold</b> – so a pay rise never lowers net income.</div>
+<div class="note">VAT is typically <b>regressive</b> relative to income: poorer households spend a larger share of income on consumption, so a larger share goes on VAT.</div>`},
+terms:[
+{en:"Progressive tax",hu:"progresszív adó",def_hu:"A gazdagabbak jövedelmük nagyobb hányadát fizetik.",def_en:"Richer people pay a higher share of income."},
+{en:"Regressive tax",hu:"regresszív adó",def_hu:"A szegényebbek jövedelmük nagyobb hányadát fizetik.",def_en:"Poorer people pay a higher share of income."},
+{en:"Proportional tax",hu:"arányos adó",def_hu:"Mindenki jövedelme ugyanakkora hányadát fizeti.",def_en:"Everyone pays the same share of income."},
+{en:"Average tax rate",hu:"átlagos adókulcs",def_hu:"Összes adó / összes jövedelem.",def_en:"Total tax / total income."},
+{en:"Marginal tax rate",hu:"határadókulcs",def_hu:"A következő egységnyi jövedelemre eső adókulcs.",def_en:"The tax rate on the next unit of income."},
+{en:"Tax bracket",hu:"adósáv",def_hu:"Jövedelemtartomány, amelyre egy adott kulcs vonatkozik.",def_en:"An income range to which a given rate applies."}],
+quiz:c17Q([
+{type:"num",q:"Brackets: 0–10k at 0%, 10–30k at 20%, above 30k at 40%. Total tax on €50,000 (€)?",a:12000,tol:0,ex:"0 + 4,000 + 8,000 = 12,000."},
+{type:"num",q:"Same: what is the average tax rate at €50,000 (%)?",a:24,tol:0,ex:"12,000 / 50,000 = 24%."},
+{type:"num",q:"Same: what is the marginal tax rate at €50,000 (%)?",a:40,tol:0,ex:"The next euro is in the 40% bracket."},
+{type:"num",q:"Same brackets: total tax on €25,000 (€)?",a:3000,tol:0,ex:"15,000 · 20% = 3,000."},
+{type:"mc",q:"A tax where poorer people pay a higher share of their income is…",opts:["regressive","progressive","proportional"],a:0,ex:"E.g. VAT relative to income."}])},
+/* 3 */
+{title:{hu:"Hitelfelvétel, kiadások és az állam növekedése",en:"Borrowing, spending and the growth of government"},
+body:{
+hu:`<h4>Hitelfelvétel</h4>
+<ul><li>Ha az állam többet költ, mint amennyi adóbevétele van, a különbséget <b>hitelből</b> kell fedeznie.</li>
+<li>Bevétel &gt; kiadás → <b>költségvetési többlet</b>; kiadás &gt; bevétel → <b>költségvetési hiány (deficit)</b>.</li>
+<li>Az állam <b>államkötvényt</b> ad el. A <b>kötvény</b> pénzügyi eszköz, amely meghatározott időközönként pénzáramlás kifizetését ígéri – véges (ritkán végtelen) ideig.</li>
+<li>A kötvényeket cégek és háztartások veszik meg (gyakran közvetve, pl. nyugdíjalapokon keresztül).</li>
+<li>Az adósság <b>válságokban ugrik meg</b> (háborúk, járványok).</li>
+<li>Az adósság <b>kamata</b> a csőd (nemfizetés) valószínűségétől függ – emlékezz <b>Görögországra</b>!</li></ul>
+<div class="calc">Kötvénypélda: egy 10 éves, 1 000 €-s névértékű kötvény évi 4% kamatot (kupont) fizet → évente <b>40 €</b>, a 10. év végén pedig visszajár az 1 000 €.<br>
+Ha a befektetők a csőd kockázatát nagyobbnak látják, csak magasabb kamatért (pl. 8% → 80 €/év) hajlandók kölcsönadni → drágább az állam hitelfelvétele.</div>
+<div class="note">Deficit és adósság: a <b>deficit</b> egy év hiánya (áramlás), az <b>adósság</b> a korábbi hiányok felhalmozott állománya. Ha az adósság 1 000 milliárd és az idei deficit 40 milliárd, az adósság év végén 1 040 milliárd.</div>
+<h4>Kiadások</h4>
+<ul><li><b>Transzferek</b>: társadalombiztosítás (nyugdíj, segélyek).</li>
+<li><b>Közjavak és közszolgáltatások</b>: honvédelem, oktatás, közegészségügy stb.</li>
+<li><b>Infrastruktúra</b>: utak, vasutak stb.</li>
+<li><b>Szabályozás</b>: versenyhatóság, filmek korhatár-besorolása, munkavédelem stb.</li>
+<li><b>Adósságszolgálat</b>: a meglévő adósság kamatai.</li></ul>
+<h4>Az állami kiadások fázisai a fejlett gazdaságokban</h4>
+<table class="t"><tr><th>Időszak</th><th>Jellemző</th></tr>
+<tr><td>Iparosodás előtt (1850 előtt)</td><td>alacsony kiadás, főleg <b>védelem és alapvető jogérvényesítés</b></td></tr>
+<tr><td>Iparosodás (1850–1914)</td><td>új állami feladatok: <b>közegészségügy (csatornázás), oktatás</b>, bonyolultabb szabályozás</td></tr>
+<tr><td>Két világháború között</td><td>növekvő igény a <b>szociális</b> kiadásokra: egészségügy, nyugdíj</td></tr>
+<tr><td>II. világháború után</td><td>széles körű állami beavatkozás és a <b>jóléti állam</b> kiépítése</td></tr></table>
+<p>⇒ Ahogy a gazdaságok gazdagodtak, az állam a (nagyobb) GDP <b>egyre nagyobb hányadát</b> teszi ki.</p>`,
+en:`<h4>Borrowing</h4>
+<ul><li>If governments spend more than they raise in taxes, they must cover the difference by <b>borrowing</b>.</li>
+<li>Revenue &gt; expenditure → <b>budget surplus</b>; expenditure &gt; revenue → <b>budget deficit</b>.</li>
+<li>Governments sell <b>bonds</b>. A <b>bond</b> is a financial instrument that promises to pay flows of money at specific intervals – for a finite (occasionally infinite) period.</li>
+<li>Firms and households buy the bonds (often indirectly, e.g. through pension funds).</li>
+<li>Debt generally <b>spikes in crises</b> (wars, pandemics).</li>
+<li>The <b>interest rate</b> on debt depends on the likelihood of default – remember <b>Greece</b>!</li></ul>
+<div class="calc">Bond example: a 10-year bond with a €1,000 face value pays 4% interest (coupon) a year → <b>€40</b> a year, and the €1,000 is repaid at the end of year 10.<br>
+If investors see a higher default risk, they lend only at a higher rate (e.g. 8% → €80 a year) → borrowing becomes more expensive for the state.</div>
+<div class="note">Deficit vs debt: the <b>deficit</b> is one year's shortfall (a flow); the <b>debt</b> is the accumulated stock of past deficits. If debt is 1,000bn and this year's deficit is 40bn, debt at year end is 1,040bn.</div>
+<h4>Expenditure</h4>
+<ul><li><b>Transfers</b>: social security (pensions, benefits).</li>
+<li><b>Public goods and services</b>: defence, education, public health, etc.</li>
+<li><b>Infrastructure</b>: roads, trains, etc.</li>
+<li><b>Regulation</b>: competition authority, film age ratings, health and safety, etc.</li>
+<li><b>Debt service</b>: interest on existing debts.</li></ul>
+<h4>Phases of government spending in developed economies</h4>
+<table class="t"><tr><th>Period</th><th>Characteristics</th></tr>
+<tr><td>Pre-industrialisation (pre-1850)</td><td>low spending, mainly <b>defence and basic legal enforcement</b></td></tr>
+<tr><td>Industrialisation (1850–1914)</td><td>new activities: <b>public sanitation, education</b>, more complex regulation</td></tr>
+<tr><td>Interwar years</td><td>growing demand for <b>social</b> spending: health, pensions</td></tr>
+<tr><td>Post-World War II</td><td>broad government intervention and the <b>welfare state</b></td></tr></table>
+<p>⇒ As economies have got richer, government accounts for a <b>greater share</b> of (greater) GDP.</p>`},
+terms:[
+{en:"Budget deficit",hu:"költségvetési hiány (deficit)",def_hu:"A kiadás meghaladja a bevételt egy adott évben.",def_en:"Spending exceeds revenue in a given year."},
+{en:"Budget surplus",hu:"költségvetési többlet",def_hu:"A bevétel meghaladja a kiadást.",def_en:"Revenue exceeds spending."},
+{en:"Government bond",hu:"államkötvény",def_hu:"Az állam adósságpapírja, amely rendszeres kifizetéseket ígér.",def_en:"A government debt security promising regular payments."},
+{en:"Default",hu:"csőd, nemfizetés",def_hu:"Az adós nem fizeti vissza a tartozását.",def_en:"Failure to repay a debt."},
+{en:"Debt service",hu:"adósságszolgálat",def_hu:"A meglévő adósság kamat- és tőketörlesztése.",def_en:"Interest (and principal) payments on existing debt."},
+{en:"Welfare state",hu:"jóléti állam",def_hu:"Széles körű állami szociális ellátórendszer (II. vh. után).",def_en:"A broad system of state social provision (post-WWII)."}],
+quiz:c17Q([
+{type:"mc",q:"Expenditure greater than revenue is a…",opts:["budget deficit","budget surplus","tariff"],a:0,ex:"Financed by borrowing."},
+{type:"num",q:"A €1,000 bond pays 4% a year. What is the annual payment (€)?",a:40,tol:0,ex:"4% · 1,000 = 40."},
+{type:"num",q:"Debt is €1,000bn and this year's deficit is €40bn. What is debt at year end (€bn)?",a:1040,tol:0,ex:"Debt is the stock of past deficits."},
+{type:"mc",q:"What determines the interest rate on government debt, according to the slide?",opts:["The likelihood of default","The number of ministers","The VAT rate"],a:0,ex:"Higher risk → higher rate (Greece)."},
+{type:"mc",q:"When was the welfare state broadly established?",opts:["After World War II","Before 1850","1850–1914"],a:0,ex:"Post-WWII phase."}])},
+/* 4 */
+{title:{hu:"Makroökonómiai alapfogalmak és a politika céljai",en:"Macroeconomic concepts and policy goals"},
+body:{
+hu:`<h4>Mi a makroökonómia?</h4>
+<ul><li>Az elmúlt órákon <b>mikroökonómiai</b> kölcsönhatásokat néztünk: szereplők (cégek, fogyasztók), döntések (termelés, fogyasztás), piaci egyensúly, piaci kudarc és beavatkozás.</li>
+<li>Most a <b>makrogazdaságot</b> – a gazdaság <b>egészét</b> – nézzük.</li>
+<li><b>Makrogazdasági politika</b>: a gazdaság egészére irányuló állami döntések.</li></ul>
+<h4>Alapfogalmak</h4>
+<ul><li><b>Gazdasági növekedés</b>: az egy főre jutó GDP éves változása.</li>
+<li><b>Infláció</b>: az árak éves változása.<br>– <b>CPI</b> (fogyasztói árindex): a fogyasztók által vásárolt javak;<br>– <b>GDP-deflátor</b>: az összes belföldön előállított jószág.</li>
+<li><b>Munkanélküliség</b>: a munka nélküliek aránya. Sok definíció (mióta munkanélküli? mennyire munkaképes?).<br>– <b>ILO-definíció</b>: aki munkára rendelkezésre áll és munkát keres, de az elmúlt héten nem talált.<br>– Külön érdekelhet a tartós munkanélküliség, az egészségi ok miatt munka nélküliek, a fiatalok munkanélkülisége stb.</li></ul>
+<h4>A ráták képletei</h4>
+<div class="calc">Aktivitási (részvételi) ráta = munkaerő / munkaképes korú népesség<br>
+Munkanélküliségi ráta = munkanélküliek / munkaerő<br>
+Foglalkoztatási ráta = foglalkoztatottak / munkaképes korú népesség<br>
+(Munkaerő = foglalkoztatottak + munkanélküliek.)</div>
+<div class="calc">Példa: munkaképes korú népesség 1 000; foglalkoztatott 600; munkanélküli (keres munkát) 50; a többi 350 inaktív (diák, nyugdíjas, háztartásbeli).<br>
+Munkaerő = 650 → aktivitási ráta = 650/1000 = <b>65%</b>; munkanélküliségi ráta = 50/650 ≈ <b>7,7%</b>; foglalkoztatási ráta = 600/1000 = <b>60%</b>.</div>
+<div class="calc">Infláció-példa: a CPI tavaly 120, idén 126 → infláció = (126 − 120)/120 = <b>5%</b>.</div>
+<h4>A makropolitika céljai és eszközei</h4>
+<table class="t"><tr><th>Célok</th><th>Nagy eszközök</th></tr>
+<tr><td>1. a növekedés ösztönzése<br>2. az infláció kezelése<br>3. alacsony munkanélküliség<br>4. a gazdaság stabilizálása</td><td>1. <b>fiskális politika</b>: adó- és kiadási döntések<br>2. <b>monetáris politika</b>: kamatdöntések<br>3. <b>árfolyam-politika</b>: rögzített vagy lebegő árfolyam?<br>4. <b>pénzügyi szabályozás</b>: a pénzügyi rendszer rendezett működése</td></tr></table>`,
+en:`<h4>What is macroeconomics?</h4>
+<ul><li>In recent classes we studied <b>microeconomic</b> interactions: agents (firms, consumers), decisions (production, consumption), market equilibrium, market failure and intervention.</li>
+<li>Now we look at the <b>macroeconomy</b> – the economy <b>as a whole</b>.</li>
+<li><b>Macroeconomic policy</b>: government decisions aimed at the economy as a whole.</li></ul>
+<h4>Key concepts</h4>
+<ul><li><b>Economic growth</b>: the annual change in GDP per capita.</li>
+<li><b>Inflation</b>: the annual change in prices.<br>– <b>CPI</b> (consumer price index): goods consumers buy;<br>– <b>GDP deflator</b>: all domestically produced goods.</li>
+<li><b>Unemployment</b>: the percentage of people without work. Many definitions (how long unemployed? how able to work?).<br>– <b>ILO definition</b>: those available for and seeking work, without finding it, in the past week.<br>– We may also care about long-term unemployment, people out of work for health reasons, youth unemployment, etc.</li></ul>
+<h4>The rate formulas</h4>
+<div class="calc">Participation rate = labour force / working-age population<br>
+Unemployment rate = unemployed / labour force<br>
+Employment rate = employed / working-age population<br>
+(Labour force = employed + unemployed.)</div>
+<div class="calc">Example: working-age population 1,000; employed 600; unemployed (seeking work) 50; the other 350 inactive (students, retirees, homemakers).<br>
+Labour force = 650 → participation = 650/1000 = <b>65%</b>; unemployment rate = 50/650 ≈ <b>7.7%</b>; employment rate = 600/1000 = <b>60%</b>.</div>
+<div class="calc">Inflation example: CPI was 120 last year and 126 this year → inflation = (126 − 120)/120 = <b>5%</b>.</div>
+<h4>Goals and tools of macro policy</h4>
+<table class="t"><tr><th>Goals</th><th>Big tools</th></tr>
+<tr><td>1. spur economic growth<br>2. manage inflation<br>3. keep unemployment low<br>4. stabilise the economy</td><td>1. <b>fiscal policy</b>: tax and spending decisions<br>2. <b>monetary policy</b>: interest-rate decisions<br>3. <b>exchange-rate policy</b>: fixed or floating?<br>4. <b>financial regulation</b>: orderly working of the financial system</td></tr></table>`},
+terms:[
+{en:"Inflation",hu:"infláció",def_hu:"Az általános árszint éves emelkedése.",def_en:"The annual rise in the general price level."},
+{en:"Consumer Price Index (CPI)",hu:"fogyasztói árindex",def_hu:"A fogyasztók által vásárolt kosár árának indexe.",def_en:"Index of the price of the basket consumers buy."},
+{en:"GDP deflator",hu:"GDP-deflátor",def_hu:"Az összes belföldön előállított jószág árindexe.",def_en:"Price index of all domestically produced goods."},
+{en:"Unemployment rate",hu:"munkanélküliségi ráta",def_hu:"Munkanélküliek / munkaerő.",def_en:"Unemployed / labour force."},
+{en:"Labour force",hu:"munkaerő (aktív népesség)",def_hu:"Foglalkoztatottak + munkanélküliek.",def_en:"Employed + unemployed."},
+{en:"Participation rate",hu:"aktivitási ráta",def_hu:"Munkaerő / munkaképes korú népesség.",def_en:"Labour force / working-age population."},
+{en:"Fiscal policy",hu:"fiskális (költségvetési) politika",def_hu:"Adó- és kiadási döntések.",def_en:"Tax and spending decisions."},
+{en:"Monetary policy",hu:"monetáris politika",def_hu:"Kamat- (és pénzmennyiség-) döntések, jellemzően a jegybanké.",def_en:"Interest-rate (and money supply) decisions, usually by the central bank."}],
+quiz:c17Q([
+{type:"num",q:"Working-age population 1,000; employed 600; unemployed 50. What is the unemployment rate (%, one decimal)?",a:7.7,tol:0.06,hint:"50 / (600 + 50)",ex:"50/650 ≈ 7.7%."},
+{type:"num",q:"Same: what is the participation rate (%)?",a:65,tol:0,ex:"650/1000 = 65%."},
+{type:"num",q:"CPI rises from 120 to 126. What is inflation (%)?",a:5,tol:0,ex:"6/120 = 5%."},
+{type:"mc",q:"Decisions over interest rates are…",opts:["monetary policy","fiscal policy","exchange-rate policy"],a:0,ex:"Usually by central banks."},
+{type:"mc",q:"Under the ILO definition, an unemployed person is someone who…",opts:["is available for and seeking work but did not find it in the past week","has no job, whether looking or not","is retired"],a:0,ex:"Must be available and searching."}])},
+/* 5 */
+{title:{hu:"Miért baj az infláció – és kit hogyan érint?",en:"Why inflation matters – and whom it affects"},
+body:{
+hu:`<h4>Ha csak a reálmennyiségek számítanak, miért gond az infláció?</h4>
+<ul><li><b>Inflációs várakozások</b> elszabadulhatnak: ha holnapra inflációt várok, ma nem fogadok el alacsony árat/bért → már most emelem az áraimat → <b>önbeteljesítő jóslat</b>.</li>
+<li>Ha elszabadul → <b>hiperinfláció</b>, mint a weimari Németországban (1923).</li>
+<li>Az infláció egyébként is költséges lehet:</li>
+<li>– <b>„étlapköltség”</b> (menu/sticker cost): szó szerint pénzbe kerül az árak átírása – ma kevésbé jelentős;</li>
+<li>– <b>bizonytalanság</b>: a cégek nem tudják előre, mennyibe kerülnek a ráfordítások egy hónap múlva, ezért ma visszafogják a tevékenységet.</li>
+<li>Általános nézet: <b>némi infláció kell</b> – de legyen <b>stabil</b> (az EKB célja kb. 2%).</li></ul>
+<h4>Infláció mint újraelosztás</h4>
+<ul><li>„<b>Rejtett adó</b>”: ha az adósávok nem emelkednek az inflációval, egyre többen kerülnek magasabb sávba.</li>
+<li>Jellemzően a <b>megtakarítóktól</b> a <b>hitelesek</b> felé oszt újra: a megtakarítások kevesebbet érnek, az adósság könnyebben visszafizethető.</li>
+<li>Árt a <b>fix jövedelműeknek</b> (nyugdíjasok?).</li>
+<li>Előnyös azoknak, akiknek olyan <b>eszközeik</b> vannak (lakás?), amelyek értéke az inflációval együtt vagy gyorsabban nő.</li>
+<li>A pszichológiai hatás eltérhet a valóditól: a drágább élelmiszer <b>feltűnőbb</b>, mint a drágább eszközárak.</li></ul>
+<div class="calc">Számpélda, 10% infláció egy év alatt:<br>
+• Megtakarító: 10 000 € a párnacihában → reálértéke 10 000 / 1,10 ≈ <b>9 091 €</b> (≈ 9%-os veszteség).<br>
+• Adós: 100 000 € lakáshitel (fix összeg) → reálértéke ≈ <b>90 909 €</b>, a fizetése (ha az is 10%-kal nő) könnyebben fedezi.<br>
+• Rejtett adó: a 10 000 €-s adómentes sáv nem indexált → egy 10 500 €-ra emelt (reálértékben változatlan) fizetés után már adót kell fizetni.</div>
+<h4>Wolff (2023): nettó inflációs nyereség (NIG) az USA-ban, 1983–2019</h4>
+<table class="t"><tr><th>Vagyoni csoport</th><th>NIG</th><th>Az átlagos éves jövedelem %-ában</th></tr>
+<tr><td>Felső 1%</td><td>+63 500 $</td><td>+6,9% (magasabb eszközárak)</td></tr>
+<tr><td>95–99. percentilis</td><td>−56 200 $</td><td>−18%</td></tr>
+<tr><td>80–95. percentilis</td><td>negatív</td><td></td></tr>
+<tr><td>60–80. percentilis (nettó vagyon kb. 200–550 ezer $, főleg ingatlan)</td><td>+12 700 $</td><td>+16% (kisebb jelzálog-teher, drágább ingatlan)</td></tr>
+<tr><td>40–60. percentilis</td><td>közel +40 000 $</td><td>kb. a jövedelem kétharmada</td></tr>
+<tr><td>Alsó 40%</td><td>−19 300 $</td><td>majdnem a jövedelem fele</td></tr></table>
+<p>Wolff szerint az infláció a <b>középosztály</b> számára mérlegszinten kifejezetten előnyös volt (jelzáloghitel + lakástulajdon).</p>`,
+en:`<h4>If only real quantities matter, why is inflation a problem?</h4>
+<ul><li><b>Inflation expectations</b> may get out of control: if I expect inflation tomorrow, I won't accept a low price/wage today → I raise prices now → a <b>self-fulfilling prophecy</b>.</li>
+<li>If it gets out of control → <b>hyperinflation</b>, as in the Weimar Republic (1923).</li>
+<li>Inflation may be costly anyway:</li>
+<li>– <b>“sticker” (menu) costs</b>: it literally costs money to change prices – less relevant today;</li>
+<li>– <b>uncertainty</b>: firms cannot predict input prices a month ahead, so they cut activity now.</li>
+<li>General view: <b>some inflation is needed</b> – but it should be <b>stable</b> (the ECB targets about 2%).</li></ul>
+<h4>Inflation as redistribution</h4>
+<ul><li>A “<b>hidden tax</b>”: if tax brackets do not rise with inflation, more people end up in higher brackets.</li>
+<li>It typically redistributes from <b>savers</b> to <b>borrowers</b>: savings buy less, debt becomes easier to repay.</li>
+<li>It harms people on <b>fixed incomes</b> (pensioners?).</li>
+<li>It benefits those with <b>assets</b> (houses?) whose values rise with or faster than inflation.</li>
+<li>Psychological effects may differ from real ones: higher grocery prices are more <b>salient</b> than higher asset prices.</li></ul>
+<div class="calc">Numerical example, 10% inflation over a year:<br>
+• Saver: €10,000 under the mattress → real value 10,000 / 1.10 ≈ <b>€9,091</b> (≈ 9% loss).<br>
+• Borrower: a €100,000 mortgage (fixed amount) → real value ≈ <b>€90,909</b>; their salary (if it also rises 10%) covers it more easily.<br>
+• Hidden tax: a €10,000 tax-free threshold is not indexed → a salary raised to €10,500 (unchanged in real terms) now pays tax.</div>
+<h4>Wolff (2023): net inflation gain (NIG) in the US, 1983–2019</h4>
+<table class="t"><tr><th>Wealth group</th><th>NIG</th><th>% of mean annual income</th></tr>
+<tr><td>Top 1%</td><td>+$63,500</td><td>+6.9% (higher asset prices)</td></tr>
+<tr><td>95th–99th percentile</td><td>−$56,200</td><td>−18%</td></tr>
+<tr><td>80th–95th percentile</td><td>negative</td><td></td></tr>
+<tr><td>60th–80th (net worth ≈ $200k–550k, mainly housing)</td><td>+$12,700</td><td>+16% (lower mortgage burden, higher house prices)</td></tr>
+<tr><td>40th–60th</td><td>nearly +$40,000</td><td>about two-thirds of income</td></tr>
+<tr><td>Bottom 40%</td><td>−$19,300</td><td>almost half of income</td></tr></table>
+<p>Wolff: “Inflation has been a boon to the <b>middle class</b> in terms of its balance sheet” (mortgages + home ownership).</p>`},
+terms:[
+{en:"Inflation expectations",hu:"inflációs várakozások",def_hu:"Amit az emberek a jövőbeli árszint-emelkedésről gondolnak.",def_en:"What people expect future price rises to be."},
+{en:"Hyperinflation",hu:"hiperinfláció",def_hu:"Rendkívül gyors, elszabadult áremelkedés (pl. Weimar, 1923).",def_en:"Extremely rapid, runaway inflation (e.g. Weimar, 1923)."},
+{en:"Menu (sticker) costs",hu:"étlapköltség (árátírási költség)",def_hu:"Az árak megváltoztatásának közvetlen költsége.",def_en:"The direct cost of changing prices."},
+{en:"Real value",hu:"reálérték",def_hu:"Az árszinttel korrigált érték: mennyit lehet vele vásárolni.",def_en:"Value adjusted for prices: what it can buy."},
+{en:"Bracket creep",hu:"„rejtett adóemelés” (sávcsúszás)",def_hu:"Az infláció nem indexált sávok miatt magasabb kulcsba tol.",def_en:"Inflation pushes people into higher non-indexed brackets."}],
+quiz:c17Q([
+{type:"mc",q:"Inflation typically redistributes from…",opts:["savers to borrowers","borrowers to savers","the young to the old only"],a:0,ex:"Debts are easier to repay; savings buy less."},
+{type:"num",q:"10% inflation: what is the real value of €10,000 of cash after a year (€, whole number)?",a:9091,tol:1,ex:"10,000 / 1.10 ≈ 9,091."},
+{type:"mc",q:"Why can inflation expectations become a self-fulfilling prophecy?",opts:["Expecting higher prices, people raise prices and wages now","Because prices are fixed","Because central banks print money daily"],a:0,ex:"Expectations feed into today's prices."},
+{type:"mc",q:"According to Wolff (2023), which group gained most relative to income from inflation (1983–2019)?",opts:["The 40th–60th wealth percentile","The top 1%","The bottom 40%"],a:0,ex:"Nearly $40,000, about two-thirds of annual income."},
+{type:"mc",q:"Why is some stable inflation generally thought acceptable but high inflation costly?",opts:["High inflation creates uncertainty and can spiral out of control","Inflation is always good","Prices never change"],a:0,ex:"Stability matters."}])},
+/* 6 */
+{title:{hu:"Munkanélküliség és az üzleti ciklus",en:"Unemployment and the business cycle"},
+body:{
+hu:`<h4>Miért fontos a munkanélküliség?</h4>
+<ul><li><b>Nem termelékeny</b>: a termelési tényezőket nem használják (de „fenn kell tartani, etetni” őket).</li>
+<li>Feszültség a <b>szociális védőhálóval</b>: mikor nem elég egészséges valaki a munkához? Mikor túl idős?</li>
+<li><b>Társadalmi költség</b>: a munkanélküliség sok személyes és társadalmi problémával jár együtt – bűnözés, mentális és fizikai egészségi gondok, a készségek romlása, családok szétesése stb.</li>
+<li>De <b>bizonyos szintű</b> munkanélküliséget akarunk: az emberek munkahelyet váltanak, a cégek felemelkedése és bukása a <b>kreatív rombolás</b> része; kell némi <b>„tartalék”</b>, hogy a vállalkozások bővülni és rendelésekre reagálni tudjanak.</li></ul>
+<h4>Az üzleti ciklus</h4>
+<ul><li>Az ipari forradalom óta tartós gazdasági növekedés van.</li>
+<li>A növekvő kibocsátás időszakait azonban a termelés <b>visszaesései</b>, <b>recessziók</b> szakítják meg.</li>
+<li><b>Recesszió</b>: többféle technikai definíció, lényegében olyan időszak, amikor a GDP <b>csökken</b> vagy a „normálisnál” alacsonyabb (gyakori hüvelykujjszabály: két egymást követő negyedév GDP-csökkenése).</li>
+<li>Ez a minta az <b>üzleti ciklus</b>: a növekedés és a visszaesés váltakozó időszakai, a fellendüléstől a válságig és vissza.</li>
+<li>A munkanélküliség együtt mozog a ciklussal: recesszióban <b>nő</b>, fellendülésben <b>csökken</b>.</li>
+<li>A 20. század során az országok üzleti ciklusai egyre inkább <b>összehangolódtak</b>.</li></ul>
+<div class="calc">Példa: negyedéves GDP: 100 → 101 → 100,2 → 99,5 → 100,8.<br>
+A 2. → 3. és a 3. → 4. negyedévben csökken (két egymást követő negyedév) → a hüvelykujjszabály szerint <b>recesszió</b>; az 5. negyedévben fellendülés indul.</div>
+<h4>Makrogazdasági menedzsment</h4>
+<ul><li>A makropolitika egyik fő feladata az <b>üzleti ciklus kezelése</b>.</li>
+<li>Ideális esetben a recessziók teljes elkerülése; reálisabban: hogy <b>ne legyenek túl súlyosak</b>.</li>
+<li>Fő eszközök: <b>fiskális és monetáris politika</b>.</li></ul>`,
+en:`<h4>Why do we care about unemployment?</h4>
+<ul><li>It is <b>unproductive</b>: factors of production are unused (but still need maintaining/feeding).</li>
+<li>A trade-off with the <b>social safety net</b>: when are people not well enough to work? When too old?</li>
+<li><b>Social cost</b>: unemployment is associated with many personal and social problems – crime, mental and physical health issues, skill deterioration, family break-up, etc.</li>
+<li>But we want <b>some</b> unemployment: people move between jobs, firms rise and fall as part of <b>creative destruction</b>; businesses need some <b>“slack”</b> to grow and respond to orders.</li></ul>
+<h4>The business cycle</h4>
+<ul><li>Since the Industrial Revolution there has been consistent economic growth.</li>
+<li>But periods of growing output have been interspersed with <b>falls in production</b>, or <b>recessions</b>.</li>
+<li><b>Recession</b>: various technical definitions, essentially a period when GDP is <b>falling</b> or lower than “normal” (a common rule of thumb: two consecutive quarters of falling GDP).</li>
+<li>This pattern is the <b>business cycle</b>: alternating periods of growth and decline, from boom to bust and back again.</li>
+<li>Unemployment moves with the cycle: it <b>rises</b> in recessions and <b>falls</b> in booms.</li>
+<li>Over the 20th century, countries' business cycles became increasingly <b>aligned</b>.</li></ul>
+<div class="calc">Example: quarterly GDP 100 → 101 → 100.2 → 99.5 → 100.8.<br>
+It falls from Q2 to Q3 and from Q3 to Q4 (two consecutive quarters) → a <b>recession</b> by the rule of thumb; recovery starts in Q5.</div>
+<h4>Macroeconomic management</h4>
+<ul><li>A key part of macro policy is to <b>manage the business cycle</b>.</li>
+<li>Ideally avoid recessions altogether; more feasibly, make sure they are <b>not too drastic</b>.</li>
+<li>Key tools: <b>fiscal and monetary policy</b>.</li></ul>`},
+terms:[
+{en:"Business cycle",hu:"üzleti (konjunktúra-) ciklus",def_hu:"A gazdasági növekedés és visszaesés váltakozása.",def_en:"Alternating periods of economic growth and decline."},
+{en:"Recession",hu:"recesszió",def_hu:"Olyan időszak, amikor a GDP csökken vagy a normálisnál alacsonyabb.",def_en:"A period when GDP falls or is below normal."},
+{en:"Boom",hu:"fellendülés (konjunktúra)",def_hu:"Gyors növekedés, alacsony munkanélküliség időszaka.",def_en:"A period of rapid growth and low unemployment."},
+{en:"Creative destruction",hu:"kreatív rombolás",def_hu:"Új cégek és technológiák kiszorítják a régieket.",def_en:"New firms and technologies replace old ones."},
+{en:"Slack",hu:"(kapacitás)tartalék",def_hu:"Kihasználatlan erőforrások, amelyek lehetővé teszik a bővülést.",def_en:"Unused resources that allow expansion."}],
+quiz:c17Q([
+{type:"mc",q:"Why might some unemployment be desirable?",opts:["People move between jobs and firms need some slack","Unemployment raises GDP","It lowers crime"],a:0,ex:"Frictional movement and flexibility."},
+{type:"mc",q:"During a recession, unemployment typically…",opts:["rises","falls","stays constant"],a:0,ex:"It moves with the cycle."},
+{type:"mc",q:"Quarterly GDP: 100, 101, 100.2, 99.5, 100.8. By the two-quarter rule, is there a recession?",opts:["Yes","No"],a:0,ex:"Two consecutive quarterly falls."},
+{type:"mc",q:"Which is a social cost of unemployment mentioned in the lecture?",opts:["Skill deterioration and health problems","Higher productivity","Lower taxes"],a:0,ex:"Also crime, family break-up."}])},
+/* 7 */
+{title:{hu:"Y = C + I + G + X − M és az AD–AS modell",en:"Y = C + I + G + X − M and the AD–AS model"},
+body:{
+hu:`<h4>A makrogazdaság három nézőpontja</h4>
+<p>A makrogazdaságot a <b>kibocsátás</b>, a <b>jövedelem</b> vagy a <b>kiadás</b> felől elemezhetjük. Számviteli azonosság:</p>
+<div class="calc"><b>Y = C + I + G + X − M</b><br>Y: GDP; C: fogyasztás; I: beruházás; G: kormányzati vásárlás; X: export; M: import.</div>
+<ul><li>Ez a GDP a <b>keresleti oldalról</b>: amit megtermelünk, annak meg kell egyeznie a belföldön előállított javakra fordított kiadással – belföldiek és külföldiek részéről.</li>
+<li>Az importot levonjuk, mert nem az országban termelték (de benne van C-ben, I-ben vagy G-ben).</li></ul>
+<div class="calc">Példa: C = 600, I = 200, G = 250, X = 300, M = 350 → Y = 600 + 200 + 250 + 300 − 350 = <b>1 000</b>.<br>
+Ha a fogyasztók pesszimisták lesznek és C 50-nel csökken: Y = <b>950</b> (ha semmi más nem változik).<br>
+Ha az állam G-t 50-nel növeli, a kiesés pótolható: Y újra <b>1 000</b>.</div>
+<h4>Keresletmenedzsment (keynesi közgazdaságtan)</h4>
+<ul><li>Az állam a gazdaság összkiadásának befolyásolásával <b>kezelheti a GDP-t</b>, és így a növekedést.</li>
+<li>Ellensúlyozhatja az <b>aggregált kereslet</b> sokkjait: ha C csökken, mert az emberek pesszimisták és inkább megtakarítanak, a kibocsátás eshet → az állam többet költhet (vagy C-t, I-t ösztönözheti).</li>
+<li>Ez <b>John Maynard Keynes</b> nevéhez kötődik.</li></ul>
+<h4>Aggregált kereslet és aggregált kínálat</h4>
+<ul><li>Egy piacon a kereslet és a kínálat határozza meg az árat és a mennyiséget; az egész gazdaságra hasonló kérdések: mennyit termelünk (<b>reál-GDP</b>)? mi történik az árakkal (<b>árszint</b>)?</li>
+<li><b>Aggregált kereslet (AD)</b>: a belföldi kibocsátásra fordított összkiadás különböző árszinteken – <b>lefelé</b> dől.</li>
+<li><b>Rövid távú aggregált kínálat (SRAS)</b>: mennyit termelnek a cégek különböző árszinteken, miközben egyes bérek és költségek lassan igazodnak – <b>felfelé</b> ível.</li>
+<li><b>Potenciális kibocsátás (Y*)</b>: amit a gazdaság erőforrásai normál használatával fenntarthatóan meg tud termelni (munka, tőke, technológia).</li>
+<li><b>Hosszú távú aggregált kínálat (LRAS)</b>: <b>függőleges</b> Y*-nál – a valós termelőkapacitás nem függ az árszinttől.</li></ul>
+${c17adas("hu","base")}
+<div class="note">Hosszú távon az aggregált kereslet változásai az <b>árszintet</b> érintik, nem a reálkibocsátást. Ez modell – nem állítja, hogy a gazdaság mindig a potenciálján működik.</div>
+<h4>Gondolkodtató kérdések (a dia alapján)</h4>
+<table class="t"><tr><th>Sokk</th><th>Mi tolódik?</th><th>Hatás</th></tr>
+<tr><td>Összeomlik a fogyasztói bizalom</td><td>AD balra</td><td>Y ↓, P ↓ (recesszió)</td></tr>
+<tr><td>Háború miatt drágul az energia</td><td>SRAS balra</td><td>Y ↓, P ↑ (stagfláció)</td></tr>
+<tr><td>A mesterséges intelligencia bővíti a termelési potenciált</td><td>LRAS (és SRAS) jobbra</td><td>Y* ↑, P ↓ nyomás</td></tr></table>`,
+en:`<h4>Three views of the macroeconomy</h4>
+<p>We can analyse the macroeconomy through <b>output</b>, <b>income</b> or <b>expenditure</b>. An accounting identity:</p>
+<div class="calc"><b>Y = C + I + G + X − M</b><br>Y: GDP; C: consumption; I: investment; G: government spending; X: exports; M: imports.</div>
+<ul><li>This is GDP from the <b>demand side</b>: what we produce must equal spending on domestically produced goods – by residents and foreigners.</li>
+<li>Imports are subtracted because they are not produced in the country (but are included in C, I or G).</li></ul>
+<div class="calc">Example: C = 600, I = 200, G = 250, X = 300, M = 350 → Y = 600 + 200 + 250 + 300 − 350 = <b>1,000</b>.<br>
+If consumers become pessimistic and C falls by 50: Y = <b>950</b> (nothing else changing).<br>
+If the government raises G by 50, the gap is filled: Y is <b>1,000</b> again.</div>
+<h4>Demand management (Keynesian economics)</h4>
+<ul><li>Government can <b>manage GDP</b>, and so growth, by managing total spending.</li>
+<li>It can offset shocks to <b>aggregate demand</b>: if C falls because people become pessimistic and save, output may fall → government can spend more (or stimulate C or I).</li>
+<li>Associated with <b>John Maynard Keynes</b>.</li></ul>
+<h4>Aggregate demand and aggregate supply</h4>
+<ul><li>In a single market, demand and supply set price and quantity; for the whole economy: how much is produced (<b>real GDP</b>)? what happens to prices (<b>price level</b>)?</li>
+<li><b>Aggregate demand (AD)</b>: total spending on domestic output at different price levels – slopes <b>down</b>.</li>
+<li><b>Short-run aggregate supply (SRAS)</b>: how much firms produce at different price levels while some wages and costs adjust slowly – slopes <b>up</b>.</li>
+<li><b>Potential output (Y*)</b>: what the economy can sustainably produce using its resources normally (labour, capital, technology).</li>
+<li><b>Long-run aggregate supply (LRAS)</b>: <b>vertical</b> at Y* – real productive capacity does not depend on the price level.</li></ul>
+${c17adas("en","base")}
+<div class="note">In the long run, changes in aggregate demand affect the <b>price level</b> rather than real output. This is a model – not a claim that the economy always operates at potential.</div>
+<h4>Questions to think about (from the slide)</h4>
+<table class="t"><tr><th>Shock</th><th>What shifts?</th><th>Effect</th></tr>
+<tr><td>Consumer confidence collapses</td><td>AD left</td><td>Y ↓, P ↓ (recession)</td></tr>
+<tr><td>A war raises energy costs</td><td>SRAS left</td><td>Y ↓, P ↑ (stagflation)</td></tr>
+<tr><td>AI expands productive potential</td><td>LRAS (and SRAS) right</td><td>Y* ↑, downward pressure on P</td></tr></table>`},
+terms:[
+{en:"Aggregate demand (AD)",hu:"aggregált kereslet",def_hu:"A belföldi kibocsátásra fordított összkiadás különböző árszinteken.",def_en:"Total spending on domestic output at different price levels."},
+{en:"Short-run aggregate supply (SRAS)",hu:"rövid távú aggregált kínálat",def_hu:"A cégek termelése különböző árszinteken, lassan igazodó bérek mellett.",def_en:"Firms' output at different price levels with sticky wages."},
+{en:"Long-run aggregate supply (LRAS)",hu:"hosszú távú aggregált kínálat",def_hu:"Függőleges a potenciális kibocsátásnál.",def_en:"Vertical at potential output."},
+{en:"Potential output (Y*)",hu:"potenciális kibocsátás",def_hu:"A fenntartható, normál erőforrás-kihasználás melletti GDP.",def_en:"Sustainable GDP with normal use of resources."},
+{en:"Price level",hu:"árszint",def_hu:"A gazdaság általános árainak szintje.",def_en:"The general level of prices in the economy."},
+{en:"Stagflation",hu:"stagfláció",def_hu:"Egyszerre csökkenő kibocsátás és emelkedő árak (pl. kínálati sokk).",def_en:"Falling output with rising prices (e.g. a supply shock)."},
+{en:"Keynesian economics",hu:"keynesi közgazdaságtan",def_hu:"Az aggregált kereslet állami kezelését hangsúlyozó irányzat.",def_en:"The approach emphasising government management of aggregate demand."}],
+quiz:c17Q([
+{type:"num",q:"C = 600, I = 200, G = 250, X = 300, M = 350. What is Y?",a:1000,tol:0,ex:"600 + 200 + 250 + 300 − 350 = 1,000."},
+{type:"num",q:"Same economy: C falls by 50 and nothing else changes. New Y?",a:950,tol:0,ex:"1,000 − 50."},
+{type:"mc",q:"The LRAS curve is…",opts:["vertical at potential output","downward-sloping","horizontal"],a:0,ex:"Capacity doesn't depend on the price level."},
+{type:"mc",q:"A war raises energy costs. In the AD–AS model, this is mainly a shift of…",opts:["SRAS to the left","AD to the right","LRAS to the right"],a:0,ex:"Higher costs: Y ↓, P ↑."},
+{type:"mc",q:"Consumer confidence collapses. In the AD–AS model…",opts:["AD shifts left: output and the price level fall","SRAS shifts right","Nothing changes"],a:0,ex:"A negative demand shock."},
+{type:"mc",q:"Why are imports subtracted in Y = C + I + G + X − M?",opts:["They are not produced domestically","They are taxed","They are investment"],a:0,ex:"They are counted in C, I, G but are foreign output."}])},
+/* 8 */
+{title:{hu:"Önkorrigáló-e a gazdaság? Fiskális és monetáris politika – összefoglalás",en:"Is the economy self-correcting? Fiscal and monetary policy – summary"},
+body:{
+hu:`<h4>A nagy kérdés</h4>
+<p>Ha a kibocsátás a potenciális alá esik (Y &lt; Y*), visszatér-e a gazdaság <b>magától</b> a hosszú távú egyensúlyhoz? A makroökonómia központi vitája: mennyire hatékonyan és gyorsan állítják helyre a piacok a teljes foglalkoztatást? Be kell-e avatkoznia az államnak?</p>
+<table class="t"><tr><th>(Neo)klasszikus válasz (Walras és mások)</th><th>(Új) keynesi válasz</th></tr>
+<tr><td>Az árak és bérek a piacok kiegyensúlyozására igazodnak.<br>Recesszióban a csökkenő bérek és termelési költségek az SRAS-t lefelé és jobbra tolják.<br>A gazdaság állami beavatkozás <b>nélkül</b> visszatér a potenciálhoz.<br>A beavatkozás <b>lassíthatja</b> ezt, mert gátolja a piacok hatékony működését.</td>
+<td>Az árak és bérek <b>lassan</b> igazodhatnak.<br>A csökkenő bérek tovább <b>csökkenthetik</b> a fogyasztást.<br>A gazdaság <b>hosszan</b> a potenciál alatt maradhat.<br>Állami beavatkozás <b>szükséges</b> lehet.<br>„Hosszú távon mindannyian halottak vagyunk.” (Keynes)</td></tr></table>
+<h4>Miért kezelheti az állam a keresletet?</h4>
+${c17adas("hu","stim")}
+<ul><li><b>Fiskális politika</b>: G növelése vagy adócsökkentés a kiadások ösztönzésére.</li>
+<li><b>Monetáris politika</b>: alacsonyabb kamat a C és az I ösztönzésére.</li>
+<li>Cél: a kereslet és a foglalkoztatás helyreállítása. De a keresletélénkítés <b>kevésbé hasznos</b>, ha a gazdaság már közel van a teljes kapacitáshoz (akkor főleg az árakat emeli).</li></ul>
+<h4>Az állam eszközei az AD–AS modellben</h4>
+<ul><li><b>Keresletmenedzsment</b> (AD): fiskális politika (adó és kiadás), monetáris politika (kamat és pénzmennyiség).</li>
+<li><b>Kínálati oldali politikák</b> (LRAS): a piacok működésének segítése (munkaerőpiaci súrlódások csökkentése, bürokráciacsökkentés); oktatási és technológiai beruházások támogatása.</li>
+<li><b>Várakozások kezelése</b>: a gazdaságba vetett bizalom fenntartása; az inflációs várakozások lehorgonyzása.</li></ul>
+<h4>Fiskális politika és automatikus stabilizátorok</h4>
+<ul><li>Magasabb adó → kevesebb rendelkezésre álló jövedelem → kevesebb költés (és fordítva).</li>
+<li>Recesszióban: adócsökkentés vagy kiadásnövelés; fellendülésben: adóemelés vagy kiadáscsökkentés.</li>
+<li><b>Automatikus stabilizátorok</b>: olyan adók/kiadások, amelyek <b>maguktól</b> reagálnak a ciklusra, közvetlen állami döntés nélkül:</li>
+<li>– <b>munkanélküli-segély</b>: recesszióban az emberek elveszítik a munkájukat, a jövedelmük egy részét a segély pótolja → a fogyasztás kevésbé esik;</li>
+<li>– <b>jövedelemadó</b>: fellendülésben nő a foglalkoztatás és a bér, az adó a jövedelem egy részét elvonja → a fogyasztás kevésbé szökik meg.</li></ul>
+<div class="calc">Példa: valaki 2 000 €-t keresett, elveszíti az állását, és 60%-os segélyt kap → 1 200 € jövedelme marad a 0 helyett. Ha a 2 000 €-ból 80%-ot költött (1 600 €), most kb. 960 €-t költ – a kiesés 640 €, nem 1 600 €.</div>
+<h4>Monetáris politika</h4>
+<ul><li>A <b>kamatemelés</b> csökkentheti az aggregált keresletet: jobban megéri megtakarítani (magasabb hozam), rosszabb hitelt felvenni (magasabb törlesztő) → csökken a fogyasztás és a beruházás (kamatcsökkentésnél fordítva).</li>
+<li>Ma a monetáris politikát általában a <b>központi bankok</b> irányítják (pl. Európai Központi Bank, Bank of England), nem a kormányok.</li></ul>
+<div class="box"><b>Vizsgára:</b> kulcsfogalmak – fiskális és monetáris politika; adófajták; automatikus stabilizátorok; infláció és munkanélküliség (miért fontosak?); üzleti ciklus. Empirikus minták – az állami kiadások növekedése és változó jellege; üzleti ciklusok, egyre összehangoltabbak a 20. században. Fogalmak – aggregált kereslet, keresletmenedzsment. Gyakorold: átlagos vs határadókulcs, ÁFA a láncban, munkanélküliségi ráta, Y = C + I + G + X − M, AD–AS eltolódások.</div>`,
+en:`<h4>The big question</h4>
+<p>If output falls below potential (Y &lt; Y*), will the economy return to long-run equilibrium <b>by itself</b>? A central macro debate: how effectively and quickly can markets restore full employment? Should government intervene?</p>
+<table class="t"><tr><th>(Neo)classical answer (Walras and others)</th><th>(New) Keynesian answer</th></tr>
+<tr><td>Prices and wages adjust to clear markets.<br>In a recession, falling wages and production costs shift SRAS down and right.<br>The economy returns to potential <b>without</b> intervention.<br>Intervention can <b>slow</b> this by blocking efficient markets.</td>
+<td>Prices and wages may be <b>slow</b> to adjust.<br>Falling wages may further <b>depress</b> consumer spending.<br>The economy can stay below potential for a <b>prolonged</b> period.<br>Intervention may be <b>necessary</b>.<br>“In the long run we are all dead.” (Keynes)</td></tr></table>
+<h4>Why might governments manage demand?</h4>
+${c17adas("en","stim")}
+<ul><li><b>Fiscal policy</b>: raise G or cut taxes to boost spending.</li>
+<li><b>Monetary policy</b>: lower interest rates to encourage C and I.</li>
+<li>Aim: restore demand and employment. But stimulating demand is <b>less helpful</b> if the economy is already near full capacity (it then mainly raises prices).</li></ul>
+<h4>Government tools in the AD–AS model</h4>
+<ul><li><b>Demand management</b> (AD): fiscal policy (tax and spending), monetary policy (interest rates and money supply).</li>
+<li><b>Supply-side policies</b> (LRAS): help markets work (reduce labour-market frictions, cut red tape); support investment in education and innovation.</li>
+<li><b>Managing expectations</b>: maintain confidence in the economy; anchor inflation expectations.</li></ul>
+<h4>Fiscal policy and automatic stabilisers</h4>
+<ul><li>Higher taxes → less disposable income → less spending (and vice versa).</li>
+<li>In a recession: cut taxes or raise spending; in a boom: raise taxes or cut spending.</li>
+<li><b>Automatic stabilisers</b>: taxes/spending that respond <b>naturally</b> to the cycle, without direct government action:</li>
+<li>– <b>unemployment benefit</b>: in a recession people lose jobs; benefit partly replaces income → consumption falls less;</li>
+<li>– <b>income tax</b>: in a boom employment and salaries rise; tax takes part of the extra income → consumption rises less.</li></ul>
+<div class="calc">Example: someone earning €2,000 loses their job and gets a 60% benefit → €1,200 income instead of 0. If they spent 80% of €2,000 (€1,600), they now spend about €960 – a drop of €640, not €1,600.</div>
+<h4>Monetary policy</h4>
+<ul><li><b>Raising interest rates</b> can reduce aggregate demand: saving pays more, borrowing costs more → consumption and investment fall (and vice versa).</li>
+<li>Today monetary policy is generally run by <b>central banks</b> (e.g. the European Central Bank, the Bank of England), not governments.</li></ul>
+<div class="box"><b>For the exam:</b> key terms – fiscal and monetary policy; types of taxes; automatic stabilisers; inflation and unemployment (why they matter); the business cycle. Empirical patterns – the growth and changing nature of government spending; business cycles, increasingly aligned in the 20th century. Concepts – aggregate demand, demand management. Practise: average vs marginal tax rates, VAT along a chain, the unemployment rate, Y = C + I + G + X − M, AD–AS shifts.</div>`},
+terms:[
+{en:"Automatic stabilisers",hu:"automatikus stabilizátorok",def_hu:"Adók és kiadások, amelyek maguktól tompítják a ciklust (segély, jövedelemadó).",def_en:"Taxes and spending that dampen the cycle automatically (benefits, income tax)."},
+{en:"Demand management",hu:"keresletmenedzsment",def_hu:"Az aggregált kereslet befolyásolása fiskális és monetáris eszközökkel.",def_en:"Influencing aggregate demand with fiscal and monetary tools."},
+{en:"Supply-side policies",hu:"kínálati oldali politikák",def_hu:"A termelőkapacitást (LRAS) növelő intézkedések.",def_en:"Measures that expand productive capacity (LRAS)."},
+{en:"Central bank",hu:"központi bank (jegybank)",def_hu:"A monetáris politikát irányító intézmény (pl. EKB).",def_en:"The institution running monetary policy (e.g. the ECB)."},
+{en:"Interest rate",hu:"kamatláb",def_hu:"A hitel ára / a megtakarítás hozama.",def_en:"The price of borrowing / the return on saving."},
+{en:"Disposable income",hu:"rendelkezésre álló jövedelem",def_hu:"Adók után (és transzferekkel együtt) elkölthető jövedelem.",def_en:"Income after taxes (plus transfers) available to spend."}],
+quiz:c17Q([
+{type:"mc",q:"Unemployment benefit acts as…",opts:["an automatic stabiliser","a supply-side policy","monetary policy"],a:0,ex:"It responds to the cycle without new decisions."},
+{type:"mc",q:"Raising interest rates tends to…",opts:["reduce consumption and investment","raise aggregate demand","raise government spending"],a:0,ex:"Saving pays more, borrowing costs more."},
+{type:"mc",q:"Who generally controls monetary policy today?",opts:["Central banks","Finance ministries","Parliaments"],a:0,ex:"E.g. ECB, Bank of England."},
+{type:"mc",q:"Which view holds that wages and prices adjust quickly so the economy self-corrects?",opts:["(Neo)classical","Keynesian","Neither"],a:0,ex:"Walras and others."},
+{type:"mc",q:"Investment in education to raise productive capacity is a…",opts:["supply-side policy","demand-management policy","automatic stabiliser"],a:0,ex:"Shifts LRAS."},
+{type:"num",q:"Wage €2,000, benefit replaces 60%. What is income when unemployed (€)?",a:1200,tol:0,ex:"0.6 · 2,000 = 1,200."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
