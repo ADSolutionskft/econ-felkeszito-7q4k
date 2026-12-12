@@ -7956,6 +7956,591 @@ quiz:c13Q([
 {type:"mc",q:"Whose work shows that small communities can manage common resources without the state?",opts:["Elinor Ostrom","Adam Smith","Alvin Roth"],a:0,ex:"Ostrom, Nobel 2009."}])}
 ]});
 
+const c14arrow=`<defs><marker id="ar14" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2328"/></marker></defs>`;
+function c14axes(w,h,yl,xl){return `${c14arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar14)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar14)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c14Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+function c14ext(l,mode){const hu=l==="hu";const X=q=>60+q*6.3,Y=c=>220-c*9;const tax=mode==="tax";
+const ln=(q1,c1,q2,c2,col,w,da)=>`<line x1="${X(q1)}" y1="${Y(c1)}" x2="${X(q2)}" y2="${Y(c2)}" stroke="${col}" stroke-width="${w}" ${da?'stroke-dasharray="7 4"':''}/>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c14axes(470,260,hu?"Költség, ár (€)":"Cost, price (€)",hu?"Mennyiség (q)":"Quantity (q)")}
+${tax?"":`<polygon points="${X(20)},${Y(10)} ${X(40)},${Y(14)} ${X(40)},${Y(10)}" fill="#f4c7c3"/>`}
+${ln(0,10,58,10,"#1d5fa8",2.5)}${ln(0,2,58,13.6,"#1d7a46",2.5)}${ln(0,6,58,17.6,"#b3261e",2.5,tax)}
+${ln(20,10,20,0,"#555",1,1)}${ln(40,10,40,0,"#555",1,1)}
+<circle cx="${X(20)}" cy="${Y(10)}" r="5" fill="#b3261e"/><circle cx="${X(40)}" cy="${Y(10)}" r="5" fill="#1d7a46"/>
+<text x="${X(20)}" y="236" font-size="11" text-anchor="middle">q₀ = 20</text><text x="${X(40)}" y="236" font-size="11" text-anchor="middle">q* = 40</text>
+<text x="54" y="${Y(10)+4}" font-size="11" text-anchor="end">10</text>
+<text x="${X(1)}" y="${Y(10)-6}" font-size="11" fill="#1d5fa8">P = MR</text>
+<text x="${X(58)}" y="${Y(13.6)+16}" font-size="11" text-anchor="end" fill="#1d7a46">MPC</text>
+<text x="${X(58)}" y="${Y(17.6)-6}" font-size="11" text-anchor="end" fill="#b3261e">${tax?"MPC + t = MSC":"MSC"}</text>
+${tax?`<line x1="${X(8)}" y1="${Y(3.6)}" x2="${X(8)}" y2="${Y(7.6)}" stroke="#8a6100" stroke-width="2" marker-end="url(#ar14)"/><text x="${X(8)+6}" y="${Y(5.6)+4}" font-size="11" fill="#8a6100">t = 4</text>`:`<text x="${X(33)}" y="${Y(11.3)+4}" font-size="11" font-weight="bold" fill="#b3261e">DWL</text>`}
+</svg><figcaption>${tax?(hu?"Pigou-adó: t = 4 (a határon okozott külső kár). A cég ezután MPC + t = MSC-vel számol, és magától q₀ = 20-at termel.":"Pigovian tax: t = 4 (the marginal external cost). The firm now faces MPC + t = MSC and chooses q₀ = 20 by itself."):(hu?"P = 10, MPC = 2 + q/5, külső kár egységenként 4 → MSC = 6 + q/5. A piac q* = 40-et termel, a társadalmilag hatékony q₀ = 20. A piros háromszög (40) a holtteher-veszteség.":"P = 10, MPC = 2 + q/5, external cost 4 per unit → MSC = 6 + q/5. The market produces q* = 40; the efficient level is q₀ = 20. The red triangle (40) is the deadweight loss.")}</figcaption></figure>`;}
+LESSONS.push({
+id:"c14",n:14,
+title:{hu:"Közjavak, externáliák és állami beavatkozás",en:"Public goods, externalities and government intervention"},
+intro:{hu:"Részletes kivonat: miért nehéz a piacnak közjavakat előállítani (nem kizárható, nem rivális, potyautasok); közjavak kontra közös erőforrások, a közlegelő tragédiája; a lakótársak koszos konyhája; externáliák: magán- és társadalmi költség, a szennyező cég holtteher-vesztesége (ábrával, számolással); Coase-tétel és korlátai; klímaváltozás; kvóták és a „te vagy a szabályozó” feladat (84 $ kontra 12 $); forgalmazható kibocsátási jogok (US savas eső program, EU ETS); Pigou-adó, innováció, a konzervatív szén-dioxid-adó javaslat; piaci kudarc kontra állami kudarc.",
+en:"Detailed summary: why markets struggle to provide public goods (non-excludable, non-rival, free riders); public goods vs common resources, the tragedy of the commons; the flatmates' dirty kitchen; externalities: private vs social cost, the deadweight loss of a polluting firm (with diagram and numbers); the Coase theorem and its limits; climate change; quotas and the “you are the regulator” exercise ($84 vs $12); tradable permits (US acid rain programme, EU ETS); Pigovian taxes, innovation, the conservative carbon-tax plan; market failure vs government failure."},
+blocks:[
+/* 0 */
+{title:{hu:"Miért vallanak kudarcot a piacok? Közjavak",en:"Why can markets fail? Public goods"},
+body:{
+hu:`<h4>Ismétlés: a piaci kudarc forrásai</h4>
+<ul><li><b>Piaci erő</b>: a cégek visszafogják a termelést és csökkentik a kereskedelmi nyereséget (12. óra).</li>
+<li><b>Tökéletlen információ</b>: rejtett cselekvés és rejtett tulajdonság (13. óra).</li>
+<li><b>Közjavak</b>: az emberek hozzájárulás nélkül is élvezhetik a hasznukat.</li>
+<li><b>Externáliák</b>: az egyéni döntések a tranzakción kívülállókat is érintik.</li>
+<li>Ma az utolsó kettőre koncentrálunk – és arra, mit tehet az állam.</li></ul>
+<h4>A közjavak két jellemzője</h4>
+<ul><li><b>Nem kizárható</b> (non-excludable): nehéz (vagy lehetetlen) kizárni a nem fizetőket a jószág élvezetéből.</li>
+<li><b>Nem rivális</b> (non-rival): ha egy ember élvezi a jószágot, az nem csökkenti a többiek számára elérhető mennyiséget.</li>
+<li>A <b>„tiszta” közjavak</b> mindkét tulajdonsággal rendelkeznek. Példák: honvédelem, közvilágítás, tiszta levegő?</li>
+<li>Gyakran a javaknak csak az egyik tulajdonságuk van meg.</li></ul>
+<h4>A javak négy típusa</h4>
+<table class="t"><tr><th></th><th>Rivális</th><th>Nem rivális</th></tr>
+<tr><td><b>Kizárható</b></td><td><b>Magánjószág</b>: kenyér, ruha, autó</td><td><b>Mesterségesen szűkös (klub-) jószág</b>: szerzői joggal védett film, streaming, fizetős TV</td></tr>
+<tr><td><b>Nem kizárható</b></td><td><b>Közös erőforrás</b>: halászterület, közlegelő</td><td><b>Tiszta közjószág</b>: honvédelem, közvilágítás, tiszta levegő</td></tr></table>
+<div class="note">Gyors teszt: (1) Ki tudom-e zárni azt, aki nem fizet? (2) Ha te használod, kevesebb marad-e nekem? A közvilágítás: (1) nem, (2) nem → tiszta közjószág. Egy hal a tóban: (1) nem, (2) igen → közös erőforrás. Egy Netflix-film: (1) igen, (2) nem → klubjószág.</div>`,
+en:`<h4>Recap: sources of market failure</h4>
+<ul><li><b>Market power</b>: firms restrict output and reduce gains from trade (Class 12).</li>
+<li><b>Imperfect information</b>: hidden actions and hidden characteristics (Class 13).</li>
+<li><b>Public goods</b>: people can benefit without contributing.</li>
+<li><b>Externalities</b>: individual choices affect people outside the transaction.</li>
+<li>Today we focus on the last two – and on what governments can do about them.</li></ul>
+<h4>Two key characteristics of public goods</h4>
+<ul><li><b>Non-excludable</b>: difficult (or impossible) to exclude non-payers from enjoying the good.</li>
+<li><b>Non-rival</b>: one person enjoying the good does not reduce the amount available to others.</li>
+<li><b>“Pure” public goods</b> have both. Examples: national defence, street lighting, clean air?</li>
+<li>Often goods have one property but not the other.</li></ul>
+<h4>Four types of goods</h4>
+<table class="t"><tr><th></th><th>Rival</th><th>Non-rival</th></tr>
+<tr><td><b>Excludable</b></td><td><b>Private good</b>: bread, clothes, cars</td><td><b>Artificially scarce (club) good</b>: copyrighted films, streaming, pay TV</td></tr>
+<tr><td><b>Non-excludable</b></td><td><b>Common resource</b>: fisheries, common pasture</td><td><b>Pure public good</b>: national defence, street lighting, clean air</td></tr></table>
+<div class="note">Quick test: (1) Can I exclude someone who doesn't pay? (2) If you use it, is there less for me? Street lighting: (1) no, (2) no → pure public good. A fish in a lake: (1) no, (2) yes → common resource. A Netflix film: (1) yes, (2) no → club good.</div>`},
+terms:[
+{en:"Public good",hu:"közjószág",def_hu:"Nem kizárható és nem rivális jószág (pl. honvédelem).",def_en:"A non-excludable and non-rival good (e.g. national defence)."},
+{en:"Non-excludable",hu:"nem kizárható",def_hu:"Nem lehet megakadályozni, hogy a nem fizetők is élvezzék.",def_en:"Non-payers cannot be prevented from enjoying it."},
+{en:"Non-rival",hu:"nem rivális",def_hu:"Egy ember fogyasztása nem csökkenti a többiekét.",def_en:"One person's use does not reduce what is available to others."},
+{en:"Private good",hu:"magánjószág",def_hu:"Kizárható és rivális jószág.",def_en:"An excludable and rival good."},
+{en:"Common resource",hu:"közös erőforrás",def_hu:"Nem kizárható, de rivális (pl. halászterület).",def_en:"Non-excludable but rival (e.g. a fishery)."},
+{en:"Club good",hu:"klubjószág (mesterségesen szűkös jószág)",def_hu:"Kizárható, de nem rivális (pl. szerzői joggal védett film).",def_en:"Excludable but non-rival (e.g. a copyrighted film)."}],
+quiz:c14Q([
+{type:"mc",q:"Street lighting is…",opts:["non-excludable and non-rival","excludable and rival","excludable and non-rival"],a:0,ex:"A pure public good."},
+{type:"mc",q:"A fishery is…",opts:["non-excludable but rival","excludable but non-rival","a private good"],a:0,ex:"A common resource."},
+{type:"mc",q:"A copyright-protected film is…",opts:["excludable but non-rival","non-excludable and rival","a pure public good"],a:0,ex:"Artificially scarce: you can exclude, but watching doesn't use it up."},
+{type:"mc",q:"Bread is…",opts:["a private good","a club good","a common resource"],a:0,ex:"Excludable and rival."},
+{type:"text",q:"Complete: a good where one person's use does not reduce availability for others is non-… (one word)",a:["rival","rivalrous"],ex:"Non-rival."}])},
+/* 1 */
+{title:{hu:"Piac és közjavak; a közlegelő tragédiája",en:"Markets and public goods; the tragedy of the commons"},
+body:{
+hu:`<h4>Miért működik jól a piac a magánjavaknál?</h4>
+<ul><li>Az eladó <b>díjat szedhet</b> a használóktól, a vevő pedig eldönti, megéri-e neki az ár.</li></ul>
+<h4>A közjavak két külön problémája</h4>
+<ul><li>(1) <b>Nem kizárhatóság</b>: hogyan szedjen be fizetést az ellátó, ha az emberek fizetés nélkül is élvezhetik?</li>
+<li>(2) <b>Nem rivalitás</b>: ha már létezik, egy további ember kiszolgálása alig vagy egyáltalán nem kerül semmibe (határköltség ≈ 0) – így nem is volna hatékony kizárni senkit.</li>
+<li>Az eredmény <b>alulkínálat</b> lehet, még ha a társadalom profitálna is több jószágból.</li>
+<li>Lehetséges válaszok: <b>önkéntes együttműködés</b>, <b>közösségi intézmények</b>, vagy <b>adóból finanszírozott állami ellátás</b>.</li></ul>
+<h4>Közjavak kontra közös erőforrások</h4>
+<table class="t"><tr><th></th><th>Közjószág</th><th>Közös erőforrás</th></tr>
+<tr><td>Tulajdonság</td><td>nem kizárható, nem rivális</td><td>nem kizárható, <b>rivális</b></td></tr>
+<tr><td>Probléma</td><td>potyautasság → <b>túl kevés</b> jön létre</td><td>a használat másnak kevesebbet hagy → <b>túlhasználat</b></td></tr>
+<tr><td>Név</td><td>potyautas-probléma</td><td>„a közlegelő tragédiája”</td></tr></table>
+<ul><li>Ezek <b>különböző problémák</b>, és különböző megoldásokat igényelhetnek: adók, állami ellátás, közös szabályok, <b>halászati kvóták</b> vagy helyi közösségi kezelés (vö. Ostrom, 13. óra).</li></ul>
+<div class="calc">Számpélda (közlegelő): egy legelőn minden további tehén a gazdájának 100 € hasznot hoz, de a fű fogyása miatt minden <b>más</b> tehén hozamát összesen 150 €-val csökkenti.<br>
+A gazda saját mérlege: +100 € → <b>beviszi</b> a tehenet.<br>
+A társadalom mérlege: 100 − 150 = <b>−50 €</b> → nem kellene.<br>
+Mivel a kárt mások viselik, mindenki túl sok tehenet legeltet → a legelő tönkremegy.</div>`,
+en:`<h4>Why do markets work well for private goods?</h4>
+<ul><li>Sellers can <b>charge users</b>, and buyers decide whether the good is worth its price.</li></ul>
+<h4>Two different problems with public goods</h4>
+<ul><li>(1) <b>Non-excludability</b>: how can a provider collect payment if people can benefit without paying?</li>
+<li>(2) <b>Non-rivalry</b>: once provided, letting one more person benefit costs little or nothing (marginal cost ≈ 0) – so excluding anyone would not even be efficient.</li>
+<li>The result can be <b>underprovision</b>, even when society would benefit from more of the good.</li>
+<li>Possible responses: <b>voluntary cooperation</b>, <b>collective institutions</b>, or <b>government provision funded by taxes</b>.</li></ul>
+<h4>Public goods vs common resources</h4>
+<table class="t"><tr><th></th><th>Public good</th><th>Common resource</th></tr>
+<tr><td>Properties</td><td>non-excludable, non-rival</td><td>non-excludable, <b>rival</b></td></tr>
+<tr><td>Problem</td><td>free riding → <b>too little</b> provided</td><td>use leaves less for others → <b>overuse</b></td></tr>
+<tr><td>Name</td><td>free-rider problem</td><td>“tragedy of the commons”</td></tr></table>
+<ul><li>These are <b>different problems</b> and may need different solutions: taxes, public provision, shared rules, <b>fishing quotas</b> or local collective management (cf. Ostrom, Class 13).</li></ul>
+<div class="calc">Numerical example (common pasture): each extra cow brings its owner €100, but by eating grass it reduces the yield of all <b>other</b> cows by €150 in total.<br>
+The farmer's own calculation: +€100 → <b>adds</b> the cow.<br>
+Society's calculation: 100 − 150 = <b>−€50</b> → it should not.<br>
+Because others bear the cost, everyone grazes too many cows → the pasture is ruined.</div>`},
+terms:[
+{en:"Underprovision",hu:"alulkínálat (alulellátás)",def_hu:"A társadalmilag kívánatosnál kevesebb jön létre egy jószágból.",def_en:"Less of a good is provided than is socially desirable."},
+{en:"Tragedy of the commons",hu:"a közlegelő tragédiája",def_hu:"A közös erőforrás túlhasználata, mert a kárt mások viselik.",def_en:"Overuse of a common resource because others bear the cost."},
+{en:"Government provision",hu:"állami ellátás",def_hu:"Az állam adóból finanszírozva biztosítja a jószágot.",def_en:"The state supplies the good, funded by taxes."},
+{en:"Fishing quota",hu:"halászati kvóta",def_hu:"A kifogható mennyiség felső határa a túlhalászás ellen.",def_en:"A limit on catches to prevent overfishing."}],
+quiz:c14Q([
+{type:"mc",q:"Public goods tend to be…",opts:["underprovided","overused","overprovided by markets"],a:0,ex:"Free riding means too little is provided."},
+{type:"mc",q:"Common resources tend to be…",opts:["overused","underused","perfectly managed by markets"],a:0,ex:"The tragedy of the commons."},
+{type:"num",q:"An extra cow gives its owner €100 but costs other farmers €150. What is the net social gain (€)?",a:-50,tol:0,ex:"100 − 150 = −50."},
+{type:"mc",q:"Why is it inefficient to exclude people from a non-rival good once it exists?",opts:["Serving one more person costs (almost) nothing","It is illegal","It raises the price"],a:0,ex:"Marginal cost ≈ 0."}])},
+/* 2 */
+{title:{hu:"A potyautas-probléma: a koszos konyha",en:"The free-rider problem: the dirty kitchen"},
+body:{
+hu:`<h4>Hogyan lehetne közjószágot létrehozni?</h4>
+<ul><li>Talán megkérhetnénk mindenkit, hogy annyival járuljon hozzá, amennyire értékeli.</li>
+<li>De van egy <b>potyautas-probléma</b> (free rider): mindenkinek érdeke azt mondani, hogy <b>őt nem érdekli</b>.</li></ul>
+<h4>Példa: lakótársak és a koszos konyha</h4>
+<ul><li>5 lakótárs konyhája mindig koszos. Egyetértenek, hogy takarító kell, de <b>ki fizeti</b>?</li>
+<li>Mennyit fizessen mindenki? Mennyi takarítás legyen?</li>
+<li>Mindenki annyit kellene fizessen, amennyire fontos neki a tisztaság…</li>
+<li>…de akkor mindenkinek érdeke azt mondani, hogy neki nem fontos…</li>
+<li>…és a konyha <b>koszos marad</b>.</li>
+<li>Képzeld el ugyanezt egy egész környék, egy ország szintjén!</li></ul>
+<div class="calc">Számpélda: a takarító heti <b>100 €</b>. Mindegyik lakótárs <b>30 €</b>-t ér a tiszta konyha.<br>
+Társadalmi mérleg: 5 · 30 = 150 € &gt; 100 € → <b>meg kellene</b> fogadni.<br>
+Egyéni mérleg: ha egyedül fizetné: 30 − 100 = −70 € → nem fizet. Ha a többiek fizetnek, ő ingyen élvezi (+30 €) → <b>potyautas</b>.<br>
+Ha mindenki így gondolkodik → nincs takarító, mindenki 0-t kap, pedig fejenként 20 €-s hozzájárulással mindenki +10 €-t nyerhetne.</div>
+<h4>A potyautas-problémák mindenütt ott vannak</h4>
+<ul><li>Ki takarítja a házat / irodát / parkot?</li>
+<li>Ki dolgozik a csoportos projekten?</li>
+<li>Ki szervezi a bulit?</li>
+<li>Ki ad pénzt a közös ajándékra?</li>
+<li>Ki fizet, ha lehet bliccelni?</li>
+<li>Ki fizet az újságírásért az ingyenes weboldalakon?</li>
+<li>Ki szelektálja a szemetét?</li></ul>
+<div class="note">A dia kérdése: ezek közül melyik szó szerint közjószág, és melyik tágabb <b>kollektív cselekvési probléma</b>? Pl. a közvilágításhoz hasonló tiszta park közjószág-szerű; a csoportmunka inkább kollektív cselekvési probléma (a résztvevők elvben kizárhatók, de a hozzájárulás nehezen figyelhető meg). A tömegközlekedés kizárható (jegyellenőrzés) – a bliccelés a kizárás <b>költségessége</b> miatt lehetséges.</div>`,
+en:`<h4>How could a public good be provided?</h4>
+<ul><li>Perhaps we could ask everyone to contribute as much as they value it.</li>
+<li>But there is a <b>free-rider problem</b>: everyone has an incentive to say they <b>don't care</b>.</li></ul>
+<h4>Example: flatmates and the dirty kitchen</h4>
+<ul><li>5 flatmates have a kitchen that is always dirty. They agree they need a cleaner, but <b>who pays</b>?</li>
+<li>How much should everyone pay? How much cleaning should there be?</li>
+<li>Everyone should pay the amount they care about cleaning…</li>
+<li>…but then everyone has an incentive to say they don't care…</li>
+<li>…and the kitchen <b>remains uncleaned</b>.</li>
+<li>Imagine this problem scaled up to a neighbourhood, a country!</li></ul>
+<div class="calc">Numerical example: a cleaner costs <b>€100</b> a week. Each flatmate values a clean kitchen at <b>€30</b>.<br>
+Social calculation: 5 · 30 = €150 &gt; €100 → the cleaner <b>should</b> be hired.<br>
+Individual calculation: paying alone gives 30 − 100 = −€70 → won't pay. If the others pay, they enjoy it for free (+€30) → a <b>free rider</b>.<br>
+If everyone thinks this way → no cleaner, everyone gets 0, although with €20 each everybody could gain +€10.</div>
+<h4>Free-rider problems are all around us</h4>
+<ul><li>Who cleans the house / office / park?</li>
+<li>Who contributes to a group project?</li>
+<li>Who organises the party?</li>
+<li>Who gives money for the shared gift?</li>
+<li>Who pays when fare evasion is possible?</li>
+<li>Who pays for journalism on free websites?</li>
+<li>Who recycles their trash?</li></ul>
+<div class="note">The slide's question: which of these are literally public goods, and which are broader <b>collective-action problems</b>? A clean park is close to a public good; a group project is more a collective-action problem (members could in principle be excluded, but effort is hard to observe). Public transport is excludable (ticket checks) – fare evasion happens because exclusion is <b>costly</b>.</div>`},
+terms:[
+{en:"Free rider",hu:"potyautas",def_hu:"Aki élvezi egy jószág hasznát, de nem járul hozzá a költségéhez.",def_en:"Someone who enjoys a good's benefits without contributing to its cost."},
+{en:"Free-rider problem",hu:"potyautas-probléma",def_hu:"Mivel mindenki mások hozzájárulására vár, a közjószág nem jön létre.",def_en:"Because everyone waits for others to pay, the public good is not provided."},
+{en:"Collective-action problem",hu:"kollektív cselekvési probléma",def_hu:"Helyzet, amikor a csoport érdeke és az egyéni érdek eltér, így az együttműködés elmarad.",def_en:"A situation where group and individual interests diverge, so cooperation fails."},
+{en:"Fare evasion",hu:"bliccelés (jegy nélküli utazás)",def_hu:"Fizetés nélküli utazás, amikor a kizárás költséges.",def_en:"Travelling without paying when exclusion is costly."}],
+quiz:c14Q([
+{type:"num",q:"5 flatmates each value a clean kitchen at €30; a cleaner costs €100. What is the total value to the flat (€)?",a:150,tol:0,ex:"5 · 30 = 150 > 100: hiring is efficient."},
+{type:"num",q:"If the cost is split equally, what is each flatmate's net gain (€)?",a:10,tol:0,hint:"30 − 100/5",ex:"30 − 20 = 10."},
+{type:"num",q:"What is the net gain for a flatmate who pays the whole cost alone (€)?",a:-70,tol:0,ex:"30 − 100 = −70."},
+{type:"mc",q:"Why does the kitchen stay dirty?",opts:["Each flatmate has an incentive to claim they don't care","Cleaning is a private good","The cleaner is too cheap"],a:0,ex:"Free riding."},
+{type:"mc",q:"Is a group project a pure public good?",opts:["Not exactly – it is a broader collective-action problem","Yes, always","No, it is a private good"],a:0,ex:"Similar incentives, but not strictly non-excludable."}])},
+/* 3 */
+{title:{hu:"Externáliák: magán- és társadalmi költség",en:"Externalities: private and social cost"},
+body:{
+hu:`<h4>Mi az externália?</h4>
+<ul><li><b>Externália</b> (külső hatás) akkor áll fenn, ha egy cselekvés olyan költséget vagy hasznot okoz másoknak, amelyet a döntéshozó <b>nem vesz teljesen figyelembe</b>.</li>
+<li>Klasszikus példa a <b>szennyezés</b>: a cég nem viseli az általa okozott szennyezés költségét (levegő-, vízszennyezés).</li>
+<li>Egyéneknél is: egy buli zaja ébren tartja a szomszédokat.</li>
+<li>Az így kialakuló piaci ár nem tükrözi a <b>társadalmi határköltséget</b> → ez <b>negatív externália</b>.</li>
+<li><b>Pozitív externália</b> is van: a társadalmi haszon nagyobb a magánhaszonnál – pl. az innovációs tovagyűrűző hatások (spillover), amelyekről korábban beszéltünk.</li></ul>
+<h4>A szennyező cég döntése – lépésről lépésre</h4>
+<ul><li><b>Magándöntés</b>: a cég a piaci árat (P = MR) a saját <b>magán-határköltségével (MPC)</b> veti össze, és q*-ot termel, ahol <b>P = MPC</b>.</li>
+<li>De a szennyezés <b>másoknak is</b> költséget okoz: a <b>társadalmi határköltség (MSC)</b> = MPC + külső határköltség, az MPC fölött van.</li>
+<li>A hatékony mennyiség q₀, ahol <b>P = MSC</b>.</li>
+<li>A piac <b>túl sokat termel</b>: q* &gt; q₀.</li>
+<li>q₀ és q* között a pótlólagos termelés <b>többe kerül a társadalomnak</b>, mint amennyi hasznot hoz a fogyasztóknak → a satírozott háromszög az elvesztett társadalmi többlet (<b>DWL</b>).</li>
+<li>A piac lehet <b>egyensúlyban</b>, és mégis <b>hatékonytalan</b>.</li></ul>
+<div class="calc">Kidolgozott példa: P = 10; MPC = 2 + q/5; egységenként 4 € külső kár → MSC = 6 + q/5.<br>
+Magánoptimum: 10 = 2 + q/5 → <b>q* = 40</b>.<br>
+Társadalmi optimum: 10 = 6 + q/5 → <b>q₀ = 20</b>.<br>
+A 20 „fölösleges” egység mindegyikén a társadalmi veszteség MSC − P, amely 0-ról 4-re nő → <b>DWL = ½ · (40 − 20) · 4 = 40 €</b>.</div>
+${c14ext("hu","dwl")}`,
+en:`<h4>What is an externality?</h4>
+<ul><li>An <b>externality</b> exists when an action imposes costs or benefits on others that are <b>not fully taken into account</b> in the decision.</li>
+<li>The classic example is <b>pollution</b>: a firm does not bear the cost of the pollution it creates (air, water pollution).</li>
+<li>Similarly for individuals: a party's noise keeps other people awake.</li>
+<li>The resulting market price fails to reflect the <b>marginal social cost</b> → a <b>negative externality</b>.</li>
+<li>There are also <b>positive externalities</b>: social benefit exceeds private benefit – e.g. innovation spillovers discussed earlier in the course.</li></ul>
+<h4>The polluting firm's decision – step by step</h4>
+<ul><li><b>Private decision</b>: the firm compares the market price (P = MR) with its <b>marginal private cost (MPC)</b> and produces q* where <b>P = MPC</b>.</li>
+<li>But pollution imposes costs on <b>others</b>: the <b>marginal social cost (MSC)</b> = MPC + marginal external cost, which lies above MPC.</li>
+<li>The efficient quantity is q₀, where <b>P = MSC</b>.</li>
+<li>The market <b>produces too much</b>: q* &gt; q₀.</li>
+<li>Between q₀ and q*, extra production <b>costs society more</b> than it benefits consumers → the shaded triangle is lost social surplus (<b>DWL</b>).</li>
+<li>The market can be <b>in equilibrium</b> and still be <b>inefficient</b>.</li></ul>
+<div class="calc">Worked example: P = 10; MPC = 2 + q/5; external damage €4 per unit → MSC = 6 + q/5.<br>
+Private optimum: 10 = 2 + q/5 → <b>q* = 40</b>.<br>
+Social optimum: 10 = 6 + q/5 → <b>q₀ = 20</b>.<br>
+On each of the 20 “excess” units the social loss MSC − P rises from 0 to 4 → <b>DWL = ½ · (40 − 20) · 4 = €40</b>.</div>
+${c14ext("en","dwl")}`},
+terms:[
+{en:"Externality",hu:"externália (külső hatás)",def_hu:"Másokra hárított költség vagy haszon, amelyet a döntéshozó nem vesz figyelembe.",def_en:"A cost or benefit imposed on others that the decision-maker ignores."},
+{en:"Negative externality",hu:"negatív externália",def_hu:"Másokra hárított költség, pl. szennyezés, zaj.",def_en:"A cost imposed on others, e.g. pollution, noise."},
+{en:"Positive externality",hu:"pozitív externália",def_hu:"Másoknak juttatott haszon, pl. innovációs tovagyűrűzés.",def_en:"A benefit to others, e.g. innovation spillovers."},
+{en:"Marginal private cost (MPC)",hu:"magán-határköltség",def_hu:"A termelő által viselt határköltség.",def_en:"The marginal cost borne by the producer."},
+{en:"Marginal social cost (MSC)",hu:"társadalmi határköltség",def_hu:"MPC + a másokra hárított külső határköltség.",def_en:"MPC plus the marginal external cost on others."},
+{en:"Spillover",hu:"tovagyűrűző hatás",def_hu:"Egy tevékenység haszna, amely másokhoz is átszivárog (pl. tudás).",def_en:"Benefits of an activity that spill over to others (e.g. knowledge)."}],
+quiz:c14Q([
+{type:"mc",q:"With a negative externality, the market produces…",opts:["too much","too little","exactly the efficient amount"],a:0,ex:"q* > q₀."},
+{type:"num",q:"P = 10, MPC = 2 + q/5. What quantity does the firm choose?",a:40,tol:0,ex:"10 = 2 + q/5 → q = 40."},
+{type:"num",q:"External cost is 4 per unit, so MSC = 6 + q/5. What is the efficient quantity?",a:20,tol:0,ex:"10 = 6 + q/5 → q = 20."},
+{type:"num",q:"What is the deadweight loss (€)?",a:40,tol:0,hint:"½ · (40 − 20) · 4",ex:"½ · 20 · 4 = 40."},
+{type:"mc",q:"Innovation spillovers are an example of…",opts:["a positive externality","a negative externality","adverse selection"],a:0,ex:"Social benefit > private benefit."}])},
+/* 4 */
+{title:{hu:"Megoldások I: Coase-féle alku",en:"Solutions I: Coasean bargaining"},
+body:{
+hu:`<h4>A Coase-tétel</h4>
+<ul><li>Elvben, ha a <b>tulajdonjogok jól definiáltak</b>, a probléma <b>alkuval</b> megoldható:</li>
+<li>– ha a szomszéd bulit akar tartani, fizethetsz neki, hogy éjfélkor fejezze be – feltéve, hogy ezt jogilag ki tudod kényszeríteni;</li>
+<li>– a folyón lejjebb lévők, akik a szennyezést elszenvedik, fizethetnek a fenti szennyezőnek, hogy hagyja abba;</li>
+<li>– vagy a szennyező fizethet a lenti cégeknek a szennyezés jogáért.</li>
+<li><b>Coase-tétel</b>: ha a tulajdonjogok jól definiáltak és az <b>alku költségmentes</b>, a felek <b>hatékony</b> eredményben tudnak megállapodni.</li>
+<li>Az állam egyik szerepe: a tulajdonjogok <b>meghatározása és kikényszerítése</b>.</li>
+<li>Hogy <b>kié eredetileg a jog</b>, az a nyereség <b>elosztását</b> befolyásolja (a hatékony eredményt nem).</li></ul>
+<h4>Kidolgozott példa: a buli</h4>
+<div class="calc">A szomszédnak 50 €-t ér, hogy éjfél után is folytassa a bulit; neked 80 € kárt okoz (nem tudsz aludni).<br>
+Hatékony eredmény: a buli éjfélkor véget ér (80 &gt; 50).<br>
+<b>(a) A szomszédnak joga van zajongani</b>: te fizetsz neki 50 és 80 € között (pl. 65 €-t) → abbahagyja. Te: −65 (de megúszod a 80-as kárt → +15 a zajhoz képest), ő: +65 − 50 = +15.<br>
+<b>(b) Neked jogod van a csendhez</b>: a szomszédnak legfeljebb 50 €-t érne megvenni a jogot, de te legalább 80-at kérnél → nincs üzlet, a buli éjfélkor véget ér. Te +0 kárt szenvedsz, ő elveszti az 50 €-s örömöt.<br>
+Mindkét esetben: <b>buli vége éjfélkor</b> (hatékony) – csak az eltérő, ki fizet kinek.</div>
+<div class="note">Fordított számokkal (ha a szomszéd 100 €-t érne a buli, neked 80 a kár) a hatékony eredmény a buli folytatása – és ez is bármelyik jogkiosztásnál létrejönne alkuval.</div>`,
+en:`<h4>The Coase theorem</h4>
+<ul><li>In principle, if <b>property rights are well defined</b>, the problem can be solved by <b>bargaining</b>:</li>
+<li>– if your neighbour wants a party, you can pay them to finish by midnight – as long as you can legally enforce this;</li>
+<li>– those suffering pollution downstream can pay the upstream polluter to stop;</li>
+<li>– or the polluter can pay the downstream firms for the right to pollute.</li>
+<li><b>Coase theorem</b>: if property rights are well defined and <b>bargaining is costless</b>, the parties can negotiate an <b>efficient</b> outcome.</li>
+<li>One role of government is to <b>define and enforce</b> property rights.</li>
+<li><b>Who initially owns the rights</b> affects the <b>distribution</b> of gains (not the efficient outcome).</li></ul>
+<h4>Worked example: the party</h4>
+<div class="calc">Your neighbour values partying past midnight at €50; it costs you €80 (you can't sleep).<br>
+Efficient outcome: the party ends at midnight (80 &gt; 50).<br>
+<b>(a) The neighbour has the right to make noise</b>: you pay them between €50 and €80 (e.g. €65) → they stop. You: −65 (but avoid the 80 damage → +15 relative to noise); they: +65 − 50 = +15.<br>
+<b>(b) You have the right to quiet</b>: the right is worth at most €50 to the neighbour, but you would ask at least €80 → no deal; the party ends at midnight. You suffer no damage; they lose the €50 of fun.<br>
+In both cases: <b>the party ends at midnight</b> (efficient) – only who pays whom differs.</div>
+<div class="note">With reversed numbers (party worth €100 to the neighbour, damage €80 to you) the efficient outcome is that the party continues – and bargaining would produce this under either allocation of rights.</div>`},
+terms:[
+{en:"Coase theorem",hu:"Coase-tétel",def_hu:"Jól definiált tulajdonjogok és költségmentes alku mellett a felek hatékony eredményre jutnak.",def_en:"With well-defined property rights and costless bargaining, parties reach an efficient outcome."},
+{en:"Property rights",hu:"tulajdonjogok",def_hu:"Jogilag kikényszeríthető jogok egy erőforrás használatára.",def_en:"Legally enforceable rights to use a resource."},
+{en:"Bargaining",hu:"alku",def_hu:"A felek közötti tárgyalás egy kölcsönösen elfogadható megállapodásról.",def_en:"Negotiation between parties towards a mutually acceptable deal."},
+{en:"Transaction costs",hu:"tranzakciós költségek",def_hu:"Az alku, ellenőrzés és kikényszerítés költségei.",def_en:"The costs of bargaining, monitoring and enforcement."}],
+quiz:c14Q([
+{type:"mc",q:"The Coase theorem requires…",opts:["well-defined property rights and costless bargaining","a Pigovian tax","government provision"],a:0,ex:"Then private bargaining is efficient."},
+{type:"mc",q:"Under Coase, the initial allocation of rights affects…",opts:["the distribution of gains","whether the outcome is efficient","nothing at all"],a:0,ex:"Efficiency is the same; who pays differs."},
+{type:"mc",q:"Party worth €50 to the neighbour, damage €80 to you. The efficient outcome is that the party…",opts:["ends at midnight","continues","is moved to your flat"],a:0,ex:"80 > 50."},
+{type:"num",q:"If the neighbour has the right to noise, what is the maximum you would pay them to stop (€)?",a:80,tol:0,ex:"Up to your damage, €80."},
+{type:"num",q:"…and the minimum they would accept (€)?",a:50,tol:0,ex:"Their value of partying, €50."}])},
+/* 5 */
+{title:{hu:"Miért bukhat el az alku? A klímaváltozás",en:"Why bargaining can fail: climate change"},
+body:{
+hu:`<h4>A Coase-féle alku korlátai</h4>
+<ul><li><b>Nehéz kikényszeríteni a megállapodást</b>: hogyan állítasz le egy hangos bulit, vagy hogyan biztosítod, hogy a szomszéd valóban kifizessen, ahogy ígérte?</li>
+<li><b>Nehéz megfigyelni és ellenőrizni a betartást</b> (pl. a szennyezést).</li>
+<li><b>Nagy csoportok</b>: még a csoporton belül is nehéz megegyezni.<br>– Hogyan fizethetnénk mindannyian a légitársaságoknak, hogy kevesebbet repüljenek?<br>– Ez <b>kollektív cselekvési probléma</b>: nehéz megállapodni sok „kicsi” szereplővel (maga a közös fellépés is közjószág!).</li>
+<li>A kompenzációt felajánlóknak <b>pénz kell</b> a megállapodás finanszírozásához: mi van, ha a haszon csak a <b>jövőben</b> jelentkezik?</li>
+<li>Mi van, ha a kompenzálók <b>még nem is léteznek</b>? A klímaváltozás a jövő generációit érinti.</li></ul>
+<h4>A klímaváltozás: nehéz eset az alkura</h4>
+<ul><li>A szén-dioxid (CO₂) kibocsátás hozzájárul a globális klímaváltozáshoz.</li>
+<li>A következmények <b>országokon és generációkon át</b> terjednek.</li>
+<li><b>Milliárdnyi</b> ember érintett – és milliárdnyi ember hoz a kibocsátást befolyásoló döntést.</li>
+<li>A kormányoknak <b>eltérő érdekeik</b> és eltérő kikényszerítő erejük van.</li>
+<li>A jövőbeli költségek viselőinek nagy része <b>még meg sem született</b>.</li>
+<li>Ha a magánalku ilyen nehéz, milyen más megközelítés működhet? → állami eszközök: <b>szabályozás/kvóta</b>, <b>forgalmazható engedélyek</b>, <b>Pigou-adó</b>.</li></ul>
+<div class="note">Vizsgán: a Coase-tétel feltételei (jól definiált tulajdonjog, nulla tranzakciós költség) és az öt ok, amiért a gyakorlatban elbukhat (kikényszerítés, ellenőrzés, nagy csoportok, finanszírozás/időzítés, jövő generációk).</div>`,
+en:`<h4>Limits of Coasean bargaining</h4>
+<ul><li><b>Agreements are hard to enforce</b>: how do you stop a noisy party, or make sure the neighbour pays you as promised?</li>
+<li><b>Compliance is hard to observe and monitor</b> (e.g. pollution).</li>
+<li><b>Large groups</b>: it is hard to negotiate even within the group.<br>– How could we all pay airlines to produce less?<br>– A <b>collective-action problem</b>: hard to reach agreements with large groups of “small” agents (collective action is itself a public good!).</li>
+<li>Those offering compensation <b>need money</b> to fund an agreement: what if the benefits only arrive in the <b>future</b>?</li>
+<li>What if the compensators <b>don't exist yet</b>? Climate change affects future generations.</li></ul>
+<h4>Climate change: a hard case for bargaining</h4>
+<ul><li>Carbon dioxide (CO₂) emissions contribute to global climate change.</li>
+<li>The consequences spread <b>across countries and across generations</b>.</li>
+<li><b>Billions</b> of people are affected – and billions make decisions that affect emissions.</li>
+<li>Governments have <b>different interests</b> and different powers to enforce agreements.</li>
+<li>Many of those bearing future costs <b>do not yet exist</b>.</li>
+<li>If private bargaining is so difficult, what else might work? → government tools: <b>regulation/quotas</b>, <b>tradable permits</b>, <b>Pigovian taxes</b>.</li></ul>
+<div class="note">For the exam: the Coase theorem's conditions (well-defined property rights, zero transaction costs) and the five reasons it can fail in practice (enforcement, monitoring, large groups, funding/timing, future generations).</div>`},
+terms:[
+{en:"Enforcement",hu:"kikényszerítés",def_hu:"Annak biztosítása, hogy a megállapodást betartsák.",def_en:"Making sure an agreement is kept."},
+{en:"Monitoring",hu:"ellenőrzés, megfigyelés",def_hu:"A betartás figyelése (pl. a kibocsátás mérése).",def_en:"Observing compliance (e.g. measuring emissions)."},
+{en:"Future generations",hu:"jövő generációk",def_hu:"Még meg nem született emberek, akik a mai döntések következményeit viselik.",def_en:"People not yet born who bear the consequences of today's choices."},
+{en:"Carbon dioxide (CO₂)",hu:"szén-dioxid",def_hu:"Üvegházhatású gáz, a klímaváltozás fő okozója.",def_en:"A greenhouse gas, the main driver of climate change."}],
+quiz:c14Q([
+{type:"mc",q:"Which is NOT a reason Coasean bargaining fails in practice?",opts:["Property rights are well defined","Large groups make negotiation hard","Agreements are hard to enforce"],a:0,ex:"Well-defined rights are a condition for it to work."},
+{type:"mc",q:"Why is climate change especially hard for private bargaining?",opts:["Billions affected, across countries and generations","Only two firms are involved","There is no externality"],a:0,ex:"Huge numbers, and many affected people don't yet exist."},
+{type:"mc",q:"Collective action among many small agents is itself…",opts:["a public good","a private good","a monopoly"],a:0,ex:"Everyone benefits from it, so everyone wants to free ride."},
+{type:"mc",q:"What other approaches can governments use when bargaining fails?",opts:["Quotas, tradable permits, Pigovian taxes","Only voluntary donations","Nothing"],a:0,ex:"The rest of the class."}])},
+/* 6 */
+{title:{hu:"Megoldások II: közvetlen szabályozás és kvóták – te vagy a szabályozó",en:"Solutions II: direct regulation and quotas – you are the regulator"},
+body:{
+hu:`<h4>Közvetlen szabályozás</h4>
+<ul><li>Az állam <b>jogi korlátot</b> szabhat a kibocsátásra (vagy előírhat bizonyos technológiákat).</li>
+<li>Nehéz kérdések: mennyi szennyezés legyen megengedett? Tudja-e az állam ellenőrizni és kikényszeríteni? Mi van, ha a cégeknek <b>nagyon eltérő</b> a kibocsátáscsökkentési költsége?</li>
+<li>A rögzített, <b>nem forgalmazható kvóták</b> nem feltétlenül minimalizálják a szennyezéscsökkentés költségét. Segíthet, ha a cégek kereskedhetnek a kvótáikkal?</li>
+<li>Az externália-ábrán: az ideális kvóta a termelést <b>q₀-ra</b> korlátozná (q ≤ q₀), megakadályozva a q* − q₀ többletet. De honnan tudja a döntéshozó a helyes plafont, és hogyan ossza el a megengedett szennyezést a cégek között?</li></ul>
+<h4>Te vagy a szabályozó (a dia feladata)</h4>
+<div class="calc">Két cég ugyanannyit termel. <b>A</b> évente <b>20 tonna</b> CO₂-t bocsát ki, <b>B</b> <b>10 tonnát</b>.<br>
+Az állam <b>20%-kal</b> akarja csökkenteni az összkibocsátást: 30-ról <b>24 tonnára</b> → <b>6 tonna</b> csökkentés kell.<br>
+Egyik lehetőség: mindkét cég csökkentsen 20%-kal → A: −4 t, B: −2 t.</div>
+<h4>Mennyibe kerül ez?</h4>
+<div class="calc">A csökkentési költsége <b>20 $/tonna</b>, B-é <b>2 $/tonna</b>.<br>
+Arányos kvóta: 4 · 20 + 2 · 2 = 80 + 4 = <b>84 $</b>.<br>
+Olcsóbb megoldás: B csökkent mind a 6 tonnát: 6 · 2 = <b>12 $</b>.<br>
+Ugyanaz a környezeti eredmény (24 t), <b>72 $-ral olcsóbban</b>.</div>
+<h4>A kormány problémája</h4>
+<ul><li>Találtunk 12 $-os megoldást 84 $ helyett. De mi van, ha az állam <b>nem tudja</b>, mennyibe kerül az egyes cégeknek a csökkentés? A cégek <b>ismerik</b> a saját költségüket.</li>
+<li>Tervezhetünk-e olyan rendszert, amely a cégeket arra ösztönzi, hogy <b>maguk találják meg</b> az olcsóbb elosztást?</li>
+<li>Mi lenne, ha a cégek <b>kereskedhetnének</b> a kibocsátási engedélyeikkel? → következő blokk.</li></ul>
+<div class="note">Általános elv: a csökkentést ott a legolcsóbb elvégezni, ahol a <b>határköltsége a legalacsonyabb</b>. Hatékony elosztásnál a cégek határ-csökkentési költségei kiegyenlítődnek (vagy a legolcsóbb cég viseli az egészet, ha a költségek állandók).</div>`,
+en:`<h4>Direct regulation</h4>
+<ul><li>Governments can set <b>legal limits</b> on emissions (or require particular technologies).</li>
+<li>Hard questions: how much pollution should be permitted? Can the government monitor and enforce compliance? What if firms have <b>very different</b> costs of reducing emissions?</li>
+<li>Fixed, <b>non-tradable quotas</b> need not minimise the cost of reducing pollution. Could allowing firms to trade quotas help?</li>
+<li>On the externality diagram: an ideal quota would limit polluting production to <b>q₀</b> (q ≤ q₀), preventing the excess q* − q₀. But how can policymakers know the right cap, and how should permitted pollution be divided across firms?</li></ul>
+<h4>You are the regulator (the slide's exercise)</h4>
+<div class="calc">Two firms produce the same output. <b>A</b> emits <b>20 tonnes</b> of CO₂ a year, <b>B</b> <b>10 tonnes</b>.<br>
+The government wants to cut total emissions by <b>20%</b>: from 30 to <b>24 tonnes</b> → a <b>6-tonne</b> cut.<br>
+One possibility: both cut by 20% → A: −4 t, B: −2 t.</div>
+<h4>What does this policy cost?</h4>
+<div class="calc">A can reduce emissions at <b>$20 per tonne</b>, B at <b>$2 per tonne</b>.<br>
+Proportional quotas: 4 · 20 + 2 · 2 = 80 + 4 = <b>$84</b>.<br>
+Cheaper: B cuts all 6 tonnes: 6 · 2 = <b>$12</b>.<br>
+Same environmental result (24 t), <b>$72 cheaper</b>.</div>
+<h4>A problem for the government</h4>
+<ul><li>We found a $12 solution instead of $84. But what if the government <b>doesn't know</b> each firm's abatement cost? The firms <b>know</b> their own costs.</li>
+<li>Can we design a system that encourages firms to <b>discover</b> the cheaper allocation themselves?</li>
+<li>What if firms could <b>trade</b> their emissions permits? → next block.</li></ul>
+<div class="note">General principle: cut where the <b>marginal abatement cost is lowest</b>. At an efficient allocation, firms' marginal abatement costs are equalised (or, with constant costs, the cheapest firm does all of it).</div>`},
+terms:[
+{en:"Direct regulation",hu:"közvetlen szabályozás",def_hu:"Jogi korlátok vagy kötelező technológiák előírása.",def_en:"Setting legal limits or required technologies."},
+{en:"Quota",hu:"kvóta",def_hu:"Mennyiségi korlát (pl. a megengedett kibocsátás).",def_en:"A quantity limit (e.g. permitted emissions)."},
+{en:"Abatement cost",hu:"kibocsátáscsökkentési költség",def_hu:"Egy tonna szennyezés csökkentésének költsége.",def_en:"The cost of cutting one tonne of pollution."},
+{en:"Emissions cap",hu:"kibocsátási plafon",def_hu:"Az összes megengedett kibocsátás felső határa.",def_en:"The upper limit on total permitted emissions."}],
+quiz:c14Q([
+{type:"num",q:"A emits 20 t, B emits 10 t. A 20% cut is required. How many tonnes in total must be cut?",a:6,tol:0,ex:"20% of 30 = 6."},
+{type:"num",q:"A's abatement cost is $20/t, B's $2/t. What do proportional 20% cuts cost in total ($)?",a:84,tol:0,hint:"4 · 20 + 2 · 2",ex:"80 + 4 = 84."},
+{type:"num",q:"What is the cheapest way's cost ($) to cut 6 tonnes?",a:12,tol:0,ex:"B cuts all 6: 6 · 2 = 12."},
+{type:"mc",q:"Why might the government fail to find the cheapest allocation itself?",opts:["It does not know each firm's abatement costs","Firms have the same costs","Cutting emissions is free"],a:0,ex:"Firms know their costs; the government doesn't."}])},
+/* 7 */
+{title:{hu:"Forgalmazható kibocsátási jogok (cap and trade)",en:"Tradable permits (cap and trade)"},
+body:{
+hu:`<h4>Hogyan működik?</h4>
+<ul><li>(1) Az állam meghatároz egy <b>összkibocsátási plafont</b> (cap).</li>
+<li>(2) A cégek meghatározott számú <b>kibocsátási engedélyt</b> kapnak vagy vásárolnak.</li>
+<li>(3) A cégek <b>kereskedhetnek</b> az engedélyekkel: akinek drága a csökkentés, <b>vesz</b>; akinek olcsó, <b>csökkent és elad</b>.</li>
+<li>(4) A cégeknek a tényleges kibocsátásukat fedező engedélyeket <b>le kell adniuk</b>.</li>
+<li>A <b>plafon</b> határozza meg a teljes szennyezést; a <b>kereskedés</b> csökkenti a gazdasági költségét. Ellenőrzés és kikényszerítés továbbra is szükséges.</li></ul>
+<h4>Vissza a két céghez</h4>
+<div class="calc">Plafon: 24 tonna. <b>A 16</b> engedélyt kap, <b>B 8</b>-at. (A 20 t-t, B 10 t-t bocsátana ki.)<br>
+A egy engedély megvásárlásával megúszik egy 20 $-os csökkentést; B 2 $-ért felszabadíthat egy engedélyt.<br>
+Milyen áron kereskednek? <b>Bármely ár 2 $ és 20 $ között</b> mindkettőnek előnyös.<br>
+Tegyük fel: A 4 engedélyt vesz B-től. → A 20 t-t bocsát ki (16 + 4), B 4 t-t (8 − 4, azaz 6 t-t csökkent).<br>
+Összkibocsátás továbbra is <b>24 t</b>. A teljes csökkentési költség: <b>84 $ → 12 $</b>.</div>
+<div class="calc">Ki mennyit nyer, ha az ár 10 $/engedély?<br>
+A: 4 · 10 = 40 $-t fizet a 4 · 20 = 80 $-os csökkentés helyett → <b>+40 $</b>.<br>
+B: 6 t-t csökkent (12 $) és 40 $-t kap → nettó +28 $; arányos kvótánál −4 $ lett volna → <b>+32 $</b>.<br>
+Összesen 40 + 32 = <b>72 $</b> = 84 − 12 ✓</div>
+<h4>A gyakorlatban: az USA savas eső programja</h4>
+<ul><li>A kibocsátás-kereskedelem korai, nagy hatású példája: a <b>kén-dioxid (SO₂)</b> cap-and-trade rendszer az USA-ban, az <b>1990-es években</b>, a savas eső csökkentésére.</li>
+<li><b>2007-re</b> az éves SO₂-kibocsátás <b>43%-kal</b> csökkent az 1990-es szinthez képest,</li>
+<li>miközben a szénerőművek áramtermelése ugyanebben az időszakban <b>több mint 26%-kal nőtt</b>.</li></ul>
+<h4>Az EU kibocsátás-kereskedelmi rendszere (EU ETS)</h4>
+<ul><li><b>2005</b>-ben indult – nagy, valós cap-and-trade rendszer.</li>
+<li>Az erőműveknek és a nagy ipari kibocsátóknak engedélyt kell leadniuk a kibocsátásukért; a rendszer további ágazatokra bővült.</li>
+<li>Sok engedélyt <b>árvereznek</b>; néhányat <b>ingyen</b> osztanak ki a versenyképesség és a <b>„szén-szivárgás”</b> (carbon leakage: a termelés kevésbé szigorú országokba költözik) miatt – a globalizáció korlátja!</li>
+<li>A plafon <b>idővel csökken</b>, ami a kibocsátás csökkentésére és tisztább technológiába való befektetésre ösztönöz.</li>
+<li><b>2025-re</b> az ETS által lefedett ágazatok kibocsátása kb. <b>a felére</b> esett 2005-höz képest (Európai Bizottság, 2026. április 10.).</li></ul>
+<h4>Az EU ETS korai ártörténete: a piacnak jó szabályok kellenek</h4>
+<ul><li>Kérdés: miért eshet meredeken az engedély ára, ha a plafon változatlan? → mert a <b>kereslet</b> esik.</li>
+<li>A <b>2008-as pénzügyi válság</b> után csökkent az ipari aktivitás és az engedélyek iránti kereslet.</li>
+<li>Nagy <b>engedélytöbblet</b> alakult ki, az árak alacsonyak maradtak → gyengült a kibocsátáscsökkentési ösztönző.</li>
+<li>Ez inkább <b>piactervezési</b> probléma volt, nem annak bizonyítéka, hogy a kereskedelem nem működhet.</li>
+<li>Az EU bevezette a <b>Piaci Stabilitási Tartalékot</b> (Market Stability Reserve, 2019 óta működik), amely igazítja az engedélyek kínálatát.</li>
+<li>A későbbi kibocsátáscsökkenés jelentős – de mennyi köszönhető a kereskedelemnek, a megújulóenergia-politikának és a változó energiaáraknak?</li></ul>`,
+en:`<h4>How does it work?</h4>
+<ul><li>(1) The government sets an overall <b>emissions cap</b>.</li>
+<li>(2) Firms receive or buy a fixed number of <b>permits</b> to emit pollution.</li>
+<li>(3) Firms can <b>trade</b> permits: those with high abatement costs <b>buy</b>; those with low costs <b>cut emissions and sell</b>.</li>
+<li>(4) Firms must <b>surrender</b> permits covering their actual emissions.</li>
+<li>The <b>cap</b> determines total pollution; <b>trading</b> can reduce its economic cost. Monitoring and enforcement are still necessary.</li></ul>
+<h4>Back to our two firms</h4>
+<div class="calc">Cap: 24 tonnes. <b>A receives 16</b> permits, <b>B 8</b>. (A would emit 20 t, B 10 t.)<br>
+A can avoid spending $20 by buying one permit; B can free up a permit by spending $2.<br>
+At what price will they trade? <b>Any price between $2 and $20</b> benefits both.<br>
+Suppose A buys 4 permits from B → A emits 20 t (16 + 4), B emits 4 t (8 − 4, i.e. cuts 6 t).<br>
+Total emissions remain <b>24 t</b>. Total abatement costs: <b>$84 → $12</b>.</div>
+<div class="calc">Who gains how much at a price of $10 per permit?<br>
+A: pays 4 · 10 = $40 instead of abating at 4 · 20 = $80 → <b>+$40</b>.<br>
+B: cuts 6 t ($12) and receives $40 → net +$28; under proportional quotas it would have been −$4 → <b>+$32</b>.<br>
+Total 40 + 32 = <b>$72</b> = 84 − 12 ✓</div>
+<h4>In action: the US Acid Rain Program</h4>
+<ul><li>An early and influential example: the US <b>sulphur dioxide (SO₂)</b> cap-and-trade scheme, implemented in the <b>1990s</b> to reduce acid rain.</li>
+<li>By <b>2007</b>, annual SO₂ emissions had fallen <b>43%</b> from 1990 levels,</li>
+<li>even though electricity generation from coal-fired plants <b>rose more than 26%</b> over the same period.</li></ul>
+<h4>The EU Emissions Trading System (EU ETS)</h4>
+<ul><li>Launched in <b>2005</b>: a major real-world cap-and-trade system.</li>
+<li>Power plants and major industrial emitters must surrender permits for their emissions; the system has expanded to more sectors.</li>
+<li>Many allowances are <b>auctioned</b>; some are allocated <b>free</b> to address competitiveness and <b>carbon leakage</b> (production moving to countries with laxer rules) – the constraint of globalisation!</li>
+<li>The cap <b>falls over time</b>, creating an incentive to cut emissions and invest in cleaner technologies.</li>
+<li>By <b>2025</b>, emissions in ETS-covered sectors had fallen by about <b>half</b> relative to 2005 (European Commission, 10 April 2026).</li></ul>
+<h4>Early EU ETS prices: a market needs good rules</h4>
+<ul><li>Question: why might the permit price fall sharply even with the cap in place? → because <b>demand</b> falls.</li>
+<li>After the <b>2008 financial crisis</b>, industrial activity and demand for permits fell.</li>
+<li>A large <b>surplus</b> of allowances developed and prices stayed low, weakening incentives to cut emissions.</li>
+<li>This was arguably a problem of <b>market design</b>, not proof that trading can never work.</li>
+<li>The EU introduced a <b>Market Stability Reserve</b> (operating since 2019) to adjust the supply of allowances.</li>
+<li>The later fall in emissions is substantial – but how much is due to trading, renewable-energy policy and changing energy costs?</li></ul>`},
+terms:[
+{en:"Tradable permits (cap and trade)",hu:"forgalmazható kibocsátási jogok",def_hu:"Plafon + kereskedhető engedélyek; a csökkentés oda kerül, ahol olcsó.",def_en:"A cap plus tradable permits; abatement moves to where it is cheapest."},
+{en:"Permit / allowance",hu:"kibocsátási engedély",def_hu:"Egy tonna kibocsátás jogát adó egység.",def_en:"A unit giving the right to emit one tonne."},
+{en:"Acid rain",hu:"savas eső",def_hu:"SO₂-kibocsátásból eredő savas csapadék; az USA kereskedési programjának célpontja.",def_en:"Acidic precipitation from SO₂; target of the US trading programme."},
+{en:"EU ETS",hu:"EU kibocsátás-kereskedelmi rendszer",def_hu:"Az EU 2005-ben indult cap-and-trade rendszere.",def_en:"The EU's cap-and-trade system, launched in 2005."},
+{en:"Carbon leakage",hu:"szén-szivárgás",def_hu:"A szennyező termelés áttelepülése enyhébb szabályozású országokba.",def_en:"Polluting production moving to countries with laxer rules."},
+{en:"Market Stability Reserve",hu:"Piaci Stabilitási Tartalék",def_hu:"2019 óta működő EU-mechanizmus az engedélykínálat igazítására.",def_en:"EU mechanism since 2019 adjusting the supply of allowances."}],
+quiz:c14Q([
+{type:"mc",q:"A has abatement cost $20/t, B $2/t. In which price range will they trade permits?",opts:["Between $2 and $20","Below $2","Above $20"],a:0,ex:"A pays less than $20, B receives more than $2."},
+{type:"num",q:"A has 16 permits and buys 4 from B. How many tonnes does A emit?",a:20,tol:0,ex:"16 + 4 = 20."},
+{type:"num",q:"By what percentage had US SO₂ emissions fallen by 2007 compared with 1990?",a:43,tol:0,ex:"43%, while coal generation rose 26%+."},
+{type:"num",q:"In which year was the EU ETS launched?",a:2005,tol:0,ex:"2005."},
+{type:"mc",q:"Why did EU ETS prices fall after 2008?",opts:["Demand for permits fell, creating a surplus","The cap was abolished","Permits became illegal"],a:0,ex:"Lower industrial activity → surplus → low prices."},
+{type:"mc",q:"In cap and trade, what determines total pollution?",opts:["The cap","The permit price","The number of firms"],a:0,ex:"Trading only changes who abates and the cost."}])},
+/* 8 */
+{title:{hu:"Megoldások III: Pigou-adó és innováció",en:"Solutions III: Pigovian taxation and innovation"},
+body:{
+hu:`<h4>A Pigou-adó</h4>
+<ul><li>Kibocsátási plafon helyett az állam <b>adóztathat</b> is.</li>
+<li>A cél az externália <b>internalizálása</b>: a magándöntéshozó viselje a társadalmi költség nagyobb részét.</li>
+<li>Például: adó minden kibocsátott tonna CO₂ után.</li>
+<li>A cégek és fogyasztók ezután maguk döntik el, hogyan reagálnak – mint bármely relatív árváltozásra.</li>
+<li><b>Előnyök</b>: rugalmasság; <b>adóbevétel</b>, amely más célokat vagy kompenzációt finanszírozhat.</li>
+<li><b>Nehézség</b>: a helyes adó megállapításához ismerni kell a <b>külső költségeket</b>.</li></ul>
+<h4>Vissza az ábrához</h4>
+<ul><li>A <b>külső határköltséggel egyenlő</b> t adó miatt a cég <b>MPC + t = MSC</b>-vel szembesül.</li>
+<li>A cég ezután <b>q₀</b>-t választja q* helyett.</li>
+<li>A kvótával szemben az állam itt az <b>ösztönzőt változtatja meg</b>, nem közvetlenül a mennyiséget.</li></ul>
+<div class="calc">Előző példa: P = 10, MPC = 2 + q/5, külső kár 4/egység.<br>
+Adó t = 4 → a cég: 10 = 2 + q/5 + 4 → <b>q = 20 = q₀</b> ✓.<br>
+Adóbevétel: 4 · 20 = <b>80 €</b>; a DWL (40 €) <b>eltűnik</b>.</div>
+${c14ext("hu","tax")}
+<h4>Kvóta kontra adó</h4>
+<table class="t"><tr><th></th><th>Kvóta / cap and trade</th><th>Pigou-adó</th></tr>
+<tr><td>Mit rögzít az állam?</td><td>a <b>mennyiséget</b> (kibocsátást)</td><td>az <b>árat</b> (szennyezés költségét)</td></tr>
+<tr><td>Mi bizonytalan?</td><td>az engedély ára</td><td>a végső kibocsátás</td></tr>
+<tr><td>Szükséges információ</td><td>a helyes plafon</td><td>a külső költség</td></tr></table>
+<h4>Miért ösztönözhetnek az adók innovációra?</h4>
+<ul><li>Az adónak <b>azonnali és dinamikus</b> hatása is lehet.</li>
+<li>A szennyező ráfordítások árának megváltoztatásával nő az ösztönző a <b>zöld energia</b> és az új zöld technológiák használatára.</li>
+<li>Ez pontosan ugyanaz a logika, mint az ipari forradalomnál látott <b>„indukált innováció”</b> érvelés (drága munka, olcsó energia → munkamegtakarító gépek).</li></ul>
+<h4>Konzervatív terv a klímáért (2017)</h4>
+<p>Konzervatív közgazdászok (<b>Martin Feldstein, Greg Mankiw</b>) és <b>Ted Halstead</b> klímaaktivista javaslata:</p>
+<ul><li>(1) Szövetségi <b>CO₂-adó</b>, amely idővel emelkedik;</li>
+<li>(2) a bevételt negyedéves <b>„osztalékcsekkekként”</b> visszaadják az átlagos amerikaiaknak;</li>
+<li>(3) <b>határkiigazítás</b> (border adjustment) a hasonló politikát nem alkalmazó országokkal folytatott kereskedelemben;</li>
+<li>(4) az adó miatt szükségtelenné váló <b>szabályozások eltörlése</b>.</li></ul>`,
+en:`<h4>The Pigovian tax</h4>
+<ul><li>Instead of setting an emissions cap, the government can <b>tax</b>.</li>
+<li>The aim is to <b>internalise the externality</b>: make the private decision-maker bear more of the social cost.</li>
+<li>For instance, a tax on each tonne of CO₂ emitted.</li>
+<li>Firms and consumers then choose how to respond, as they would to any change in relative prices.</li>
+<li><b>Advantages</b>: flexibility; <b>tax revenue</b> that can fund other priorities or compensation.</li>
+<li><b>Challenge</b>: setting the right tax requires information about the <b>external costs</b>.</li></ul>
+<h4>Back to the diagram</h4>
+<ul><li>A tax t <b>equal to the marginal external cost</b> makes the firm face <b>MPC + t = MSC</b>.</li>
+<li>The firm then chooses <b>q₀</b> rather than q*.</li>
+<li>Unlike a quota, the government <b>changes the incentive</b> rather than setting quantity directly.</li></ul>
+<div class="calc">Previous example: P = 10, MPC = 2 + q/5, external cost 4 per unit.<br>
+Tax t = 4 → the firm: 10 = 2 + q/5 + 4 → <b>q = 20 = q₀</b> ✓.<br>
+Tax revenue: 4 · 20 = <b>€80</b>; the DWL (€40) <b>disappears</b>.</div>
+${c14ext("en","tax")}
+<h4>Quota vs tax</h4>
+<table class="t"><tr><th></th><th>Quota / cap and trade</th><th>Pigovian tax</th></tr>
+<tr><td>What does the state fix?</td><td>the <b>quantity</b> (emissions)</td><td>the <b>price</b> (cost of pollution)</td></tr>
+<tr><td>What is uncertain?</td><td>the permit price</td><td>final emissions</td></tr>
+<tr><td>Information needed</td><td>the right cap</td><td>the external cost</td></tr></table>
+<h4>Why taxes can encourage innovation</h4>
+<ul><li>Taxation can have both <b>immediate and dynamic</b> effects.</li>
+<li>By changing the price of polluting inputs, there is more incentive to use <b>green energy</b> and new green technologies.</li>
+<li>This is exactly the same logic as the <b>“induced innovation”</b> arguments for the Industrial Revolution (expensive labour, cheap energy → labour-saving machines).</li></ul>
+<h4>A conservative plan for climate action (2017)</h4>
+<p>Proposed by conservative economists (<b>Martin Feldstein, Greg Mankiw</b>) and climate campaigner <b>Ted Halstead</b>:</p>
+<ul><li>(1) A federal <b>tax on CO₂</b> emissions, rising over time;</li>
+<li>(2) proceeds returned to ordinary Americans via quarterly <b>dividend checks</b>;</li>
+<li>(3) <b>border adjustments</b> for trade with countries without comparable policies;</li>
+<li>(4) <b>removal of regulations</b> made unnecessary by the tax.</li></ul>`},
+terms:[
+{en:"Pigovian tax",hu:"Pigou-adó",def_hu:"A külső határköltséggel egyenlő adó, amely internalizálja az externáliát.",def_en:"A tax equal to the marginal external cost, internalising the externality."},
+{en:"Internalise",hu:"internalizál",def_hu:"A külső költséget a döntéshozóra hárítja, hogy figyelembe vegye.",def_en:"Make the decision-maker bear the external cost so they account for it."},
+{en:"Carbon tax",hu:"szén-dioxid-adó",def_hu:"Adó a kibocsátott CO₂ tonnái után.",def_en:"A tax per tonne of CO₂ emitted."},
+{en:"Induced innovation",hu:"indukált innováció",def_hu:"A relatív árak változása által kiváltott technológiai fejlődés.",def_en:"Technological change driven by changes in relative prices."},
+{en:"Border adjustment",hu:"határkiigazítás",def_hu:"Vám/visszatérítés az import/export széntartalma után, hogy ne legyen szén-szivárgás.",def_en:"Charging imports (rebating exports) for carbon content to prevent leakage."},
+{en:"Carbon dividend",hu:"szén-osztalék",def_hu:"A szén-dioxid-adó bevételének visszaosztása a lakosságnak.",def_en:"Returning carbon-tax revenue to citizens."}],
+quiz:c14Q([
+{type:"num",q:"MPC = 2 + q/5, P = 10, external cost 4 per unit. What Pigovian tax per unit is optimal (€)?",a:4,tol:0,ex:"Equal to the marginal external cost."},
+{type:"num",q:"With that tax, what quantity does the firm choose?",a:20,tol:0,ex:"10 = 6 + q/5 → q = 20."},
+{type:"num",q:"How much tax revenue is raised (€)?",a:80,tol:0,ex:"4 · 20 = 80."},
+{type:"mc",q:"A Pigovian tax fixes the … of pollution, while a quota fixes the …",opts:["price; quantity","quantity; price","quantity; quantity"],a:0,ex:"Tax = price instrument; quota = quantity instrument."},
+{type:"mc",q:"Which was part of the 2017 conservative climate plan?",opts:["Carbon-tax revenue returned as dividend checks","A ban on all cars","Free permits for everyone"],a:0,ex:"Feldstein, Mankiw and Halstead."}])},
+/* 9 */
+{title:{hu:"Piaci kudarc kontra állami kudarc – összefoglalás",en:"Market failure vs government failure – summary"},
+body:{
+hu:`<h4>Miért avatkozik be az állam?</h4>
+<ul><li>Számos indok van: <b>hatékonyság</b> és <b>méltányosság</b> is.</li>
+<li><b>Alapintézmények</b>: tulajdonjogok és a szerződések kikényszerítése.</li>
+<li>Piaci kudarcok, amelyeket a szakpolitika talán korrigálni tud.</li>
+<li>De egy piaci kudarc <b>azonosítása nem ugyanaz</b>, mint annak bizonyítása, hogy az állam javítani tud az eredményen!</li>
+<li>Az államnak a <b>makrogazdaság irányításában</b> és a <b>szociális védőháló</b> biztosításában is szerepe van.</li></ul>
+<h4>Állami kudarc</h4>
+<p>Még ha a piacok tökéletlenek is, honnan tudjuk, hogy az állam jobban csinálja? Az <b>állami kudarc</b> lehetséges forrásai:</p>
+<ul><li><b>Információ</b>: megvan-e az államnak a piac megjavításához szükséges tudás?</li>
+<li><b>Kompetencia és tisztesség</b>: hozzáértők, becsületesek és közszellemű-e a politikusok és köztisztviselők?</li>
+<li><b>Demokratikus ösztönzők</b>: a demokrácia a jó kormányzást jutalmazza – vagy a rövid távú előnyöket a hosszú távú befektetésekkel szemben?</li>
+<li><b>Költségek</b>: mekkorák az adminisztrációs és adóbeszedési költségek?</li>
+<li><b>Szabályozói foglyul ejtés</b> (regulatory capture): a szabályozók végül azokat szolgálják, akiket szabályozniuk kellene?</li>
+<li><b>Állami kapacitás</b>: képes-e az állam végrehajtani a szakpolitikát?</li></ul>
+<div class="note">Hogy hogyan mérlegeljük a piaci és az állami kudarcot, az egy <b>fontos politikai választóvonal</b>.</div>
+<h4>Összefoglalás</h4>
+<ul><li>A piacok <b>alulkínálhatják a közjavakat</b>, és ösztönözhetik a potyautasságot.</li>
+<li><b>Externáliák</b> akkor keletkeznek, ha egy cselekvés olyan költséget vagy hasznot okoz másoknak, amelyet a magándöntés nem vesz teljesen figyelembe.</li>
+<li>Megoldások: <b>magánalku</b> és kollektív megállapodások (Coase); <b>közvetlen szabályozás és kvóták</b>; <b>forgalmazható engedélyek</b> és <b>szennyezési adók</b>.</li>
+<li>Minden megközelítés kompromisszumokkal jár: hatékonyság, elosztás, információ és politikai megvalósíthatóság terén.</li>
+<li>A <b>klímaváltozás</b> mindezeket a nehézségeket egyesíti.</li></ul>
+<div class="box"><b>Vizsgára:</b> kulcsfogalmak – közjavak, közös erőforrások, potyautas-probléma; externáliák; magán- vs társadalmi költség és haszon. Példák – US savas eső program, EU ETS; klímaváltozás és a konzervatív szén-dioxid-adó. Fogalmak – Coase-alku és korlátai; kvóta vs forgalmazható engedély; Pigou-adó; piaci vs állami kudarc. Gyakorold: q* és q₀, DWL, Pigou-adó; a két cég feladatát (84 vs 12 $, kereskedési ársáv).</div>`,
+en:`<h4>Why does government intervene?</h4>
+<ul><li>There are several rationales: both <b>efficiency</b> and <b>equity</b>.</li>
+<li><b>Basic institutions</b>: property rights and contract enforcement.</li>
+<li>Market failures that policy might be able to correct.</li>
+<li>But <b>identifying</b> a market failure is not the same as showing that government can improve the outcome!</li>
+<li>Government also plays a role in managing the <b>macroeconomy</b> and providing a <b>social safety net</b>.</li></ul>
+<h4>Government failure</h4>
+<p>Even if markets are imperfect, how do we know government will do better? Possible sources of <b>government failure</b>:</p>
+<ul><li><b>Information</b>: does government have the information to fix the market?</li>
+<li><b>Competence and honesty</b>: are politicians and civil servants competent, honest and public-spirited?</li>
+<li><b>Democratic incentives</b>: does democracy reward good governance – or short-term benefits over long-term investments?</li>
+<li><b>Costs</b>: what are the administrative and tax-raising costs?</li>
+<li><b>Regulatory capture</b>: do regulators end up serving those they should regulate?</li>
+<li><b>State capacity</b>: can the state actually carry out the policy?</li></ul>
+<div class="note">How we weigh market failure against government failure is a <b>major political dividing line</b>.</div>
+<h4>Summary</h4>
+<ul><li>Markets can <b>underprovide public goods</b> and encourage free riding.</li>
+<li><b>Externalities</b> arise when actions impose costs or benefits on others that private decisions do not fully take into account.</li>
+<li>Solutions: <b>private bargaining</b> and collective agreements (Coase); <b>direct regulation and quotas</b>; <b>tradable permits</b> and <b>pollution taxes</b>.</li>
+<li>Every approach involves trade-offs in efficiency, distribution, information and political feasibility.</li>
+<li><b>Climate change</b> brings all these difficulties together.</li></ul>
+<div class="box"><b>For the exam:</b> key terms – public goods, common resources, free-rider problems; externalities; private vs social costs and benefits. Examples – US acid rain programme, EU ETS; climate change and the conservative carbon-tax proposal. Concepts – Coasean bargaining and its limits; quotas vs tradable permits; Pigovian taxation; market vs government failure. Practise: q* and q₀, DWL, Pigovian tax; the two-firm exercise ($84 vs $12, the trading price range).</div>`},
+terms:[
+{en:"Government failure",hu:"állami kudarc",def_hu:"Amikor az állami beavatkozás rontja vagy nem javítja az eredményt.",def_en:"When government intervention worsens or fails to improve outcomes."},
+{en:"Regulatory capture",hu:"szabályozói foglyul ejtés",def_hu:"A szabályozó a szabályozott iparág érdekeit kezdi szolgálni.",def_en:"Regulators come to serve the industry they regulate."},
+{en:"State capacity",hu:"állami kapacitás",def_hu:"Az állam képessége a szakpolitikák végrehajtására.",def_en:"The state's ability to implement policies."},
+{en:"Social safety net",hu:"szociális védőháló",def_hu:"Az állam által nyújtott alapvető biztonsági ellátások.",def_en:"Basic protections provided by the state."},
+{en:"Contract enforcement",hu:"szerződések kikényszerítése",def_hu:"Az állam biztosítja, hogy a szerződéseket betartsák.",def_en:"The state ensures contracts are honoured."}],
+quiz:c14Q([
+{type:"mc",q:"Regulators ending up serving the industry they regulate is called…",opts:["regulatory capture","adverse selection","carbon leakage"],a:0,ex:"A source of government failure."},
+{type:"mc",q:"Does identifying a market failure prove that government intervention will help?",opts:["No","Yes","Only for public goods"],a:0,ex:"Government failure must be weighed too."},
+{type:"mc",q:"Which is a source of government failure?",opts:["Lack of information to fix the market","Well-defined property rights","Low abatement costs"],a:0,ex:"Information, competence, incentives, costs, capture, capacity."},
+{type:"mc",q:"Which issue “brings all these difficulties together” according to the summary?",opts:["Climate change","Dirty kitchens","Used cars"],a:0,ex:"Public good, externality, bargaining failure, government failure."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
