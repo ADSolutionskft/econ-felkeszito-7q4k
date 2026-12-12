@@ -4614,6 +4614,705 @@ ex:{hu:"És a jövő technológiáit sem látja előre.",en:"Nor can it foresee 
 ex:{hu:"Holtteher-veszteség (deadweight loss).",en:"Deadweight loss."}}]}
 ]});
 
+const c09arrow=`<defs><marker id="ar9" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c09axes(w,h,yl,xl){return `${c09arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar9)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar9)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c09eq(l){const hu=l==="hu";const X=q=>60+q*3.4,Y=p=>220-p*3.8;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c09axes(470,260,hu?"Ár (P)":"Price (P)",hu?"Mennyiség (Q)":"Quantity (Q)")}
+<polygon points="${X(0)},${Y(50)} ${X(0)},${Y(30)} ${X(40)},${Y(30)}" fill="#cfe0f5"/><polygon points="${X(0)},${Y(30)} ${X(0)},${Y(10)} ${X(40)},${Y(30)}" fill="#cfead8"/>
+<line x1="${X(0)}" y1="${Y(50)}" x2="${X(100)}" y2="${Y(0)}" stroke="#1d5fa8" stroke-width="3"/><line x1="${X(0)}" y1="${Y(10)}" x2="${X(90)}" y2="${Y(55)}" stroke="#b3261e" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(30)}" x2="${X(40)}" y2="${Y(30)}" stroke="#555" stroke-dasharray="4 4"/><line x1="${X(40)}" y1="${Y(30)}" x2="${X(40)}" y2="${Y(0)}" stroke="#555" stroke-dasharray="4 4"/><circle cx="${X(40)}" cy="${Y(30)}" r="5" fill="#1f2328"/>
+<text x="${X(20)}" y="${Y(47)}" font-size="12" fill="#1d5fa8">${hu?"fogyasztói többlet = 400":"consumer surplus = 400"}</text><text x="${X(2)}" y="${Y(3)}" font-size="12" fill="#1d7a46">${hu?"termelői többlet = 400":"producer surplus = 400"}</text>
+<text x="${X(86)}" y="${Y(9)}" font-size="12" fill="#1d5fa8">D</text><text x="${X(82)}" y="${Y(54)}" font-size="12" fill="#b3261e">S</text>
+<text x="${X(44)}" y="${Y(32)}" font-size="12">${hu?"egyensúly":"equilibrium"} (40; 30)</text>
+<text x="56" y="${Y(50)+4}" font-size="11" text-anchor="end">50</text><text x="56" y="${Y(30)+4}" font-size="11" text-anchor="end">30</text><text x="56" y="${Y(10)+4}" font-size="11" text-anchor="end">10</text><text x="${X(40)}" y="234" font-size="11" text-anchor="middle">40</text><text x="${X(100)}" y="234" font-size="11" text-anchor="middle">100</text></svg>
+<figcaption class="note">${hu?"Kereslet: Q = 100 − 2P (kék). Kínálat: Q = −20 + 2P (piros). Az egyensúlyban P = 30, Q = 40. A kék háromszög a fogyasztói, a zöld a termelői többlet.":"Demand: Q = 100 − 2P (blue). Supply: Q = −20 + 2P (red). In equilibrium P = 30, Q = 40. The blue triangle is consumer surplus, the green one producer surplus."}</figcaption></figure>`;}
+function c09shift(l,k){const hu=l==="hu";const X=q=>60+q*3.4,Y=p=>220-p*3.3;const d=k==="d";
+const old=`<line x1="${X(0)}" y1="${Y(50)}" x2="${X(100)}" y2="${Y(0)}" stroke="#1d5fa8" stroke-width="${d?2:3}" ${d?'stroke-dasharray="6 4"':''}/><line x1="${X(0)}" y1="${Y(10)}" x2="${X(100)}" y2="${Y(60)}" stroke="#b3261e" stroke-width="${d?3:2}" ${d?'':'stroke-dasharray="6 4"'}/>`;
+const nw=d?`<line x1="${X(0)}" y1="${Y(60)}" x2="${X(110)}" y2="${Y(5)}" stroke="#1d5fa8" stroke-width="3"/><text x="${X(104)}" y="${Y(10)}" font-size="12" fill="#1d5fa8">D₂</text><text x="${X(86)}" y="${Y(2)}" font-size="12" fill="#1d5fa8">D₁</text><text x="${X(96)}" y="${Y(52)}" font-size="12" fill="#b3261e">S</text>`
+:`<line x1="${X(0)}" y1="${Y(20)}" x2="${X(80)}" y2="${Y(60)}" stroke="#b3261e" stroke-width="3"/><text x="${X(70)}" y="${Y(58)}" font-size="12" fill="#b3261e">S₂</text><text x="${X(97)}" y="${Y(50)}" font-size="12" fill="#b3261e">S₁</text><text x="${X(96)}" y="${Y(5)}" font-size="12" fill="#1d5fa8">D</text>`;
+const e2=d?[50,35]:[30,35];
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c09axes(470,260,hu?"Ár (P)":"Price (P)",hu?"Mennyiség (Q)":"Quantity (Q)")}${old}${nw}
+<circle cx="${X(40)}" cy="${Y(30)}" r="5" fill="#777"/><text x="${X(40)}" y="${Y(30)-9}" font-size="12" fill="#555" text-anchor="middle">E₁</text>
+<circle cx="${X(e2[0])}" cy="${Y(e2[1])}" r="5" fill="#1f2328"/><text x="${X(e2[0])}" y="${Y(e2[1])-9}" font-size="12" text-anchor="middle">E₂</text>
+<line x1="${X(0)}" y1="${Y(35)}" x2="${X(e2[0])}" y2="${Y(35)}" stroke="#555" stroke-dasharray="3 3"/><line x1="${X(0)}" y1="${Y(30)}" x2="${X(40)}" y2="${Y(30)}" stroke="#aaa" stroke-dasharray="3 3"/>
+<text x="56" y="${Y(35)}" font-size="11" text-anchor="end">35</text><text x="56" y="${Y(30)+9}" font-size="11" text-anchor="end">30</text></svg>
+<figcaption class="note">${d?(hu?"Keresletnövekedés (például nő a jövedelem): a keresleti görbe jobbra tolódik (D₁ → D₂). Az új egyensúlyban az ár és a mennyiség is nő: P 30 → 35, Q 40 → 50.":"An increase in demand (e.g. higher income): the demand curve shifts right (D₁ → D₂). In the new equilibrium both price and quantity rise: P 30 → 35, Q 40 → 50."):(hu?"Kínálatcsökkenés (például drágul az alapanyag): a kínálati görbe balra/felfelé tolódik (S₁ → S₂). Az ár nő, a mennyiség csökken: P 30 → 35, Q 40 → 30.":"A decrease in supply (e.g. a dearer input): the supply curve shifts left/up (S₁ → S₂). Price rises, quantity falls: P 30 → 35, Q 40 → 30.")}</figcaption></figure>`;}
+function c09poke(l){const hu=l==="hu";const X=q=>60+q*85,Y=p=>220-p*17.5;
+const D=[10,8,6,2],S=[2,6,7.5,9];let dp="",sp="";
+D.forEach((p,i)=>{dp+=`${X(i)},${Y(p)} ${X(i+1)},${Y(p)} `;if(i<3)dp+=`${X(i+1)},${Y(D[i+1])} `;});
+S.forEach((p,i)=>{sp+=`${X(i)},${Y(p)} ${X(i+1)},${Y(p)} `;if(i<3)sp+=`${X(i+1)},${Y(S[i+1])} `;});
+const nm=hu?["Ricky","Sarah","Tom","Ursula"]:["Ricky","Sarah","Tom","Ursula"],sn=["Anna","Bob","Charlie","Diana"];
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c09axes(470,260,hu?"Ár (€)":"Price (€)",hu?"Kártyák száma":"Number of cards")}
+<rect x="${X(0)}" y="${Y(10)}" width="85" height="${(10-7)*17.5}" fill="#cfe0f5"/><rect x="${X(1)}" y="${Y(8)}" width="85" height="${17.5}" fill="#cfe0f5"/>
+<rect x="${X(0)}" y="${Y(7)}" width="85" height="${(7-2)*17.5}" fill="#cfead8"/><rect x="${X(1)}" y="${Y(7)}" width="85" height="${17.5}" fill="#cfead8"/>
+<polyline points="${dp}" fill="none" stroke="#1d5fa8" stroke-width="3"/><polyline points="${sp}" fill="none" stroke="#b3261e" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(7)}" x2="${X(4.4)}" y2="${Y(7)}" stroke="#1f2328" stroke-dasharray="5 4"/><text x="${X(4.4)}" y="${Y(7)-5}" font-size="12" text-anchor="end">P = 7</text>
+${D.map((p,i)=>`<text x="${X(i+0.5)}" y="${Y(p)-5}" font-size="10" fill="#1d5fa8" text-anchor="middle">${nm[i]} ${p}</text>`).join("")}
+${S.map((p,i)=>`<text x="${X(i+0.5)}" y="${i===2?Y(p)-5:Y(p)+13}" font-size="10" fill="#b3261e" text-anchor="middle">${sn[i]} ${p}</text>`).join("")}
+${[1,2,3,4].map(q=>`<text x="${X(q)}" y="234" font-size="11" text-anchor="middle">${q}</text>`).join("")}</svg>
+<figcaption class="note">${hu?"Lépcsős keresleti (kék, WTP) és kínálati (piros, WTA) görbe. P = 7-nél 2 kártya cserél gazdát. Kék terület: fogyasztói többlet (3 + 1 = 4); zöld terület: termelői többlet (5 + 1 = 6).":"Step demand (blue, WTP) and supply (red, WTA) curves. At P = 7, 2 cards change hands. Blue area: consumer surplus (3 + 1 = 4); green area: producer surplus (5 + 1 = 6)."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c09",n:9,
+title:{hu:"Piaci kereslet és piaci kínálat",en:"Market demand and market supply"},
+intro:{hu:"Részletes kivonat: átlépünk a makroökonómiából a mikroökonómiába. Mi a piac és a versenypiac; a piaci egyensúly fogalma; a keresleti és a kínálati görbe, mozgás a görbén és a görbe eltolódása; egyensúlyi ár és mennyiség kiszámítása; fogyasztói és termelői többlet; a Pokémon-kártyák piaca (fizetési és elfogadási hajlandóság); összehasonlító statika (keresleti és kínálati sokkok, adó); az árrugalmasság és meghatározói.",
+en:"Detailed summary: we move from macroeconomics to microeconomics. What a market and a competitive market are; the concept of market equilibrium; the demand and supply curves, movements along versus shifts of a curve; calculating the equilibrium price and quantity; consumer and producer surplus; the market for Pokémon cards (willingness to pay and to accept); comparative statics (demand and supply shocks, a tax); price elasticity and its determinants."},
+blocks:[
+/* 0 */
+{title:{hu:"Makróból mikróba: mi a közgazdaságtan?",en:"From macro to micro: what is economics?"},
+body:{
+hu:`<p>Eddig a <b>hosszú távú gazdasági növekedést</b> néztük (makroökonómia). Mostantól az egyes <b>gazdasági szereplők döntéseit</b> elemezzük: a <b>vállalatokét</b> (termelők) és a <b>fogyasztókét</b> – és ebből építjük fel a <b>piaci kimeneteleket</b> a kereslet–kínálat modellel.</p>
+<h4>A kurzus felépítése</h4>
+<ol><li><b>Eddig: a gazdasági növekedés hosszú távja</b> – „nagy magyarázatok” (intézmények, földrajz); Malthustól az ipari forradalomig; konvergencia és divergencia.</li>
+<li><b>Most: hogyan működnek (hogyan kellene működniük) a piacok</b> – fogyasztáselmélet és vállalatelmélet; kereslet és kínálat; piaci kudarcok; egyenlőtlenség.</li>
+<li><b>Később: makrogazdasági politika.</b></li></ol>
+<h4>Mi a közgazdaságtan?</h4>
+<ul><li>Oxford-szótár: „az a tudományág, amely a <b>vagyon előállításával, fogyasztásával és átruházásával</b> foglalkozik”.</li>
+<li>CORE Econ: „annak vizsgálata, hogyan lépnek kapcsolatba az emberek <b>egymással és természeti környezetükkel</b> megélhetésük előállítása során, és ez hogyan <b>változik az időben</b>”.</li></ul>
+<table class="t"><tr><th>Makroökonómia</th><th>Mikroökonómia</th></tr>
+<tr><td>a <b>gazdaság egésze</b>: GDP, növekedés, infláció, munkanélküliség</td><td>az <b>egyes szereplők</b> (vállalatok, háztartások) és az egyes <b>piacok</b></td></tr>
+<tr><td>példa: miért nőtt az egy főre jutó jövedelem 1800 után?</td><td>példa: miért drágul a benzin, ha nő a kereslet?</td></tr></table>
+<div class="box"><b>Mire figyelj:</b> a mikroökonómia „építőkockákból” dolgozik: előbb megértjük, mit akar <b>venni</b> a vevő (kereslet) és mit akar <b>eladni</b> az eladó (kínálat), aztán azt, hogy hol találkoznak (egyensúly).</div>`,
+en:`<p>So far we have studied <b>long-run economic growth</b> (macroeconomics). From now on we analyse the <b>decisions of individual economic agents</b>: <b>firms</b> (producers) and <b>consumers</b> – and build up to <b>market outcomes</b> with the model of demand and supply.</p>
+<h4>Overview of the course</h4>
+<ol><li><b>So far: the long run of economic growth</b> – “big explanations” (institutions, geography); from Malthus to the Industrial Revolution; convergence and divergence.</li>
+<li><b>Next: how markets (are supposed to) work</b> – consumer theory and the theory of the firm; demand and supply; market failure; inequality.</li>
+<li><b>Future: macroeconomic policy.</b></li></ol>
+<h4>What is economics?</h4>
+<ul><li>Oxford Dictionary: “the branch of knowledge concerned with the <b>production, consumption, and transfer of wealth</b>”.</li>
+<li>CORE Econ: “the study of how people interact <b>with each other and with their natural surroundings</b> in producing their livelihoods, and how this <b>changes over time</b>”.</li></ul>
+<table class="t"><tr><th>Macroeconomics</th><th>Microeconomics</th></tr>
+<tr><td>the <b>overall economy</b>: GDP, growth, inflation, unemployment</td><td>individual <b>agents</b> (firms, households) and individual <b>markets</b></td></tr>
+<tr><td>example: why did income per head rise after 1800?</td><td>example: why does petrol get dearer when demand rises?</td></tr></table>
+<div class="box"><b>Watch out:</b> microeconomics works with “building blocks”: first we understand what buyers want to <b>buy</b> (demand) and what sellers want to <b>sell</b> (supply), then where they meet (equilibrium).</div>`},
+terms:[
+{en:"Microeconomics",hu:"mikroökonómia",def_hu:"Az egyes szereplők (vállalatok, háztartások) és piacok vizsgálata.",def_en:"The study of individual agents (firms, households) and markets."},
+{en:"Macroeconomics",hu:"makroökonómia",def_hu:"A gazdaság egészének vizsgálata (növekedés, infláció, munkanélküliség).",def_en:"The study of the overall economy (growth, inflation, unemployment)."},
+{en:"Economic agent",hu:"gazdasági szereplő",def_hu:"Döntéshozó egység: fogyasztó, háztartás, vállalat, állam.",def_en:"A decision-making unit: consumer, household, firm, government."},
+{en:"Firm (producer)",hu:"vállalat (termelő)",def_hu:"Árut vagy szolgáltatást előállító és eladó szervezet.",def_en:"An organisation that produces and sells goods or services."}],
+quiz:[
+{type:"mc",q:{hu:"Mivel foglalkozik a mikroökonómia?",en:"What does microeconomics study?"},
+opts:{hu:["Az egyes szereplőkkel (vállalatok, háztartások) és piacokkal","A gazdaság egészével, például a GDP-vel","Csak az állami költségvetéssel"],en:["Individual agents (firms, households) and markets","The overall economy, e.g. GDP","Only the government budget"]},a:0,
+ex:{hu:"A makroökonómia a gazdaság egészét vizsgálja.",en:"Macroeconomics studies the overall economy."}},
+{type:"mc",q:{hu:"Melyik kérdés makroökonómiai?",en:"Which question is macroeconomic?"},
+opts:{hu:["Miért nőtt a GDP egy főre 1800 után?","Mennyi Pokémon-kártyát adnak el 7 euróért?","Mennyit fizetne Sarah egy kártyáért?"],en:["Why did GDP per head rise after 1800?","How many Pokémon cards are sold at €7?","How much would Sarah pay for a card?"]},a:0,
+ex:{hu:"Az egész gazdaságra vonatkozik.",en:"It concerns the whole economy."}},
+{type:"mc",q:{hu:"Ki a két fő szereplő, akinek a döntéseit a kurzus következő része elemzi?",en:"Who are the two main agents whose decisions the next part of the course analyses?"},
+opts:{hu:["Vállalatok (termelők) és fogyasztók","Királyok és parasztok","Bankok és jegybankok"],en:["Firms (producers) and consumers","Kings and peasants","Banks and central banks"]},a:0,
+ex:{hu:"Ebből építjük fel a piaci kimeneteleket.",en:"From these we build market outcomes."}},
+{type:"text",q:{hu:"Hogy nevezzük angolul a mikroökonómiát?",en:"What is the Hungarian word for microeconomics? (or type the English term)"},a:{hu:["microeconomics","micro economics"],en:["mikroökonómia","mikrookonomia","microeconomics"]},
+ex:{hu:"Microeconomics.",en:"Mikroökonómia."}}]},
+/* 1 */
+{title:{hu:"Mi a piac és mi a versenypiac?",en:"What is a market, and what is a competitive market?"},
+body:{
+hu:`<h4>Mi a piac?</h4>
+<ul><li>A piac egy <b>intézmény</b> a javak és szolgáltatások <b>elosztására</b>.
+<ul><li><b>Önkéntes csere</b>: senki sem kényszeríthető.</li>
+<li>Nem feltétlenül kell hozzá <b>pénz</b> (például cserekereskedelem, barter).</li></ul></li>
+<li>Különbözik az <b>állami irányítástól / központi tervezéstől</b> (lásd a szovjet tervgazdaságot az előző óráról).</li>
+<li>Alapja a <b>magántulajdon</b> létezése: csak azt cserélhetem el, ami az enyém.</li>
+<li><b>Kapitalista termelés:</b> a termelés <b>vállalatokban</b> folyik – szemben az önellátó vagy családi termeléssel.</li></ul>
+<h4>Mi a versenypiac?</h4>
+<p>A közgazdasági modellek többnyire <b>versenypiacokra</b> összpontosítanak – a szélső eset a <b>tökéletes verseny</b>. Fő jellemzői:</p>
+<ol><li><b>Nagyon sok</b>, egymástól független <b>vevő és eladó</b> – egyikük sem tudja egymaga befolyásolni az árat.</li>
+<li>A termékek <b>azonosak (homogének)</b> – mindegy, kitől veszek.</li>
+<li>Az <b>árinformáció</b> könnyen elérhető.</li>
+<li><b>Alacsony tranzakciós költségek</b> – könnyű partnert találni és üzletet kötni.</li>
+<li><b>Nincs összejátszás</b> (kartell) a vevők vagy az eladók között.</li></ol>
+<p>Ezek a feltevések állnak annak a megállapításnak a hátterében, hogy a piacok <b>hatékonyak</b> és <b>maximalizálják a jólétet</b>.</p>
+<h4>Piaci elosztás – mit akarunk megérteni?</h4>
+<ul><li>Mikor és hogyan lépnek a szereplők önkéntes cserébe?
+<ul><li>Mit termelnek és adnak el? → <b>piaci kínálat</b></li>
+<li>Mit akarnak megvenni? → <b>piaci kereslet</b></li>
+<li>Mennyit és milyen áron? → <b>piaci egyensúly</b></li></ul></li>
+<li>Most az <b>áruk és szolgáltatások</b> piacát nézzük: a vállalatok eladnak, a fogyasztók vesznek.</li>
+<li>De a piaci kölcsönhatások sok más kimenetelt is alakítanak: a <b>termelési tényezők árát</b> (például a béreket), a <b>beruházások</b> szintjét, a <b>technológia</b> terjedését, a kutatást.</li></ul>
+<div class="box"><b>Példa:</b> a budapesti kenyérpiac közel van a versenypiachoz (sok pék, hasonló termék, látható árak). Egy város egyetlen áramszolgáltatója viszont <b>nem</b> versenypiac: egy eladó van.</div>`,
+en:`<h4>What is a market?</h4>
+<ul><li>A market is an <b>institution</b> for <b>allocating</b> goods and services.
+<ul><li>It involves <b>voluntary exchange</b>: nobody can be forced.</li>
+<li>Not necessarily involving <b>money</b> (e.g. barter).</li></ul></li>
+<li>Distinct from <b>government control / central planning</b> (recall Soviet planning from last class).</li>
+<li>Underpinned by the existence of <b>private property</b>: I can only trade what is mine.</li>
+<li><b>Capitalist economic production:</b> production based in <b>firms</b> – distinct from subsistence or family-based production.</li></ul>
+<h4>What is a competitive market?</h4>
+<p>Economic models commonly focus on <b>competitive markets</b> – at an extreme, <b>perfect competition</b>. Major characteristics:</p>
+<ol><li>A <b>very large number</b> of independent <b>buyers and sellers</b> – none of them alone can influence the price.</li>
+<li>Products are <b>identical (homogeneous)</b> – it does not matter whom I buy from.</li>
+<li><b>Price information</b> is easily available.</li>
+<li><b>Low transaction costs</b> – it is easy to find a partner and make a deal.</li>
+<li><b>No collusion</b> (cartel) between buyers or sellers.</li></ol>
+<p>These assumptions underpin the finding that markets are <b>efficient</b> and <b>welfare-maximising</b>.</p>
+<h4>Market allocations – what do we want to understand?</h4>
+<ul><li>When and how will agents engage in voluntary exchange?
+<ul><li>What will they produce and sell? → <b>market supply</b></li>
+<li>What will they want to buy? → <b>market demand</b></li>
+<li>How much, at what price? → <b>market equilibrium</b></li></ul></li>
+<li>We focus on the market for <b>goods and services</b>: firms sell, consumers buy.</li>
+<li>But market interactions underpin many other outcomes: the <b>price of factors of production</b> (e.g. wages), the level of <b>investment</b>, the take-up of <b>technology</b>, research.</li></ul>
+<div class="box"><b>Example:</b> the bread market in a big city is close to a competitive market (many bakers, similar products, visible prices). A town's only electricity supplier is <b>not</b> a competitive market: there is one seller.</div>`},
+terms:[
+{en:"Market",hu:"piac",def_hu:"Intézmény a javak és szolgáltatások önkéntes cserén alapuló elosztására.",def_en:"An institution for allocating goods and services through voluntary exchange."},
+{en:"Voluntary exchange",hu:"önkéntes csere",def_hu:"Csere, amelybe mindkét fél szabadon egyezik bele.",def_en:"An exchange both parties freely agree to."},
+{en:"Barter",hu:"cserekereskedelem (barter)",def_hu:"Áru áruért, pénz nélkül.",def_en:"Goods for goods, without money."},
+{en:"Perfect competition",hu:"tökéletes verseny",def_hu:"Sok vevő és eladó, azonos termék, teljes árinformáció, alacsony tranzakciós költség, nincs összejátszás.",def_en:"Many buyers and sellers, identical products, full price information, low transaction costs, no collusion."},
+{en:"Homogeneous product",hu:"homogén (azonos) termék",def_hu:"A vevő szempontjából teljesen egyforma termékek.",def_en:"Products that are identical from the buyer's point of view."},
+{en:"Transaction costs",hu:"tranzakciós költségek",def_hu:"A partnerkeresés és az üzletkötés költségei.",def_en:"The costs of finding partners and completing deals."},
+{en:"Collusion",hu:"összejátszás",def_hu:"Eladók (vagy vevők) titkos megállapodása az árról vagy mennyiségről.",def_en:"A secret agreement among sellers (or buyers) on price or quantity."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik NEM a tökéletes verseny jellemzője?",en:"Which is NOT a feature of perfect competition?"},
+opts:{hu:["Egyetlen nagy eladó","Sok vevő és eladó","Azonos termékek","Könnyen elérhető árinformáció"],en:["A single large seller","Many buyers and sellers","Identical products","Easily available price information"]},a:0,
+ex:{hu:"Egyetlen eladó = monopólium.",en:"A single seller = monopoly."}},
+{type:"mc",q:{hu:"Kell-e pénz ahhoz, hogy piacról beszéljünk?",en:"Is money necessary for there to be a market?"},
+opts:{hu:["Nem, a barter is piaci csere","Igen, mindig","Csak ha az állam engedélyezi"],en:["No, barter is also market exchange","Yes, always","Only if the state allows it"]},a:0,
+ex:{hu:"A lényeg az önkéntes csere.",en:"The key is voluntary exchange."}},
+{type:"mc",q:{hu:"Mi a piac intézményi alapja?",en:"What is the institutional foundation of a market?"},
+opts:{hu:["A magántulajdon","A központi terv","A kötelező beszolgáltatás"],en:["Private property","The central plan","Compulsory delivery"]},a:0,
+ex:{hu:"Csak azt cserélhetem el, ami az enyém.",en:"I can only trade what is mine."}},
+{type:"mc",q:{hu:"Mi a tranzakciós költség?",en:"What is a transaction cost?"},
+opts:{hu:["A partnerkeresés és üzletkötés költsége","A termék előállítási költsége","Az áfa"],en:["The cost of finding a partner and making a deal","The cost of producing the good","VAT"]},a:0,
+ex:{hu:"Versenypiacon alacsony.",en:"Low in a competitive market."}},
+{type:"text",q:{hu:"Hogy nevezzük angolul az eladók titkos ár-megállapodását? (egy szó)",en:"What is a secret price agreement between sellers called? (one word)"},a:{hu:["collusion","cartel"],en:["collusion","cartel"]},
+ex:{hu:"Collusion (összejátszás), szervezett formája a kartell.",en:"Collusion; an organised form is a cartel."}}]},
+/* 2 */
+{title:{hu:"A piaci egyensúly fogalma – és miért fontos",en:"The concept of market equilibrium – and why we care"},
+body:{
+hu:`<h4>Cél: a piaci egyensúly megértése</h4>
+<ul><li>A közgazdaságtanban <b>előre akarjuk jelezni</b> a kimeneteleket – piacokon az <b>árat és a mennyiséget</b>.</li>
+<li>Ehhez gyakran az <b>egyensúly</b> fogalmát használjuk: olyan pont, ahol <b>semmi sem változik</b>, hacsak nem ér külső (exogén) sokk.
+<ul><li>A rendszer <b>egyensúlyban</b> van.</li>
+<li>Ötlet: az egyensúlyi pont az, ahová a piaci rendszer <b>végül eljut</b>.</li></ul></li></ul>
+<h4>A kereslet–kínálat modell</h4>
+<ul><li>A piacnak <b>két oldala</b> van:
+<ul><li><b>Vevők</b>: jellemzően fogyasztók, de lehetnek vállalatok, az állam is → ők <b>keresletet</b> támasztanak.</li>
+<li><b>Eladók</b>: jellemzően vállalatok, de lehetnek magánszemélyek is (például eBay) → ők <b>kínálnak</b>.</li></ul></li>
+<li>A piac <b>egyensúlyban</b> van, ha <b>kereslet = kínálat</b>:
+<ul><li>a piac <b>„kitisztul”</b> (market clears): aki akart venni ezen az áron, vett; aki akart eladni, eladott;</li>
+<li><b>az egy ár törvénye</b>: egy piacon minden ügylet <b>ugyanazon az áron</b> köttetik;</li>
+<li>versenypiacon a <b>kereskedelemből eredő nyereség teljesen megvalósul</b>.</li></ul></li></ul>
+<h4>Miért érdekel minket?</h4>
+<ul><li>A legtöbb árut és szolgáltatást <b>piacon</b> cserélik.</li>
+<li><b>Előrejelzést</b> adhatunk arról, hogyan alakítják az események a piaci kimeneteleket:
+<ul><li><b>keresleti sokkok</b>: változó ízlés/preferencia, jövedelem, más javak ára;</li>
+<li><b>kínálati sokkok</b>: változó költségek (inputárak, technológia), változó piacszerkezet.</li></ul></li>
+<li>A piaci kimenetelek változása alakítja az <b>egyenlőtlenséget, a növekedést, a szegénységet</b>.</li>
+<li>Előre jelezhetjük a <b>gazdaságpolitika</b> hatását is, például egy <b>adó</b> bevezetéséét.</li>
+<li>Felismerhetjük a <b>piaci kudarcokat</b>, és javaslatot tehetünk orvoslásukra.</li></ul>
+<div class="box"><b>Intuíció:</b> gondolj egy piaci standra. Ha a paradicsom délre elfogy, és még sokan kérnének, az árus holnap <b>emel</b> az áron. Ha estére sok marad, <b>enged</b>. Egyensúlyban pont annyit hoz, amennyit el is ad.</div>`,
+en:`<h4>Goal: understand market equilibrium</h4>
+<ul><li>In economics we want to <b>predict</b> outcomes – in markets, <b>prices and quantities</b>.</li>
+<li>Often we use the concept of <b>equilibrium</b>: a point at which <b>nothing is expected to change</b>, absent exogenous / external shocks.
+<ul><li>The system is <b>in balance</b>.</li>
+<li>Idea: an equilibrium point is where the market system will <b>end up eventually</b>.</li></ul></li></ul>
+<h4>The model of demand and supply</h4>
+<ul><li>A market has <b>two sides</b>:
+<ul><li><b>Buyers</b>: typically consumers, but can also be firms or government → they <b>demand</b> a good.</li>
+<li><b>Sellers</b>: typically firms, but can also be individuals (e.g. eBay) → they <b>supply</b>.</li></ul></li>
+<li>Markets are <b>in equilibrium</b> when <b>demand = supply</b>:
+<ul><li>the market <b>clears</b>: everyone who wanted to buy at that price bought, everyone who wanted to sell sold;</li>
+<li><b>Law of One Price</b>: all transactions in one market take place at the <b>same price</b>;</li>
+<li>in a competitive market the <b>gains from trade are fully realised</b>.</li></ul></li></ul>
+<h4>Why do we care?</h4>
+<ul><li>Most goods and services are traded <b>in markets</b>.</li>
+<li>We can <b>predict</b> how events will shape market outcomes:
+<ul><li><b>demand shocks</b>: changes in preferences, income, prices of other goods;</li>
+<li><b>supply shocks</b>: changes in costs (input prices, technology), changes in market structure.</li></ul></li>
+<li>Changes in market outcomes shape <b>inequality, growth, poverty</b>.</li>
+<li>We can also predict the effect of <b>policy</b>, e.g. introducing a <b>tax</b>.</li>
+<li>We can identify <b>market failures</b> and suggest remedies.</li></ul>
+<div class="box"><b>Intuition:</b> think of a market stall. If the tomatoes sell out by noon and many more people ask for them, the seller <b>raises</b> the price tomorrow. If many are left in the evening, the price <b>falls</b>. In equilibrium the seller brings exactly as many as are sold.</div>`},
+terms:[
+{en:"Equilibrium",hu:"egyensúly",def_hu:"Olyan állapot, amely külső sokk nélkül nem változik.",def_en:"A state that does not change in the absence of external shocks."},
+{en:"Market clearing",hu:"piactisztulás",def_hu:"A keresett és a kínált mennyiség megegyezik; nincs többlet és hiány.",def_en:"Quantity demanded equals quantity supplied; no surplus or shortage."},
+{en:"Law of One Price",hu:"az egy ár törvénye",def_hu:"Egy piacon minden ügylet ugyanazon az áron történik.",def_en:"All transactions in one market take place at the same price."},
+{en:"Exogenous shock",hu:"exogén (külső) sokk",def_hu:"A modellen kívülről érkező változás (például időjárás, új technológia).",def_en:"A change coming from outside the model (e.g. weather, new technology)."},
+{en:"Gains from trade",hu:"a kereskedelemből eredő nyereség",def_hu:"Az a többlet, amelyet a vevők és az eladók a cserével nyernek.",def_en:"The surplus buyers and sellers gain through exchange."}],
+quiz:[
+{type:"mc",q:{hu:"Mikor van a piac egyensúlyban?",en:"When is a market in equilibrium?"},
+opts:{hu:["Ha a keresett mennyiség = kínált mennyiség","Ha az ár a lehető legalacsonyabb","Ha minden eladó nyereséges"],en:["When quantity demanded = quantity supplied","When the price is as low as possible","When every seller makes a profit"]},a:0,
+ex:{hu:"A piac kitisztul.",en:"The market clears."}},
+{type:"mc",q:{hu:"Mit mond az egy ár törvénye?",en:"What does the Law of One Price say?"},
+opts:{hu:["Egy piacon minden ügylet ugyanazon az áron köttetik","Minden termék ára egyforma","Az állam egy árat szab meg"],en:["All transactions in one market occur at the same price","All goods have the same price","The state sets one price"]},a:0,
+ex:{hu:"Versenypiacon nincs, aki drágábban venne vagy olcsóbban adna.",en:"In a competitive market nobody buys dearer or sells cheaper."}},
+{type:"mc",q:{hu:"Melyik keresleti sokk?",en:"Which is a demand shock?"},
+opts:{hu:["Nő a fogyasztók jövedelme","Drágul az alapanyag","Új, olcsóbb gyártási technológia"],en:["Consumers' income rises","An input gets dearer","A new, cheaper production technology"]},a:0,
+ex:{hu:"A másik kettő kínálati sokk.",en:"The other two are supply shocks."}},
+{type:"mc",q:{hu:"Mit jelent az egyensúly a modellben?",en:"What does equilibrium mean in the model?"},
+opts:{hu:["Olyan pont, ahol külső sokk nélkül semmi sem változik","A legmagasabb lehetséges ár","Az állam által kitűzött cél"],en:["A point where nothing changes without an external shock","The highest possible price","A target set by the state"]},a:0,
+ex:{hu:"Ide jut el végül a piac.",en:"This is where the market ends up."}}]},
+/* 3 */
+{title:{hu:"A piaci keresleti görbe",en:"The market demand curve"},
+body:{
+hu:`<h4>Definíció</h4>
+<p>A <b>piaci keresleti görbe</b> azt mutatja meg, hogy egy jószágból vagy szolgáltatásból <b>mennyit akarnak megvenni</b> (keresett mennyiség) az egyes <b>árakon</b> – <b>minden más tényezőt változatlannak tartva</b>.</p>
+<ul><li>A keresleti görbe jellemzően <b>lefelé lejt</b>: ha egy jószág ára <b>csökken</b>, a keresett mennyiség <b>nő</b> (és fordítva). Ez a <b>kereslet törvénye</b>.</li>
+<li>Miért? Olcsóbban többen engedhetik meg maguknak, és akik már vettek, többet vesznek; ráadásul a drágább helyettesítők helyett ezt választják.</li></ul>
+<h4>Számpélda: egy lineáris keresleti görbe</h4>
+<p>Legyen a piaci kereslet: <b>Q<sub>D</sub> = 100 − 2P</b>. Ez azt jelenti: minden 1 eurós áremelés 2 egységgel csökkenti a keresett mennyiséget.</p>
+<table class="t"><tr><th>Ár (P)</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr>
+<tr><td>Keresett mennyiség (Q<sub>D</sub>)</td><td>80</td><td>60</td><td>40</td><td>20</td><td>0</td></tr></table>
+<div class="calc">Például P = 30-nál: Q<sub>D</sub> = 100 − 2 · 30 = 100 − 60 = <b>40</b>.<br>P = 50-nél: Q<sub>D</sub> = 100 − 100 = 0 → 50 euró az a <b>tiltó ár</b>, amelyen már senki sem vesz.</div>
+<h4>Mozgás a görbén kontra a görbe eltolódása</h4>
+<ul><li>Ha <b>a jószág saját ára</b> változik → <b>mozgás a görbe mentén</b> („változik a keresett mennyiség”).</li>
+<li>Ha <b>bármi más</b> változik → a <b>görbe eltolódik</b> („változik a kereslet”). Mi tolhatja el?
+<ul><li><b>Jövedelem</b>: normál jószágnál a jövedelem növekedése jobbra tolja a keresletet; <b>alsóbbrendű</b> jószágnál (például a legolcsóbb tészta) balra.</li>
+<li><b>Fogyasztói preferenciák</b> (ízlés, divat, egészségügyi hírek).</li>
+<li><b>Kapcsolódó javak ára</b>: <b>helyettesítők</b> (vaj – margarin: ha drágul a vaj, nő a margarin kereslete) és <b>kiegészítők</b> (nyomtató – tintapatron: ha drágul a nyomtató, csökken a patron kereslete).</li>
+<li><b>Jövőbeli várakozások</b> (ha holnapra áremelést várnak, ma többet vesznek).</li></ul></li></ul>
+${c09shift("hu","d")}
+<div class="box"><b>Vizsgacsapda:</b> „Nőtt a kávé ára, ezért csökkent a kávé kereslete” – <b>pontatlan</b>! A saját ár változása a <b>keresett mennyiséget</b> csökkenti (mozgás a görbén); a <b>kereslet</b> (a görbe) nem tolódik el.</div>`,
+en:`<h4>Definition</h4>
+<p>The <b>market demand curve</b> represents the relationship between the <b>quantity demanded</b> of a good or service and its <b>price</b>, <b>holding all other factors constant</b>.</p>
+<ul><li>Demand curves typically <b>slope downward</b>: as the price of a good <b>decreases</b>, the quantity demanded <b>increases</b> (and vice versa). This is the <b>law of demand</b>.</li>
+<li>Why? At a lower price more people can afford it and those who already buy buy more; also, it replaces dearer substitutes.</li></ul>
+<h4>A numerical example: a linear demand curve</h4>
+<p>Let market demand be <b>Q<sub>D</sub> = 100 − 2P</b>. Each €1 increase in price reduces quantity demanded by 2 units.</p>
+<table class="t"><tr><th>Price (P)</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr>
+<tr><td>Quantity demanded (Q<sub>D</sub>)</td><td>80</td><td>60</td><td>40</td><td>20</td><td>0</td></tr></table>
+<div class="calc">For example at P = 30: Q<sub>D</sub> = 100 − 2 · 30 = 100 − 60 = <b>40</b>.<br>At P = 50: Q<sub>D</sub> = 100 − 100 = 0 → €50 is the <b>choke price</b> at which nobody buys.</div>
+<h4>Movement along the curve versus a shift of the curve</h4>
+<ul><li>If the <b>good's own price</b> changes → <b>movement along the curve</b> (“quantity demanded changes”).</li>
+<li>If <b>anything else</b> changes → the <b>curve shifts</b> (“demand changes”). What can shift it?
+<ul><li><b>Income</b>: for a normal good higher income shifts demand right; for an <b>inferior</b> good (e.g. the cheapest pasta) left.</li>
+<li><b>Consumer preferences</b> (taste, fashion, health news).</li>
+<li><b>Prices of related goods</b>: <b>substitutes</b> (butter – margarine: if butter gets dearer, demand for margarine rises) and <b>complements</b> (printer – ink cartridge: if printers get dearer, demand for cartridges falls).</li>
+<li><b>Future expectations</b> (if a price rise is expected tomorrow, people buy more today).</li></ul></li></ul>
+${c09shift("en","d")}
+<div class="box"><b>Exam trap:</b> “The price of coffee rose, so the demand for coffee fell” is <b>imprecise</b>! A change in the own price reduces the <b>quantity demanded</b> (movement along the curve); <b>demand</b> (the curve) does not shift.</div>`},
+terms:[
+{en:"Demand curve",hu:"keresleti görbe",def_hu:"Az ár és a keresett mennyiség kapcsolata, minden mást változatlannak tartva.",def_en:"The relationship between price and quantity demanded, holding all else constant."},
+{en:"Quantity demanded",hu:"keresett mennyiség",def_hu:"Amennyit a vevők egy adott áron meg akarnak (és meg tudnak) venni.",def_en:"How much buyers want (and are able) to buy at a given price."},
+{en:"Law of demand",hu:"a kereslet törvénye",def_hu:"Magasabb árnál kisebb a keresett mennyiség.",def_en:"At a higher price, quantity demanded is lower."},
+{en:"Substitute",hu:"helyettesítő jószág",def_hu:"Egymás helyett használható javak (vaj – margarin).",def_en:"Goods used instead of each other (butter – margarine)."},
+{en:"Complement",hu:"kiegészítő jószág",def_hu:"Együtt használt javak (nyomtató – tintapatron).",def_en:"Goods used together (printer – ink cartridge)."},
+{en:"Inferior good",hu:"alsóbbrendű jószág",def_hu:"Olyan jószág, amelynek kereslete a jövedelem növekedésével csökken.",def_en:"A good whose demand falls as income rises."},
+{en:"Ceteris paribus",hu:"ceteris paribus (minden más változatlan)",def_hu:"Egyetlen tényező hatását vizsgáljuk, a többit rögzítjük.",def_en:"We isolate the effect of one factor, holding the rest fixed."}],
+quiz:[
+{type:"num",q:{hu:"Q<sub>D</sub> = 100 − 2P. Mennyi a keresett mennyiség P = 20-nál?",en:"Q<sub>D</sub> = 100 − 2P. What is quantity demanded at P = 20?"},a:60,tol:0,
+hint:{hu:"100 − 2 · 20",en:"100 − 2 · 20"},ex:{hu:"100 − 40 = 60.",en:"100 − 40 = 60."}},
+{type:"num",q:{hu:"Q<sub>D</sub> = 100 − 2P. Melyik áron lesz a keresett mennyiség nulla (tiltó ár)?",en:"Q<sub>D</sub> = 100 − 2P. At what price is quantity demanded zero (choke price)?"},a:50,tol:0,
+hint:{hu:"0 = 100 − 2P",en:"0 = 100 − 2P"},ex:{hu:"2P = 100 → P = 50.",en:"2P = 100 → P = 50."}},
+{type:"mc",q:{hu:"Drágul a vaj. Mi történik a margarin keresleti görbéjével?",en:"Butter gets dearer. What happens to the demand curve for margarine?"},
+opts:{hu:["Jobbra tolódik (nő a kereslet)","Balra tolódik","Mozgás a görbe mentén"],en:["It shifts right (demand rises)","It shifts left","Movement along the curve"]},a:0,
+ex:{hu:"Helyettesítők: az egyik drágulása a másik keresletét növeli.",en:"Substitutes: one getting dearer raises demand for the other."}},
+{type:"mc",q:{hu:"Csökken a kávé ára. Mi történik a kávépiacon?",en:"The price of coffee falls. What happens in the coffee market?"},
+opts:{hu:["Mozgás a keresleti görbe mentén: nő a keresett mennyiség","A keresleti görbe jobbra tolódik","A keresleti görbe balra tolódik"],en:["Movement along the demand curve: quantity demanded rises","The demand curve shifts right","The demand curve shifts left"]},a:0,
+ex:{hu:"Saját ár → mozgás a görbén.",en:"Own price → movement along the curve."}},
+{type:"mc",q:{hu:"Nő a jövedelem, és csökken egy jószág kereslete. Milyen jószág ez?",en:"Income rises and demand for a good falls. What kind of good is it?"},
+opts:{hu:["Alsóbbrendű jószág","Normál jószág","Kiegészítő jószág"],en:["An inferior good","A normal good","A complement"]},a:0,
+ex:{hu:"Például a legolcsóbb élelmiszerek.",en:"E.g. the cheapest foods."}},
+{type:"mc",q:{hu:"Drágul a nyomtató. Mi történik a tintapatron keresletével?",en:"Printers get dearer. What happens to demand for ink cartridges?"},
+opts:{hu:["Csökken (balra tolódik)","Nő (jobbra tolódik)","Nem változik"],en:["Falls (shifts left)","Rises (shifts right)","No change"]},a:0,
+ex:{hu:"Kiegészítő javak.",en:"Complements."}}]},
+/* 4 */
+{title:{hu:"A piaci kínálati görbe",en:"The market supply curve"},
+body:{
+hu:`<h4>Definíció</h4>
+<p>A <b>piaci kínálati görbe</b> azt mutatja meg, hogy a termelők (eladók) egy jószágból vagy szolgáltatásból <b>mennyit hajlandók eladni</b> az egyes <b>árakon</b> – minden más tényezőt változatlannak tartva.</p>
+<ul><li>A kínálati görbe jellemzően <b>felfelé ível</b>: ha egy jószág ára <b>nő</b>, az eladók <b>többet</b> hajlandók kínálni belőle.</li>
+<li>Miért? Magasabb áron a <b>drágábban termelő</b> eladók is megérik belépni, és a meglévők is többet termelnek (túlórában, több géppel).</li></ul>
+<h4>Számpélda: egy lineáris kínálati görbe</h4>
+<p>Legyen a piaci kínálat: <b>Q<sub>S</sub> = −20 + 2P</b>.</p>
+<table class="t"><tr><th>Ár (P)</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr>
+<tr><td>Kínált mennyiség (Q<sub>S</sub>)</td><td>0</td><td>20</td><td>40</td><td>60</td><td>80</td></tr></table>
+<div class="calc">Például P = 40-nél: Q<sub>S</sub> = −20 + 2 · 40 = −20 + 80 = <b>60</b>.<br>P = 10 alatt senki sem kínál: 10 euró a <b>legkisebb ár</b>, amelyért az első eladó már piacra lép.</div>
+<h4>Mi tolja el a kínálati görbét?</h4>
+<ul><li><b>Termelési költségek</b> (inputárak, bérek): ha drágul az alapanyag, ugyanazon az áron <b>kevesebbet</b> kínálnak → a görbe <b>balra / felfelé</b> tolódik.</li>
+<li><b>Technológia</b>: jobb technológia → olcsóbb termelés → a görbe <b>jobbra / lefelé</b> tolódik.</li>
+<li>Az <b>eladók száma</b> a piacon: több eladó → jobbra.</li>
+<li><b>Kormányzati politika</b>: adók (balra), támogatások (jobbra), szabályozás.</li></ul>
+${c09shift("hu","s")}
+<div class="box"><b>Intuíció:</b> a kínálati görbe minden pontja egy „<b>határeladót</b>” jelöl: azt a termelőt, akinek épp ennyi a költsége. Ha az ár nő, újabb, drágábban termelő eladók lépnek be.</div>`,
+en:`<h4>Definition</h4>
+<p>The <b>market supply curve</b> shows the relationship between the quantity of a good or service that producers (sellers) are <b>willing to sell</b> and its <b>price</b>, holding other factors constant.</p>
+<ul><li>The supply curve is typically <b>upward sloping</b>: as the price of a good <b>increases</b>, sellers are willing to supply <b>more</b> of it.</li>
+<li>Why? At a higher price even <b>higher-cost</b> sellers find it worthwhile to enter, and existing ones produce more (overtime, more machines).</li></ul>
+<h4>A numerical example: a linear supply curve</h4>
+<p>Let market supply be <b>Q<sub>S</sub> = −20 + 2P</b>.</p>
+<table class="t"><tr><th>Price (P)</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr>
+<tr><td>Quantity supplied (Q<sub>S</sub>)</td><td>0</td><td>20</td><td>40</td><td>60</td><td>80</td></tr></table>
+<div class="calc">For example at P = 40: Q<sub>S</sub> = −20 + 2 · 40 = −20 + 80 = <b>60</b>.<br>Below P = 10 nobody supplies: €10 is the <b>lowest price</b> at which the first seller enters.</div>
+<h4>What shifts the supply curve?</h4>
+<ul><li><b>Production costs</b> (input prices, wages): if an input gets dearer, sellers offer <b>less</b> at each price → the curve shifts <b>left / up</b>.</li>
+<li><b>Technology</b>: better technology → cheaper production → the curve shifts <b>right / down</b>.</li>
+<li>The <b>number of sellers</b> in the market: more sellers → right.</li>
+<li><b>Government policies</b>: taxes (left), subsidies (right), regulations.</li></ul>
+${c09shift("en","s")}
+<div class="box"><b>Intuition:</b> every point on the supply curve marks a “<b>marginal seller</b>”: the producer whose cost is exactly that price. If the price rises, new higher-cost sellers enter.</div>`},
+terms:[
+{en:"Supply curve",hu:"kínálati görbe",def_hu:"Az ár és a kínált mennyiség kapcsolata, minden mást változatlannak tartva.",def_en:"The relationship between price and quantity supplied, holding all else constant."},
+{en:"Quantity supplied",hu:"kínált mennyiség",def_hu:"Amennyit az eladók egy adott áron el akarnak adni.",def_en:"How much sellers want to sell at a given price."},
+{en:"Input price",hu:"inputár",def_hu:"A termeléshez felhasznált anyagok, munka ára.",def_en:"The price of materials and labour used in production."},
+{en:"Subsidy",hu:"támogatás (szubvenció)",def_hu:"Állami kifizetés a termelőknek; jobbra tolja a kínálatot.",def_en:"A government payment to producers; shifts supply right."},
+{en:"Marginal seller",hu:"határeladó",def_hu:"Az az eladó, aki épp az adott áron hajlandó eladni.",def_en:"The seller who is just willing to sell at the given price."}],
+quiz:[
+{type:"num",q:{hu:"Q<sub>S</sub> = −20 + 2P. Mennyi a kínált mennyiség P = 35-nél?",en:"Q<sub>S</sub> = −20 + 2P. What is quantity supplied at P = 35?"},a:50,tol:0,
+hint:{hu:"−20 + 70",en:"−20 + 70"},ex:{hu:"−20 + 2 · 35 = 50.",en:"−20 + 2 · 35 = 50."}},
+{type:"mc",q:{hu:"Drágul az acél. Mi történik az autók kínálati görbéjével?",en:"Steel gets dearer. What happens to the supply curve of cars?"},
+opts:{hu:["Balra / felfelé tolódik","Jobbra / lefelé tolódik","Mozgás a görbe mentén"],en:["It shifts left / up","It shifts right / down","Movement along the curve"]},a:0,
+ex:{hu:"Nő a termelési költség → ugyanazon az áron kevesebbet kínálnak.",en:"Higher cost → less offered at each price."}},
+{type:"mc",q:{hu:"Melyik tolja a kínálatot JOBBRA?",en:"Which shifts supply to the RIGHT?"},
+opts:{hu:["Új, olcsóbb gyártási technológia","Új adó a termelőkre","Magasabb bérek"],en:["A new, cheaper production technology","A new tax on producers","Higher wages"]},a:0,
+ex:{hu:"A másik kettő balra tolja.",en:"The other two shift it left."}},
+{type:"mc",q:{hu:"Miért ível felfelé a kínálati görbe?",en:"Why does the supply curve slope upward?"},
+opts:{hu:["Magasabb áron a drágábban termelő eladók is megérik belépni","Mert a vevők többet akarnak","Mert az állam így írja elő"],en:["At higher prices even higher-cost sellers find it worth entering","Because buyers want more","Because the state says so"]},a:0,
+ex:{hu:"Határeladó.",en:"Marginal seller."}},
+{type:"num",q:{hu:"Q<sub>S</sub> = −20 + 2P. Mekkora az a legkisebb ár, amelyen a kínált mennyiség még nulla?",en:"Q<sub>S</sub> = −20 + 2P. What is the price at which quantity supplied is just zero?"},a:10,tol:0,
+hint:{hu:"0 = −20 + 2P",en:"0 = −20 + 2P"},ex:{hu:"2P = 20 → P = 10.",en:"2P = 20 → P = 10."}}]},
+/* 5 */
+{title:{hu:"Egyensúly, többlet és hiány; fogyasztói és termelői többlet",en:"Equilibrium, surplus and shortage; consumer and producer surplus"},
+body:{
+hu:`<h4>Kereslet és kínálat együtt</h4>
+<ul><li>A piac <b>egyensúlyban</b> van, ha <b>kereslet (D) = kínálat (S)</b>.</li>
+<li>A piaci ár olyan, hogy amennyit ezen az áron el akarnak adni, <b>ugyanannyit</b> akarnak megvenni is.
+<ul><li>Ha <b>D &gt; S</b> → <b>túlkereslet</b> (hiány): az ár <b>emelkedik</b>.</li>
+<li>Ha <b>S &gt; D</b> → <b>túlkínálat</b> (felesleg): az ár <b>csökken</b>.</li></ul></li></ul>
+<h4>Számolás: az egyensúly megkeresése</h4>
+<div class="calc">Kereslet: Q<sub>D</sub> = 100 − 2P; kínálat: Q<sub>S</sub> = −20 + 2P.<br>
+1. Egyensúlyban Q<sub>D</sub> = Q<sub>S</sub>: 100 − 2P = −20 + 2P.<br>
+2. Rendezzük: 100 + 20 = 2P + 2P → 120 = 4P → <b>P* = 30</b>.<br>
+3. Visszahelyettesítve: Q* = 100 − 2 · 30 = <b>40</b> (ellenőrzés: −20 + 60 = 40 ✓).</div>
+<table class="t"><tr><th>Ár</th><th>Q<sub>D</sub></th><th>Q<sub>S</sub></th><th>Helyzet</th><th>Az ár…</th></tr>
+<tr><td>20</td><td>60</td><td>20</td><td>túlkereslet: 40</td><td>emelkedik</td></tr>
+<tr><td>30</td><td>40</td><td>40</td><td><b>egyensúly</b></td><td>nem változik</td></tr>
+<tr><td>40</td><td>20</td><td>60</td><td>túlkínálat: 40</td><td>csökken</td></tr></table>
+<h4>Fogyasztói és termelői többlet</h4>
+<ul><li><b>Fogyasztói többlet</b>: a különbség aközött, amennyit a fogyasztók <b>hajlandók lettek volna fizetni</b>, és amennyit <b>ténylegesen fizetnek</b>. Grafikusan: a keresleti görbe <b>alatti</b>, az ár <b>feletti</b> terület.</li>
+<li><b>Termelői többlet</b>: a különbség aközött, amennyiért a vállalatok <b>hajlandók lettek volna eladni</b>, és amennyit <b>ténylegesen kapnak</b>. Grafikusan: az ár <b>alatti</b>, a kínálati görbe <b>feletti</b> terület.</li></ul>
+${c09eq("hu")}
+<div class="calc">Fogyasztói többlet = háromszög: ½ · alap · magasság = ½ · 40 · (50 − 30) = ½ · 40 · 20 = <b>400</b>.<br>
+Termelői többlet = ½ · 40 · (30 − 10) = ½ · 40 · 20 = <b>400</b>.<br>
+Teljes többlet = 400 + 400 = <b>800</b>. Ez a kereskedelemből eredő teljes nyereség.</div>
+<div class="box"><b>Lépések a vizsgán:</b> (1) Q<sub>D</sub> = Q<sub>S</sub> → P*; (2) P*-t visszahelyettesítve → Q*; (3) a görbék tengelymetszetei (tiltó ár 50, minimális ár 10) kellenek a többlet-háromszögekhez.</div>`,
+en:`<h4>Demand and supply together</h4>
+<ul><li>A market is <b>in equilibrium</b> when <b>demand (D) = supply (S)</b>.</li>
+<li>The market price is such that the amount people want to sell is <b>the same</b> as the amount people want to buy at that price.
+<ul><li>If <b>D &gt; S</b> → <b>excess demand</b> (shortage): the price <b>will rise</b>.</li>
+<li>If <b>S &gt; D</b> → <b>excess supply</b> (surplus): the price <b>will fall</b>.</li></ul></li></ul>
+<h4>Calculation: finding the equilibrium</h4>
+<div class="calc">Demand: Q<sub>D</sub> = 100 − 2P; supply: Q<sub>S</sub> = −20 + 2P.<br>
+1. In equilibrium Q<sub>D</sub> = Q<sub>S</sub>: 100 − 2P = −20 + 2P.<br>
+2. Rearrange: 100 + 20 = 2P + 2P → 120 = 4P → <b>P* = 30</b>.<br>
+3. Substitute back: Q* = 100 − 2 · 30 = <b>40</b> (check: −20 + 60 = 40 ✓).</div>
+<table class="t"><tr><th>Price</th><th>Q<sub>D</sub></th><th>Q<sub>S</sub></th><th>Situation</th><th>Price will…</th></tr>
+<tr><td>20</td><td>60</td><td>20</td><td>excess demand: 40</td><td>rise</td></tr>
+<tr><td>30</td><td>40</td><td>40</td><td><b>equilibrium</b></td><td>stay</td></tr>
+<tr><td>40</td><td>20</td><td>60</td><td>excess supply: 40</td><td>fall</td></tr></table>
+<h4>Consumer and producer surplus</h4>
+<ul><li><b>Consumer surplus</b>: the difference between the price consumers <b>would have paid</b> and the price they <b>actually pay</b>. Graphically: the area <b>below</b> the demand curve and <b>above</b> the price.</li>
+<li><b>Producer surplus</b>: the difference between the price firms <b>would have accepted</b> and the price they <b>receive</b>. Graphically: the area <b>below</b> the price and <b>above</b> the supply curve.</li></ul>
+${c09eq("en")}
+<div class="calc">Consumer surplus = triangle: ½ · base · height = ½ · 40 · (50 − 30) = ½ · 40 · 20 = <b>400</b>.<br>
+Producer surplus = ½ · 40 · (30 − 10) = ½ · 40 · 20 = <b>400</b>.<br>
+Total surplus = 400 + 400 = <b>800</b>. This is the total gain from trade.</div>
+<div class="box"><b>Exam steps:</b> (1) Q<sub>D</sub> = Q<sub>S</sub> → P*; (2) substitute P* back → Q*; (3) you need the intercepts (choke price 50, minimum price 10) for the surplus triangles.</div>`},
+terms:[
+{en:"Excess demand (shortage)",hu:"túlkereslet (hiány)",def_hu:"Az adott áron többet akarnak venni, mint eladni; az ár emelkedik.",def_en:"At the given price more is demanded than supplied; the price rises."},
+{en:"Excess supply (surplus)",hu:"túlkínálat (felesleg)",def_hu:"Az adott áron többet akarnak eladni, mint venni; az ár csökken.",def_en:"At the given price more is supplied than demanded; the price falls."},
+{en:"Equilibrium price",hu:"egyensúlyi ár",def_hu:"Az az ár, amelyen a keresett és a kínált mennyiség egyenlő.",def_en:"The price at which quantity demanded equals quantity supplied."},
+{en:"Consumer surplus",hu:"fogyasztói többlet",def_hu:"A fizetési hajlandóság és a ténylegesen fizetett ár különbsége (összegezve).",def_en:"Willingness to pay minus the price actually paid (summed up)."},
+{en:"Producer surplus",hu:"termelői többlet",def_hu:"A kapott ár és az elfogadási hajlandóság különbsége (összegezve).",def_en:"The price received minus willingness to accept (summed up)."},
+{en:"Total surplus",hu:"teljes többlet",def_hu:"Fogyasztói + termelői többlet: a kereskedelemből eredő teljes nyereség.",def_en:"Consumer + producer surplus: the total gain from trade."}],
+quiz:[
+{type:"num",q:{hu:"Q<sub>D</sub> = 100 − 2P, Q<sub>S</sub> = −20 + 2P. Mennyi az egyensúlyi ár?",en:"Q<sub>D</sub> = 100 − 2P, Q<sub>S</sub> = −20 + 2P. What is the equilibrium price?"},a:30,tol:0,
+hint:{hu:"120 = 4P",en:"120 = 4P"},ex:{hu:"P* = 30.",en:"P* = 30."}},
+{type:"num",q:{hu:"Ugyanitt: mekkora a túlkínálat P = 40-nél?",en:"Same market: how large is excess supply at P = 40?"},a:40,tol:0,
+hint:{hu:"Q<sub>S</sub> − Q<sub>D</sub> = 60 − 20",en:"Q<sub>S</sub> − Q<sub>D</sub> = 60 − 20"},ex:{hu:"60 − 20 = 40.",en:"60 − 20 = 40."}},
+{type:"mc",q:{hu:"Túlkereslet van. Mi történik az árral?",en:"There is excess demand. What happens to the price?"},
+opts:{hu:["Emelkedik","Csökken","Nem változik"],en:["It rises","It falls","It stays"]},a:0,
+ex:{hu:"A hiány felfelé nyomja az árat, amíg el nem éri az egyensúlyt.",en:"The shortage pushes the price up until equilibrium."}},
+{type:"num",q:{hu:"Mekkora a fogyasztói többlet ebben a piacon (P* = 30, Q* = 40, tiltó ár 50)?",en:"How large is consumer surplus in this market (P* = 30, Q* = 40, choke price 50)?"},a:400,tol:0,
+hint:{hu:"½ · 40 · 20",en:"½ · 40 · 20"},ex:{hu:"½ · 40 · (50 − 30) = 400.",en:"½ · 40 · (50 − 30) = 400."}},
+{type:"mc",q:{hu:"Hol van a termelői többlet a grafikonon?",en:"Where is producer surplus on the graph?"},
+opts:{hu:["Az ár alatt, a kínálati görbe felett","A keresleti görbe alatt, az ár felett","A két görbe között jobbra az egyensúlytól"],en:["Below the price, above the supply curve","Below the demand curve, above the price","Between the curves to the right of equilibrium"]},a:0,
+ex:{hu:"A második a fogyasztói többlet.",en:"The second is consumer surplus."}}]},
+/* 6 */
+{title:{hu:"Példa: a Pokémon-kártyák piaca – fizetési és elfogadási hajlandóság",en:"Example: the market for Pokémon cards – willingness to pay and to accept"},
+body:{
+hu:`<h4>A helyzet</h4>
+<ul><li>Vegyük egy bizonyos <b>„vintage”</b> Pokémon-kártya piacát, amelyből csak <b>négy példány</b> létezik.</li>
+<li><b>Négy gyűjtő</b> akar venni: Ricky (R), Sarah (S), Tom (T) és Ursula (U).</li>
+<li><b>Négy ember</b> birtokol egy-egy (azonos) kártyát: Anna (A), Bob (B), Charlie (C) és Diana (D).</li></ul>
+<h4>Fizetési és elfogadási hajlandóság</h4>
+<ul><li><b>Fizetési hajlandóság (WTP, willingness to pay)</b>: az a <b>legmagasabb ár</b>, amelyet a vevő hajlandó (és képes) kifizetni.</li>
+<li><b>Elfogadási hajlandóság (WTA, willingness to accept)</b>: az a <b>legalacsonyabb ár</b>, amelyért az eladó hajlandó eladni.</li>
+<li>Adott piaci áron:
+<ul><li>a vevő <b>vesz</b>, ha az ár <b>≤ WTP</b>;</li>
+<li>az eladó <b>elad</b>, ha az ár <b>≥ WTA</b>.</li></ul></li>
+<li>Mindkettő függ a <b>preferenciáktól</b> (mennyire szereti a Pokémont), a <b>jövedelemtől</b> (költségvetési korlát) és az <b>alternatíváktól</b> (más kártyák).</li></ul>
+<table class="t"><tr><th>Vevő</th><th>WTP (€)</th><th>Eladó</th><th>WTA (€)</th></tr>
+<tr><td>Ricky</td><td>10</td><td>Anna</td><td>2</td></tr>
+<tr><td>Sarah</td><td>8</td><td>Bob</td><td>6</td></tr>
+<tr><td>Tom</td><td>6</td><td>Charlie</td><td>7,5</td></tr>
+<tr><td>Ursula</td><td>2</td><td>Diana</td><td>9</td></tr></table>
+<h4>A görbék lépcsőkből állnak</h4>
+<ul><li><b>Kereslet</b>: 9 eurós áron például csak Ricky venne (1 db); 7-nél Ricky és Sarah (2 db); 6-nál Ricky, Sarah és Tom (3 db).</li>
+<li><b>Kínálat</b>: 6 eurós áron például csak Anna és Bob adna el (2 db); 7,5-nél már Charlie is (3 db); 9-nél mind a négyen.</li></ul>
+<h4>A piac megszervezése számít</h4>
+<ul><li><b>Piacszervezés</b>: van-e központi piactér <b>egyetlen árral</b>, vagy a vevők és eladók <b>egyenként alkudoznak</b>?</li>
+<li><b>Tranzakciós költségek</b>: könnyű és költségmentes-e partnert találni és üzletet kötni?</li>
+<li>Feltevések:
+<ul><li><b>Kétoldalú alku</b>: az ügyletek különböző árakon jöhetnek létre, és az ügyletek száma sem garantált.</li>
+<li><b>Magas tranzakciós költségek</b>: ha elég magasak, egyetlen ügylet sem jön létre.</li>
+<li><b>Versenypiac</b>: közös ár, nincs tranzakciós költség. Ez a közgazdaságtani <b>viszonyítási alap</b>, ezt elemezzük a kereslet–kínálat modellel.</li></ul></li></ul>`,
+en:`<h4>The situation</h4>
+<ul><li>Consider the market for one particular <b>“vintage”</b> Pokémon card with only <b>four existing copies</b>.</li>
+<li><b>Four collectors</b> want to buy: Ricky (R), Sarah (S), Tom (T) and Ursula (U).</li>
+<li><b>Four people</b> possess one (identical) card each: Anna (A), Bob (B), Charlie (C) and Diana (D).</li></ul>
+<h4>Willingness to pay and willingness to accept</h4>
+<ul><li><b>Willingness to pay (WTP)</b>: the <b>maximum price</b> a buyer is willing (and able) to pay.</li>
+<li><b>Willingness to accept (WTA)</b>: the <b>minimum price</b> a seller is willing to accept.</li>
+<li>At a given market price:
+<ul><li>buyers <b>purchase</b> if the price is <b>≤ WTP</b>;</li>
+<li>sellers <b>sell</b> if the price is <b>≥ WTA</b>.</li></ul></li>
+<li>Both depend on <b>preferences</b> (love of Pokémon), <b>income</b> (the budget constraint) and <b>alternative options</b> (other cards).</li></ul>
+<table class="t"><tr><th>Buyer</th><th>WTP (€)</th><th>Seller</th><th>WTA (€)</th></tr>
+<tr><td>Ricky</td><td>10</td><td>Anna</td><td>2</td></tr>
+<tr><td>Sarah</td><td>8</td><td>Bob</td><td>6</td></tr>
+<tr><td>Tom</td><td>6</td><td>Charlie</td><td>7.5</td></tr>
+<tr><td>Ursula</td><td>2</td><td>Diana</td><td>9</td></tr></table>
+<h4>The curves are made of steps</h4>
+<ul><li><b>Demand</b>: at a price of 9, for example, only Ricky would buy (1 card); at 7 Ricky and Sarah (2); at 6 Ricky, Sarah and Tom (3).</li>
+<li><b>Supply</b>: at a price of 6, for example, only Anna and Bob would sell (2 cards); at 7.5 Charlie too (3); at 9 all four.</li></ul>
+<h4>How the market is organised matters</h4>
+<ul><li><b>Market organisation</b>: is there a centralised marketplace with a <b>single price</b>, or do buyers and sellers <b>negotiate individually</b>?</li>
+<li><b>Transaction costs</b>: is it easy and costless to find trading partners and complete transactions?</li>
+<li>Assumptions:
+<ul><li><b>Bilateral bargaining</b>: different transactions can occur at different prices, and the number of trades is not guaranteed.</li>
+<li><b>High transaction costs</b>: if high enough, no trades will occur.</li>
+<li><b>Competitive market</b>: a common price, no transaction costs. This is the <b>benchmark</b> of economic theory, which we analyse with the model of demand and supply.</li></ul></li></ul>`},
+terms:[
+{en:"Willingness to pay (WTP)",hu:"fizetési hajlandóság",def_hu:"A legmagasabb ár, amelyet a vevő hajlandó és képes kifizetni.",def_en:"The maximum price a buyer is willing and able to pay."},
+{en:"Willingness to accept (WTA)",hu:"elfogadási hajlandóság",def_hu:"A legalacsonyabb ár, amelyért az eladó hajlandó eladni.",def_en:"The minimum price at which a seller is willing to sell."},
+{en:"Bilateral bargaining",hu:"kétoldalú alku",def_hu:"Vevő és eladó egyenként alkudozik; az árak ügyletenként eltérhetnek.",def_en:"Buyer and seller negotiate one-to-one; prices can differ by deal."},
+{en:"Budget constraint",hu:"költségvetési korlát",def_hu:"A jövedelem határa annak, amit a fogyasztó megvehet.",def_en:"The limit income places on what a consumer can buy."},
+{en:"Benchmark",hu:"viszonyítási alap",def_hu:"Egyszerűsített alapeset, amelyhez a valóságot hasonlítjuk.",def_en:"A simplified base case against which reality is compared."}],
+quiz:[
+{type:"mc",q:{hu:"Mit jelent a WTP?",en:"What does WTP mean?"},
+opts:{hu:["A legmagasabb ár, amelyet a vevő hajlandó fizetni","A legalacsonyabb ár, amelyért az eladó elad","A piaci egyensúlyi ár"],en:["The maximum price a buyer is willing to pay","The minimum price a seller accepts","The market equilibrium price"]},a:0,
+ex:{hu:"Willingness to pay.",en:"Willingness to pay."}},
+{type:"num",q:{hu:"Hány vevő venne kártyát 9 eurós áron?",en:"How many buyers would buy a card at a price of €9?"},a:1,tol:0,
+hint:{hu:"Kinek a WTP-je legalább 9?",en:"Whose WTP is at least 9?"},ex:{hu:"Csak Ricky (WTP = 10).",en:"Only Ricky (WTP = 10)."}},
+{type:"num",q:{hu:"Hány eladó adna el 7,5 eurós áron?",en:"How many sellers would sell at a price of €7.5?"},a:3,tol:0,
+hint:{hu:"Kinek a WTA-ja legfeljebb 7,5?",en:"Whose WTA is at most 7.5?"},ex:{hu:"Anna (2), Bob (6), Charlie (7,5).",en:"Anna (2), Bob (6), Charlie (7.5)."}},
+{type:"mc",q:{hu:"Mi történik, ha a tranzakciós költségek nagyon magasak?",en:"What happens if transaction costs are very high?"},
+opts:{hu:["Lehet, hogy egyetlen ügylet sem jön létre","Az ár mindig 7 lesz","Mindenki vesz kártyát"],en:["Possibly no trades occur at all","The price is always 7","Everyone buys a card"]},a:0,
+ex:{hu:"A költség felemészti a csere nyereségét.",en:"The cost eats up the gains from trade."}},
+{type:"mc",q:{hu:"Mi a versenypiac két feltevése a példában?",en:"What are the two assumptions of a competitive market in the example?"},
+opts:{hu:["Közös ár és nincs tranzakciós költség","Kétoldalú alku és magas költség","Egy eladó és sok vevő"],en:["A common price and no transaction costs","Bilateral bargaining and high costs","One seller and many buyers"]},a:0,
+ex:{hu:"Ez a viszonyítási alap.",en:"This is the benchmark."}}]},
+/* 7 */
+{title:{hu:"A Pokémon-piac egyensúlya és a többlet",en:"Equilibrium and surplus in the Pokémon market"},
+body:{
+hu:`<h4>Mi lesz a piaci ár és a mennyiség?</h4>
+<p>Tegyük fel, hogy az ár csak <b>egész szám</b> lehet. Nézzük végig az árakat:</p>
+<table class="t"><tr><th>Ár (€)</th><th>Vevők (WTP ≥ ár)</th><th>Q<sub>D</sub></th><th>Eladók (WTA ≤ ár)</th><th>Q<sub>S</sub></th><th>Helyzet</th></tr>
+<tr><td>5</td><td>R, S, T</td><td>3</td><td>A</td><td>1</td><td>túlkereslet</td></tr>
+<tr><td>6</td><td>R, S, T</td><td>3</td><td>A, B</td><td>2</td><td>túlkereslet</td></tr>
+<tr><td><b>7</b></td><td>R, S</td><td><b>2</b></td><td>A, B</td><td><b>2</b></td><td><b>egyensúly</b></td></tr>
+<tr><td>8</td><td>R, S</td><td>2</td><td>A, B, C</td><td>3</td><td>túlkínálat</td></tr>
+<tr><td>9</td><td>R</td><td>1</td><td>A, B, C, D</td><td>4</td><td>túlkínálat</td></tr></table>
+<p>A piaci ár <b>7</b>, az eladott mennyiség <b>2</b>: <b>Anna és Bob</b> eladja kártyáját <b>Rickynek és Sarah-nak</b>.</p>
+${c09poke("hu")}
+<h4>Mekkora a többlet?</h4>
+<div class="calc">Ricky WTP-je 10, 7-et fizet: többlete <b>3</b>. Sarah WTP-je 8, 7-et fizet: többlete <b>1</b>.<br>
+→ Fogyasztói többlet = 3 + 1 = <b>4</b>.<br>
+Anna WTA-ja 2, 7-et kap: többlete <b>5</b>. Bob WTA-ja 6, 7-et kap: többlete <b>1</b>.<br>
+→ Termelői többlet = 5 + 1 = <b>6</b>.<br>
+<b>Teljes többlet</b> = 4 + 6 = <b>10</b>.</div>
+<h4>Miért hatékony ez?</h4>
+<ul><li>A versenypiac a kártyákat azokhoz juttatja, akik a <b>legtöbbre értékelik</b> (Ricky, Sarah), azoktól, akik a <b>legkevésbé</b> (Anna, Bob).</li>
+<li>Bármely más elosztás <b>kisebb</b> teljes többletet adna. Például ha Tom (WTP 6) Charlie-tól (WTA 7,5) venne, ez az ügylet 6 − 7,5 = <b>−1,5</b> „többletet” jelentene: a kártya olyanhoz kerülne, aki kevesebbre értékeli, mint aki eladta.</li>
+<li>A teljes többlet <b>nem függ az ártól</b>, ha ugyanazok cserélnek: (10 − 2) + (8 − 6) = 8 + 2 = 10. Az ár csak azt dönti el, hogyan <b>oszlik meg</b> a 10 a vevők és az eladók között.</li></ul>
+<div class="box"><b>Gondold végig:</b> 7-nél Charlie (WTA 7,5) nem ad el, Tom (WTP 6) nem vesz – mindketten „kimaradnak”, és ez így jó: az ő cseréjük veszteséges lenne.</div>`,
+en:`<h4>What are the market price and the quantity?</h4>
+<p>Assume prices can only be <b>whole numbers</b>. Let's go through the prices:</p>
+<table class="t"><tr><th>Price (€)</th><th>Buyers (WTP ≥ price)</th><th>Q<sub>D</sub></th><th>Sellers (WTA ≤ price)</th><th>Q<sub>S</sub></th><th>Situation</th></tr>
+<tr><td>5</td><td>R, S, T</td><td>3</td><td>A</td><td>1</td><td>excess demand</td></tr>
+<tr><td>6</td><td>R, S, T</td><td>3</td><td>A, B</td><td>2</td><td>excess demand</td></tr>
+<tr><td><b>7</b></td><td>R, S</td><td><b>2</b></td><td>A, B</td><td><b>2</b></td><td><b>equilibrium</b></td></tr>
+<tr><td>8</td><td>R, S</td><td>2</td><td>A, B, C</td><td>3</td><td>excess supply</td></tr>
+<tr><td>9</td><td>R</td><td>1</td><td>A, B, C, D</td><td>4</td><td>excess supply</td></tr></table>
+<p>The market price is <b>7</b> and the quantity sold is <b>2</b>: <b>Anna and Bob</b> sell their cards to <b>Ricky and Sarah</b>.</p>
+${c09poke("en")}
+<h4>What is the surplus?</h4>
+<div class="calc">Ricky's WTP was 10, she paid 7: her surplus is <b>3</b>. Sarah's WTP was 8, she paid 7: her surplus is <b>1</b>.<br>
+→ Consumer surplus = 3 + 1 = <b>4</b>.<br>
+Anna's WTA was 2, she received 7: her surplus is <b>5</b>. Bob's WTA was 6, he received 7: his surplus is <b>1</b>.<br>
+→ Producer surplus = 5 + 1 = <b>6</b>.<br>
+<b>Total surplus</b> = 4 + 6 = <b>10</b>.</div>
+<h4>Why is this efficient?</h4>
+<ul><li>The competitive market moves the cards to those who <b>value them most</b> (Ricky, Sarah), from those who value them <b>least</b> (Anna, Bob).</li>
+<li>Any other allocation would give <b>lower</b> total surplus. For example, if Tom (WTP 6) bought from Charlie (WTA 7.5), that trade would create 6 − 7.5 = <b>−1.5</b> “surplus”: the card would go to someone who values it less than the person who sold it.</li>
+<li>Total surplus <b>does not depend on the price</b> if the same people trade: (10 − 2) + (8 − 6) = 8 + 2 = 10. The price only decides how the 10 is <b>divided</b> between buyers and sellers.</li></ul>
+<div class="box"><b>Think it through:</b> at 7, Charlie (WTA 7.5) does not sell and Tom (WTP 6) does not buy – both “stay out”, and that is right: their trade would lose value.</div>`},
+terms:[
+{en:"Efficient allocation",hu:"hatékony elosztás",def_hu:"Olyan elosztás, amely a teljes többletet maximalizálja.",def_en:"An allocation that maximises total surplus."},
+{en:"Individual surplus",hu:"egyéni többlet",def_hu:"Vevőnél WTP − ár; eladónál ár − WTA.",def_en:"For a buyer WTP − price; for a seller price − WTA."},
+{en:"Step function",hu:"lépcsős függvény",def_hu:"Kevés szereplőnél a kereslet és a kínálat lépcsőkből áll.",def_en:"With few agents, demand and supply consist of steps."}],
+quiz:[
+{type:"num",q:{hu:"Mekkora az egyensúlyi ár a Pokémon-piacon (egész árak)?",en:"What is the equilibrium price in the Pokémon market (whole prices)?"},a:7,tol:0,
+hint:{hu:"Ahol Q<sub>D</sub> = Q<sub>S</sub>",en:"Where Q<sub>D</sub> = Q<sub>S</sub>"},ex:{hu:"7-nél 2 vevő és 2 eladó van.",en:"At 7 there are 2 buyers and 2 sellers."}},
+{type:"num",q:{hu:"Mekkora a fogyasztói többlet?",en:"How large is consumer surplus?"},a:4,tol:0,
+hint:{hu:"(10 − 7) + (8 − 7)",en:"(10 − 7) + (8 − 7)"},ex:{hu:"3 + 1 = 4.",en:"3 + 1 = 4."}},
+{type:"num",q:{hu:"Mekkora a termelői többlet?",en:"How large is producer surplus?"},a:6,tol:0,
+hint:{hu:"(7 − 2) + (7 − 6)",en:"(7 − 2) + (7 − 6)"},ex:{hu:"5 + 1 = 6.",en:"5 + 1 = 6."}},
+{type:"mc",q:{hu:"6 eurós áron mi a helyzet a piacon?",en:"What is the situation at a price of €6?"},
+opts:{hu:["Túlkereslet: 3 vevő, 2 eladó","Túlkínálat: 2 vevő, 3 eladó","Egyensúly"],en:["Excess demand: 3 buyers, 2 sellers","Excess supply: 2 buyers, 3 sellers","Equilibrium"]},a:0,
+ex:{hu:"Tom is venne 6-ért, de Charlie még nem ad el.",en:"Tom would also buy at 6, but Charlie does not sell yet."}},
+{type:"mc",q:{hu:"Ha az ár 7 helyett 6,5 lenne (és ugyanazok cserélnének), mi változna?",en:"If the price were 6.5 instead of 7 (with the same traders), what would change?"},
+opts:{hu:["Csak a többlet megoszlása; a teljes többlet 10 marad","A teljes többlet nőne","A teljes többlet csökkenne"],en:["Only the split of surplus; total surplus stays 10","Total surplus would rise","Total surplus would fall"]},a:0,
+ex:{hu:"Az ár csak elosztja a többletet.",en:"The price only divides the surplus."}}]},
+/* 8 */
+{title:{hu:"Összehasonlító statika: keresleti és kínálati sokkok, adó",en:"Comparative statics: demand and supply shocks, a tax"},
+body:{
+hu:`<h4>Mi az összehasonlító statika?</h4>
+<ul><li>Azt elemezzük, mi történik, ha <b>egy dolog megváltozik, ceteris paribus</b> („minden más változatlan”): elszigeteljük egyetlen változás hatását.</li>
+<li><b>Keresleti sokk</b>: a kereslet minden áron nő (csökken) – ízlés, jövedelem, más javak ára.</li>
+<li><b>Kínálati sokk</b>: a kínálat minden áron nő (csökken) – költség, technológia.</li>
+<li>Gazdaságpolitikai elemzés is: például hogyan hatnak az <b>adók</b> a piacra? <b>Holtteher-veszteség</b>: az erőforrások rossz elosztásából fakadó hatékonyságvesztés, amikor a piac nem a szabad egyensúlyban van.</li></ul>
+<table class="t"><tr><th>Sokk</th><th>Görbe</th><th>Ár</th><th>Mennyiség</th><th>Példa</th></tr>
+<tr><td>Kereslet nő</td><td>D jobbra</td><td>↑</td><td>↑</td><td>nő a jövedelem; divatba jön</td></tr>
+<tr><td>Kereslet csökken</td><td>D balra</td><td>↓</td><td>↓</td><td>rossz egészségügyi hír</td></tr>
+<tr><td>Kínálat nő</td><td>S jobbra</td><td>↓</td><td>↑</td><td>új technológia</td></tr>
+<tr><td>Kínálat csökken</td><td>S balra</td><td>↑</td><td>↓</td><td>drágább alapanyag, rossz termés</td></tr></table>
+<h4>Számolás 1: keresleti sokk</h4>
+<div class="calc">Eredetileg: Q<sub>D</sub> = 100 − 2P, Q<sub>S</sub> = −20 + 2P → P = 30, Q = 40.<br>
+Nő a jövedelem, az új kereslet: Q<sub>D</sub> = 120 − 2P (minden áron 20-szal több).<br>
+120 − 2P = −20 + 2P → 140 = 4P → <b>P = 35</b>, Q = 120 − 70 = <b>50</b>. Az ár és a mennyiség is nőtt.</div>
+<h4>Számolás 2: kínálati sokk</h4>
+<div class="calc">Drágul az alapanyag, az új kínálat: Q<sub>S</sub> = −40 + 2P (minden áron 20-szal kevesebb).<br>
+100 − 2P = −40 + 2P → 140 = 4P → <b>P = 35</b>, Q = 100 − 70 = <b>30</b>. Az ár nőtt, a mennyiség csökkent.</div>
+<h4>Számolás 3: egy darabonkénti adó és a holtteher-veszteség</h4>
+<div class="calc">Az állam darabonként <b>10 eurós adót</b> vet ki az eladókra. Az eladó csak P − 10-et kap, ezért Q<sub>S</sub> = −20 + 2(P − 10) = −40 + 2P.<br>
+Új egyensúly: <b>a vevők 35-öt fizetnek</b>, <b>az eladók 25-öt kapnak</b>, Q = <b>30</b>.<br>
+Adóbevétel = 10 · 30 = <b>300</b>.<br>
+Fogyasztói többlet: ½ · 30 · (50 − 35) = 225 (előtte 400). Termelői többlet: ½ · 30 · (25 − 10) = 225 (előtte 400).<br>
+Új teljes jólét = 225 + 225 + 300 = 750. Előtte 800 → <b>holtteher-veszteség = 50</b> = ½ · 10 · (40 − 30).<br>
+A 10 darab „elmaradt” csere elveszett: ezeknél a vevő többre értékelte a jószágot, mint amennyibe az előállítása került.</div>
+${c09shift("hu","s")}
+<p class="note">Az ábra a kínálati sokkot (és ugyanígy az adót) mutatja: a görbe felfelé tolódik, P 30 → 35, Q 40 → 30.</p>
+<div class="box"><b>Vizsgatipp:</b> mindig mondd meg, <b>melyik görbe</b> tolódik és <b>merre</b>, aztán olvasd le az ár és a mennyiség irányát. Ha mindkét görbe egyszerre mozog, az egyik változó iránya <b>bizonytalan</b> lehet.</div>`,
+en:`<h4>What are comparative statics?</h4>
+<ul><li>We analyse what happens when <b>one thing changes, ceteris paribus</b> (“everything else stays the same”): we isolate the effect of one change.</li>
+<li><b>Demand shocks</b>: demand increases (decreases) at every price – changes in taste, income, other prices.</li>
+<li><b>Supply shocks</b>: supply increases (decreases) at every price – changes in cost, technology.</li>
+<li>Also policy analysis: e.g. how do <b>taxes</b> affect the market? <b>Deadweight loss</b>: the inefficiency due to misallocation of resources when the market is kept away from its free equilibrium.</li></ul>
+<table class="t"><tr><th>Shock</th><th>Curve</th><th>Price</th><th>Quantity</th><th>Example</th></tr>
+<tr><td>Demand rises</td><td>D right</td><td>↑</td><td>↑</td><td>higher income; becomes fashionable</td></tr>
+<tr><td>Demand falls</td><td>D left</td><td>↓</td><td>↓</td><td>bad health news</td></tr>
+<tr><td>Supply rises</td><td>S right</td><td>↓</td><td>↑</td><td>new technology</td></tr>
+<tr><td>Supply falls</td><td>S left</td><td>↑</td><td>↓</td><td>dearer input, bad harvest</td></tr></table>
+<h4>Calculation 1: a demand shock</h4>
+<div class="calc">Initially: Q<sub>D</sub> = 100 − 2P, Q<sub>S</sub> = −20 + 2P → P = 30, Q = 40.<br>
+Income rises; new demand: Q<sub>D</sub> = 120 − 2P (20 more at every price).<br>
+120 − 2P = −20 + 2P → 140 = 4P → <b>P = 35</b>, Q = 120 − 70 = <b>50</b>. Both price and quantity rose.</div>
+<h4>Calculation 2: a supply shock</h4>
+<div class="calc">An input gets dearer; new supply: Q<sub>S</sub> = −40 + 2P (20 less at every price).<br>
+100 − 2P = −40 + 2P → 140 = 4P → <b>P = 35</b>, Q = 100 − 70 = <b>30</b>. Price rose, quantity fell.</div>
+<h4>Calculation 3: a per-unit tax and the deadweight loss</h4>
+<div class="calc">The government levies a <b>€10 tax per unit</b> on sellers. Sellers keep only P − 10, so Q<sub>S</sub> = −20 + 2(P − 10) = −40 + 2P.<br>
+New equilibrium: <b>buyers pay 35</b>, <b>sellers receive 25</b>, Q = <b>30</b>.<br>
+Tax revenue = 10 · 30 = <b>300</b>.<br>
+Consumer surplus: ½ · 30 · (50 − 35) = 225 (before: 400). Producer surplus: ½ · 30 · (25 − 10) = 225 (before: 400).<br>
+New total welfare = 225 + 225 + 300 = 750. Before: 800 → <b>deadweight loss = 50</b> = ½ · 10 · (40 − 30).<br>
+The 10 “missing” trades are lost: for them buyers valued the good more than it cost to produce.</div>
+${c09shift("en","s")}
+<p class="note">The figure shows the supply shock (and likewise the tax): the curve shifts up, P 30 → 35, Q 40 → 30.</p>
+<div class="box"><b>Exam tip:</b> always state <b>which curve</b> shifts and <b>in which direction</b>, then read off the direction of price and quantity. If both curves move at once, the direction of one variable may be <b>ambiguous</b>.</div>`},
+terms:[
+{en:"Comparative statics",hu:"összehasonlító statika",def_hu:"Két egyensúly összehasonlítása egyetlen változás előtt és után.",def_en:"Comparing two equilibria before and after one change."},
+{en:"Demand shock",hu:"keresleti sokk",def_hu:"A kereslet minden áron megváltozik (a görbe eltolódik).",def_en:"Demand changes at every price (the curve shifts)."},
+{en:"Supply shock",hu:"kínálati sokk",def_hu:"A kínálat minden áron megváltozik (a görbe eltolódik).",def_en:"Supply changes at every price (the curve shifts)."},
+{en:"Per-unit tax",hu:"darabonkénti (mennyiségi) adó",def_hu:"Minden eladott egység után fizetett fix összegű adó.",def_en:"A fixed amount of tax paid on every unit sold."},
+{en:"Deadweight loss",hu:"holtteher-veszteség",def_hu:"A teljes többlet csökkenése, amelyet senki sem kap meg.",def_en:"The fall in total surplus that nobody receives."}],
+quiz:[
+{type:"mc",q:{hu:"Rossz termés miatt kevesebb a búza. Mi történik a búzapiacon?",en:"A bad harvest means less wheat. What happens in the wheat market?"},
+opts:{hu:["Az ár nő, a mennyiség csökken","Az ár és a mennyiség is nő","Az ár csökken, a mennyiség nő"],en:["Price rises, quantity falls","Both price and quantity rise","Price falls, quantity rises"]},a:0,
+ex:{hu:"Kínálat balra.",en:"Supply shifts left."}},
+{type:"num",q:{hu:"Q<sub>D</sub> = 120 − 2P, Q<sub>S</sub> = −20 + 2P. Mennyi az egyensúlyi mennyiség?",en:"Q<sub>D</sub> = 120 − 2P, Q<sub>S</sub> = −20 + 2P. What is the equilibrium quantity?"},a:50,tol:0,
+hint:{hu:"Előbb P: 140 = 4P",en:"First P: 140 = 4P"},ex:{hu:"P = 35, Q = 120 − 70 = 50.",en:"P = 35, Q = 120 − 70 = 50."}},
+{type:"num",q:{hu:"10 eurós darabonkénti adó után Q = 30. Mennyi az adóbevétel?",en:"After a €10 per-unit tax, Q = 30. What is tax revenue?"},a:300,tol:0,
+hint:{hu:"adó · mennyiség",en:"tax · quantity"},ex:{hu:"10 · 30 = 300.",en:"10 · 30 = 300."}},
+{type:"num",q:{hu:"Mekkora a holtteher-veszteség ebben a példában (adó 10, a mennyiség 40-ről 30-ra csökken)?",en:"How large is the deadweight loss in this example (tax 10, quantity falls from 40 to 30)?"},a:50,tol:0,
+hint:{hu:"½ · 10 · 10",en:"½ · 10 · 10"},ex:{hu:"800 − 750 = 50.",en:"800 − 750 = 50."}},
+{type:"mc",q:{hu:"Mit jelent a „ceteris paribus”?",en:"What does “ceteris paribus” mean?"},
+opts:{hu:["Minden más változatlan","Minden változik egyszerre","Az ár rögzített"],en:["Everything else stays the same","Everything changes at once","The price is fixed"]},a:0,
+ex:{hu:"Egyetlen változás hatását vizsgáljuk.",en:"We isolate one change."}}]},
+/* 9 */
+{title:{hu:"Árrugalmasság és meghatározói; összefoglalás",en:"Price elasticity and its determinants; summary"},
+body:{
+hu:`<h4>A kereslet árrugalmassága</h4>
+<ul><li>Azt méri, mennyire <b>érzékenyek a fogyasztók</b> az ár változására.</li>
+<li><b>Képlet:</b> ε<sub>D</sub> = (a keresett mennyiség %-os változása) / (az ár %-os változása).</li>
+<li><b>Rugalmas kereslet</b> (|ε| &gt; 1): egy kis áremelés <b>viszonylag nagy</b> mennyiségcsökkenést okoz. Példa: <b>éttermi étkezés</b>.</li>
+<li><b>Rugalmatlan kereslet</b> (|ε| &lt; 1): még jelentős áremelés is csak <b>viszonylag kis</b> mennyiségcsökkenést okoz. Példa: <b>inzulin</b>.</li>
+<li>Kérdés: rugalmas-e a <b>benzin</b> kereslete? Rövid távon nem nagyon (be kell járni dolgozni), hosszabb távon jobban (más autó, tömegközlekedés, költözés).</li></ul>
+<div class="calc">1. példa: az ár 10%-kal nő, a keresett mennyiség 5%-kal csökken → ε = −5% / 10% = <b>−0,5</b> → |ε| &lt; 1: <b>rugalmatlan</b>.<br>
+2. példa a piacunkon (Q<sub>D</sub> = 100 − 2P): az ár 30-ról 33-ra nő (+10%), a mennyiség 40-ről 34-re esik (−15%) → ε = −15% / 10% = <b>−1,5</b> → <b>rugalmas</b>.<br>
+Bevétel: előtte 30 · 40 = 1200, utána 33 · 34 = 1122 → rugalmas keresletnél az áremelés <b>csökkenti</b> a bevételt. Rugalmatlannál (inzulin) <b>növelné</b>.</div>
+<h4>A kínálat árrugalmassága</h4>
+<ul><li>Azt méri, mennyire <b>érzékenyek a vállalatok</b> az ár változására.</li>
+<li><b>Rugalmas kínálat</b>: kis áremelés <b>viszonylag nagy</b> kínálatbővülést okoz. Példa: szabad kapacitással gyártott iparcikk (maszk a covid alatt).</li>
+<li><b>Rugalmatlan kínálat</b>: még jelentős áremelés is csak <b>kis</b> változást okoz a kínált mennyiségben. Példa: <b>lakás</b> (építése évekig tart, kevés a telek).</li></ul>
+<h4>Mitől függ a rugalmasság?</h4>
+<ul><li><b>Helyettesítők elérhetősége</b>: minél könnyebb más termékre váltani, annál rugalmasabb a kereslet.</li>
+<li><b>Szükségleti cikk vagy luxus</b>: a szükségleti cikkek kereslete kevésbé rugalmas.</li>
+<li><b>A jövedelem mekkora része</b>: drága vásárlásoknál érzékenyebbek a fogyasztók az árra.</li>
+<li>A <b>termelés átállításának könnyűsége</b> (kínálat).</li>
+<li><b>Idő</b>: a kereslet és a kínálat is <b>rugalmasabb hosszabb távon</b>, ahogy a szereplők alkalmazkodnak.</li></ul>
+<h4>Összefoglalás</h4>
+<ul><li>Piaci egyensúly: a kereslet–kínálat modell; egyensúlyban <b>kereslet = kínálat</b>.</li>
+<li>Exogén sokkok a keresletben és a kínálatban (költség, kereslet) → összehasonlító statika.</li></ul>
+<div class="box"><b>Vizsgára:</b> <b>Fogalmak:</b> (verseny)piac; piaci kereslet, piaci kínálat. <b>Összefüggések:</b> kereslet, kínálat és piaci egyensúly; termelői és fogyasztói többlet; a kereslet és a kínálat rugalmassága. <b>Számolás:</b> egyensúly lineáris görbékből; többlet-háromszögek; WTP/WTA táblázatból ár, mennyiség, többlet; sokk és adó hatása; rugalmasság százalékokból.</div>`,
+en:`<h4>Price elasticity of demand</h4>
+<ul><li>It measures how <b>sensitive consumers</b> are to changes in price.</li>
+<li><b>Formula:</b> ε<sub>D</sub> = (% change in quantity demanded) / (% change in price).</li>
+<li><b>Elastic demand</b> (|ε| &gt; 1): a small increase in price leads to a <b>relatively large</b> reduction in quantity demanded. Example: <b>restaurant meals</b>.</li>
+<li><b>Inelastic demand</b> (|ε| &lt; 1): even a substantial increase in price leads to a <b>relatively small</b> reduction in quantity demanded. Example: <b>insulin</b>.</li>
+<li>Question: is the demand for <b>petrol</b> elastic? Not very in the short run (people must get to work), more in the longer run (other cars, public transport, moving house).</li></ul>
+<div class="calc">Example 1: price rises 10%, quantity demanded falls 5% → ε = −5% / 10% = <b>−0.5</b> → |ε| &lt; 1: <b>inelastic</b>.<br>
+Example 2 in our market (Q<sub>D</sub> = 100 − 2P): price rises from 30 to 33 (+10%), quantity falls from 40 to 34 (−15%) → ε = −15% / 10% = <b>−1.5</b> → <b>elastic</b>.<br>
+Revenue: before 30 · 40 = 1200, after 33 · 34 = 1122 → with elastic demand a price rise <b>reduces</b> revenue. With inelastic demand (insulin) it would <b>raise</b> it.</div>
+<h4>Price elasticity of supply</h4>
+<ul><li>It measures how <b>sensitive firms</b> are to changes in price.</li>
+<li><b>Elastic supply</b>: a small increase in price leads to a <b>relatively large</b> increase in quantity supplied. Example: manufactured goods with spare capacity (masks during covid).</li>
+<li><b>Inelastic supply</b>: even a substantial increase in price leads to only a <b>small</b> change in quantity supplied. Example: <b>housing</b> (building takes years, land is scarce).</li></ul>
+<h4>What determines elasticity?</h4>
+<ul><li><b>Availability of substitutes</b>: the easier it is to switch to another product, the more elastic demand tends to be.</li>
+<li><b>Necessities versus luxuries</b>: demand for necessities tends to be less elastic.</li>
+<li><b>Share of income</b>: consumers are generally more sensitive to price changes for expensive purchases.</li>
+<li><b>Ease of switching production</b> (supply).</li>
+<li><b>Time</b>: both demand and supply often become <b>more elastic over time</b> as agents adjust.</li></ul>
+<h4>Summary</h4>
+<ul><li>Market equilibrium: the model of demand and supply; in equilibrium <b>demand = supply</b>.</li>
+<li>Exogenous shocks to demand and supply (cost, demand) → comparative statics.</li></ul>
+<div class="box"><b>For the exam:</b> <b>Key terms:</b> (competitive) markets; market demand, market supply. <b>Concepts:</b> demand, supply and market equilibrium; producer and consumer surplus; elasticity of demand and supply. <b>Calculations:</b> equilibrium from linear curves; surplus triangles; price, quantity and surplus from a WTP/WTA table; the effect of a shock and of a tax; elasticity from percentages.</div>`},
+terms:[
+{en:"Price elasticity of demand",hu:"a kereslet árrugalmassága",def_hu:"A keresett mennyiség %-os változása osztva az ár %-os változásával.",def_en:"The % change in quantity demanded divided by the % change in price."},
+{en:"Elastic demand",hu:"rugalmas kereslet",def_hu:"|ε| > 1: a mennyiség erősen reagál az árra.",def_en:"|ε| > 1: quantity reacts strongly to price."},
+{en:"Inelastic demand",hu:"rugalmatlan kereslet",def_hu:"|ε| < 1: a mennyiség alig reagál az árra.",def_en:"|ε| < 1: quantity barely reacts to price."},
+{en:"Price elasticity of supply",hu:"a kínálat árrugalmassága",def_hu:"A kínált mennyiség %-os változása osztva az ár %-os változásával.",def_en:"The % change in quantity supplied divided by the % change in price."},
+{en:"Necessity",hu:"szükségleti cikk",def_hu:"Nélkülözhetetlen jószág; kereslete kevésbé rugalmas.",def_en:"An essential good; its demand is less elastic."},
+{en:"Luxury",hu:"luxuscikk",def_hu:"Nem nélkülözhetetlen jószág; kereslete rugalmasabb.",def_en:"A non-essential good; its demand is more elastic."}],
+quiz:[
+{type:"num",q:{hu:"Az ár 20%-kal nő, a keresett mennyiség 10%-kal csökken. Mennyi az árrugalmasság?",en:"Price rises 20%, quantity demanded falls 10%. What is the price elasticity?"},a:-0.5,tol:0.01,
+hint:{hu:"−10 / 20",en:"−10 / 20"},ex:{hu:"−0,5: rugalmatlan.",en:"−0.5: inelastic."}},
+{type:"mc",q:{hu:"Melyik kereslete a legkevésbé rugalmas?",en:"Which has the least elastic demand?"},
+opts:{hu:["Inzulin","Éttermi étkezés","Egy bizonyos márkájú csokoládé"],en:["Insulin","Restaurant meals","One particular brand of chocolate"]},a:0,
+ex:{hu:"Nincs helyettesítője, létfontosságú.",en:"No substitute, vital."}},
+{type:"mc",q:{hu:"Rugalmas a kereslet. Mi történik a bevétellel, ha a cég emeli az árat?",en:"Demand is elastic. What happens to revenue if the firm raises its price?"},
+opts:{hu:["Csökken","Nő","Nem változik"],en:["It falls","It rises","No change"]},a:0,
+ex:{hu:"A mennyiség arányaiban jobban esik, mint ahogy az ár nő (1200 → 1122).",en:"Quantity falls proportionally more than price rises (1200 → 1122)."}},
+{type:"mc",q:{hu:"Miért rugalmatlan a lakáskínálat?",en:"Why is housing supply inelastic?"},
+opts:{hu:["Az építés évekig tart, és kevés a telek","Mert senki sem akar lakást","Mert az állam tiltja"],en:["Building takes years and land is scarce","Because nobody wants housing","Because the state forbids it"]},a:0,
+ex:{hu:"Hosszabb távon rugalmasabb.",en:"More elastic in the longer run."}},
+{type:"mc",q:{hu:"Hogyan változik a rugalmasság az idővel?",en:"How does elasticity change over time?"},
+opts:{hu:["Hosszabb távon általában nő","Hosszabb távon csökken","Soha nem változik"],en:["It usually rises in the longer run","It falls in the longer run","It never changes"]},a:0,
+ex:{hu:"A szereplőknek van idejük alkalmazkodni.",en:"Agents have time to adjust."}},
+{type:"text",q:{hu:"Hogy nevezzük angolul az árrugalmasságot? (két szó)",en:"What is the Hungarian term for price elasticity?"},a:{hu:["price elasticity","elasticity"],en:["árrugalmasság","arrugalmassag","rugalmasság"]},
+ex:{hu:"Price elasticity.",en:"Árrugalmasság."}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
