@@ -676,6 +676,359 @@ opts:{hu:["Hogy véletlen fordulatokon (pl. öröklés, időzítés) is múlhato
 ex:{hu:"Pl. ha Nagy Károly birodalma nem esik szét, Európa egységes lehetett volna.",en:"E.g. if Charlemagne's empire had not split, Europe might have been united."}}]}
 ]});
 
+function c03box(x,y,w,h,t,fill){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill||'#e8f0fa'}" stroke="#1d5fa8"/>`+t.split("|").map((l,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*15}" text-anchor="middle" font-size="13">${l}</text>`).join("");}
+const c03arrow=`<defs><marker id="ar3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c03ln(x1,y1,x2,y2,c){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||'#1f2328'}" stroke-width="2" marker-end="url(#ar3)"/>`;}
+function c03games(l){const T=l==="hu"?["Diktátor játék","A kap 100 $-t, és","úgy osztja meg B-vel,","ahogy akarja. B nem tehet semmit.","Ultimátum játék","A ajánl egy elosztást,","B elfogadja vagy elutasítja.","Ha elutasítja: mindketten 0-t kapnak!","Ugyanaz a „torta” (100 $), más szabályok → más kimenet"]:["Dictator game","A gets $100 and","splits it with B however","they like. B can do nothing.","Ultimatum game","A proposes a split,","B accepts or rejects.","If B rejects: both get 0!","Same “pie” ($100), different rules → different outcome"];
+return `<figure><svg viewBox="0 0 560 170" width="100%" style="max-width:560px"><rect x="5" y="5" width="265" height="125" rx="10" fill="#fff8e6" stroke="#b7791f"/><rect x="290" y="5" width="265" height="125" rx="10" fill="#e8f0fa" stroke="#1d5fa8"/>
+<text x="137" y="30" text-anchor="middle" font-size="15" font-weight="bold">${T[0]}</text><text x="137" y="58" text-anchor="middle" font-size="13">${T[1]}</text><text x="137" y="78" text-anchor="middle" font-size="13">${T[2]}</text><text x="137" y="98" text-anchor="middle" font-size="13">${T[3]}</text>
+<text x="422" y="30" text-anchor="middle" font-size="15" font-weight="bold">${T[4]}</text><text x="422" y="58" text-anchor="middle" font-size="13">${T[5]}</text><text x="422" y="78" text-anchor="middle" font-size="13">${T[6]}</text><text x="422" y="98" text-anchor="middle" font-size="13" fill="#b3261e">${T[7]}</text>
+<text x="280" y="158" text-anchor="middle" font-size="13" fill="#1d7a46">${T[8]}</text></svg></figure>`;}
+function c03rate(l){const X=p=>50+p*900,Y=r=>210-r*600;let pts=[];for(let p=0;p<=0.25;p+=0.005)pts.push(X(p)+","+Y(p/(1-p)));
+const T=l==="hu"?["Szükséges kamatláb r̄ = p/(1−p)","Csőd valószínűsége (p)","Kamat (r)","kölcsönad","nem ad kölcsön","A: r=10%, p=10% → NEM","B: r=10%, p=5% → IGEN"]:["Required interest rate r̄ = p/(1−p)","Probability of default (p)","Interest (r)","lends","does not lend","A: r=10%, p=10% → NO","B: r=10%, p=5% → YES"];
+return `<figure><svg viewBox="0 0 440 250" width="100%" style="max-width:520px">${c03arrow}<line x1="50" y1="210" x2="300" y2="210" stroke="#1f2328" marker-end="url(#ar3)"/><line x1="50" y1="210" x2="50" y2="20" stroke="#1f2328" marker-end="url(#ar3)"/>
+<polyline points="${pts.join(" ")}" fill="none" stroke="#b3261e" stroke-width="3"/>
+${[0.05,0.1,0.15,0.2].map(p=>`<text x="${X(p)}" y="226" text-anchor="middle" font-size="11">${Math.round(p*100)}%</text>`).join("")}${[0.1,0.2,0.3].map(r=>`<text x="44" y="${Y(r)+4}" text-anchor="end" font-size="11">${Math.round(r*100)}%</text><line x1="50" y1="${Y(r)}" x2="300" y2="${Y(r)}" stroke="#ddd"/>`).join("")}
+<circle cx="${X(0.1)}" cy="${Y(0.1)}" r="6" fill="#b3261e"/><text x="${X(0.1)+8}" y="${Y(0.1)+16}" font-size="12" font-weight="bold">A</text>
+<circle cx="${X(0.05)}" cy="${Y(0.1)}" r="6" fill="#1d7a46"/><text x="${X(0.05)-6}" y="${Y(0.1)-8}" font-size="12" font-weight="bold">B</text>
+<text x="70" y="40" font-size="12" fill="#1d7a46">${T[3]} ↑</text><text x="230" y="195" font-size="12" fill="#b3261e">${T[4]}</text>
+<text x="300" y="244" text-anchor="end" font-size="12">${T[1]}</text><text x="56" y="16" font-size="12">${T[2]}</text><text x="300" y="110" font-size="13" fill="#b3261e">r̄ = p/(1−p)</text></svg>
+<figcaption class="note">${l==="hu"?"A piros görbe a „kritikus” kamatláb. Fölötte (zöld oldal) megéri kölcsönadni, alatta nem. A pont 10%-os kockázattal a görbe alatt van, B pont 5%-os kockázattal fölötte.":"The red curve is the “critical” interest rate. Above it (green side) lending pays, below it it does not. Point A (10% risk) is below the curve, point B (5% risk) above it."}</figcaption></figure>`;}
+function c03circle(l){const T=l==="hu"?["Gazdasági|intézmények","Gazdasági|kimenetek (vagyon)","Politikai hatalom|(pl. kereskedők)"]:["Economic|institutions","Economic|outcomes (wealth)","Political power|(e.g. merchants)"];
+return `<figure><svg viewBox="0 0 520 190" width="100%" style="max-width:520px">${c03arrow}${c03box(185,10,150,50,T[0])}${c03box(355,125,160,50,T[1],"#e6f4ec")}${c03box(5,125,160,50,T[2],"#fff8e6")}
+${c03ln(335,45,420,122)}${c03ln(355,150,168,150)}${c03ln(90,122,183,45)}</svg>
+<figcaption class="note">${l==="hu"?"Körkörös hatás: az intézmények alakítják a gazdaságot, a gazdagság politikai hatalmat ad, a hatalom pedig visszahat az intézményekre.":"Circular effect: institutions shape the economy, wealth gives political power, and power feeds back into institutions."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c03",n:3,
+title:{hu:"Intézmények és gazdasági fejlődés",en:"Institutions and economic development"},
+intro:{hu:"Mik az intézmények („a játékszabályok”), mitől jók vagy rosszak, hogyan finanszírozták az államok a háborúikat, és miért lett a dicsőséges forradalom (1689) a „jó intézmények” mintapéldája.",
+en:"What institutions (“the rules of the game”) are, what makes them good or bad, how states financed their wars, and why the Glorious Revolution (1689) became the textbook example of “good institutions”."},
+blocks:[
+/* 1 */
+{title:{hu:"Mik az intézmények? A játék szabályai",en:"What are institutions? The rules of the game"},
+body:{
+hu:`<p><b>Douglass North (1990):</b> „Az intézmények <b>a játék szabályai</b> egy társadalomban; formálisabban: az <b>ember alkotta korlátok</b>, amelyek az emberi interakciókat alakítják.”</p>
+<ul><li>Ember „alkotta”: nem a természet adja (szemben a földrajzzal).</li>
+<li>Az intézmények <b>korlátozzák és ösztönzik</b> a viselkedést.</li>
+<li><b>Politikai intézmények:</b> pl. a kormányzat szerkezete, hatalmi ágak szétválasztása.</li>
+<li><b>Gazdasági intézmények:</b> pl. szabadalmi rendszer, szerződések kikényszerítése.</li>
+<li>Kultúra és társadalmi normák (talán ezek is).</li></ul>
+<p><b>Példa: két játék, ugyanaz a 100 dolláros „torta”.</b></p>
+${c03games('hu')}
+<ul><li><b>Diktátor játék:</b> A annyit tart meg, amennyit akar. Az önző A akár mind a 100 dollárt megtarthatja.</li>
+<li><b>Ultimátum játék:</b> B-nek <b>alkuereje</b> van: ha túl kevés az ajánlat, elutasíthatja, és akkor A sem kap semmit. Ezért A általában többet ajánl.</li></ul>
+<div class="box"><b>Tanulság:</b> a teljes kifizetés (a „torta”) ugyanaz, de <b>a szabályok megváltoztatják az interakciót és a kimenetet</b> (ki mit kap). Az intézmények a <b>torta méretét</b> is befolyásolhatják: pl. ha minden elküldött pénz megduplázódik, vagy a valós gazdaságban a növekedés ösztönzésével.</div>
+<p><b>Intézmények társadalmi szinten:</b></p>
+<ul><li><b>Formális</b> intézmények (kormányzati rendszer, törvények) és <b>informális</b> intézmények (társadalmi normák).</li>
+<li><b>De jure</b> (papíron, pl. alkotmány) és <b>de facto</b> (ahogy a gyakorlatban működik).</li>
+<li>Mint az ultimátum játékban: az intézmények döntik el, <b>kinek van alkuereje</b> (ki dönthet, ki blokkolhat). Pl. ha az adóhoz a parlament beleegyezése kell, az megváltoztatja a végrehajtó hatalom (király) alkuerejét.</li></ul>
+<p><b>Hogyan értékeljük az intézményeket?</b> (1) <b>Maximalizálják-e a torta méretét</b> (pl. gazdasági növekedés)? (2) <b>Igazságos-e</b> a kimenet? Ide tartozik a <b>Pareto-kritérium</b> (senkit sem lehet jobb helyzetbe hozni anélkül, hogy valaki rosszabb helyzetbe kerülne), az alacsony szegénység/egyenlőtlenség, és az eljárási tisztesség (tisztességes tárgyalás, egyenlő jogok).</p>`,
+en:`<p><b>Douglass North (1990):</b> “Institutions are <b>the rules of the game</b> in a society or, more formally, are the <b>humanly devised constraints</b> that shape human interaction.”</p>
+<ul><li>Humanly “devised”: not given by nature (unlike geography).</li>
+<li>Institutions <b>constrain and incentivize</b> behaviour.</li>
+<li><b>Political institutions:</b> e.g. government structure, separation of powers.</li>
+<li><b>Economic institutions:</b> e.g. the patent system, contract enforcement.</li>
+<li>Culture and social norms (maybe).</li></ul>
+<p><b>Example: two games, the same $100 “pie”.</b></p>
+${c03games('en')}
+<ul><li><b>Dictator game:</b> A keeps as much as they like. A selfish A can keep all $100.</li>
+<li><b>Ultimatum game:</b> B has <b>bargaining power</b>: if the offer is too low, B can reject it and then A gets nothing too. So A usually offers more.</li></ul>
+<div class="box"><b>Lesson:</b> the total payoff (the “pie”) is the same, but <b>the rules change the dynamics of the interaction and the outcome</b> (who gets what). Institutions can also affect the <b>size of the pie</b>: e.g. if any money sent is doubled, or in real economies by stimulating growth.</div>
+<p><b>Institutions at society level:</b></p>
+<ul><li><b>Formal</b> institutions (government system, laws) and <b>informal</b> institutions (social norms).</li>
+<li><b>De jure</b> (on paper, e.g. a constitution) and <b>de facto</b> (how it works in practice).</li>
+<li>As in the ultimatum game, institutions determine <b>who has bargaining power</b> (who can decide, who can block). E.g. requiring a legislature's consent to taxation changes the bargaining power of the executive (the king).</li></ul>
+<p><b>Evaluating institutions:</b> (1) Do they <b>maximize the size of the pie</b> (e.g. economic growth)? (2) Are the outcomes <b>fair</b>? This includes the <b>Pareto criterion</b> (no one can be made better off without someone being made worse off), low poverty/inequality, and procedural fairness (fair trial, equal rights).</p>`},
+terms:[
+{en:"Institutions",hu:"intézmények",def_hu:"A társadalom „játékszabályai”: ember alkotta korlátok, amelyek az interakciókat alakítják (North).",def_en:"The “rules of the game”: humanly devised constraints that shape interaction (North)."},
+{en:"Dictator game",hu:"diktátor játék",def_hu:"A szabadon osztja el a pénzt, B nem tehet semmit.",def_en:"A splits the money freely; B can do nothing."},
+{en:"Ultimatum game",hu:"ultimátum játék",def_hu:"A ajánl, B elfogadja vagy elutasítja (elutasításnál mindketten 0-t kapnak).",def_en:"A proposes, B accepts or rejects (if rejected, both get 0)."},
+{en:"Bargaining power",hu:"alkuerő",def_hu:"Mennyire tudja valaki a saját javára alakítani az egyezséget.",def_en:"How far someone can shape a deal in their own favour."},
+{en:"De jure / de facto",hu:"de jure (jogilag) / de facto (ténylegesen)",def_hu:"Papíron érvényes szabály vs. a tényleges gyakorlat.",def_en:"The rule on paper vs how it works in practice."},
+{en:"Pareto criterion",hu:"Pareto-kritérium",def_hu:"Senkit sem lehet jobb helyzetbe hozni anélkül, hogy más rosszabb helyzetbe kerülne.",def_en:"No one can be made better off without making someone worse off."}],
+quiz:[
+{type:"mc",q:{hu:"North szerint mik az intézmények?",en:"According to North, what are institutions?"},
+opts:{hu:["A játék szabályai: ember alkotta korlátok","Épületek és hivatalok","Természeti adottságok"],en:["The rules of the game: humanly devised constraints","Buildings and offices","Natural endowments"]},a:0,
+ex:{hu:"„Rules of the game”, ember alkotta korlátok.",en:"“Rules of the game”, humanly devised constraints."}},
+{type:"mc",q:{hu:"Ultimátum játék: A 100 $-ból 1 $-t ajánl B-nek, B elutasítja. Mennyit kap A?",en:"Ultimatum game: A offers B $1 out of $100 and B rejects. How much does A get?"},
+opts:{hu:["99 $","0 $","50 $"],en:["$99","$0","$50"]},a:1,
+ex:{hu:"Elutasítás esetén mindketten 0-t kapnak: ezért van B-nek alkuereje.",en:"If B rejects, both get 0: that is B's bargaining power."}},
+{type:"mc",q:{hu:"Mi a különbség a diktátor és az ultimátum játék között?",en:"What is the difference between the dictator and ultimatum games?"},
+opts:{hu:["A torta mérete","A szabályok (B elutasíthat-e)","A játékosok száma"],en:["The size of the pie","The rules (whether B can reject)","The number of players"]},a:1,
+ex:{hu:"A torta ugyanannyi (100 $), csak a szabály más.",en:"The pie is the same ($100); only the rules differ."}},
+{type:"mc",q:{hu:"Egy ország alkotmánya szólásszabadságot ír elő, de a gyakorlatban üldözik az újságírókat. Ez melyik különbség példája?",en:"A constitution guarantees free speech, but in practice journalists are persecuted. This illustrates which distinction?"},
+opts:{hu:["De jure vs. de facto","Formális vs. mikroökonómia","Exogén vs. endogén"],en:["De jure vs de facto","Formal vs microeconomics","Exogenous vs endogenous"]},a:0,
+ex:{hu:"Papíron (de jure) szabadság, a gyakorlatban (de facto) nem.",en:"Freedom on paper (de jure), not in practice (de facto)."}},
+{type:"text",q:{hu:"Melyik kritérium mondja, hogy senkit sem lehet jobb helyzetbe hozni anélkül, hogy más rosszabb helyzetbe kerülne? (név)",en:"Which criterion says no one can be made better off without someone being made worse off? (name)"},
+a:{hu:["Pareto","Pareto-kritérium","Pareto criterion","Pareto-hatékonyság"],en:["Pareto","Pareto criterion","Pareto efficiency"]},hint:{hu:"Olasz közgazdász, Vilfredo ...",en:"Italian economist, Vilfredo ..."},
+ex:{hu:"Pareto-kritérium.",en:"The Pareto criterion."}}]},
+
+/* 2 */
+{title:{hu:"Jó és rossz intézmények; tulajdonjogok",en:"Good and bad institutions; property rights"},
+body:{
+hu:`<p><b>Jó intézmények:</b> védik és ösztönzik a gazdasági tevékenységet; segítik a kereskedelmet és a szerződéseket; ösztönzik a beruházást és az innovációt. A diák ábrái (Acemoglu) szerint a jobb intézményekkel rendelkező országok általában gazdagabbak.</p>
+<p><b>Rossz intézmények:</b> elvonják az erőforrásokat egyik csoporttól a másikhoz, ahelyett, hogy a termelő tevékenységet támogatnák:</p>
+<ul><li><b>korrupció</b>,</li><li>a tulajdon vagy a profit <b>kisajátítása</b> (expropriation),</li><li><b>túlzott adóztatás</b>,</li>
+<li>általában: vagyonszerzés a politikai/társadalmi környezet manipulálásával, nem hasznos gazdasági tevékenységgel. Ennek közgazdasági neve: <b>járadékvadászat (rent-seeking)</b>.</li></ul>
+<p>A rossz intézmények nem termelő célokra (pl. belső háborúkra) is terelik az erőforrásokat.</p>
+<div class="box"><b>Tulajdonjogok (property rights)</b> = a tulajdonlás jogi védelme:<br>
+• a jog, hogy <b>másokat kizárj</b> a dolog használatából,<br>
+• a jog, hogy <b>hasznot húzz</b> belőle vagy <b>eladd</b>.<br>
+Jól meghatározott tulajdon nélkül hogyan lehetne kereskedni? Vagy hitelt felvenni (mi lenne a fedezet)? Szellemi tulajdonjog nélkül feltalálnának-e, alkotnának-e az emberek?</div>
+<p><b>A tulajdonjogokat védő intézmények:</b> világos törvények; hatékony jogrendszer; <b>szabadalom</b> (a feltaláló meghatározott ideig kizárólagos tulajdont, azaz monopóliumot kap a találmányára); magán- vs. köztulajdon (pl. a közös legelők).</p>
+<p><b>Akkor a jó intézmények = gyors növekedés? Talán.</b> A kritikák:</p>
+<ol><li>Honnan jönnek az intézmények?</li>
+<li>Okai vagy következményei a növekedésnek? Az intézmények <b>endogének</b>: lehet, hogy a gazdag országok engedhetik meg maguknak a jó intézményeket, vagy valami más (földrajz, kultúra) okozza mindkettőt.</li>
+<li>A gazdagabb országok jellemzően demokráciák: azért, mert a demokrácia segíti a növekedést, vagy mert a növekedés demokratizálódáshoz vezet?</li>
+<li>Az intézmények reagálnak a környezetükre: ki találna ki fejlett szabadalmi rendszert egy olyan világban, ahol nincs technikai fejlődés? Az intézmények <b>többféle egyensúlyt</b> is kijelölhetnek, és helyfüggők lehetnek.</li></ol>`,
+en:`<p><b>Good institutions:</b> protect and encourage economic activity; support trade and the development of contracts; incentivize investment and innovation. The slides' figures (Acemoglu) show that countries with better institutions tend to be richer.</p>
+<p><b>Bad institutions:</b> extract resources from one group to another rather than supporting productive activity:</p>
+<ul><li><b>corruption</b>,</li><li><b>expropriation</b> of property or profits,</li><li><b>excessive taxation</b>,</li>
+<li>generally: attempts to gain wealth by manipulating the political/social environment rather than through beneficial economic activity. Economists call this <b>rent-seeking</b>.</li></ul>
+<p>Bad institutions also divert resources to non-productive ends, such as internal wars.</p>
+<div class="box"><b>Property rights</b> = the legal protection of ownership:<br>
+• the right to <b>exclude others</b>,<br>
+• the right to <b>benefit from</b> or <b>sell</b> the thing owned.<br>
+Without well-defined ownership how can you have trade? Or borrowing (what would be the collateral)? Without intellectual property rights, will people invent or create?</div>
+<p><b>Institutions that protect property rights:</b> clearly defined laws; effective legal systems; <b>patents</b> (the inventor gets exclusive ownership, a monopoly, for a specified time); private vs public ownership (e.g. of common land).</p>
+<p><b>So good institutions mean high growth? Maybe.</b> Criticisms:</p>
+<ol><li>Where do institutions come from?</li>
+<li>Are they a cause of growth or a consequence? Institutions are <b>endogenous</b>: maybe rich places can afford good institutions, or something else (geography, culture) causes both.</li>
+<li>Richer countries tend to be democracies: is that because democracy supports growth, or because growth leads to democratization?</li>
+<li>Institutions react to the world around them: who would invent a well-developed patent system in a world without technological progress? Institutions can define <b>multiple equilibria</b> and may be context-specific.</li></ol>`},
+terms:[
+{en:"Property rights",hu:"tulajdonjogok",def_hu:"A tulajdon jogi védelme: kizárás, használat, haszonszerzés, eladás joga.",def_en:"Legal protection of ownership: to exclude, use, benefit from and sell."},
+{en:"Expropriation",hu:"kisajátítás",def_hu:"Tulajdon vagy profit elvétele (pl. az állam által).",def_en:"Taking away property or profits (e.g. by the state)."},
+{en:"Rent-seeking",hu:"járadékvadászat",def_hu:"Vagyonszerzés a politikai környezet manipulálásával, nem termeléssel.",def_en:"Gaining wealth by manipulating the political environment rather than producing."},
+{en:"Patent",hu:"szabadalom",def_hu:"Kizárólagos (monopol) jog egy találmányra meghatározott ideig.",def_en:"Exclusive (monopoly) right to an invention for a fixed time."},
+{en:"Endogenous",hu:"endogén",def_hu:"A rendszeren belül meghatározott; itt: az intézményeket maga a gazdaság is alakítja.",def_en:"Determined within the system; here: institutions are themselves shaped by the economy."}],
+quiz:[
+{type:"mc",q:{hu:"Egy vállalat lobbizással eléri, hogy betiltsák a versenytársa termékét. Ez mi?",en:"A firm lobbies to get its competitor's product banned. What is this?"},
+opts:{hu:["Innováció","Járadékvadászat (rent-seeking)","Tulajdonjog-védelem"],en:["Innovation","Rent-seeking","Property-rights protection"]},a:1,
+ex:{hu:"Vagyonszerzés a politikai környezet manipulálásával, nem termeléssel.",en:"Gaining wealth by manipulating politics, not by producing."}},
+{type:"mc",q:{hu:"Mi NEM tartozik a tulajdonjogokhoz?",en:"Which is NOT part of property rights?"},
+opts:{hu:["Mások kizárása","A dolog eladása","Mások tulajdonának elvétele","Haszonszerzés a dologból"],en:["Excluding others","Selling the thing","Taking others' property","Benefiting from the thing"]},a:2,
+ex:{hu:"Mások tulajdonának elvétele kisajátítás: épp ez ellen véd a tulajdonjog.",en:"Taking others' property is expropriation: property rights protect against it."}},
+{type:"mc",q:{hu:"Mit ad a szabadalom a feltalálónak?",en:"What does a patent give the inventor?"},
+opts:{hu:["Meghatározott idejű kizárólagos (monopol) jogot","Állami fizetést","Örökös adómentességet"],en:["Exclusive (monopoly) rights for a fixed time","A state salary","Permanent tax exemption"]},a:0,
+ex:{hu:"Monopólium meghatározott ideig: ez ösztönzi a feltalálást.",en:"A monopoly for a fixed time: this incentivizes invention."}},
+{type:"mc",q:{hu:"Miért nehéz bizonyítani, hogy a jó intézmények okozzák a növekedést?",en:"Why is it hard to prove that good institutions cause growth?"},
+opts:{hu:["Mert az intézmények endogének: a gazdagság is alakíthatja őket","Mert nincsenek adatok","Mert az intézmények nem változnak soha"],en:["Because institutions are endogenous: wealth can also shape them","Because there are no data","Because institutions never change"]},a:0,
+ex:{hu:"Fordított okság vagy közös ok (földrajz, kultúra) lehetséges.",en:"Reverse causality or a common cause (geography, culture) is possible."}}]},
+
+/* 3 */
+{title:{hu:"Politikai intézmények: abszolutizmus és képviseleti gyűlések",en:"Political institutions: absolutism and representative assemblies"},
+body:{
+hu:`<p>A politikai intézmények döntenek a <b>torta méretéről</b> és arról is, <b>milyen igazságosan oszlik el</b>: jogi keretek, gazdaságpolitika (fiskális és monetáris politika), adórendszer és adókulcsok (hatékonyság vs. méltányosság), korrupció és kisajátítás.</p>
+<div class="box"><b>Abszolutizmus:</b> az uralkodó a feudális piramis csúcsán állt; ebből nőtt ki az abszolutizmus, a <b>központosított hatalom</b>. Az abszolút monarchiában az uralkodó hatalma korlátlan („isteni jog”). Ibériában a 15. században jelent meg, és a 16–18. században terjedt el Európában (Német- és Olaszország csak a 19. században lett központosított). Az uralkodó a <b>megtestesült állam</b>; a nemzetállam fejlődésének egy szakasza, egységes piac, a kereskedelmet az állam irányítja: <b>merkantilizmus</b>.</div>
+<p><b>Abszolutizmus és kapitalizmus:</b> az abszolút uralkodó segítheti a kereskedelmet (pl. felfedezőutak támogatása), de feszültség van a kapitalista szabadság és az abszolút hatalom között: a <b>kisajátítás veszélye elriasztja a beruházást</b>, az uralkodó betilthat kereskedelmet vagy támogathat versenyképtelen cégeket. A korai kapitalista államok voltak azok is, amelyek korábban hoztak létre képviseleti gyűléseket.</p>
+<p><b>Képviseleti gyűlések</b> i. sz. 1000 után jelentek meg Európában: a lényeg, hogy a kormányzottak valamilyen formában <b>beleegyezésüket adják</b> a kormányzóknak. Ez Európára volt jellemző (Kína, Abbászida Kalifátus nem). Főleg a korai itáliai városállamokban (pl. Firenze), és korai parlamentekben, ahol a nemesek beleegyezésüket adták az uralkodónak.</p>
+<p><b>Máshol:</b> a kínai Szung-dinasztia „konfuciánus állam” volt: az uralkodónak kötelezettségei voltak a népe felé (a „Mennyei megbízatás” szerint az ég figyeli, igazságosan uralkodik-e), de <b>nem kellett a beleegyezésüket kérnie</b>; az információt helyi hivatalnokok továbbították. Az Abbászidáknak fejlett bürokráciájuk volt; a bizánci szenátus idővel elsorvadt.</p>
+<p><b>Miért éppen Európában alakultak ki képviseleti gyűlések?</b></p>
+<ul><li><b>Eszmék?</b> Athéni demokrácia, római jog. De Arisztotelész művei a városköztársaságok után jelentek meg latinul, és az abbászidák és bizánciak is ismerték őket: nem determinisztikus kapcsolat.</li>
+<li><b>Gazdasági fejlettség?</b> Európán belül a leggazdagabb területeken jöttek létre (itáliai városköztársaságok, majd Németalföld), de az okság mindkét irányba hathat.</li>
+<li><b>Megint a háború!</b> A korai uralkodóknak bevétel kellett a háborúkhoz, és az adóért cserébe jogokat adtak a nemeseknek. Más térségek is háborúztak, de ott <b>már volt erős, központosított állam és bürokrácia</b>, így beleegyezés nélkül is be tudták szedni az adót (megvolt az adóztatási „kapacitás”).</li></ul>`,
+en:`<p>Political institutions decide both the <b>size of the pie</b> and <b>how fairly it is distributed</b>: the legal framework, economic management (fiscal and monetary policy), the tax system and rates (efficiency vs equity), corruption and expropriation.</p>
+<div class="box"><b>Absolutism:</b> the monarch was at the top of the feudal pyramid; this grew into absolutism, the development of <b>centralized authority</b>. In an absolute monarchy the monarch's power is absolute (“divine right”). It emerged in Iberia in the 15th century and spread through Europe in the 16th–18th centuries (Germany and Italy were not centralized until the 19th century). The monarch is the <b>personification of the state</b>; a stage in the development of the nation-state, with a unified market and commerce controlled by government: <b>mercantilism</b>.</div>
+<p><b>Absolutism and capitalism:</b> absolute rule can aid trade (e.g. support for voyages of discovery), but there is a tension between capitalist freedom and absolute rule: <b>expropriation risk deters investment</b>, and rulers can ban trade or help uncompetitive firms. Early capitalist states were also those that established representative assemblies earlier.</p>
+<p><b>Representative assemblies</b> emerged in Europe after 1000 AD: the key feature is that the governed give some form of <b>consent</b> to the governors. This was unique to Europe (not China, the Abbasid Caliphate, etc.). Especially early Italian city-states (e.g. Florence), and early parliaments where nobles gave consent to monarchs.</p>
+<p><b>Elsewhere:</b> China's Song dynasty was a “Confucian state”: the ruler had obligations to the governed (under the “Mandate of Heaven”, Heaven watches whether he rules justly) but <b>no requirement to obtain their consent</b>; information was passed on by local officials. The Abbasids had a well-developed bureaucracy; the Byzantine senate shrivelled away.</p>
+<p><b>Why did Europe develop representative assemblies?</b></p>
+<ul><li><b>Ideas?</b> Athenian democracy, Roman law. But Aristotle's works appeared in Latin after the city republics, and were also known to the Abbasids and Byzantines: not a deterministic link.</li>
+<li><b>Economic development?</b> Within Europe the richest areas developed them (Italian city republics, then the Netherlands), but causality may run both ways.</li>
+<li><b>Warfare again!</b> Early rulers needed revenue for wars, and in return for taxes they granted nobles rights. Other regions also fought wars, but they <b>already had a strong, centralized government and bureaucracy</b>, so they could collect taxes without consent (they had tax “capacity”).</li></ul>`},
+terms:[
+{en:"Absolutism",hu:"abszolutizmus",def_hu:"Korlátlan, központosított uralkodói hatalom („isteni jog”).",def_en:"Unlimited, centralized royal power (“divine right”)."},
+{en:"Mercantilism",hu:"merkantilizmus",def_hu:"Az állam irányítja a kereskedelmet a nemzeti gazdagság növelésére.",def_en:"The state controls commerce to increase national wealth."},
+{en:"Representative assembly",hu:"képviseleti gyűlés",def_hu:"Testület, amelyen keresztül a kormányzottak beleegyezésüket adják (pl. parlament).",def_en:"A body through which the governed give consent (e.g. a parliament)."},
+{en:"State capacity",hu:"állami kapacitás",def_hu:"Az állam képessége adót szedni és politikát végrehajtani.",def_en:"The state's ability to raise taxes and carry out policy."}],
+quiz:[
+{type:"mc",q:{hu:"Mi az abszolút monarchia lényege?",en:"What is the essence of absolute monarchy?"},
+opts:{hu:["Az uralkodó hatalma korlátlan","A parlament dönt mindenről","Nincs központi hatalom"],en:["The monarch's power is unlimited","Parliament decides everything","There is no central power"]},a:0,
+ex:{hu:"„Isteni jog”, központosított hatalom.",en:"“Divine right”, centralized power."}},
+{type:"mc",q:{hu:"Miért riasztja el az abszolutizmus a beruházást?",en:"Why does absolutism deter investment?"},
+opts:{hu:["A kisajátítás veszélye miatt","Mert túl alacsonyak az adók","Mert nincs pénz"],en:["Because of expropriation risk","Because taxes are too low","Because there is no money"]},a:0,
+ex:{hu:"Ha az uralkodó bármikor elveheti a profitot, senki sem fektet be.",en:"If the ruler can take profits at any time, nobody invests."}},
+{type:"mc",q:{hu:"A diák szerint miért NEM alakultak ki képviseleti gyűlések pl. Kínában, pedig ott is háborúztak?",en:"According to the slides, why did representative assemblies NOT emerge in e.g. China, even though it also fought wars?"},
+opts:{hu:["Mert már volt erős bürokrácia, beleegyezés nélkül is be tudták szedni az adót","Mert nem volt adó","Mert nem ismerték Arisztotelészt"],en:["Because a strong bureaucracy already existed, so taxes could be raised without consent","Because there were no taxes","Because they did not know Aristotle"]},a:0,
+ex:{hu:"Megvolt az adóztatási kapacitás, nem kellett alkudni a nemesekkel.",en:"They had tax capacity, so no need to bargain with nobles."}},
+{type:"mc",q:{hu:"Hol jelentek meg elsőként a képviseleti gyűlések?",en:"Where did representative assemblies first appear?"},
+opts:{hu:["Itáliai városállamokban (pl. Firenze)","A Szung-kori Kínában","Az Abbászida Kalifátusban"],en:["Italian city-states (e.g. Florence)","Song China","The Abbasid Caliphate"]},a:0,
+ex:{hu:"Firenze és más itáliai városköztársaságok, majd Németalföld.",en:"Florence and other Italian city republics, then the Netherlands."}}]},
+
+/* 4 */
+{title:{hu:"A háború ára és a pénzügyi forradalom",en:"The cost of war and the Financial Revolution"},
+body:{
+hu:`<p><b>Emlékeztető:</b> 1500 után 150 évig háborúk folytak Európa egyesítéséért; a Habsburgok voltak a legerősebbek, de nem tudták megszilárdítani az uralmukat. A háború <b>mérete</b> a képviseleti gyűlések létrejöttét is hajtotta.</p>
+<p><b>Felfelé ívelő háborús költségek:</b></p>
+<ul><li>Az állami kiadások többsége háborúra ment: <b>békében 40–50%, egyes háborús években 80–90%</b>.</li>
+<li><b>1557-ben Franciaország és Spanyolország is csődöt jelentett.</b></li>
+<li>A háború költsége a 16. században millió fontokban, a 17. század végén tízmillió fontokban, a napóleoni háborúk végén (1815) évi százmillió fontban volt mérhető.</li></ul>
+<p>„A háború csinálta az államot, és az állam csinálta a háborút” (<b>Tilly, 1975</b>).</p>
+<table class="t" data-say="A táblázat a hadseregek méretét mutatja: Spanyolország serege az ezernégyszázhetvenes évek húszezer főjéről az ezerhatszázharmincas évekre háromszázezerre nőtt, Franciaországé negyvenezerről százötvenezerre."><tr><th>Év</th><th>Spanyolország</th><th>Egyesült Tartományok</th><th>Franciaország</th><th>Anglia</th><th>Svédország</th></tr>
+<tr><td>1470-es évek</td><td>20 000</td><td></td><td>40 000</td><td>25 000</td><td></td></tr>
+<tr><td>1550-es évek</td><td>150 000</td><td></td><td>50 000</td><td>20 000</td><td></td></tr>
+<tr><td>1590-es évek</td><td>200 000</td><td>20 000</td><td>80 000</td><td>30 000</td><td>15 000</td></tr>
+<tr><td>1630-as évek</td><td>300 000</td><td>50 000</td><td>150 000</td><td></td><td>45 000</td></tr>
+<tr><td>1650-es évek</td><td>100 000</td><td></td><td>100 000</td><td>70 000</td><td>70 000</td></tr></table>
+<p class="note nosay">A hadseregek mérete (Kennedy, 1. táblázat). Spanyolország serege 1470 és 1630 között 15-szörösére nőtt (20 000 → 300 000).</p>
+<p><b>Spanyolország gondja:</b> mindig háborúzott. Kennedy: Spanyolország olyan, mint „egy nagy medve a veremben”: erősebb bármelyik támadó kutyánál, de soha nem tud mindegyikkel elbánni, és közben lassan kimerül. Nehezen tudott otthon adót szedni: <b>intézményi korlát</b>, a korona adóztatási joga Kasztíliára korlátozódott; az újvilági ezüst segített, de sokkal kisebb volt, mint a kasztíliai bevétel.</p>
+<div class="box"><b>Pénzügyi forradalom (Financial Revolution):</b> az országok fejlett bank- és hitelrendszert építettek ki, a háború igényei miatt. A kereskedelem bővülése lehetővé tette a váltókat és a hitelt; <b>Amszterdam</b> lett Európa pénzügyi központja. A hatalmas háborús költségekhez hatalmas hitel kellett, ehhez jó „hitelminősítés”. Az <b>Egyesült Tartományok (Hollandia) és Nagy-Britannia</b> különösen jól tudott hitelt felvenni, mert a képviseleti gyűlések biztosították a visszafizetést: a „jó intézmények” klasszikus példája.</div>
+<p><b>Hogyan finanszírozza az állam a kiadásait?</b> Két fő módon:</p>
+<ol><li><b>Adóztatás:</b> pénz elvétele ma a vállalatoktól és háztartásoktól. Erővel is mehet: az <b>állami kapacitáson</b> (erős adórendszer és/vagy adófizetési normák) múlik.</li>
+<li><b>Hitelfelvétel:</b> pénz ma, a jövőbeli visszafizetés ígéretével. Ehhez kell, hogy az emberek <b>hajlandók legyenek kölcsönadni</b>, vagyis el kell hinniük, hogy visszakapják a pénzüket (hozammal).</li></ol>`,
+en:`<p><b>Recap:</b> for 150 years after 1500 wars were fought to unite Europe; the Habsburgs were the dominant power but could not consolidate control. The <b>scale</b> of warfare also drove the creation of representative assemblies.</p>
+<p><b>Upward spiral in war costs:</b></p>
+<ul><li>Most government spending went on war: <b>40–50% in peacetime, up to 80–90% in some war years</b>.</li>
+<li><b>In 1557 both France and Spain declared bankruptcy.</b></li>
+<li>War costs were measured in millions of pounds in the 16th century, tens of millions in the late 17th century, and a hundred million pounds per year by the end of the Napoleonic wars (1815).</li></ul>
+<p>“War made the state and the state made war” (<b>Tilly, 1975</b>).</p>
+<table class="t" data-say="The table shows the size of armies: Spain grew from 20,000 in the 1470s to 300,000 in the 1630s, and France from 40,000 to 150,000."><tr><th>Date</th><th>Spain</th><th>United Provinces</th><th>France</th><th>England</th><th>Sweden</th></tr>
+<tr><td>1470s</td><td>20,000</td><td></td><td>40,000</td><td>25,000</td><td></td></tr>
+<tr><td>1550s</td><td>150,000</td><td></td><td>50,000</td><td>20,000</td><td></td></tr>
+<tr><td>1590s</td><td>200,000</td><td>20,000</td><td>80,000</td><td>30,000</td><td>15,000</td></tr>
+<tr><td>1630s</td><td>300,000</td><td>50,000</td><td>150,000</td><td></td><td>45,000</td></tr>
+<tr><td>1650s</td><td>100,000</td><td></td><td>100,000</td><td>70,000</td><td>70,000</td></tr></table>
+<p class="note nosay">Size of armies (Kennedy, Table 1). Spain's army grew 15-fold between the 1470s and the 1630s (20,000 → 300,000).</p>
+<p><b>Spain's problem:</b> it was always at war. Kennedy: Spain resembled “a large bear in a pit”: more powerful than any of the dogs attacking it, but never able to deal with all of them, and growing gradually exhausted. It struggled to raise tax at home: an <b>institutional constraint</b>, the Crown's fiscal rights were limited to Castile; New World silver helped but was much smaller than Castilian revenue.</p>
+<div class="box"><b>The Financial Revolution:</b> countries developed sophisticated banking and credit systems, driven by the needs of warfare. Expanding trade allowed bills of exchange and credit; <b>Amsterdam</b> became Europe's financial centre. Huge war costs required huge borrowing, which needed a good credit “rating”. The <b>United Provinces (Dutch Republic) and Britain</b> were particularly good at raising loans because representative assemblies made repayment credible: a classic example of “good” institutions.</div>
+<p><b>How do governments finance spending?</b> Two main ways:</p>
+<ol><li><b>Taxation:</b> taking money today from firms and households. It can be done by force: it relies on <b>state capacity</b> (a strong tax system and/or norms of tax compliance).</li>
+<li><b>Borrowing:</b> taking money today with a promise of repayment in future. This relies on people being <b>willing to lend</b>, so they must expect to be repaid (with a return).</li></ol>`},
+terms:[
+{en:"Financial Revolution",hu:"pénzügyi forradalom",def_hu:"Fejlett bank- és hitelrendszerek kialakulása (17–18. sz.), a háborús igények miatt.",def_en:"The development of sophisticated banking and credit (17th–18th c.), driven by war."},
+{en:"Bankruptcy (default)",hu:"csőd (fizetésképtelenség)",def_hu:"Az adós nem fizeti vissza a tartozását.",def_en:"The debtor does not repay the debt."},
+{en:"Taxation",hu:"adóztatás",def_hu:"Pénz elvétele ma a vállalatoktól és háztartásoktól.",def_en:"Taking money today from firms and households."},
+{en:"Borrowing",hu:"hitelfelvétel",def_hu:"Pénz ma, jövőbeli visszafizetés ígéretével.",def_en:"Money today with a promise to repay in future."},
+{en:"Bill of exchange",hu:"váltó",def_hu:"Írásos fizetési ígéret/utasítás, a kereskedelmi hitel eszköze.",def_en:"A written order/promise to pay, a tool of trade credit."}],
+quiz:[
+{type:"num",q:{hu:"Melyik évben jelentett csődöt Franciaország és Spanyolország is?",en:"In which year did both France and Spain declare bankruptcy?"},a:1557,tol:0,
+hint:{hu:"16. század közepe.",en:"Mid-16th century."},ex:{hu:"1557.",en:"1557."}},
+{type:"num",q:{hu:"A táblázat szerint Spanyolország serege az 1470-es évek 20 000 főjéről az 1630-as évekre 300 000 főre nőtt. Hányszorosára nőtt?",en:"According to the table, Spain's army grew from 20,000 (1470s) to 300,000 (1630s). By what factor did it grow?"},a:15,tol:0,
+hint:{hu:"300 000 ÷ 20 000",en:"300,000 ÷ 20,000"},ex:{hu:"300 000 ÷ 20 000 = 15-szörös.",en:"300,000 ÷ 20,000 = 15 times."}},
+{type:"mc",q:{hu:"Háborús években az állami kiadások legfeljebb hány százaléka ment háborúra?",en:"In some war years, up to what share of government spending went on war?"},
+opts:{hu:["10–20%","40–50%","80–90%"],en:["10–20%","40–50%","80–90%"]},a:2,
+ex:{hu:"Békében 40–50%, háborúban akár 80–90%.",en:"40–50% in peacetime, up to 80–90% in war."}},
+{type:"mc",q:{hu:"Ki mondta: „A háború csinálta az államot, és az állam csinálta a háborút”?",en:"Who said “War made the state and the state made war”?"},
+opts:{hu:["Tilly","North","Kennedy"],en:["Tilly","North","Kennedy"]},a:0,ex:{hu:"Charles Tilly (1975).",en:"Charles Tilly (1975)."}},
+{type:"mc",q:{hu:"Mire épül a hitelfelvétel (szemben az adóztatással)?",en:"What does borrowing rely on (as opposed to taxation)?"},
+opts:{hu:["Arra, hogy a hitelezők elhiszik: visszakapják a pénzüket","Az állami erőszakra","A földrajzra"],en:["Lenders believing they will be repaid","State force","Geography"]},a:0,
+ex:{hu:"A kölcsönadó csak akkor ad, ha visszafizetést vár.",en:"Lenders only lend if they expect repayment."}},
+{type:"mc",q:{hu:"Melyik két ország tudott különösen jól hitelt felvenni a képviseleti gyűlések miatt?",en:"Which two countries were especially good at borrowing thanks to representative assemblies?"},
+opts:{hu:["Hollandia (Egyesült Tartományok) és Nagy-Britannia","Spanyolország és Portugália","Franciaország és Kína"],en:["The Dutch Republic (United Provinces) and Britain","Spain and Portugal","France and China"]},a:0,
+ex:{hu:"Amszterdam és London: a „jó intézmények” példái.",en:"Amsterdam and London: examples of “good institutions”."}}]},
+
+/* 5 */
+{title:{hu:"A dicsőséges forradalom, hiteles elkötelezettség és a kamatláb",en:"The Glorious Revolution, credible commitment and the interest rate"},
+body:{
+hu:`<p><b>Probléma:</b> a beruházáshoz erős tulajdonjogok kellenek, de az nem elég, ha <b>leírjuk</b> őket: az uralkodó később is kisajátíthat mindent, vagy nem fizeti vissza a hitelt. <b>Hiteles elkötelezettség (credible commitment)</b> kell, ami kikényszeríti a szabályt. Ezt intézmények oldhatják meg: North és Weingast (1989) Anglia példáján elemzi.</p>
+<div class="box"><b>Dicsőséges forradalom (1688–89):</b> II. Jakab angol királyt lánya, Mária és férje, Orániai Vilmos váltotta fel; nagyrészt <b>vértelen</b> forradalom.<br>
+<b>Előtte</b> a király a növekedésnek ártó módon szerzett pénzt: monopóliumok, kisajátítás, a „királyi előjog” használata.<br>
+<b>Utána</b> a <b>parlamenti szuverenitás</b> kora: a parlament állandó lett (a király nem oszlathatta fel), <b>egyedül ő vethetett ki adót</b>, ellenőrizhette a királyi kiadásokat, és hitelesen fenyegethetett a király elmozdításával. Emellett létrejött a politikailag <b>független igazságszolgáltatás</b>.</div>
+<p><b>Miért számított ez?</b> Előtte a király nehezen kapott hitelt, mert a hitelezők nem hitték el, hogy visszafizet: bármely mai ígéretét a jövőben megszeghette (pl. a francia király csődöt jelentett). <b>Nem tudott hitelesen elkötelezni magát.</b> North és Weingast szerint a forradalom után a <b>parlament</b> biztosította a hiteles elkötelezettséget.</p>
+<p><b>Miért volt hiteles? Miért nem viselkedett a parlament is úgy, mint a király?</b> A parlamentben ülő kereskedők az alacsony szabályozásban és adókban voltak érdekeltek; a sok különböző hang megakadályozta, hogy magánérdekek érvényesüljenek; több <b>„vétójátékos”</b> volt. Előtte kényszerkölcsönök voltak, gyakran visszafizetés nélkül; utána a parlament minden új hosszú lejáratú hitelhez új adót vetett ki a törlesztésre, és megalapították a <b>Bank of England</b>-et (1694) az államadósság kezelésére.</p>
+<h4>A kamatláb és a csődkockázat (számolás!)</h4>
+<p>A király 100 fontot kér kölcsön egy nemestől, egy év múlva fizet vissza <b>r</b> kamattal. Legyen <b>p</b> annak a valószínűsége, hogy a király nem fizet (csőd).</p>
+<ul><li>Ha a nemes <b>nem ad</b> kölcsön: biztosan 100 fontja van.</li>
+<li data-say="Ha kölcsönad: egy mínusz p valószínűséggel száz szorozva egy plusz r fontot kap vissza, p valószínűséggel semmit. Például tíz százalékos kamatnál visszafizetéskor száztíz fontot.">Ha <b>kölcsönad</b>: (1−p) valószínűséggel 100·(1+r) fontot kap vissza, p valószínűséggel 0-t. (Pl. r = 10% esetén visszafizetéskor 110 font.)</li></ul>
+<div class="calc" data-say="Akkor ad kölcsön, ha a várható érték nagyobb, mint száz: egy mínusz p, szorozva száz, szorozva egy plusz r, nagyobb mint száz. Százzal osztva: egy mínusz p, szorozva egy plusz r, nagyobb mint egy. Átrendezve: egy plusz r nagyobb, mint egy per egy mínusz p. Vagyis r nagyobb, mint p per egy mínusz p. Ezt a határt jelöljük r felülvonással.">Kölcsönad, ha a várható érték nagyobb: <b>(1−p)·100·(1+r) + p·0 &gt; 100</b><br>
+Osztva 100-zal: (1−p)(1+r) &gt; 1<br>
+(1+r) &gt; 1/(1−p)<br>
+<b>r &gt; 1/(1−p) − 1 = p/(1−p) = r̄</b></div>
+<p data-say="Tehát csak akkor ad kölcsön, ha a kamat elég magas, vagyis nagyobb ennél a határnál. Ha p csökken, a határ is csökken: alacsonyabb csődkockázat, olcsóbb hitel.">Tehát csak akkor ad kölcsön, ha a kamat <b>elég magas</b> (r &gt; r̄). <b>Ha p csökken, r̄ is csökken: alacsonyabb csődkockázat = olcsóbb hitel.</b></p>
+${c03rate('hu')}
+<div class="calc" data-say="Első eset: a kamat tíz százalék, a csődkockázat tíz százalék. A határ: nulla egész egy osztva nulla egész kilenccel, ez körülbelül tizenegy egész egy tized százalék. Mivel tíz százalék kevesebb ennél, nem ad kölcsön. Második eset: a kamat tíz százalék, a csődkockázat öt százalék. A határ: nulla egész nulla öt osztva nulla egész kilencvenöttel, ez körülbelül öt egész három tized százalék. Mivel tíz százalék több ennél, kölcsönad."><b>1. eset:</b> r = 10%, p = 10%: r̄ = 0,1/0,9 ≈ 0,111 = 11,1%. Mivel 10% &lt; 11,1% → <b>NEM ad kölcsön.</b><br>
+<b>2. eset:</b> r = 10%, p = 5%: r̄ = 0,05/0,95 ≈ 0,053 = 5,3%. Mivel 10% &gt; 5,3% → <b>IGEN, kölcsönad.</b></div>
+<p><b>Mit kellene látnunk, ha North és Weingast elmélete igaz?</b> 1689 után az angol államnak <b>alacsonyabb kamaton</b> és <b>több</b> hitelt kellett kapnia. North és Weingast táblázatai épp ezt mutatják: az államadósság nőtt, a kamatok csökkentek.</p>`,
+en:`<p><b>The problem:</b> investment needs strong property rights, but <b>establishing</b> them on paper is not enough: the sovereign can still expropriate everything or not repay a debt. A <b>credible commitment</b> is needed to enforce the rule. Institutions can solve this: North and Weingast (1989) analyze it using England.</p>
+<div class="box"><b>The Glorious Revolution (1688–89):</b> King James II was replaced by his daughter Mary and her husband William of Orange; a largely <b>bloodless</b> revolution.<br>
+<b>Before</b>, English kings raised money in ways harmful to growth: monopolies, expropriation, the use of the “Royal Prerogative”.<br>
+<b>After</b>, an era of <b>Parliamentary sovereignty</b>: Parliament was permanent (the King could not dismiss it), <b>held the sole right to raise taxes</b>, could monitor royal spending, and had a credible threat of removing the King. Also, a politically <b>independent judiciary</b> was created.</div>
+<p><b>Why did this matter?</b> Before, the King struggled to borrow because lenders did not believe he would repay: any promise made today could be broken in future (e.g. the French King declared bankruptcy). <b>He could not credibly commit.</b> North and Weingast argue that after the revolution <b>Parliament</b> provided the credible commitment.</p>
+<p><b>Why was it credible? Why couldn't Parliament act like the King?</b> Merchants in Parliament wanted low regulation and taxes; the plurality of voices prevented private interests from being imposed; there were multiple <b>“veto players”</b>. Before, the Crown raised forced loans, often not repaid; afterwards, Parliament raised new taxes to pay for each new long-term loan, and the <b>Bank of England</b> (1694) was set up to handle government debt.</p>
+<h4>Interest rates and default risk (calculation!)</h4>
+<p>The King borrows £100 from a noble, to be repaid in a year with interest rate <b>r</b>. Let <b>p</b> be the probability that the King defaults.</p>
+<ul><li>If the noble <b>does not lend</b>: they have £100 for sure.</li>
+<li data-say="If they lend: with probability one minus p they get 100 times one plus r, and with probability p they get nothing. For example, with a 10 percent interest rate, 110 pounds if repaid.">If they <b>lend</b>: with probability (1−p) they get 100·(1+r), with probability p they get 0. (E.g. with r = 10%, £110 if repaid.)</li></ul>
+<div class="calc" data-say="Lend if the expected value is larger than 100: one minus p, times 100, times one plus r, is greater than 100. Dividing by 100: one minus p, times one plus r, is greater than one. So one plus r is greater than one over one minus p. That is, r is greater than p over one minus p. We call this threshold r bar.">Lend if the expected value is larger: <b>(1−p)·100·(1+r) + p·0 &gt; 100</b><br>
+Divide by 100: (1−p)(1+r) &gt; 1<br>
+(1+r) &gt; 1/(1−p)<br>
+<b>r &gt; 1/(1−p) − 1 = p/(1−p) = r̄</b></div>
+<p data-say="So they lend only if the interest rate is high enough, above this threshold. If p falls, the threshold falls: lower default risk means lower borrowing costs.">So they lend ONLY if the interest rate is <b>high enough</b> (r &gt; r̄). <b>If p falls, r̄ falls: lower default risk = lower borrowing costs.</b></p>
+${c03rate('en')}
+<div class="calc" data-say="Case one: interest 10 percent, default risk 10 percent. The threshold is 0.1 divided by 0.9, about 11.1 percent. Since 10 percent is below that, the noble does not lend. Case two: interest 10 percent, default risk 5 percent. The threshold is 0.05 divided by 0.95, about 5.3 percent. Since 10 percent is above that, the noble lends."><b>Case 1:</b> r = 10%, p = 10%: r̄ = 0.1/0.9 ≈ 0.111 = 11.1%. Since 10% &lt; 11.1% → <b>NO, does not lend.</b><br>
+<b>Case 2:</b> r = 10%, p = 5%: r̄ = 0.05/0.95 ≈ 0.053 = 5.3%. Since 10% &gt; 5.3% → <b>YES, lends.</b></div>
+<p><b>What should we observe if North and Weingast are right?</b> After 1689 the English state should borrow <b>more</b> and at <b>lower interest rates</b>. North and Weingast's tables show exactly this: government debt rose and interest rates fell.</p>`},
+terms:[
+{en:"Glorious Revolution",hu:"dicsőséges forradalom",def_hu:"1688–89, Anglia: II. Jakab helyett Vilmos és Mária; parlamenti szuverenitás.",def_en:"1688–89, England: William and Mary replace James II; parliamentary sovereignty."},
+{en:"Credible commitment",hu:"hiteles elkötelezettség",def_hu:"Olyan ígéret, amelyet intézmények kényszerítenek ki, ezért elhihető.",def_en:"A promise enforced by institutions, so it can be believed."},
+{en:"Parliamentary sovereignty",hu:"parlamenti szuverenitás",def_hu:"A parlament a legfőbb hatalom (pl. egyedül ő vethet ki adót).",def_en:"Parliament holds supreme power (e.g. sole right to tax)."},
+{en:"Veto player",hu:"vétójátékos",def_hu:"Szereplő, akinek a beleegyezése nélkül nem lehet dönteni.",def_en:"An actor whose consent is needed for a decision."},
+{en:"Default risk",hu:"csődkockázat",def_hu:"Annak valószínűsége (p), hogy az adós nem fizet vissza.",def_en:"The probability (p) that the borrower does not repay."},
+{en:"Interest rate",hu:"kamatláb",def_hu:"A kölcsön ára: a visszafizetendő többlet százalékban (r).",def_en:"The price of a loan: the extra repaid, in percent (r)."}],
+quiz:[
+{type:"mc",q:{hu:"A dicsőséges forradalom után kinek volt kizárólagos joga adót kivetni Angliában?",en:"After the Glorious Revolution, who held the sole right to raise taxes in England?"},
+opts:{hu:["A királynak","A parlamentnek","A Bank of Englandnek"],en:["The King","Parliament","The Bank of England"]},a:1,
+ex:{hu:"Parlamenti szuverenitás.",en:"Parliamentary sovereignty."}},
+{type:"mc",q:{hu:"Miért nem kapott a király könnyen hitelt a forradalom előtt?",en:"Why couldn't the King easily borrow before the revolution?"},
+opts:{hu:["Mert nem tudott hitelesen elkötelezni magát a visszafizetésre","Mert túl gazdag volt","Mert tilos volt a hitel"],en:["Because he could not credibly commit to repaying","Because he was too rich","Because lending was banned"]},a:0,
+ex:{hu:"Bármely ígéretét később megszeghette.",en:"He could break any promise later."}},
+{type:"num",q:{hu:"Csődkockázat p = 20%. Mennyi a legkisebb kamatláb (r̄ = p/(1−p)), amelynél a nemes kölcsönad? (százalékban, egész számra)",en:"Default risk p = 20%. What is the minimum interest rate (r̄ = p/(1−p)) at which the noble lends? (percent, whole number)"},a:25,tol:0.5,
+hint:{hu:"0,2 ÷ 0,8",en:"0.2 ÷ 0.8"},ex:{hu:"0,2/0,8 = 0,25 = 25%.",en:"0.2/0.8 = 0.25 = 25%."}},
+{type:"mc",q:{hu:"r = 10%, p = 10%. Kölcsönad-e a nemes?",en:"r = 10%, p = 10%. Does the noble lend?"},
+opts:{hu:["Igen","Nem"],en:["Yes","No"]},a:1,
+ex:{hu:"r̄ = 0,1/0,9 ≈ 11,1% > 10%, ezért nem.",en:"r̄ = 0.1/0.9 ≈ 11.1% > 10%, so no."}},
+{type:"num",q:{hu:"Ha a nemes 100 fontot ad kölcsön r = 10%-on, és a király fizet, hány fontot kap vissza?",en:"If the noble lends £100 at r = 10% and the King repays, how many pounds does the noble get back?"},a:110,tol:0,
+hint:{hu:"100·(1+r)",en:"100·(1+r)"},ex:{hu:"100·1,1 = 110 font.",en:"100·1.1 = £110."}},
+{type:"mc",q:{hu:"Mi történik a szükséges kamatlábbal, ha a csődkockázat csökken?",en:"What happens to the required interest rate when default risk falls?"},
+opts:{hu:["Nő","Csökken","Nem változik"],en:["It rises","It falls","It does not change"]},a:1,
+ex:{hu:"p ↓ → r̄ ↓: alacsonyabb kockázat = olcsóbb hitel. Ezt látjuk 1689 után.",en:"p ↓ → r̄ ↓: lower risk = cheaper credit. This is what we see after 1689."}}]},
+
+/* 6 */
+{title:{hu:"Miért nem választ mindenki jó intézményeket? Gyarmati örökség",en:"Why doesn't everyone choose good institutions? Colonial legacies"},
+body:{
+hu:`<p><b>Miért lettek Angliának és Hollandiának képviseleti intézményei, Portugáliának és Spanyolországnak nem?</b> Kultúra? Egy lehetséges magyarázat: a szegényebb korona több szabadságot hagyott a kereskedőknek, így a növekvő atlanti kereskedelem haszna a <b>kereskedők kezébe</b> került; a gazdagabb kereskedőknek nagyobb volt az alkuerejük, így ki tudták alkudni a képviseletet.</p>
+${c03circle('hu')}
+<p><b>Körkörös hatás:</b> gazdasági intézmények → gazdasági kimenetek → politikai hatalom → gazdasági intézmények.</p>
+<p><b>És azok az országok, amelyek nem választhattak?</b> Sok ország intézményeit a <b>gyarmati örökség</b> alakította. Jók vagy rosszak ezek?</p>
+<ul><li>Talán a gyarmatosítótól függ: egy befolyásos elmélet szerint (La Porta és mtsai, 1997, 1998) a <b>brit jogi eredet</b> jobb, mint a francia: a brit <b>common law</b> (esetjog) jobban védi a befektetőket, mint a francia <b>civil law</b> (kódexjog).</li>
+<li>Más kutatások a <b>rabszolgaság</b> (Nunn, 2008) vagy a <b>kényszermunka</b> (Dell, 2010) <b>tartós</b> negatív hatását mutatják.</li></ul>
+<p><b>Intézményi tartósság (persistence):</b> a történelmi eseményeknek hosszú távú hatásuk van az intézményekre, de nem mindig világos, miért és hogyan (Nunnt is kritizálták, mert nem azonosította világosan a mechanizmust). A legtöbb ország már több mint 70 éve nem gyarmat, mégsem tudták felszámolni a rossz intézményeket. Néhány gyarmat jól járt: Ausztrália, Új-Zéland, Argentína (1913-ig). Az intézmények egy ideig működhetnek, aztán visszafoghatják a fejlődést, ha a világ megváltozik.</p>
+<div class="box"><b>Kitekintés (a diák kiegészítő része, nem vizsgaanyag):</b> Dell (2010): a perui/bolíviai <b>mita</b> kényszermunka-rendszer (1573-tól a potosí ezüstbányákhoz a falvak felnőtt férfiainak hetedét kellett adni) területein 2005-ben is kb. <b>25%-kal alacsonyabb</b> volt a fogyasztás. Nunn (2008): a rabszolga-kereskedelem sújtotta afrikai területek ma is szegényebbek (alacsonyabb bizalom, gyengébb állami kapacitás).</div>
+<div class="box"><b>Összefoglalás:</b> az intézményeket gyakran a fejlettségi különbségek fő forrásának tartják: az európai képviseleti intézmények, a dicsőséges forradalom mint mintapélda; az uralkodók korlátozása + a kereskedők magasabb státusza ⇒ kedvező feltételek a kereskedelemnek és a növekedésnek. A rossz intézmények elveszik a beruházási ösztönzőt. Az „intézmény” fogalma elég homályos, és exogenitása nem mindig egyértelmű (az intézmények okkal jönnek létre); a történelem alakítja őket.<br>
+<b>Kulcsfogalmak:</b> tulajdonjogok; az állami bevételek forrásai (adó, hitel); demokrácia és növekedés pozitív korrelációja; képviseleti gyűlések; dicsőséges forradalom; pénzügyi forradalom; jó vs. rossz intézmények; endogenitás; kamatláb és csődkockázat.<br>
+<b>Következő óra:</b> növekedési modellek: a malthusi modell, majd az ipari forradalom.</div>`,
+en:`<p><b>Why did England and the Netherlands get representative institutions, but Portugal and Spain did not?</b> Culture? One possible explanation: a poorer crown left merchants more freedom, so wealth from the growing Atlantic trade ended up in the <b>hands of merchants</b>; wealthier merchants had more bargaining power and could negotiate for representation.</p>
+${c03circle('en')}
+<p><b>Circular effect:</b> economic institutions → economic outcomes → political power → economic institutions.</p>
+<p><b>What about countries that can't choose?</b> Many countries' institutions are shaped by <b>colonial legacies</b>. Are these good or bad?</p>
+<ul><li>Maybe it depends on the colonizer: an influential set of theories (La Porta et al., 1997, 1998) argues that <b>British legal origin</b> is superior to French: British <b>common law</b> protects investors more than French <b>civil law</b>.</li>
+<li>Other work points to <b>slavery</b> (Nunn, 2008) or <b>forced labour</b> (Dell, 2010) having <b>persistent</b> negative effects.</li></ul>
+<p><b>Institutional persistence:</b> historical events have long-term effects on institutions, though it is not always clear why or how (Nunn was criticized for not identifying the mechanism clearly). Most countries have not been colonies for more than 70 years but often have not managed to remove bad institutions. Some colonies did well: Australia, New Zealand, Argentina (until 1913). Institutions may work for a while and then hold back progress when the world changes.</p>
+<div class="box"><b>Extra (additional slides, not for the exam):</b> Dell (2010): areas of the Peruvian/Bolivian <b>mita</b> forced-labour system (from 1573, villages had to send one seventh of adult men to the Potosí silver mines) still had about <b>25% lower</b> consumption in 2005. Nunn (2008): African areas hit by the slave trades are still poorer today (lower trust, weaker state capacity).</div>
+<div class="box"><b>Summary:</b> institutions are often argued to be a major source of differences in development: European representative institutions, with the Glorious Revolution as the archetypal example; constraints on rulers + higher status of merchants ⇒ favourable conditions for trade and growth. Bad institutions remove incentives to invest. The concept of “institutions” can be vague, and their exogeneity is not always clear (institutions are often developed for a reason); they are shaped by history.<br>
+<b>Key terms:</b> property rights; sources of government revenue (tax, borrowing); positive correlation between democracy and growth; representative assemblies; the Glorious Revolution; the Financial Revolution; good vs bad institutions; endogeneity; interest rates and default risk.<br>
+<b>Next time:</b> models of growth: the Malthusian model, then the Industrial Revolution.</div>`},
+terms:[
+{en:"Colonial legacy",hu:"gyarmati örökség",def_hu:"A gyarmatosítás által hátrahagyott intézmények és hatások.",def_en:"Institutions and effects left behind by colonization."},
+{en:"Common law",hu:"common law (angolszász esetjog)",def_hu:"Brit eredetű jogrendszer, bírói precedenseken alapul.",def_en:"Legal system of British origin, based on judicial precedent."},
+{en:"Civil law",hu:"kontinentális (kódex-) jog",def_hu:"Francia/római eredetű jogrendszer, írott kódexeken alapul.",def_en:"Legal system of French/Roman origin, based on written codes."},
+{en:"Institutional persistence",hu:"intézményi tartósság",def_hu:"A történelmi intézmények hatása hosszú ideig megmarad.",def_en:"The effects of historical institutions last for a long time."}],
+quiz:[
+{type:"mc",q:{hu:"La Porta és társai szerint melyik jogi eredet védi jobban a befektetőket?",en:"According to La Porta et al., which legal origin protects investors more?"},
+opts:{hu:["Brit common law","Francia civil law","Nincs különbség"],en:["British common law","French civil law","No difference"]},a:0,
+ex:{hu:"A brit common law.",en:"British common law."}},
+{type:"mc",q:{hu:"Mi a „körkörös hatás” helyes sorrendje?",en:"What is the correct order of the “circular effect”?"},
+opts:{hu:["Gazdasági intézmények → gazdasági kimenetek → politikai hatalom → gazdasági intézmények","Földrajz → kultúra → vallás","Adó → infláció → munkanélküliség"],en:["Economic institutions → economic outcomes → political power → economic institutions","Geography → culture → religion","Tax → inflation → unemployment"]},a:0,
+ex:{hu:"A gazdagság politikai hatalmat ad, ami visszahat az intézményekre.",en:"Wealth brings political power, which feeds back into institutions."}},
+{type:"mc",q:{hu:"Miért juthattak Angliában a kereskedők nagyobb alkuerőhöz?",en:"Why might English merchants have gained more bargaining power?"},
+opts:{hu:["Mert az atlanti kereskedelem haszna hozzájuk került","Mert a király adott nekik hadsereget","Mert nem volt kereskedelem"],en:["Because wealth from Atlantic trade went to them","Because the King gave them an army","Because there was no trade"]},a:0,
+ex:{hu:"A gazdagabb kereskedők ki tudták alkudni a képviseletet.",en:"Wealthier merchants could negotiate for representation."}},
+{type:"mc",q:{hu:"Melyik volt „sikeres” egykori gyarmat a diák szerint?",en:"Which former colony did well according to the slides?"},
+opts:{hu:["Ausztrália","Egyik sem","Csak Portugália"],en:["Australia","None","Only Portugal"]},a:0,
+ex:{hu:"Ausztrália, Új-Zéland, Argentína (1913-ig).",en:"Australia, New Zealand, Argentina (until 1913)."}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
@@ -815,7 +1168,7 @@ function bindQuiz(les){
 const synth=window.speechSynthesis;let tts={queue:[],idx:0,bi:0,playing:false,paused:false};
 function voiceFor(lang){const vs=synth?synth.getVoices():[];const pref=lang==="hu"?"hu":"en";const c=vs.filter(v=>v.lang.toLowerCase().startsWith(pref));return c.find(v=>/natural|online|google/i.test(v.name))||c[0]||null;}
 function sentences(text){return text.replace(/\s+/g," ").match(/[^.!?;:]+[.!?;:]*/g)||[text];}
-function blockText(les,bi,lang){const b=les.blocks[bi];const d=document.createElement("div");d.innerHTML=b.body[lang].replace(/<br\s*\/?>/g,"\n").replace(/<\/(li|p|div|tr|h\d|figcaption)>/g,"\n$&").replace(/<\/t[dh]>/g,"; $&");d.querySelectorAll("figure").forEach(f=>f.remove());let t=b.title[lang]+". "+d.innerText;if(b.terms)t+=" "+(lang==="en"?"Key terms: ":"Fontos fogalmak: ")+b.terms.map(x=>lang==="en"?x.en+": "+x.def_en:x.hu+", angolul "+x.en+": "+x.def_hu).join(". ");return t;}
+function blockText(les,bi,lang){const b=les.blocks[bi];const d=document.createElement("div");d.innerHTML=b.body[lang].replace(/<br\s*\/?>/g,"\n").replace(/<\/(li|p|div|tr|h\d|figcaption)>/g,"\n$&").replace(/<\/t[dh]>/g,"; $&");d.querySelectorAll("figure,.nosay").forEach(f=>f.remove());d.querySelectorAll("[data-say]").forEach(e=>{e.textContent=e.getAttribute("data-say")+"\n"});let t=b.title[lang]+". "+d.innerText;if(b.terms)t+=" "+(lang==="en"?"Key terms: ":"Fontos fogalmak: ")+b.terms.map(x=>lang==="en"?x.en+": "+x.def_en:x.hu+", angolul "+x.en+": "+x.def_hu).join(". ");return t;}
 const AUD=new Audio();let mode="tts";
 function akey(bi,lang){const les=LESSONS.find(l=>l.id===view.id);return les.id+"_"+lang+"_"+bi;}
 function audioSrc(bi,lang){const k=akey(bi,lang);if(window.AUDIO&&AUDIO[k])return AUDIO[k];if(window.AUDIO_BASE)return AUDIO_BASE+k+".mp3";return null;}
