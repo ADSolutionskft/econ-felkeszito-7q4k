@@ -6065,6 +6065,721 @@ opts:{hu:["A rugalmatlanabb oldalra","Arra, aki befizeti","Mindig a fogyasztóra
 ex:{hu:"Nem számít, ki fizeti be – a rugalmasság dönt.",en:"Who remits it doesn't matter – elasticity decides."}}]}
 ]});
 
+const c11arrow=`<defs><marker id="ar11" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2328"/></marker></defs>`;
+function c11axes(w,h,yl,xl){return `${c11arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar11)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar11)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c11budget(l){const hu=l==="hu";const X=a=>60+a*15,Y=b=>220-b*16;
+const ln=(a,b,c,d,col,da)=>`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" stroke="${col}" stroke-width="2.5" ${da?'stroke-dasharray="7 4"':''}/>`;
+const pt=(a,b,col,t,dx,dy)=>`<circle cx="${X(a)}" cy="${Y(b)}" r="5" fill="${col}"/><text x="${X(a)+dx}" y="${Y(b)+dy}" font-size="11" fill="${col}" font-weight="bold">${t}</text>`;
+const lg=(i,col,da,t)=>`<line x1="300" y1="${40+i*18}" x2="325" y2="${40+i*18}" stroke="${col}" stroke-width="2.5" ${da?'stroke-dasharray="7 4"':''}/><text x="331" y="${44+i*18}" font-size="11">${t}</text>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c11axes(470,260,hu?"Banán (db)":"Bananas",hu?"Alma (db)":"Apples")}
+${ln(0,5,10,0,"#1d5fa8",0)}${ln(0,5,20,0,"#1d7a46",1)}${ln(0,2.5,10,0,"#b3261e",1)}${ln(0,10,20,0,"#7a3ea8",1)}
+${pt(0,5,"#1d5fa8","U = 15",9,-6)}${pt(0,10,"#7a3ea8","U = 30",9,-6)}${pt(20,0,"#1d7a46","U = 20",-20,-12)}${pt(10,0,"#b3261e","U = 10",8,-8)}
+${lg(0,"#1d5fa8",0,hu?"eredeti: A + 2B = 10":"original: A + 2B = 10")}${lg(1,"#1d7a46",1,hu?"alma 0,50 €":"apples €0.50")}${lg(2,"#b3261e",1,hu?"banán 4 €":"bananas €4")}${lg(3,"#7a3ea8",1,hu?"jövedelem 20 €":"income €20")}
+<text x="56" y="${Y(5)+4}" font-size="10" text-anchor="end">5</text><text x="56" y="${Y(10)+4}" font-size="10" text-anchor="end">10</text><text x="56" y="${Y(2.5)+4}" font-size="10" text-anchor="end">${hu?"2,5":"2.5"}</text>
+<text x="${X(10)}" y="234" font-size="11" text-anchor="middle">10</text><text x="${X(20)}" y="234" font-size="11" text-anchor="middle">20</text></svg>
+<figcaption class="note">${hu?"Költségvetési egyenesek az U = A + 3B példában. Kék (folytonos): alma 1 €, banán 2 €, jövedelem 10 € → A + 2B = 10. Szaggatott: az egyes változások külön-külön. A pöttyök a hasznosságmaximalizáló (sarok)megoldások: (0; 5), (20; 0), (10; 0), (0; 10).":"Budget lines in the U = A + 3B example. Blue (solid): apples €1, bananas €2, income €10 → A + 2B = 10. Dashed: each change separately. The dots are the utility-maximising (corner) solutions: (0; 5), (20; 0), (10; 0), (0; 10)."}</figcaption></figure>`;}
+function c11market(l){const hu=l==="hu";const X=q=>60+q*12,Y=p=>220-p*18;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c11axes(470,260,hu?"Ár (P)":"Price (P)",hu?"Mennyiség (Q)":"Quantity (Q)")}
+<line x1="${X(0)}" y1="${Y(10)}" x2="${X(10)}" y2="${Y(0)}" stroke="#1d7a46" stroke-width="2.5"/>
+<line x1="${X(0)}" y1="${Y(10)}" x2="${X(20)}" y2="${Y(0)}" stroke="#b3261e" stroke-width="2.5"/>
+<line x1="${X(0)}" y1="${Y(10)}" x2="${X(30)}" y2="${Y(0)}" stroke="#1d5fa8" stroke-width="3.5"/>
+<line x1="${X(0)}" y1="${Y(4)}" x2="${X(18)}" y2="${Y(4)}" stroke="#999" stroke-dasharray="3 3"/>
+<circle cx="${X(6)}" cy="${Y(4)}" r="4" fill="#1d7a46"/><circle cx="${X(12)}" cy="${Y(4)}" r="4" fill="#b3261e"/><circle cx="${X(18)}" cy="${Y(4)}" r="4" fill="#1d5fa8"/>
+<text x="${X(6)}" y="${Y(4)-8}" font-size="11" text-anchor="middle" fill="#1d7a46">6</text><text x="${X(12)}" y="${Y(4)-8}" font-size="11" text-anchor="middle" fill="#b3261e">12</text><text x="${X(18)+4}" y="${Y(4)-8}" font-size="11" fill="#1d5fa8">6 + 12 = 18</text>
+<text x="${X(9)}" y="${Y(0.6)}" font-size="11" fill="#1d7a46">${hu?"Anna":"Anna"}</text><text x="${X(17)}" y="${Y(1.2)}" font-size="11" fill="#b3261e">Bence</text><text x="${X(26)}" y="${Y(2)}" font-size="12" fill="#1d5fa8">${hu?"piac":"market"}</text>
+<text x="56" y="${Y(10)+4}" font-size="10" text-anchor="end">10</text><text x="56" y="${Y(4)+4}" font-size="10" text-anchor="end">4</text>
+<text x="${X(10)}" y="234" font-size="11" text-anchor="middle">10</text><text x="${X(20)}" y="234" font-size="11" text-anchor="middle">20</text><text x="${X(30)}" y="234" font-size="11" text-anchor="middle">30</text></svg>
+<figcaption class="note">${hu?"Egyéni keresletek vízszintes összegzése. Anna: q = 10 − P, Bence: q = 20 − 2P. Minden árnál összeadjuk a mennyiségeket: a piaci kereslet Q = 30 − 3P. P = 4-nél 6 + 12 = 18.":"Horizontal summation of individual demands. Anna: q = 10 − P, Bence: q = 20 − 2P. At each price we add the quantities: market demand Q = 30 − 3P. At P = 4: 6 + 12 = 18."}</figcaption></figure>`;}
+function c11prospect(l){const hu=l==="hu";const X=x=>235+x*0.17,Y=v=>130-v*0.17;
+const v=x=>x>=0?Math.pow(x,0.88):-2.25*Math.pow(-x,0.88);let pts=[];for(let x=-600;x<=1000;x+=20)pts.push(`${X(x).toFixed(1)},${Y(v(x)).toFixed(1)}`);
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c11arrow}
+<line x1="40" y1="130" x2="450" y2="130" stroke="#1f2328" marker-end="url(#ar11)"/><line x1="235" y1="250" x2="235" y2="10" stroke="#1f2328" marker-end="url(#ar11)"/>
+<polyline points="${pts.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<text x="445" y="148" font-size="11" text-anchor="end">${hu?"nyereség →":"gains →"}</text><text x="45" y="148" font-size="11">${hu?"← veszteség":"← losses"}</text>
+<text x="241" y="20" font-size="11">${hu?"érték (elégedettség)":"value (satisfaction)"}</text>
+<text x="240" y="146" font-size="10">${hu?"referenciapont":"reference point"}</text>
+<line x1="${X(-300)}" y1="130" x2="${X(-300)}" y2="${Y(v(-300))}" stroke="#b3261e" stroke-dasharray="3 3"/><line x1="${X(300)}" y1="130" x2="${X(300)}" y2="${Y(v(300))}" stroke="#1d7a46" stroke-dasharray="3 3"/>
+<text x="${X(300)+4}" y="${Y(v(300))-26}" font-size="10" fill="#1d7a46">${hu?"+300 öröme":"joy of +300"}</text><text x="${X(-300)-4}" y="${Y(v(-300))+14}" font-size="10" fill="#b3261e" text-anchor="end">${hu?"−300 fájdalma ≈ 2,25×":"pain of −300 ≈ 2.25×"}</text></svg>
+<figcaption class="note">${hu?"A kilátáselmélet értékfüggvénye (sematikus, Kahneman–Tversky paraméterekkel). Az eredményeket egy referenciaponthoz mérjük; a veszteség görbéje meredekebb, mint a nyereségé: „a veszteség nagyobbnak tűnik, mint az ugyanakkora nyereség”.":"The prospect-theory value function (schematic, with Kahneman–Tversky parameters). Outcomes are measured relative to a reference point; the loss side is steeper than the gain side: “losses loom larger than gains”."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c11",n:11,
+title:{hu:"A fogyasztó és a gazdasági döntéshozatal",en:"Consumers and economic decision-making"},
+intro:{hu:"Részletes kivonat: honnan jön a piaci keresleti görbe? – preferenciák, hasznosság, költségvetési korlát; számolós fogyasztói választás (alma–banán); normál, inferior, helyettesítő és kiegészítő javak; jövedelmi és helyettesítési hatás, egyéni és piaci kereslet; mit jelent a racionalitás (teljesség, tranzitivitás, kinyilvánított preferencia, kapucinusmajmok); csalihatás (The Economist); viselkedési közgazdaságtan: társas preferenciák, ajándék, a bírság mint ár (bölcsődei kísérlet), együttes valószínűség tévedése (Linda), keretezés, kilátáselmélet és veszteségkerülés, önkontroll.",
+en:"Detailed summary: where do market demand curves come from? – preferences, utility, budget constraint; a worked consumer choice (apples and bananas); normal, inferior, substitute and complementary goods; income and substitution effects, individual and market demand; what rationality means (completeness, transitivity, revealed preference, capuchin monkeys); the decoy effect (The Economist); behavioral economics: social preferences, gifts, a fine is a price (day-care experiment), the conjunction fallacy (Linda), framing, prospect theory and loss aversion, self-control."},
+blocks:[
+/* 0 */
+{title:{hu:"A fogyasztó problémája: preferenciák, hasznosság, költségvetés",en:"The consumer's problem: preferences, utility, budget"},
+body:{
+hu:`<h4>Hol tartunk?</h4>
+<ul><li>Múlt órán: a <b>piaci</b> kereslet és kínálat, egyensúly, beavatkozások.</li>
+<li>Ma: <b>honnan jön a piaci keresleti görbe?</b> → a <b>fogyasztó elmélete</b> (keresleti oldal). Jövő órán: a kínálati oldal, a vállalat elmélete.</li>
+<li>Más szóval: <b>miért lejt lefelé</b> a keresleti görbe?</li></ul>
+<h4>A fogyasztó problémája</h4>
+<ul><li>Mennyit vegyen az egyes javakból?</li>
+<li>Vannak <b>preferenciái</b> (mit mennyire szeret) a különböző javak és szolgáltatások iránt.</li>
+<li>Korlátozza a rendelkezésére álló jövedelem: ez a <b>költségvetési korlát</b>.</li>
+<li>A kérdés: hogyan változnak a döntései, ha változik a <b>jövedelem</b> vagy az <b>árak</b>?</li></ul>
+<div class="calc"><b>Költségvetési korlát</b> (két jószágnál): p<sub>A</sub> · A + p<sub>B</sub> · B ≤ I<br>
+(p = ár, A és B a mennyiségek, I = jövedelem). Ha mindent elkölt: p<sub>A</sub> · A + p<sub>B</sub> · B = I → ez a <b>költségvetési egyenes</b>.</div>
+<h4>Hasznossági függvény</h4>
+<ul><li>A preferenciákat egy <b>hasznossági függvénnyel</b> (utility function) írhatjuk le: ez a preferenciák <b>számszerű reprezentációja</b>. A nagyobb szám = jobban szeretett kosár.</li>
+<li>A fogyasztó <b>maximalizálja a hasznosságát a költségvetési korlát mellett</b>.</li></ul>
+<div class="calc"><b>Példa – egyszerű additív hasznossági függvény:</b> U(alma, banán) = almák száma + 3 · banánok száma<br>
+„A” kosár: 3 banán és 2 alma → U = 3 · 3 + 2 = <b>11</b><br>
+„B” kosár: 2 banán és 7 alma → U = 2 · 3 + 7 = <b>13</b><br>
+→ a fogyasztó a <b>B</b> kosarat választja (13 &gt; 11).</div>
+<div class="note">Ebben a függvényben 1 banán mindig pontosan 3 almát ér: a két jószág <b>tökéletes helyettesítő</b> (1 : 3 arányban). A számoknak csak a <b>sorrend</b> szempontjából van jelentésük.</div>`,
+en:`<h4>Where are we?</h4>
+<ul><li>Last time: <b>market</b> demand and supply, equilibrium, interventions.</li>
+<li>Today: <b>where do market demand curves come from?</b> → the <b>theory of the consumer</b> (demand side). Next time: the supply side, the theory of the firm.</li>
+<li>In other words: <b>why do demand curves slope downward</b>?</li></ul>
+<h4>The consumer's problem</h4>
+<ul><li>How much of each good to buy?</li>
+<li>Consumers have <b>preferences</b> over different goods and services.</li>
+<li>They are constrained by the income available: their <b>budget constraint</b>.</li>
+<li>The question: how do their choices vary with <b>income</b> and the <b>prices</b> of goods?</li></ul>
+<div class="calc"><b>Budget constraint</b> (two goods): p<sub>A</sub> · A + p<sub>B</sub> · B ≤ I<br>
+(p = price, A and B the quantities, I = income). If everything is spent: p<sub>A</sub> · A + p<sub>B</sub> · B = I → the <b>budget line</b>.</div>
+<h4>Utility function</h4>
+<ul><li>We can represent preferences with a <b>utility function</b>: a <b>numerical representation</b> of preferences. A higher number = a preferred bundle.</li>
+<li>Consumers aim to <b>maximise utility subject to their budget constraint</b>.</li></ul>
+<div class="calc"><b>Example – a simple additive utility function:</b> U(apples, bananas) = number of apples + 3 · number of bananas<br>
+Bundle A: 3 bananas and 2 apples → U = 3 · 3 + 2 = <b>11</b><br>
+Bundle B: 2 bananas and 7 apples → U = 2 · 3 + 7 = <b>13</b><br>
+→ the consumer prefers bundle <b>B</b> (13 &gt; 11).</div>
+<div class="note">In this function 1 banana is always worth exactly 3 apples: the goods are <b>perfect substitutes</b> (at a 1 : 3 ratio). The numbers only matter for the <b>ranking</b>.</div>`},
+terms:[
+{en:"Theory of the consumer",hu:"a fogyasztó elmélete",def_hu:"Hogyan dönt a fogyasztó a preferenciái és a költségvetése alapján; ebből vezetjük le a keresletet.",def_en:"How consumers choose given preferences and budget; demand is derived from it."},
+{en:"Preferences",hu:"preferenciák",def_hu:"Hogyan rangsorolja a fogyasztó a különböző kosarakat.",def_en:"How a consumer ranks different bundles."},
+{en:"Utility function",hu:"hasznossági függvény",def_hu:"A preferenciák számszerű reprezentációja.",def_en:"A numerical representation of preferences."},
+{en:"Budget constraint",hu:"költségvetési korlát",def_hu:"A megvásárolható kosarak köre adott jövedelem és árak mellett.",def_en:"The set of affordable bundles given income and prices."},
+{en:"Bundle",hu:"(fogyasztói) kosár",def_hu:"A javak egy kombinációja, pl. 2 alma és 3 banán.",def_en:"A combination of goods, e.g. 2 apples and 3 bananas."}],
+quiz:[
+{type:"num",q:{hu:"U = alma + 3 · banán. Mekkora a hasznossága 4 almának és 2 banánnak?",en:"U = apples + 3 · bananas. What is the utility of 4 apples and 2 bananas?"},a:10,tol:0,
+hint:{hu:"4 + 3 · 2",en:"4 + 3 · 2"},ex:{hu:"4 + 6 = 10.",en:"4 + 6 = 10."}},
+{type:"mc",q:{hu:"U = A + 3B. Melyik kosarat választja? X: 1 banán, 5 alma; Y: 2 banán, 1 alma",en:"U = A + 3B. Which bundle? X: 1 banana, 5 apples; Y: 2 bananas, 1 apple"},
+opts:{hu:["X (U = 8)","Y (U = 7)","Közömbös"],en:["X (U = 8)","Y (U = 7)","Indifferent"]},a:0,
+ex:{hu:"X: 5 + 3 = 8; Y: 1 + 6 = 7.",en:"X: 5 + 3 = 8; Y: 1 + 6 = 7."}},
+{type:"mc",q:{hu:"Mit maximalizál a fogyasztó a modellben?",en:"What does the consumer maximise in the model?"},
+opts:{hu:["A hasznosságát a költségvetési korlát mellett","A megvett javak számát","A pénzét"],en:["Utility subject to the budget constraint","The number of goods bought","Money"]},a:0,
+ex:{hu:"Hasznosságmaximalizálás korlát mellett.",en:"Constrained utility maximisation."}},
+{type:"num",q:{hu:"Alma 1 €, banán 2 €, jövedelem 10 €. Legfeljebb hány banánt vehet?",en:"Apples €1, bananas €2, income €10. At most how many bananas can be bought?"},a:5,tol:0,
+hint:{hu:"10 / 2",en:"10 / 2"},ex:{hu:"5 banán (és 0 alma).",en:"5 bananas (and 0 apples)."}}]},
+/* 1 */
+{title:{hu:"Fogyasztói választás – kidolgozott feladat",en:"Consumer choice – a worked exercise"},
+body:{
+hu:`<h4>A feladat</h4>
+<p>A fogyasztó hasznossági függvénye <b>U(A, B) = A + 3B</b> (A = alma, B = banán). Kezdetben az alma <b>1 €</b>, a banán <b>2 €</b>, a jövedelem <b>10 €</b>. Melyik kombináció maximalizálja a hasznosságot (1) az eredeti helyzetben, (2) ha az alma 0,50 €-ra olcsóbbodik, (3) ha a banán 4 €-ra drágul, (4) ha a jövedelem 20 €-ra nő? Minden változást <b>külön</b> nézünk, az eredeti helyzetből indulva.</p>
+<h4>A kulcs: hasznosság eurónként</h4>
+<ul><li>Mivel a két jószág tökéletes helyettesítő, elég összehasonlítani, melyik ad <b>több hasznosságot egy euróért</b>: (egy darab hasznossága) / (ár).</li>
+<li>Az egész pénzt arra kell költeni, amelyik eurónként többet ad → <b>sarokmegoldás</b> (csak az egyik jószágot veszi).</li></ul>
+<div class="calc">Alma: 1 hasznosság / 1 € = <b>1 hasznosság eurónként</b><br>
+Banán: 3 hasznosság / 2 € = <b>1,5 hasznosság eurónként</b> → a banán a jobb „üzlet”.<br>
+Optimum: 10 € / 2 € = <b>5 banán, 0 alma</b>; U = 0 + 3 · 5 = <b>15</b>.</div>
+<div class="note">Ellenőrzés: ha egy banánt (2 €) kiváltana 2 almával, a hasznosság 3-mal csökkenne és csak 2-vel nőne. Tehát a csupa banán valóban a legjobb.</div>
+<h4>Általános szabály (kitekintés)</h4>
+<ul><li>Az optimumban (ha mindkét jószágból vesz) az utolsó euró mindkét jószágra költve <b>ugyanannyi</b> hasznosságot hoz: MU<sub>A</sub>/p<sub>A</sub> = MU<sub>B</sub>/p<sub>B</sub> (MU = határhaszon).</li>
+<li>Ha ez nem teljesülhet (mint itt, ahol az arány állandó), a fogyasztó az eurónként többet adó jószágra költ mindent.</li></ul>`,
+en:`<h4>The exercise</h4>
+<p>A consumer has the utility function <b>U(A, B) = A + 3B</b> (A = apples, B = bananas). Initially apples cost <b>€1</b>, bananas <b>€2</b>, and income is <b>€10</b>. What combination maximises utility (1) at the original prices and income, (2) if apples fall to €0.50, (3) if bananas rise to €4, (4) if income rises to €20? Treat each change <b>separately</b>, starting from the original situation.</p>
+<h4>The key: utility per euro</h4>
+<ul><li>Since the goods are perfect substitutes, we only need to compare which gives <b>more utility per euro</b>: (utility of one unit) / (price).</li>
+<li>All money goes to the good that gives more per euro → a <b>corner solution</b> (only one good is bought).</li></ul>
+<div class="calc">Apples: 1 util / €1 = <b>1 unit of utility per euro</b><br>
+Bananas: 3 utils / €2 = <b>1.5 units of utility per euro</b> → bananas are the better “deal”.<br>
+Optimum: €10 / €2 = <b>5 bananas, 0 apples</b>; U = 0 + 3 · 5 = <b>15</b>.</div>
+<div class="note">Check: replacing one banana (€2) with 2 apples would lose 3 utils and gain only 2. So all bananas really is best.</div>
+<h4>General rule (outlook)</h4>
+<ul><li>At an optimum where both goods are bought, the last euro spent on each good yields the <b>same</b> utility: MU<sub>A</sub>/p<sub>A</sub> = MU<sub>B</sub>/p<sub>B</sub> (MU = marginal utility).</li>
+<li>If that cannot hold (as here, where the ratio is constant), the consumer spends everything on the good with more utility per euro.</li></ul>`},
+terms:[
+{en:"Utility per euro",hu:"hasznosság eurónként",def_hu:"Egy egység hasznossága osztva az árával.",def_en:"The utility of one unit divided by its price."},
+{en:"Corner solution",hu:"sarokmegoldás",def_hu:"Az optimumban a fogyasztó csak az egyik jószágot veszi.",def_en:"At the optimum the consumer buys only one of the goods."},
+{en:"Perfect substitutes",hu:"tökéletes helyettesítők",def_hu:"Javak, amelyek állandó arányban cserélhetők fel egymással.",def_en:"Goods that can be swapped at a constant ratio."},
+{en:"Marginal utility",hu:"határhaszon",def_hu:"Egy további egység fogyasztásából származó többlethasznosság.",def_en:"The extra utility from consuming one more unit."}],
+quiz:[
+{type:"num",q:{hu:"U = A + 3B, banán 2 €. Hány hasznosságot ad a banán eurónként?",en:"U = A + 3B, bananas €2. How much utility per euro do bananas give?"},a:1.5,tol:0.01,
+hint:{hu:"3 / 2",en:"3 / 2"},ex:{hu:"1,5.",en:"1.5."}},
+{type:"num",q:{hu:"Eredeti helyzet (alma 1 €, banán 2 €, 10 €): hány banánt vesz?",en:"Original situation (apples €1, bananas €2, €10): how many bananas are bought?"},a:5,tol:0,
+hint:{hu:"Mindent banánra költ.",en:"Everything goes on bananas."},ex:{hu:"5 banán, 0 alma.",en:"5 bananas, 0 apples."}},
+{type:"num",q:{hu:"Mekkora ekkor a hasznosság?",en:"What is the utility then?"},a:15,tol:0,
+hint:{hu:"3 · 5",en:"3 · 5"},ex:{hu:"15.",en:"15."}},
+{type:"mc",q:{hu:"Mit nevezünk sarokmegoldásnak?",en:"What is a corner solution?"},
+opts:{hu:["Az optimumban csak az egyik jószágot veszi","Mindkét jószágból egyformán vesz","Semmit sem vesz"],en:["Only one good is bought at the optimum","Equal amounts of both goods are bought","Nothing is bought"]},a:0,
+ex:{hu:"A költségvetési egyenes egyik végpontja.",en:"An end point of the budget line."}},
+{type:"mc",q:{hu:"Ha U = A + 3B, alma 1 €, banán 3 €, mit tesz a fogyasztó?",en:"If U = A + 3B, apples €1, bananas €3, what does the consumer do?"},
+opts:{hu:["Közömbös: bármely kombináció ugyanannyi hasznosságot ad","Csak almát vesz","Csak banánt vesz"],en:["Indifferent: any combination gives the same utility","Buys only apples","Buys only bananas"]},a:0,
+ex:{hu:"Mindkettő 1 hasznosságot ad eurónként.",en:"Both give 1 unit of utility per euro."}}]},
+/* 2 */
+{title:{hu:"Árváltozás és jövedelemváltozás hatása",en:"Effects of price and income changes"},
+body:{
+hu:`<h4>(1) Az alma 0,50 €-ra olcsóbbodik</h4>
+<div class="calc">Alma: 1 / 0,50 = <b>2 hasznosság eurónként</b> &gt; banán: 1,5 → most az alma a jobb üzlet.<br>
+Optimum: 10 / 0,50 = <b>20 alma, 0 banán</b>; U = <b>20</b>.</div>
+<h4>(2) A banán 4 €-ra drágul</h4>
+<div class="calc">Banán: 3 / 4 = <b>0,75 hasznosság eurónként</b> &lt; alma: 1 → az alma a jobb.<br>
+Optimum: 10 / 1 = <b>10 alma, 0 banán</b>; U = <b>10</b>.</div>
+<h4>(3) A jövedelem 20 €-ra nő (eredeti árak)</h4>
+<div class="calc">A banán továbbra is 1,5 &gt; 1 hasznosságot ad eurónként.<br>
+Optimum: 20 / 2 = <b>10 banán, 0 alma</b>; U = <b>30</b>.</div>
+<table class="t"><tr><th>Helyzet</th><th>Alma</th><th>Banán</th><th>Hasznosság</th></tr>
+<tr><td>Eredeti (1 €, 2 €, 10 €)</td><td>0</td><td>5</td><td>15</td></tr>
+<tr><td>Alma 0,50 €</td><td>20</td><td>0</td><td>20</td></tr>
+<tr><td>Banán 4 €</td><td>10</td><td>0</td><td>10</td></tr>
+<tr><td>Jövedelem 20 €</td><td>0</td><td>10</td><td>30</td></tr></table>
+${c11budget("hu")}
+<ul><li>A fogyasztó <b>preferenciái nem változtak</b>, csak a <b>költségvetési korlátja</b>.</li>
+<li>Az árváltozás <b>elforgatja</b> a költségvetési egyenest (az olcsóbbodó jószág tengelymetszete kifelé mozdul), a jövedelemváltozás <b>párhuzamosan eltolja</b>.</li>
+<li>Ebből látszik a <b>kereslet törvénye</b>: amikor a banán drágul, a banán iránti kereslet csökken (5 → 0); amikor az alma olcsóbbodik, nő (0 → 20).</li></ul>
+<div class="box"><b>Vizsgatipp:</b> tökéletes helyettesítőknél mindig a „hasznosság / ár” arányokat hasonlítsd össze, és költs el mindent a nagyobb arányú jószágra. Ha egyenlők, a fogyasztó közömbös.</div>`,
+en:`<h4>(1) The price of apples falls to €0.50</h4>
+<div class="calc">Apples: 1 / 0.50 = <b>2 units of utility per euro</b> &gt; bananas: 1.5 → now apples are the better deal.<br>
+Optimum: 10 / 0.50 = <b>20 apples, 0 bananas</b>; U = <b>20</b>.</div>
+<h4>(2) The price of bananas rises to €4</h4>
+<div class="calc">Bananas: 3 / 4 = <b>0.75 units of utility per euro</b> &lt; apples: 1 → apples are better.<br>
+Optimum: 10 / 1 = <b>10 apples, 0 bananas</b>; U = <b>10</b>.</div>
+<h4>(3) Income rises to €20 (original prices)</h4>
+<div class="calc">Bananas still give 1.5 &gt; 1 unit of utility per euro.<br>
+Optimum: 20 / 2 = <b>10 bananas, 0 apples</b>; U = <b>30</b>.</div>
+<table class="t"><tr><th>Situation</th><th>Apples</th><th>Bananas</th><th>Utility</th></tr>
+<tr><td>Original (€1, €2, €10)</td><td>0</td><td>5</td><td>15</td></tr>
+<tr><td>Apples €0.50</td><td>20</td><td>0</td><td>20</td></tr>
+<tr><td>Bananas €4</td><td>10</td><td>0</td><td>10</td></tr>
+<tr><td>Income €20</td><td>0</td><td>10</td><td>30</td></tr></table>
+${c11budget("en")}
+<ul><li>The consumer's <b>preferences have not changed</b>, but their <b>budget constraint</b> has.</li>
+<li>A price change <b>rotates</b> the budget line (the intercept of the cheaper good moves out); an income change <b>shifts it in parallel</b>.</li>
+<li>This shows the <b>law of demand</b>: when bananas get dearer, demand for bananas falls (5 → 0); when apples get cheaper, demand for apples rises (0 → 20).</li></ul>
+<div class="box"><b>Exam tip:</b> with perfect substitutes always compare the “utility / price” ratios and spend everything on the good with the higher ratio. If they are equal, the consumer is indifferent.</div>`},
+terms:[
+{en:"Budget line",hu:"költségvetési egyenes",def_hu:"Azok a kosarak, amelyekre pontosan a teljes jövedelem elmegy.",def_en:"The bundles that use up exactly all income."},
+{en:"Law of demand",hu:"a kereslet törvénye",def_hu:"Ha egy jószág ára nő, a keresett mennyiség (ceteris paribus) csökken.",def_en:"When a good's price rises, quantity demanded falls (ceteris paribus)."},
+{en:"Rotation of the budget line",hu:"a költségvetési egyenes elfordulása",def_hu:"Árváltozás hatása: a relatív árak változnak.",def_en:"The effect of a price change: relative prices change."}],
+quiz:[
+{type:"num",q:{hu:"U = A + 3B, alma 0,50 €, banán 2 €, 10 €. Hány almát vesz?",en:"U = A + 3B, apples €0.50, bananas €2, €10. How many apples are bought?"},a:20,tol:0,
+hint:{hu:"Alma: 2 hasznosság/€ > banán 1,5",en:"Apples: 2 utils/€ > bananas 1.5"},ex:{hu:"20 alma, U = 20.",en:"20 apples, U = 20."}},
+{type:"num",q:{hu:"Alma 1 €, banán 4 €, 10 €. Mekkora a maximális hasznosság?",en:"Apples €1, bananas €4, €10. What is the maximum utility?"},a:10,tol:0,
+hint:{hu:"Banán: 0,75/€ < alma: 1/€",en:"Bananas: 0.75/€ < apples: 1/€"},ex:{hu:"10 alma, U = 10.",en:"10 apples, U = 10."}},
+{type:"num",q:{hu:"Eredeti árak, jövedelem 20 €. Hány banánt vesz?",en:"Original prices, income €20. How many bananas?"},a:10,tol:0,
+hint:{hu:"20 / 2",en:"20 / 2"},ex:{hu:"10 banán, U = 30.",en:"10 bananas, U = 30."}},
+{type:"mc",q:{hu:"Hogyan hat a jövedelem növekedése a költségvetési egyenesre?",en:"How does an increase in income affect the budget line?"},
+opts:{hu:["Párhuzamosan kifelé tolja","Elforgatja","Nem hat rá"],en:["Shifts it out in parallel","Rotates it","No effect"]},a:0,
+ex:{hu:"A relatív árak nem változnak.",en:"Relative prices don't change."}},
+{type:"mc",q:{hu:"Mi változott a négy esetben?",en:"What changed in the four cases?"},
+opts:{hu:["Csak a költségvetési korlát, a preferenciák nem","A preferenciák","A hasznossági függvény"],en:["Only the budget constraint, not preferences","Preferences","The utility function"]},a:0,
+ex:{hu:"U = A + 3B végig ugyanaz.",en:"U = A + 3B stays the same throughout."}}]},
+/* 3 */
+{title:{hu:"A javak típusai",en:"Types of goods"},
+body:{
+hu:`<h4>Jövedelem szerint</h4>
+<ul><li><b>Normál jószág</b>: ha nő a jövedelem, <b>nő</b> a kereslet iránta. Példa: elegáns éttermi vacsora, utazás, új ruha.</li>
+<li><b>Inferior (alacsonyabb rendű) jószág</b>: ha nő a jövedelem, <b>csökken</b> a kereslet. Példa: sajátmárkás (bolti márkás) élelmiszer, buszjegy (ha valaki autót vesz), instant tészta.</li></ul>
+<div class="calc"><b>Példa:</b> Lillus havi 400 €-ból él; 20 sajátmárkás tésztát és 2 éttermi vacsorát vesz. Ösztöndíja 600 €-ra nő: most 8 tésztát és 6 vacsorát vesz.<br>
+Tészta: 20 → 8 (csökken) ⇒ <b>inferior</b>; vacsora: 2 → 6 (nő) ⇒ <b>normál</b>.</div>
+<h4>Más javak ára szerint</h4>
+<ul><li><b>Helyettesítők</b> (substitutes): ha az egyik ára <b>nő</b>, a másik iránti kereslet <b>nő</b>. Példa: alma és banán, vaj és margarin, Coca-Cola és Pepsi, vonat és repülő.</li>
+<li><b>Kiegészítők</b> (complements): ha az egyik ára <b>nő</b>, a másik iránti kereslet <b>csökken</b>. Példa: autó és benzin, nyomtató és tintapatron, kávé és cukor.</li></ul>
+<table class="t"><tr><th>Változás</th><th>Hatás a másik jószág keresletére</th><th>Típus</th></tr>
+<tr><td>Jövedelem ↑</td><td>Kereslet ↑</td><td>normál</td></tr>
+<tr><td>Jövedelem ↑</td><td>Kereslet ↓</td><td>inferior</td></tr>
+<tr><td>Y ára ↑</td><td>X iránti kereslet ↑</td><td>X és Y helyettesítők</td></tr>
+<tr><td>Y ára ↑</td><td>X iránti kereslet ↓</td><td>X és Y kiegészítők</td></tr></table>
+<div class="note">Kapcsolat a 9. előadással: a jövedelem és a más javak árai a <b>keresleti görbe eltolódását</b> okozzák (nem mozgás a görbén). Normál jószágnál a jövedelem növekedése jobbra, inferior jószágnál balra tolja.</div>
+<div class="box"><b>Kitekintés (rugalmasságok):</b> jövedelemrugalmasság &gt; 0 → normál, &lt; 0 → inferior; keresztár-rugalmasság &gt; 0 → helyettesítők, &lt; 0 → kiegészítők.</div>`,
+en:`<h4>By income</h4>
+<ul><li><b>Normal goods</b>: when income rises, demand <b>increases</b>. Example: high-end restaurant meals, travel, new clothes.</li>
+<li><b>Inferior goods</b>: when income rises, demand <b>decreases</b>. Example: store-brand food, bus tickets (once someone buys a car), instant noodles.</li></ul>
+<div class="calc"><b>Example:</b> Lillus lives on €400 a month; she buys 20 packs of store-brand pasta and 2 restaurant meals. Her grant rises to €600: now she buys 8 packs of pasta and 6 meals.<br>
+Pasta: 20 → 8 (falls) ⇒ <b>inferior</b>; meals: 2 → 6 (rise) ⇒ <b>normal</b>.</div>
+<h4>By the prices of other goods</h4>
+<ul><li><b>Substitutes</b>: an <b>increase</b> in the price of one <b>increases</b> demand for the other. Example: apples and bananas, butter and margarine, Coke and Pepsi, train and plane.</li>
+<li><b>Complements</b>: an <b>increase</b> in the price of one <b>decreases</b> demand for the other. Example: cars and petrol, printers and ink cartridges, coffee and sugar.</li></ul>
+<table class="t"><tr><th>Change</th><th>Effect on demand for the other good</th><th>Type</th></tr>
+<tr><td>Income ↑</td><td>Demand ↑</td><td>normal</td></tr>
+<tr><td>Income ↑</td><td>Demand ↓</td><td>inferior</td></tr>
+<tr><td>Price of Y ↑</td><td>Demand for X ↑</td><td>X and Y substitutes</td></tr>
+<tr><td>Price of Y ↑</td><td>Demand for X ↓</td><td>X and Y complements</td></tr></table>
+<div class="note">Link to Lecture 9: income and other goods' prices <b>shift the demand curve</b> (not a movement along it). For a normal good higher income shifts it right, for an inferior good left.</div>
+<div class="box"><b>Outlook (elasticities):</b> income elasticity &gt; 0 → normal, &lt; 0 → inferior; cross-price elasticity &gt; 0 → substitutes, &lt; 0 → complements.</div>`},
+terms:[
+{en:"Normal good",hu:"normál jószág",def_hu:"Kereslete nő, ha nő a jövedelem.",def_en:"Demand rises when income rises."},
+{en:"Inferior good",hu:"inferior (alacsonyabb rendű) jószág",def_hu:"Kereslete csökken, ha nő a jövedelem.",def_en:"Demand falls when income rises."},
+{en:"Substitutes",hu:"helyettesítő javak",def_hu:"Az egyik ára nő → a másik kereslete nő.",def_en:"One's price rises → demand for the other rises."},
+{en:"Complements",hu:"kiegészítő javak",def_hu:"Az egyik ára nő → a másik kereslete csökken.",def_en:"One's price rises → demand for the other falls."},
+{en:"Store-brand",hu:"sajátmárkás (bolti márkás)",def_hu:"A kereskedő saját, olcsóbb márkája.",def_en:"A retailer's own, cheaper brand."}],
+quiz:[
+{type:"mc",q:{hu:"Ha nő a jövedelem és csökken egy jószág kereslete, a jószág…",en:"If income rises and demand for a good falls, the good is…"},
+opts:{hu:["inferior","normál","kiegészítő"],en:["inferior","normal","a complement"]},a:0,ex:{hu:"Pl. sajátmárkás élelmiszer.",en:"E.g. store-brand food."}},
+{type:"mc",q:{hu:"Drágul a benzin, csökken az autók iránti kereslet. Az autó és a benzin…",en:"Petrol gets more expensive and demand for cars falls. Cars and petrol are…"},
+opts:{hu:["kiegészítők","helyettesítők","inferior javak"],en:["complements","substitutes","inferior goods"]},a:0,ex:{hu:"Együtt használjuk őket.",en:"They are used together."}},
+{type:"mc",q:{hu:"Drágul a vaj, nő a margarin kereslete. A vaj és a margarin…",en:"Butter gets more expensive and demand for margarine rises. They are…"},
+opts:{hu:["helyettesítők","kiegészítők","normál javak"],en:["substitutes","complements","normal goods"]},a:0,ex:{hu:"Egymás helyett használhatók.",en:"One can replace the other."}},
+{type:"mc",q:{hu:"Jövedelem 400 → 600 €, éttermi vacsorák 2 → 6. A vacsora…",en:"Income €400 → €600, restaurant meals 2 → 6. The meal is…"},
+opts:{hu:["normál jószág","inferior jószág","kiegészítő"],en:["a normal good","an inferior good","a complement"]},a:0,ex:{hu:"A jövedelemmel együtt nő.",en:"It rises with income."}},
+{type:"mc",q:{hu:"Hogyan hat a jövedelem növekedése egy inferior jószág keresleti görbéjére?",en:"How does an income rise affect the demand curve of an inferior good?"},
+opts:{hu:["Balra tolja","Jobbra tolja","Mozgás a görbe mentén"],en:["Shifts it left","Shifts it right","Movement along the curve"]},a:0,ex:{hu:"Minden árnál kevesebbet keresnek.",en:"Less is demanded at every price."}}]},
+/* 4 */
+{title:{hu:"Jövedelmi és helyettesítési hatás; egyéni és piaci kereslet",en:"Income and substitution effects; individual and market demand"},
+body:{
+hu:`<h4>Miért lejt lefelé az egyéni keresleti görbe?</h4>
+<p>Egy termék árának emelkedése <b>két hatással</b> jár:</p>
+<ol><li><b>Helyettesítési hatás</b>: ha az alma <b>relatíve</b> drágább lesz más javakhoz képest, a fogyasztók más javakra (pl. banánra) váltanak.</li>
+<li><b>Jövedelmi hatás</b>: a drágább alma csökkenti a fogyasztó <b>reál vásárlóerejét</b>, pedig a <b>nominális</b> jövedelme nem változott → kevesebbet tud venni mindenből; <b>normál</b> jószágból (pl. almából) kevesebbet vesz.</li></ol>
+<div class="calc"><b>Példa:</b> Lillus heti 10 €-t költ gyümölcsre. Az alma 1 €-ról 2 €-ra drágul.<br>
+Jövedelmi hatás: ugyanaz a 10 € most csak 5 almára elég a korábbi 10 helyett → mintha „szegényebb” lett volna.<br>
+Helyettesítési hatás: egy alma most 2 € = egy banán ára → érdemesebb banánt venni.<br>
+Mindkét hatás ugyanarra mutat: <b>kevesebb alma</b>.</div>
+<div class="note">Normál jószágnál a két hatás egy irányba mutat → a kereslet biztosan csökken, ha nő az ár: a keresleti görbe <b>lefelé lejt</b>. (Inferior jószágnál a jövedelmi hatás ellentétes irányú, de jellemzően kisebb, mint a helyettesítési.)</div>
+<h4>Egyéni és piaci keresleti görbe</h4>
+<ul><li>A hasznossági függvényből levezethető az <b>egyéni keresleti görbe</b>: mennyit venne egy ember egy termékből különböző <b>saját árak</b> mellett, ceteris paribus (jövedelme és más árak változatlanok).</li>
+<li>Az egyéni keresleteket <b>összeadva</b> kapjuk a <b>piaci keresletet</b> (vízszintes összegzés: minden árnál összeadjuk a mennyiségeket).</li>
+<li>Lefelé lejtő egyéni görbék → lefelé lejtő piaci görbe. Magasabb ár → kisebb piaci kereslet; <b>több vásárló</b> → nagyobb piaci kereslet (a görbe jobbra tolódik).</li></ul>
+<div class="calc"><b>Példa – vízszintes összegzés:</b> Anna: q = 10 − P, Bence: q = 20 − 2P (ha P ≤ 10).<br>
+Piaci kereslet: Q = (10 − P) + (20 − 2P) = <b>30 − 3P</b>.<br>
+P = 4: Anna 6, Bence 12 → Q = <b>18</b> (ellenőrzés: 30 − 12 = 18 ✓).<br>
+Ha belép egy harmadik, Annával azonos vevő: Q = 40 − 4P → P = 4-nél 24.</div>
+${c11market("hu")}
+<h4>Mi befolyásolja az egyéni keresletet?</h4>
+<ul><li><b>Preferenciák</b>: mennyire akarja (mennyire van szüksége rá)?</li>
+<li><b>Jövedelem</b>: mennyire engedheti meg magának?</li>
+<li><b>Piaci környezet</b>: milyen lehetőségei vannak (helyettesítők, árak)?</li></ul>`,
+en:`<h4>Why does the individual demand curve slope down?</h4>
+<p>An increase in the price of a product has <b>two effects</b>:</p>
+<ol><li><b>Substitution effect</b>: when apples become <b>relatively</b> more expensive than other goods, consumers substitute away from apples (e.g. to bananas).</li>
+<li><b>Income effect</b>: higher apple prices reduce consumers' <b>real purchasing power</b>, even though their <b>nominal</b> income hasn't changed → they can buy less of everything; of a <b>normal</b> good (e.g. apples) they buy less.</li></ol>
+<div class="calc"><b>Example:</b> Lillus spends €10 a week on fruit. Apples go from €1 to €2.<br>
+Income effect: the same €10 now buys only 5 apples instead of 10 → as if she had become “poorer”.<br>
+Substitution effect: an apple now costs €2 = the price of a banana → bananas are relatively better value.<br>
+Both effects point the same way: <b>fewer apples</b>.</div>
+<div class="note">For a normal good the two effects point the same way → demand definitely falls when the price rises: the demand curve <b>slopes down</b>. (For an inferior good the income effect works the other way, but is usually smaller than the substitution effect.)</div>
+<h4>Individual and market demand curves</h4>
+<ul><li>Using utility functions we can construct <b>individual demand curves</b>: how much one person would buy of a product at each <b>own price</b>, ceteris paribus (keeping income and other prices constant).</li>
+<li><b>Summing</b> individual demands gives <b>market demand</b> (horizontal summation: add the quantities at each price).</li>
+<li>Downward-sloping individual curves → downward-sloping market curve. Higher market price → lower market demand; <b>more people</b> → higher market demand (the curve shifts right).</li></ul>
+<div class="calc"><b>Example – horizontal summation:</b> Anna: q = 10 − P, Bence: q = 20 − 2P (for P ≤ 10).<br>
+Market demand: Q = (10 − P) + (20 − 2P) = <b>30 − 3P</b>.<br>
+P = 4: Anna 6, Bence 12 → Q = <b>18</b> (check: 30 − 12 = 18 ✓).<br>
+If a third buyer identical to Anna enters: Q = 40 − 4P → 24 at P = 4.</div>
+${c11market("en")}
+<h4>What affects individual demand?</h4>
+<ul><li><b>Consumer preferences</b>: how much do they want (need) the product?</li>
+<li><b>Consumer income</b>: how much can they afford it?</li>
+<li><b>Market environment</b>: what options do they have (substitutes, prices)?</li></ul>`},
+terms:[
+{en:"Substitution effect",hu:"helyettesítési hatás",def_hu:"A relatív árváltozás miatt a fogyasztó a viszonylag olcsóbb jószágra vált.",def_en:"Due to the change in relative prices, consumers switch to the relatively cheaper good."},
+{en:"Income effect",hu:"jövedelmi hatás",def_hu:"Az árváltozás megváltoztatja a reál vásárlóerőt, és ezen keresztül a keresletet.",def_en:"A price change alters real purchasing power and through it demand."},
+{en:"Real purchasing power",hu:"reál vásárlóerő",def_hu:"Hogy a jövedelem mennyi árura elég.",def_en:"How many goods an income can buy."},
+{en:"Individual demand curve",hu:"egyéni keresleti görbe",def_hu:"Egy ember keresett mennyisége a termék saját árának függvényében.",def_en:"One person's quantity demanded as a function of the product's own price."},
+{en:"Horizontal summation",hu:"vízszintes összegzés",def_hu:"A piaci kereslet: minden árnál az egyéni mennyiségek összege.",def_en:"Market demand: the sum of individual quantities at each price."}],
+quiz:[
+{type:"num",q:{hu:"Anna: q = 10 − P, Bence: q = 20 − 2P. Mekkora a piaci kereslet P = 5-nél?",en:"Anna: q = 10 − P, Bence: q = 20 − 2P. What is market demand at P = 5?"},a:15,tol:0,
+hint:{hu:"5 + 10",en:"5 + 10"},ex:{hu:"Q = 30 − 3 · 5 = 15.",en:"Q = 30 − 3 · 5 = 15."}},
+{type:"num",q:{hu:"Ugyanitt: mekkora a piaci kereslet P = 2-nél?",en:"Same market: what is market demand at P = 2?"},a:24,tol:0,
+hint:{hu:"30 − 3 · 2",en:"30 − 3 · 2"},ex:{hu:"8 + 16 = 24.",en:"8 + 16 = 24."}},
+{type:"mc",q:{hu:"Melyik hatás: a drágább alma miatt a fogyasztó kevesebbet tud venni mindenből?",en:"Which effect: because apples are dearer, the consumer can afford less of everything?"},
+opts:{hu:["Jövedelmi hatás","Helyettesítési hatás","Hálózati hatás"],en:["Income effect","Substitution effect","Network effect"]},a:0,ex:{hu:"A reál vásárlóerő csökken.",en:"Real purchasing power falls."}},
+{type:"mc",q:{hu:"Melyik hatás: a fogyasztó a relatíve olcsóbbá vált banánra vált?",en:"Which effect: the consumer switches to bananas, now relatively cheaper?"},
+opts:{hu:["Helyettesítési hatás","Jövedelmi hatás","Egyik sem"],en:["Substitution effect","Income effect","Neither"]},a:0,ex:{hu:"A relatív árak változtak.",en:"Relative prices changed."}},
+{type:"mc",q:{hu:"Mi történik a piaci keresleti görbével, ha több vásárló lép a piacra?",en:"What happens to the market demand curve if more buyers enter?"},
+opts:{hu:["Jobbra tolódik","Balra tolódik","Nem változik"],en:["It shifts right","It shifts left","No change"]},a:0,ex:{hu:"Minden árnál többet keresnek.",en:"More is demanded at every price."}}]},
+/* 5 */
+{title:{hu:"Mit jelent a racionalitás a közgazdaságtanban?",en:"What is rationality in economics?"},
+body:{
+hu:`<h4>Racionálisak-e az emberek?</h4>
+<ul><li><b>Homo economicus</b>: olyan gazdasági szereplő, aki a korlátai mellett <b>maximalizálja a hasznosságát</b>.</li>
+<li>Tényleg kiszámolja-e bárki a hasznosságát vásárlás előtt? <b>Valószínűleg nem!</b></li>
+<li>A közgazdászok úgy modellezik az embereket, <b>„mintha” (as if)</b> maximalizálnák a hasznosságukat – ahogy a biliárdjátékos sem old meg fizikai egyenleteket, mégis „mintha” tenné.</li></ul>
+<h4>Két indok erre a megközelítésre</h4>
+<ol><li><b>Empirikus</b>: a modell megragadja a viselkedés fontos mintázatait – pl. <b>az ösztönzők számítanak</b>: ár ↑ → kereslet ↓.</li>
+<li><b>Elméleti</b>: hasznossági függvény már <b>viszonylag egyszerű feltevésekből</b> (teljesség, tranzitivitás) felépíthető a preferenciákra.</li></ol>
+<div class="box"><b>Fontos:</b> a racionalitás <b>nem jelent önzést</b>. Valaki abból is nyerhet hasznosságot, hogy másokon segít.</div>
+<h4>A racionális modell sok területre kiterjedt</h4>
+<table class="t"><tr><th>Terület</th><th>Szerző</th></tr>
+<tr><td>Politikai kimenetelek (választások)</td><td>Downs (1957)</td></tr>
+<tr><td>Termékenység (gyermekvállalás)</td><td>Becker (1960)</td></tr>
+<tr><td>Bűnözés</td><td>Becker (1968)</td></tr>
+<tr><td>Drogbandák</td><td>Levitt és Venkatesh (2000)</td></tr>
+<tr><td>Irracionalitás</td><td>Tirole (2002)</td></tr></table>
+<p>Mindezeken a területeken sok bizonyíték van arra, hogy <b>az ösztönzők számítanak</b>.</p>
+<div class="calc"><b>Becker-féle példa (bűnözés):</b> egy racionális szereplő akkor követ el lopást, ha a várható haszon nagyobb a várható költségnél.<br>
+Zsákmány 1000 €; elfogás valószínűsége 10%, büntetés 5000 € → várható költség 0,10 · 5000 = 500 € &lt; 1000 € → „megéri”.<br>
+Ha a rendőrség az elfogás esélyét 25%-ra növeli: 0,25 · 5000 = 1250 € &gt; 1000 € → már nem éri meg. Az ösztönző megváltozott.</div>
+<h4>Kinyilvánított preferencia</h4>
+<ul><li>A <b>preferenciareláció</b> megmutatja, hogyan hasonlít össze egy ember két lehetőséget.</li>
+<li>A <b>választásaiból</b> következtethetünk rá: ha valaki A-t választja, amikor B is elérhető lenne, akkor A-t <b>legalább annyira</b> szereti, mint B-t → <b>kinyilvánított preferencia</b> (revealed preference).</li>
+<li>Ehhez nem kell semmilyen függvény vagy szám: elég <b>megfigyelni, mit választ</b>.</li></ul>`,
+en:`<h4>Are people rational?</h4>
+<ul><li><b>Homo economicus</b>: an economic actor who <b>maximises utility</b> subject to constraints.</li>
+<li>Do people actually calculate utility when making choices? <b>Probably not!</b></li>
+<li>Economists model people <b>as if</b> they maximise utility – just as a billiards player doesn't solve physics equations, yet plays “as if” they did.</li></ul>
+<h4>Two justifications for this approach</h4>
+<ol><li><b>Empirical</b>: the model captures important patterns in behaviour – e.g. <b>incentives matter</b>: prices ↑ → demand ↓.</li>
+<li><b>Theoretical</b>: utility functions can be constructed from <b>relatively simple assumptions</b> about preferences (completeness, transitivity).</li></ol>
+<div class="box"><b>Important:</b> rationality does <b>not imply selfishness</b>. People can derive utility from helping others.</div>
+<h4>Rational models extended to many domains</h4>
+<table class="t"><tr><th>Domain</th><th>Author</th></tr>
+<tr><td>Political outcomes (elections)</td><td>Downs (1957)</td></tr>
+<tr><td>Fertility</td><td>Becker (1960)</td></tr>
+<tr><td>Crime</td><td>Becker (1968)</td></tr>
+<tr><td>Drug gangs</td><td>Levitt and Venkatesh (2000)</td></tr>
+<tr><td>Irrationality</td><td>Tirole (2002)</td></tr></table>
+<p>Across these domains there is a lot of evidence that <b>incentives matter</b>.</p>
+<div class="calc"><b>A Becker-style example (crime):</b> a rational actor commits a theft if the expected gain exceeds the expected cost.<br>
+Loot €1,000; probability of being caught 10%, fine €5,000 → expected cost 0.10 · 5,000 = €500 &lt; €1,000 → “worth it”.<br>
+If police raise the probability of being caught to 25%: 0.25 · 5,000 = €1,250 &gt; €1,000 → no longer worth it. The incentive has changed.</div>
+<h4>Revealed preference</h4>
+<ul><li>A <b>preference relation</b> shows how an individual compares two options.</li>
+<li>We can identify it from <b>choices</b>: if someone chooses A when B is available, they must like A <b>at least as much</b> as B → <b>revealed preference</b>.</li>
+<li>No function or numbers are assumed: we simply <b>observe what is chosen</b>.</li></ul>`},
+terms:[
+{en:"Homo economicus",hu:"homo economicus („gazdasági ember”)",def_hu:"Olyan szereplő, aki korlátai mellett maximalizálja a hasznosságát.",def_en:"An actor who maximises utility subject to constraints."},
+{en:"“As if” approach",hu:"„mintha”-megközelítés",def_hu:"Úgy modellezzük az embereket, mintha maximalizálnának, akkor is, ha nem számolnak tudatosan.",def_en:"Modelling people as if they maximise, even if they don't consciously calculate."},
+{en:"Incentives",hu:"ösztönzők",def_hu:"Jutalmak és költségek, amelyek befolyásolják a döntéseket.",def_en:"Rewards and costs that influence decisions."},
+{en:"Revealed preference",hu:"kinyilvánított preferencia",def_hu:"A preferenciák kiolvasása a tényleges választásokból.",def_en:"Inferring preferences from actual choices."},
+{en:"Preference relation",hu:"preferenciareláció",def_hu:"Két lehetőség összehasonlítása: melyiket szereti jobban (vagy közömbös).",def_en:"A comparison of two options: which is preferred (or indifference)."}],
+quiz:[
+{type:"mc",q:{hu:"Mit jelent a „mintha” megközelítés?",en:"What does the “as if” approach mean?"},
+opts:{hu:["Úgy modellezzük az embereket, mintha maximalizálnák a hasznosságukat","Az emberek mindig tudatosan számolnak","Az emberek önzők"],en:["We model people as if they maximise utility","People always calculate consciously","People are selfish"]},a:0,ex:{hu:"Nem állítja, hogy tényleg számolnak.",en:"It doesn't claim they really calculate."}},
+{type:"mc",q:{hu:"Jelent-e önzést a racionalitás a közgazdaságtanban?",en:"Does rationality in economics imply selfishness?"},
+opts:{hu:["Nem, a segítésből is származhat hasznosság","Igen, mindig","Csak a piacon"],en:["No, helping others can give utility","Yes, always","Only in markets"]},a:0,ex:{hu:"A hasznosság nem azonos a pénzzel.",en:"Utility is not the same as money."}},
+{type:"num",q:{hu:"Zsákmány 1000 €, büntetés 5000 €, elfogás esélye 25%. Mekkora a várható költség (€)?",en:"Loot €1,000, fine €5,000, probability of being caught 25%. What is the expected cost (€)?"},a:1250,tol:0,
+hint:{hu:"0,25 · 5000",en:"0.25 · 5000"},ex:{hu:"1250 € > 1000 € → nem éri meg.",en:"€1,250 > €1,000 → not worth it."}},
+{type:"mc",q:{hu:"Ha valaki A-t választja, pedig B is elérhető volt, a kinyilvánított preferencia szerint…",en:"If someone chooses A when B was available, by revealed preference…"},
+opts:{hu:["A-t legalább annyira szereti, mint B-t","B-t jobban szereti","Nem tudunk semmit"],en:["they like A at least as much as B","they prefer B","we learn nothing"]},a:0,ex:{hu:"A választás elárulja a preferenciát.",en:"The choice reveals the preference."}},
+{type:"mc",q:{hu:"Ki alkalmazta a racionális modellt a bűnözésre (1968)?",en:"Who applied the rational model to crime (1968)?"},
+opts:{hu:["Becker","Downs","Tirole"],en:["Becker","Downs","Tirole"]},a:0,ex:{hu:"Gary Becker.",en:"Gary Becker."}}]},
+/* 6 */
+{title:{hu:"Racionális preferenciák: teljesség és tranzitivitás",en:"Rational preferences: completeness and transitivity"},
+body:{
+hu:`<h4>A racionalitás szűk közgazdasági jelentése</h4>
+<ul><li>A közgazdaságtanban a racionalitás nagyon konkrét dolgot jelent: a preferenciák <b>teljességét és következetességét</b>.</li>
+<li><b>Nem</b> jelent önzést, és <b>nem</b> jelent tudatos számolgatást.</li>
+<li>A preferenciák „racionálisak”, ha teljesül két feltevés: <b>(1) teljesség</b>, <b>(2) tranzitivitás</b>.</li>
+<li>Racionális preferenciák (bizonyos matematikai feltételek mellett) <b>hasznossági függvénnyel</b> leírhatók.</li></ul>
+<h4>1. Teljesség (completeness)</h4>
+<ul><li>Bármely két lehetőség között az embernek <b>jól meghatározott</b> preferenciája van: A-t jobban szereti, B-t jobban szereti, vagy <b>közömbös</b>.</li>
+<li>Észszerű? A <b>hétköznapokban</b> valószínűleg igen. A mindennapi tapasztalattól <b>távoli</b> döntéseknél bonyolultabb.</li>
+<li>„Coca-Cola vagy Pepsi?” – könnyű. „Coca-Cola vagy esernyő?” – nehéz összehasonlítani!</li></ul>
+<h4>2. Tranzitivitás (transitivity)</h4>
+<ul><li>A választások nem lehetnek <b>„körbe forgók”</b>: ha A-t jobban szereted B-nél, és B-t C-nél, akkor A-t <b>C-nél is</b> jobban kell szeretned.</li>
+<li>Jelölés: A ≻ B és B ≻ C ⇒ A ≻ C (≻ = „jobban szereti”).</li>
+<li>Kizárja pl.: pizza ≻ szendvics, szendvics ≻ hamburger, de hamburger ≻ pizza.</li></ul>
+<div class="calc"><b>Miért baj a körbeforgás? – a „pénzpumpa”:</b><br>
+Tegyük fel: pizza ≻ szendvics ≻ hamburger ≻ pizza, és mindegyik cseréért hajlandó vagy 1 €-t fizetni.<br>
+Van egy hamburgered → 1 €-ért elcseréled szendvicsre → 1 €-ért pizzára → 1 €-ért hamburgerre…<br>
+Három csere után ugyanott vagy, de <b>3 €-val szegényebb</b>. Ez a végtelenségig folytatható → nem észszerű viselkedés.</div>
+<h4>Racionálisak-e a majmok?</h4>
+<ul><li>Addessi és mtsai (2008) öt <b>kapucinusmajmot</b> vizsgáltak.</li>
+<li>Választhattak <b>háromféle étel</b> között, illetve olyan <b>zsetonok</b> között, amelyeket ezekre lehetett beváltani.</li>
+<li>Kérdés: tranzitívak-e a választásaik? A ≻ B, B ≻ C ⇒ A ≻ C?</li>
+<li>Eredmény: a 24 étel-választási alkalomból <b>23</b> összhangban volt a tranzitivitással; a zsetonos választások <b>mind a 12</b> teljesen tesztelhető alkalommal tranzitívak voltak.</li>
+<li>⇒ A majmok is viselkedhetnek úgy, <b>mintha racionális preferenciáik</b> lennének!</li></ul>`,
+en:`<h4>The narrow economic meaning of rationality</h4>
+<ul><li>In economics rationality has a very specific meaning: <b>consistency and completeness</b> of preferences.</li>
+<li>It does <b>not</b> mean selfishness or conscious calculation.</li>
+<li>Preferences are “rational” if they satisfy two assumptions: <b>(1) completeness</b>, <b>(2) transitivity</b>.</li>
+<li>Rational preferences can be represented by a <b>utility function</b> (under some mathematical conditions).</li></ul>
+<h4>1. Completeness</h4>
+<ul><li>Individuals have <b>well-defined</b> preferences between any two alternatives: they prefer A, prefer B, or are <b>indifferent</b>.</li>
+<li>Is it reasonable? In <b>day-to-day</b> life, probably yes. For choices <b>far from everyday experience</b> it is more complicated.</li>
+<li>“Coke or Pepsi?” – easy. “Coke or umbrellas?” – hard to compare!</li></ul>
+<h4>2. Transitivity</h4>
+<ul><li>Choices cannot appear to <b>“cycle”</b>: if you prefer A to B and B to C, you must prefer A to <b>C</b>.</li>
+<li>Notation: A ≻ B and B ≻ C ⇒ A ≻ C (≻ = “is preferred to”).</li>
+<li>It rules out e.g.: pizza ≻ sandwich, sandwich ≻ burger, but burger ≻ pizza.</li></ul>
+<div class="calc"><b>Why is cycling a problem? – the “money pump”:</b><br>
+Suppose pizza ≻ sandwich ≻ burger ≻ pizza, and you'd pay €1 for each swap to something you prefer.<br>
+You hold a burger → pay €1 to swap for a sandwich → €1 for a pizza → €1 for a burger…<br>
+After three swaps you're back where you started, but <b>€3 poorer</b>. This can go on forever → not sensible behaviour.</div>
+<h4>Are monkeys rational?</h4>
+<ul><li>Addessi et al. (2008) studied five <b>capuchin monkeys</b>.</li>
+<li>They chose between <b>three different foods</b>, and between <b>tokens</b> that could be exchanged for those foods.</li>
+<li>Question: were their choices transitive? A ≻ B, B ≻ C ⇒ A ≻ C?</li>
+<li>Result: <b>23 out of 24</b> food-choice sessions were consistent with transitivity; token choices were transitive in <b>all 12</b> sessions where a complete test was possible.</li>
+<li>⇒ Monkeys can behave <b>as if they have rational preferences</b>!</li></ul>`},
+terms:[
+{en:"Completeness",hu:"teljesség",def_hu:"Bármely két lehetőség összehasonlítható (A jobb, B jobb, vagy közömbös).",def_en:"Any two options can be compared (A better, B better, or indifferent)."},
+{en:"Transitivity",hu:"tranzitivitás",def_hu:"Ha A ≻ B és B ≻ C, akkor A ≻ C.",def_en:"If A ≻ B and B ≻ C, then A ≻ C."},
+{en:"Indifference",hu:"közömbösség",def_hu:"A két lehetőség ugyanolyan jó a fogyasztónak.",def_en:"Both options are equally good for the consumer."},
+{en:"Money pump",hu:"pénzpumpa",def_hu:"Körbeforgó preferenciájú embertől cserékkel a végtelenségig pénzt lehetne kicsalni.",def_en:"Someone with cyclical preferences could be drained of money by repeated swaps."},
+{en:"Capuchin monkey",hu:"kapucinusmajom",def_hu:"Majomfaj; az Addessi-féle kísérletben a választásaik többnyire tranzitívak voltak.",def_en:"A monkey species; in Addessi's study their choices were mostly transitive."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik két feltevés teszi „racionálissá” a preferenciákat?",en:"Which two assumptions make preferences “rational”?"},
+opts:{hu:["Teljesség és tranzitivitás","Önzés és számolás","Egyensúly és hatékonyság"],en:["Completeness and transitivity","Selfishness and calculation","Equilibrium and efficiency"]},a:0,ex:{hu:"Ennyi kell a hasznossági függvényhez.",en:"That's what's needed for a utility function."}},
+{type:"mc",q:{hu:"Pizza ≻ szendvics és szendvics ≻ hamburger. A tranzitivitás szerint…",en:"Pizza ≻ sandwich and sandwich ≻ burger. By transitivity…"},
+opts:{hu:["pizza ≻ hamburger","hamburger ≻ pizza","nem lehet tudni"],en:["pizza ≻ burger","burger ≻ pizza","can't tell"]},a:0,ex:{hu:"A ≻ B, B ≻ C ⇒ A ≻ C.",en:"A ≻ B, B ≻ C ⇒ A ≻ C."}},
+{type:"num",q:{hu:"Körbeforgó preferenciák, cserénként 1 € díj. Hány eurót veszítesz 2 teljes kör (6 csere) alatt?",en:"Cyclical preferences, €1 per swap. How many euros do you lose in 2 full cycles (6 swaps)?"},a:6,tol:0,
+hint:{hu:"6 · 1",en:"6 · 1"},ex:{hu:"6 €, és ugyanott vagy.",en:"€6, and you're back where you started."}},
+{type:"num",q:{hu:"A 24 étel-választási alkalomból hány volt tranzitív a majmoknál?",en:"Of 24 food-choice sessions, how many were transitive for the monkeys?"},a:23,tol:0,
+hint:{hu:"Majdnem mind.",en:"Almost all."},ex:{hu:"23/24.",en:"23/24."}},
+{type:"mc",q:{hu:"Melyik döntésnél sérülhet leginkább a teljesség?",en:"For which choice is completeness most likely to fail?"},
+opts:{hu:["Coca-Cola vagy esernyő","Coca-Cola vagy Pepsi","Alma vagy körte"],en:["Coke or umbrellas","Coke or Pepsi","Apples or pears"]},a:0,ex:{hu:"Nagyon távoli dolgokat nehéz összevetni.",en:"Very different things are hard to compare."}}]},
+/* 7 */
+{title:{hu:"Csalihatás és a viselkedési közgazdaságtan",en:"The decoy effect and behavioral economics"},
+body:{
+hu:`<h4>The Economist előfizetés – kísérlet</h4>
+<p>Három ajánlat: (1) egyéves <b>online</b> előfizetés <b>59 $</b>; (2) egyéves <b>nyomtatott</b> előfizetés <b>125 $</b>; (3) egyéves <b>online + nyomtatott</b> <b>125 $</b>. Te melyiket választanád?</p>
+<table class="t"><tr><th>Előfizetés</th><th>2 lehetőség esetén</th><th>3 lehetőség esetén</th></tr>
+<tr><td>Csak online (59 $)</td><td>68%</td><td>16%</td></tr>
+<tr><td>Csak nyomtatott (125 $)</td><td>–</td><td>0%</td></tr>
+<tr><td>Nyomtatott + online (125 $)</td><td>32%</td><td>84%</td></tr></table>
+<ul><li>Két lehetőségnél az emberek <b>68%-a</b> az online-t (A) választotta a kombinált (C) helyett; háromnál <b>84%</b> a C-t választotta A helyett.</li>
+<li>A „csak nyomtatott” ajánlatot <b>senki</b> nem választotta – mégis megváltoztatta a döntéseket! Ez egy <b>csali</b> (decoy): mellette a kombinált csomag „ingyen online-nak” tűnik.</li>
+<li><b>A kontextus számít!</b> A preferenciák függenek a <b>választható lehetőségek körétől</b>.</li>
+<li>Ez az ún. <b>irreleváns alternatívák függetlenségének</b> (IIA) megsértése: egy olyan lehetőség hozzáadása, amelyet senki sem választ, nem kellene, hogy megfordítsa A és C sorrendjét.</li></ul>
+<div class="note">A kinyilvánított preferencia szerint az első csoport A ≽ C-t, a második C ≻ A-t „mutat” – ugyanarra a két termékre. A racionális modellben ennek nem szabadna megtörténnie.</div>
+<h4>Mi a viselkedési közgazdaságtan?</h4>
+<ul><li>A közgazdaságtan azon területe, amely a <b>pszichológia</b> eredményeit építi be az egyéni döntéshozatal modelljeibe.</li>
+<li>Modern formája <b>Amos Tversky és Daniel Kahneman</b> munkásságával alakult ki az 1970–80-as években.</li>
+<li>Sok kísérlet mutatott ki <b>következetes (szisztematikus) torzításokat</b> a döntésekben.</li>
+<li>Ebből született a <b>kilátáselmélet</b> (Prospect Theory), amely formalizálta az „irracionalitás” egyes fogalmait.</li>
+<li>Később pl. <b>Sunstein és Thaler</b> munkája a <b>„nudge”</b>-ról (finom terelés, ösztökélés).</li>
+<li>Szorosan kapcsolódik a <b>kísérleti közgazdaságtanhoz</b>, de nem azonos vele.</li></ul>
+<h4>Viselkedési közgazdaságtan és racionalitás</h4>
+<ul><li>Nem veti el teljesen a hasznosságmaximalizálást és a racionalitást.</li>
+<li>Egyes jelenségek <b>beépíthetők</b> a standard modellekbe a feltevések megsértése nélkül (pl. a <b>méltányosság iránti preferencia</b>).</li>
+<li>Mások látszólagos <b>„hibák”</b>: jól kiszámolt döntés helyett <b>heurisztikák</b> (hüvelykujjszabályok) használata.</li>
+<li>Vékony a határ a kettő között: mikor „indokolt” egy preferencia?</li></ul>
+<div class="box"><b>Nudge-példa:</b> ha a nyugdíj-megtakarításba <b>automatikusan beléptetik</b> a dolgozókat (de kiléphetnek), sokkal többen takarékoskodnak, mint ha maguknak kell jelentkezniük – pedig a lehetőségek ugyanazok.</div>`,
+en:`<h4>The Economist subscription – an experiment</h4>
+<p>Three offers: (1) 1-year <b>online</b> subscription <b>$59</b>; (2) 1-year <b>print</b> subscription <b>$125</b>; (3) 1-year <b>online and print</b> <b>$125</b>. Which would you choose?</p>
+<table class="t"><tr><th>Subscription</th><th>With 2 options</th><th>With 3 options</th></tr>
+<tr><td>Online only ($59)</td><td>68%</td><td>16%</td></tr>
+<tr><td>Print only ($125)</td><td>–</td><td>0%</td></tr>
+<tr><td>Print + online ($125)</td><td>32%</td><td>84%</td></tr></table>
+<ul><li>With two options, <b>68%</b> preferred online (A) to the combo (C); with three, <b>84%</b> preferred C to A.</li>
+<li><b>Nobody</b> chose “print only” – yet it changed decisions! It is a <b>decoy</b>: next to it, the combo looks like “free online”.</li>
+<li><b>Context matters!</b> Preferences depend on the <b>choice set</b>.</li>
+<li>This is a violation of the <b>independence of irrelevant alternatives</b> (IIA): adding an option nobody picks should not reverse the ranking of A and C.</li></ul>
+<div class="note">By revealed preference, the first group “shows” A ≽ C and the second C ≻ A – for the same two products. In the rational model this shouldn't happen.</div>
+<h4>What is behavioral economics?</h4>
+<ul><li>A subfield of economics that incorporates insights from <b>psychology</b> into models of individual decision-making.</li>
+<li>In its modern sense it developed with the work of <b>Amos Tversky and Daniel Kahneman</b> in the 1970s and 1980s.</li>
+<li>Many experiments demonstrated <b>consistent (systematic) biases</b> in decision-making.</li>
+<li>This led to <b>Prospect Theory</b>, which formalised some concepts of “irrationality”.</li>
+<li>Developed further, e.g. by <b>Sunstein and Thaler</b> on <b>“nudging”</b>.</li>
+<li>Closely connected to, but distinct from, <b>experimental economics</b>.</li></ul>
+<h4>Behavioral economics and rationality</h4>
+<ul><li>It does not wholeheartedly reject utility maximisation and rationality.</li>
+<li>Some concepts can be <b>incorporated</b> into standard models without violating any standard assumptions (e.g. a <b>preference for fairness</b>).</li>
+<li>Others reflect seeming <b>“mistakes”</b>: using <b>heuristics</b> (rules of thumb) rather than well-calculated decisions.</li>
+<li>A fine line between the two: when is a preference justified?</li></ul>
+<div class="box"><b>Nudge example:</b> when workers are <b>automatically enrolled</b> in a pension savings plan (but can opt out), far more save than when they must sign up themselves – even though the options are the same.</div>`},
+terms:[
+{en:"Decoy effect",hu:"csalihatás",def_hu:"Egy (senki által nem választott) lehetőség hozzáadása megváltoztatja a többi közötti választást.",def_en:"Adding an option (that nobody picks) changes the choice among the others."},
+{en:"Choice set",hu:"választási halmaz",def_hu:"Az elérhető lehetőségek köre.",def_en:"The set of available options."},
+{en:"Independence of irrelevant alternatives (IIA)",hu:"az irreleváns alternatívák függetlensége",def_hu:"A és B sorrendje nem függhet attól, hogy egy harmadik lehetőség elérhető-e.",def_en:"The ranking of A and B should not depend on whether a third option is available."},
+{en:"Behavioral economics",hu:"viselkedési közgazdaságtan",def_hu:"A pszichológia eredményeit beépítő közgazdasági terület.",def_en:"The field of economics that incorporates insights from psychology."},
+{en:"Heuristic",hu:"heurisztika",def_hu:"Gondolkodási rövidítés, hüvelykujjszabály.",def_en:"A mental shortcut, a rule of thumb."},
+{en:"Nudge",hu:"nudge (finom terelés)",def_hu:"A döntési helyzet olyan kialakítása, amely a választás szabadságát meghagyva tereli a döntést.",def_en:"Designing a choice situation to steer decisions while preserving freedom of choice."}],
+quiz:[
+{type:"num",q:{hu:"Három lehetőségnél hány százalék választotta a nyomtatott + online csomagot?",en:"With three options, what percentage chose print + online?"},a:84,tol:0,
+hint:{hu:"Két lehetőségnél csak 32% volt.",en:"With two options it was only 32%."},ex:{hu:"84%.",en:"84%."}},
+{type:"mc",q:{hu:"Miért hívjuk a „csak nyomtatott” ajánlatot csalinak?",en:"Why is the “print only” offer called a decoy?"},
+opts:{hu:["Senki nem választja, de a kombinált csomagot vonzóbbá teszi","Mert a legolcsóbb","Mert a legtöbben választják"],en:["Nobody chooses it, but it makes the combo more attractive","Because it is the cheapest","Because most people choose it"]},a:0,ex:{hu:"Mellette a kombináció „ingyen online”.",en:"Next to it the combo looks like “free online”."}},
+{type:"mc",q:{hu:"Melyik feltevést sérti a csalihatás?",en:"Which assumption does the decoy effect violate?"},
+opts:{hu:["Az irreleváns alternatívák függetlenségét","A kereslet törvényét","A költségvetési korlátot"],en:["Independence of irrelevant alternatives","The law of demand","The budget constraint"]},a:0,ex:{hu:"Egy irreleváns lehetőség megfordította a sorrendet.",en:"An irrelevant option reversed the ranking."}},
+{type:"mc",q:{hu:"Kik alapozták meg a modern viselkedési közgazdaságtant?",en:"Who founded modern behavioral economics?"},
+opts:{hu:["Tversky és Kahneman","Becker és Downs","Smith és Ricardo"],en:["Tversky and Kahneman","Becker and Downs","Smith and Ricardo"]},a:0,ex:{hu:"1970–80-as évek.",en:"1970s–80s."}},
+{type:"mc",q:{hu:"Mi a heurisztika?",en:"What is a heuristic?"},
+opts:{hu:["Gondolkodási rövidítés, hüvelykujjszabály","Hasznossági függvény","Állami szabályozás"],en:["A mental shortcut, a rule of thumb","A utility function","A government regulation"]},a:0,ex:{hu:"Gyors, de torzításhoz vezethet.",en:"Fast, but can cause biases."}}]},
+/* 8 */
+{title:{hu:"Társas preferenciák, ajándék, és a bírság mint ár",en:"Social preferences, gifts, and a fine is a price"},
+body:{
+hu:`<h4>A racionalitás nem önérdek</h4>
+<ul><li>A közgazdaságtan feltételezi, hogy az emberek maximalizálják a hasznosságukat – de a <b>hasznosság nem azonos a pénzzel</b> vagy a saját fogyasztással.</li>
+<li>Az embereknek fontos lehet: <b>mások jóléte</b>; a <b>méltányosság és a kölcsönösség</b>; a <b>társas elismerés és a hírnév</b>.</li>
+<li>Ezek a preferenciák <b>tökéletesen összeférnek</b> a racionális hasznosságmaximalizálással.</li>
+<li>Akkor miért adakozunk? Miért ajándékozunk? Miért megyünk el szavazni?</li></ul>
+<h4>Jótékonyság</h4>
+<ul><li>Az adomány gyakran <b>pénzbeli</b> → a gazdasági döntések körébe tartozik.</li>
+<li>Miért adunk? <b>Személyes kötődés</b>; <b>„tiszta” altruizmus</b> (a másik jóléte közvetlenül fontos); <b>„warm glow”</b> (jó érzés, hogy adtunk); <b>jelzés</b> (hogy kedvesnek lássanak).</li></ul>
+<h4>Ajándékcsere</h4>
+<ul><li>Sok kultúrában gyakori (karácsony, születésnap).</li>
+<li>A közgazdász szerint <b>a pénz a tökéletes ajándék</b>: a megajándékozott tudja a legjobban, mit szeretne; könnyű beszerezni és elküldeni.</li>
+<li>Mégis ritkán adunk pénzt. Miért? Az ajándék <b>megkeresésébe fektetett erőfeszítés</b> is ajándék; <b>üzenetet</b> (jelzést) akarunk küldeni a figyelmességünkről.</li>
+<li>Az ajándékcsere a munkahelyen is megjelenik (pl. önkéntes plusz feladatok).</li></ul>
+<div class="calc"><b>Számpélda:</b> egy pulóver 50 €-ba kerül, de a megajándékozott csak 35 €-t fizetne érte. Pénzben 50 € 50 €-t ér neki → a pulóverrel 15 € „hasznosság” vész el. Ha mégis a pulóvert választjuk, a <b>figyelmesség jelzése</b> legalább ennyit kell, hogy érjen.</div>
+<h4>Pénzügyi ösztönzők és kiszorítás – a bölcsődei kísérlet</h4>
+<ul><li><b>Probléma:</b> a szülők rendszeresen késve érkeznek a gyerekükért.</li>
+<li><b>Közgazdasági megoldás:</b> bírság a késésért (az ösztönzők számítanak!) → drágább késni, tehát ritkábban kellene.</li>
+<li>Gneezy és Rustichini (2000) <b>randomizált kontrollált kísérlettel</b> (RCT) tesztelte – ez az egyik korai RCT a közgazdaságtanban.</li></ul>
+<table class="t"><tr><th>Beállítás</th><th>Részlet</th></tr>
+<tr><td>Hely, idő</td><td>10 izraeli magán-bölcsőde, Haifa, 1998</td></tr>
+<tr><td>Méret</td><td>28–37 gyerek bölcsődénként; díj 1400 sékel/hó (≈ 380 $)</td></tr>
+<tr><td>Nyitva tartás</td><td>7:30–16:00; 16:00 után nem volt szabály, a tanárok fizetség nélkül vártak</td></tr>
+<tr><td>1–4. hét</td><td>csak a késések mérése</td></tr>
+<tr><td>5. héttől</td><td>6 bölcsődében bírság: <b>10 sékel (≈ 3 $)</b> gyerekenként, 10 percnél nagyobb késésért (összevetésként: tilos parkolás 75 sékel)</td></tr>
+<tr><td>17. hét után</td><td>a bírságot eltörlik, a mérés a 20. hétig folytatódik</td></tr></table>
+<ul><li><b>Eredmény:</b> a bírságos bölcsődékben a késések száma <b>nem csökkent, hanem megnőtt</b> (nagyjából a kétszeresére), és a bírság eltörlése után <b>sem csökkent vissza</b>. A kontrollcsoportban nem volt ilyen változás.</li></ul>
+<h4>Lehetséges magyarázatok</h4>
+<ol><li><b>Eltérő információ és hiányos szerződés:</b> korábban nem volt világos a késés büntetése; a szülők tarthattak súlyosabb következménytől (pl. a gyereket kizárják). A kis bírság jelezte, hogy a késés „ára” csak ennyi → a súlyos büntetés esélye csökkent. A bírság jelzés a bölcsőde vezetőjének „típusáról”.</li>
+<li><b>A bírság megváltoztatja a társas normát:</b> előtte a tanárok „kedvességből”, ingyen vártak; utána <b>szolgáltatást árulnak</b>. A norma: ha a segítség ingyenes, csak mértékkel élünk vele; ha <b>ára</b> van, annyit veszünk, amennyi kényelmes. <b>„A bírság egy ár.”</b> → az ár kiszorítja a <b>belső (intrinzik) motivációt</b>.</li></ol>
+<div class="box"><b>Következtetés:</b> a bírság <b>növelte</b> azt a viselkedést, amelyet csökkentenie kellett volna. Az adatokból a mechanizmus pontosan nem azonosítható, de világos: a bírságok egy tágabb stratégiai helyzetben (egy „játékban”) születnek; a változtatás az <b>információt</b> és/vagy az <b>észlelést</b> is megváltoztatja → a <b>kontextus döntő</b>. Ez még nem jelenti, hogy a szülők irracionálisak!</div>`,
+en:`<h4>Rationality does not mean self-interest</h4>
+<ul><li>Economic theory assumes people maximise utility – but <b>utility is not the same as money</b> or personal consumption.</li>
+<li>People may also care about: <b>the well-being of others</b>; <b>fairness and reciprocity</b>; <b>social approval and reputation</b>.</li>
+<li>These preferences can be <b>perfectly consistent</b> with rational utility maximisation.</li>
+<li>So why do people give to charity? Why do we exchange gifts? Why do we vote?</li></ul>
+<h4>Charitable giving</h4>
+<ul><li>Donations are often <b>financial</b> → in the realm of economic decision-making.</li>
+<li>Why donate? <b>Personal connection</b>; <b>“pure” altruism</b> (the other's well-being matters directly); <b>“warm glow”</b> (feeling good about giving); <b>signalling</b> kindness.</li></ul>
+<h4>Gift exchange</h4>
+<ul><li>Common in many cultures (Christmas, birthdays).</li>
+<li>Economist: <b>money is the perfect gift</b>! The recipient knows best what they want; easy to find and send.</li>
+<li>But even economists rarely give money. Why? The <b>effort of finding a gift</b> is also a present; we want to send a <b>message</b> (signal) about our kindness and thoughtfulness.</li>
+<li>Gift exchange extends beyond celebrations (e.g. tasks in a workplace).</li></ul>
+<div class="calc"><b>Numerical example:</b> a jumper costs €50, but the recipient would only pay €35 for it. €50 in cash is worth €50 to them → the jumper “wastes” €15 of value. If we still give the jumper, the <b>signal of thoughtfulness</b> must be worth at least that much.</div>
+<h4>Financial incentives and crowding out – the day-care experiment</h4>
+<ul><li><b>Problem:</b> parents keep arriving late to collect their children.</li>
+<li><b>Economics solution:</b> a fine for lateness (incentives matter!) → being late is more costly, so it should happen less.</li>
+<li>Gneezy and Rustichini (2000) tested it with a <b>randomised controlled trial</b> (RCT) – an early RCT in economics.</li></ul>
+<table class="t"><tr><th>Setting</th><th>Detail</th></tr>
+<tr><td>Place, time</td><td>10 Israeli private day-care centres, Haifa, 1998</td></tr>
+<tr><td>Size</td><td>28–37 children per centre; fee 1,400 NIS/month (≈ $380)</td></tr>
+<tr><td>Hours</td><td>07:30–16:00; no formal rule after 16:00, teachers waited unpaid</td></tr>
+<tr><td>Weeks 1–4</td><td>lateness recorded only</td></tr>
+<tr><td>From week 5</td><td>fine in 6 centres: <b>NIS 10 (≈ $3)</b> per child for a delay over 10 minutes (compare: illegal parking NIS 75)</td></tr>
+<tr><td>After week 17</td><td>fine removed, measurement continues until week 20</td></tr></table>
+<ul><li><b>Result:</b> in the centres with a fine, late pick-ups did <b>not fall but rose</b> (roughly doubled), and did <b>not come back down</b> after the fine was removed. The control group showed no such change.</li></ul>
+<h4>Possible explanations</h4>
+<ol><li><b>Differential information and incomplete contracts:</b> initially the penalty for lateness was unclear; parents might fear something worse (e.g. the child being expelled). A small fine signalled that the “price” of lateness was only this → the chance of a really bad punishment fell. The fine signals the owner's “type”.</li>
+<li><b>The fine changes social norms:</b> before, teachers were seen as “kind”, working for free; after, they provide a <b>commodity</b>. The norm: when help is free, accept it only to a limited degree; when a service has a <b>price</b>, buy as much as convenient. <b>“A fine is a price.”</b> → price drives out <b>intrinsic motivation</b>.</li></ol>
+<div class="box"><b>Conclusion:</b> the fine <b>increased</b> the behaviour it was meant to reduce. The data cannot pin down the mechanism, but clearly fines are decided in a larger strategic context (a “game”); changing it changes the <b>information</b> and/or the <b>perception</b> → <b>context is crucial</b>. This does not necessarily mean the parents are irrational!</div>`},
+terms:[
+{en:"Social preferences",hu:"társas preferenciák",def_hu:"Mások jólétére, méltányosságra, hírnévre vonatkozó preferenciák.",def_en:"Preferences about others' well-being, fairness and reputation."},
+{en:"Altruism",hu:"altruizmus (önzetlenség)",def_hu:"Mások jóléte közvetlenül növeli a hasznosságunkat.",def_en:"Others' well-being directly increases our utility."},
+{en:"Warm glow",hu:"„warm glow” (az adakozás jó érzése)",def_hu:"Az adakozásból fakadó belső elégedettség.",def_en:"The inner satisfaction from the act of giving."},
+{en:"Randomized controlled trial (RCT)",hu:"randomizált kontrollált kísérlet",def_hu:"Véletlenszerűen kezelt és kontrollcsoportra osztott kísérlet.",def_en:"An experiment with random assignment to treatment and control groups."},
+{en:"Crowding out",hu:"kiszorítás",def_hu:"A pénzbeli ösztönző kiszorítja a belső motivációt.",def_en:"A financial incentive displaces intrinsic motivation."},
+{en:"Intrinsic motivation",hu:"belső (intrinzik) motiváció",def_hu:"Nem pénzért, hanem belső okból (kötelesség, szégyen, öröm) cselekszünk.",def_en:"Acting for inner reasons (duty, shame, joy) rather than money."},
+{en:"Social norm",hu:"társas norma",def_hu:"Íratlan szabály arról, mi az elfogadott viselkedés.",def_en:"An unwritten rule about acceptable behaviour."}],
+quiz:[
+{type:"mc",q:{hu:"Mi történt a késésekkel a bírság bevezetése után?",en:"What happened to late pick-ups after the fine was introduced?"},
+opts:{hu:["Megnőttek","Csökkentek","Nem változtak"],en:["They increased","They decreased","No change"]},a:0,ex:{hu:"Nagyjából megduplázódtak.",en:"They roughly doubled."}},
+{type:"mc",q:{hu:"Mi történt, amikor eltörölték a bírságot?",en:"What happened when the fine was removed?"},
+opts:{hu:["A késések magasak maradtak","Visszaestek az eredeti szintre","Megszűntek"],en:["Lateness stayed high","It fell back to the original level","It stopped"]},a:0,ex:{hu:"A norma tartósan megváltozott.",en:"The norm changed persistently."}},
+{type:"num",q:{hu:"Mekkora volt a bírság sékelben (10 percnél nagyobb késésért, gyerekenként)?",en:"How large was the fine in NIS (per child, for a delay over 10 minutes)?"},a:10,tol:0,
+hint:{hu:"Kb. 3 dollár.",en:"About $3."},ex:{hu:"10 sékel.",en:"NIS 10."}},
+{type:"text",q:{hu:"Egészítsd ki angolul: „A fine is a …” (egy szó)",en:"Complete: “A fine is a …” (one word)"},a:{hu:["price"],en:["price"]},
+ex:{hu:"A fine is a price – a bírság egy ár.",en:"A fine is a price."}},
+{type:"num",q:{hu:"Egy ajándék 50 €-ba kerül, a megajándékozott 35 €-t fizetne érte. Mennyi érték „vész el” (€)?",en:"A gift costs €50; the recipient would pay €35 for it. How much value is “lost” (€)?"},a:15,tol:0,
+hint:{hu:"50 − 35",en:"50 − 35"},ex:{hu:"15 €.",en:"€15."}},
+{type:"mc",q:{hu:"Melyik NEM tartozik a jótékonyság motívumai közé?",en:"Which is NOT a motive for charitable giving?"},
+opts:{hu:["Költségvetési korlát","Warm glow","Jelzés (kedvesség mutatása)"],en:["Budget constraint","Warm glow","Signalling kindness"]},a:0,ex:{hu:"A többi szerepelt az órán.",en:"The others were discussed."}}]},
+/* 9 */
+{title:{hu:"Torzítások: valószínűség, keretezés, veszteségkerülés, önkontroll; összefoglalás",en:"Biases: probability, framing, loss aversion, self-control; summary"},
+body:{
+hu:`<h4>Új információ értékelése</h4>
+<ul><li>Gyakran új információt kell beépítenünk (új állás, megsérül a csapat sztárja, tanulunk valamit az órán) → <b>frissíteni a hiedelmeinket</b>.</li>
+<li>A standard modellek feltételezik, hogy következetesen bánunk a valószínűségekkel („<b>bayesi frissítés</b>”). De mennyire jól ítéljük meg a valószínűségeket?</li></ul>
+<h4>Linda-probléma – az együttes előfordulás tévedése (Kahneman és Tversky, 1983)</h4>
+<p>Linda 31 éves, egyedülálló, szókimondó és nagyon okos; filozófiát tanult; diákként mélyen foglalkoztatta a diszkrimináció és a társadalmi igazságosság, és atomellenes tüntetéseken is részt vett. Melyik valószínűbb? (1) Linda banki pénztáros. (2) Linda banki pénztáros <b>és</b> aktív a feminista mozgalomban.</p>
+<ul><li>Az emberek <b>több mint 80%-a</b> a (2)-t választja – pedig ez <b>helytelen</b>!</li>
+<li>Két esemény <b>együttes</b> valószínűsége mindig <b>kisebb vagy egyenlő</b>, mint bármelyiké külön: P(A és B) ≤ P(A).</li>
+<li>Ez az <b>együttes előfordulás tévedése</b> (conjunction fallacy). Oka egy <b>heurisztika</b>: a <b>reprezentativitási heurisztika</b> – a (2) jobban „illik” ahhoz, akinek Lindát képzeljük.</li></ul>
+<div class="calc"><b>Számpélda:</b> legyen P(Linda pénztáros) = 0,05, és a pénztárosok közül 40% feminista aktivista.<br>
+P(pénztáros <b>és</b> feminista) = 0,05 · 0,40 = <b>0,02</b> &lt; 0,05. Akárhogy választjuk a számokat, az együttes valószínűség nem lehet nagyobb.</div>
+<p class="note">Az órai változat ugyanez: Alex 26 éves, egyetemen klímatüntetésekre járt, szemétszedést szervezett → „könyvelő” vs. „könyvelő <b>és</b> környezetvédő önkéntes”: az első a valószínűbb.</p>
+<h4>Számít-e, hogyan tálaljuk a döntést? – keretezés</h4>
+<table class="t"><tr><th></th><th>1. helyzet: kapsz 1000 $-t, majd…</th><th>2. helyzet: kapsz 2000 $-t, majd…</th></tr>
+<tr><td>(a) kockázatos</td><td>50% eséllyel +1000 $, 50% eséllyel 0</td><td>50% eséllyel −1000 $, 50% eséllyel 0</td></tr>
+<tr><td>(b) biztos</td><td>+500 $ biztosan</td><td>−500 $ biztosan</td></tr></table>
+<div class="calc">Végső eredmények mindkét helyzetben: (a) 50% eséllyel 2000 $, 50% eséllyel 1000 $ → várható érték 0,5 · 2000 + 0,5 · 1000 = <b>1500 $</b>; (b) <b>1500 $</b> biztosan.<br>
+Tehát a két helyzet <b>pontosan ugyanaz</b> – a várható hasznosság elmélete szerint ugyanazt kellene választani.</div>
+<ul><li>A gyakorlatban: ha a döntés <b>nyereségként</b> van keretezve, az emberek a <b>biztosat</b> választják; ha <b>veszteségként</b>, inkább a <b>kockázatot</b> (lottót).</li>
+<li>⇒ A döntés <b>keretezése (framing)</b> befolyásolja a viselkedést!</li></ul>
+<h4>Kilátáselmélet (Kahneman és Tversky, 1979)</h4>
+<ul><li>A standard elmélet (várható hasznosság) szerint csak a <b>végeredmény</b> számít.</li>
+<li>Valójában az embereket inkább a <b>változások</b> érdeklik, mint a szintek → az eredményeket egy <b>referenciaponthoz</b> mérik.</li>
+<li>A referenciaponthoz képesti <b>veszteség jobban fáj</b>, mint amennyire az ugyanakkora nyereség örömet okoz: „a veszteség nagyobbnak tűnik a nyereségnél” → <b>veszteségkerülés</b> (loss aversion).</li></ul>
+${c11prospect("hu")}
+<h4>Referenciapontok a valóságban – olimpiai érmesek</h4>
+<ul><li>Medvec, Gilovich és Madey (1995): az 1992-es olimpia felvételein egyetemisták 1–10 skálán (gyötrelem–extázis) értékelték az érmesek boldogságát.</li>
+<li>Az eredményhirdetés után az <b>ezüstérmesek 4,8</b>, a <b>bronzérmesek 7,1</b> pontot kaptak.</li>
+<li>Magyarázat: <b>kontrafaktuális gondolkodás</b> – az ezüstérmes az elszalasztott aranyra gondol, a bronzérmes arra, hogy majdnem negyedik lett. Más a <b>referenciapontjuk</b>.</li></ul>
+<h4>Időbeli döntések és önkontroll</h4>
+<ul><li>Gyakran tervezünk valamit a jövőre, amit aztán <b>nem hajtunk végre</b>: újévi fogadalmak, diéta ellenére ma megesszük a fánkot, halogatjuk a vizsgára tanulást.</li>
+<li>Miért változnak a döntéseink, ahogy a jövő jelenné válik? A <b>jelen torzítás</b> (present bias): a „most” túlságosan nagy súlyt kap.</li></ul>
+<div class="calc"><b>Példa:</b> ma azt mondod: „egy hónap múlva inkább 110 € 31 nap múlva, mint 100 € 30 nap múlva” (türelmes vagy). Amikor eljön a 30. nap: „inkább 100 € most, mint 110 € holnap” (türelmetlen). Ugyanaz a választás, csak közelebb került → <b>időben következetlen</b> preferencia.</div>
+<h4>Összefoglalás</h4>
+<ul><li><b>Fogyasztói döntés:</b> hasznosságmaximalizálás költségvetési korlát mellett; jövedelmi és helyettesítési hatás → lefelé lejtő egyéni és piaci keresleti görbe.</li>
+<li><b>Racionalitás:</b> teljesség + tranzitivitás; „mintha” megközelítés; nem jelent önzést.</li>
+<li><b>Viselkedési közgazdaságtan:</b> csalihatás, társas preferenciák, a bírság mint ár, együttes előfordulás tévedése, keretezés, veszteségkerülés, referenciapont, önkontroll – a racionális modell <b>határai</b>.</li></ul>
+<div class="box"><b>Vizsgán erre számíts:</b><br>
+• Kulcsfogalmak: <b>jövedelmi hatás, helyettesítési hatás</b>.<br>
+• Hasznosságmaximalizálás és racionalitás; preferenciarelációk.<br>
+• Fogyasztói döntés: hasznossági függvény és költségvetési korlát (számolj „hasznosság eurónként”!).<br>
+• Racionalitás: teljesség és tranzitivitás.<br>
+• Viselkedési közgazdaságtan és a racionális modell határai (példákkal: Economist, bölcsőde, Linda, keretezés, érmesek).</div>`,
+en:`<h4>Evaluating new information</h4>
+<ul><li>We often need to incorporate new information (a new job, the star striker is injured, something learned in class) → <b>update our beliefs</b>.</li>
+<li>Standard models assume we reason consistently about probabilities (“<b>Bayesian updating</b>”). But how good are people at judging probabilities?</li></ul>
+<h4>The Linda problem – the conjunction fallacy (Kahneman and Tversky, 1983)</h4>
+<p>Linda is 31, single, outspoken and very bright; she majored in philosophy; as a student she was deeply concerned with discrimination and social justice, and took part in anti-nuclear demonstrations. Which is more likely? (1) Linda is a bank teller. (2) Linda is a bank teller <b>and</b> is active in the feminist movement.</p>
+<ul><li><b>More than 80%</b> of people choose (2) – but this is <b>incorrect</b>!</li>
+<li>The probability of two events occurring <b>together</b> is always <b>less than or equal to</b> either one alone: P(A and B) ≤ P(A).</li>
+<li>This is the <b>conjunction fallacy</b>. Its cause is a <b>heuristic</b>: the <b>representativeness heuristic</b> – option (2) seems to fit better with our idea of who Linda is.</li></ul>
+<div class="calc"><b>Numerical example:</b> let P(Linda is a teller) = 0.05, and 40% of tellers are feminist activists.<br>
+P(teller <b>and</b> feminist) = 0.05 · 0.40 = <b>0.02</b> &lt; 0.05. Whatever numbers we choose, the joint probability cannot be larger.</div>
+<p class="note">The lecture's version is the same: Alex, 26, went on climate marches and organised clean-ups at university → “accountant” vs “accountant <b>and</b> environmental volunteer”: the first is more likely.</p>
+<h4>Does how we present choices matter? – framing</h4>
+<table class="t"><tr><th></th><th>Scenario 1: you get $1,000, then…</th><th>Scenario 2: you get $2,000, then…</th></tr>
+<tr><td>(a) risky</td><td>+$1,000 with 50%, $0 with 50%</td><td>−$1,000 with 50%, $0 with 50%</td></tr>
+<tr><td>(b) sure</td><td>+$500 for sure</td><td>−$500 for sure</td></tr></table>
+<div class="calc">Final outcomes in both scenarios: (a) 50% chance of $2,000 and 50% of $1,000 → expected value 0.5 · 2,000 + 0.5 · 1,000 = <b>$1,500</b>; (b) <b>$1,500</b> for sure.<br>
+So the scenarios are <b>exactly the same</b> – expected utility theory predicts the same choice.</div>
+<ul><li>In practice, people <b>prefer the sure amount</b> when choices are framed as <b>gains</b>, and <b>prefer the lottery</b> when framed as <b>losses</b>.</li>
+<li>⇒ The <b>framing</b> of a decision affects behaviour!</li></ul>
+<h4>Prospect theory (Kahneman and Tversky, 1979)</h4>
+<ul><li>Standard economics (expected utility theory) assumes people care only about <b>outcomes</b>.</li>
+<li>In fact people care about <b>changes</b> more than levels → they evaluate outcomes relative to a <b>reference point</b>.</li>
+<li>People dislike <b>losses</b> relative to the reference point <b>more</b> than they like gains of the same size: “losses loom larger than gains” → <b>loss aversion</b>.</li></ul>
+${c11prospect("en")}
+<h4>Reference points in the wild – Olympic medalists</h4>
+<ul><li>Medvec, Gilovich and Madey (1995): students rated medalists' happiness in videos of the 1992 Olympics on a 1–10 scale (agony–ecstasy).</li>
+<li>Right after the announcement <b>silver medalists scored 4.8</b>, <b>bronze medalists 7.1</b>.</li>
+<li>Explanation: <b>counterfactual thinking</b> – silver medalists think about missing gold; bronze medalists about avoiding 4th place. Different <b>reference points</b>.</li></ul>
+<h4>Choices over time and self-control</h4>
+<ul><li>We often make plans for the future that we <b>fail to carry out</b>: New Year's resolutions, eating a donut today despite wanting to get fit, procrastinating before an important exam.</li>
+<li>Why do our choices change as the future becomes the present? <b>Present bias</b>: “now” gets too much weight.</li></ul>
+<div class="calc"><b>Example:</b> today you say “in a month I'd rather have €110 in 31 days than €100 in 30 days” (patient). When day 30 comes: “I'd rather have €100 now than €110 tomorrow” (impatient). The same choice, just closer → <b>time-inconsistent</b> preferences.</div>
+<h4>Summary</h4>
+<ul><li><b>Consumer choice:</b> utility maximisation subject to a budget constraint; income and substitution effects → downward-sloping individual and market demand curves.</li>
+<li><b>Rationality:</b> completeness + transitivity; the “as if” approach; not selfishness.</li>
+<li><b>Behavioral economics:</b> decoy effect, social preferences, a fine is a price, conjunction fallacy, framing, loss aversion, reference points, self-control – the <b>limits</b> of the rational model.</li></ul>
+<div class="box"><b>Expect this in the exam:</b><br>
+• Key terms: <b>income effects, substitution effects</b>.<br>
+• Utility maximisation and rationality; preference relations.<br>
+• Consumer decision-making: utility functions and budget constraints (compute “utility per euro”!).<br>
+• Rationality: completeness and transitivity.<br>
+• Behavioral economics and the limits of the rational model (with examples: The Economist, day care, Linda, framing, medalists).</div>`},
+terms:[
+{en:"Bayesian updating",hu:"bayesi frissítés",def_hu:"A hiedelmek következetes, valószínűségszámítási szabályok szerinti frissítése új információ alapján.",def_en:"Updating beliefs consistently with probability rules when new information arrives."},
+{en:"Conjunction fallacy",hu:"az együttes előfordulás tévedése",def_hu:"Két esemény együttesét valószínűbbnek tartjuk, mint az egyiket külön.",def_en:"Judging two events together as more likely than one alone."},
+{en:"Representativeness heuristic",hu:"reprezentativitási heurisztika",def_hu:"Annak alapján ítélünk, mennyire „illik” valami egy elképzelt típushoz.",def_en:"Judging by how well something fits a stereotype."},
+{en:"Framing",hu:"keretezés",def_hu:"Ugyanaz a döntés másként tálalva (nyereség vagy veszteség) más választást vált ki.",def_en:"The same choice presented differently (gain vs loss) leads to different decisions."},
+{en:"Prospect theory",hu:"kilátáselmélet",def_hu:"Kahneman és Tversky elmélete: referenciapont, veszteségkerülés.",def_en:"Kahneman and Tversky's theory: reference points, loss aversion."},
+{en:"Loss aversion",hu:"veszteségkerülés",def_hu:"A veszteség jobban fáj, mint amennyire az ugyanakkora nyereség örömet okoz.",def_en:"Losses hurt more than equal-sized gains please."},
+{en:"Reference point",hu:"referenciapont",def_hu:"Amihez az eredményeket mérjük (pl. a várt helyezés).",def_en:"What outcomes are compared to (e.g. the expected ranking)."},
+{en:"Present bias",hu:"jelen torzítás",def_hu:"A jelen túlzott súlya a jövőhöz képest; időben következetlen döntésekhez vezet.",def_en:"Overweighting the present relative to the future; leads to time-inconsistent choices."}],
+quiz:[
+{type:"num",q:{hu:"P(pénztáros) = 0,1; a pénztárosok 30%-a feminista. Mekkora P(pénztáros és feminista)?",en:"P(teller) = 0.1; 30% of tellers are feminists. What is P(teller and feminist)?"},a:0.03,tol:0.001,
+hint:{hu:"0,1 · 0,3",en:"0.1 · 0.3"},ex:{hu:"0,03 < 0,1.",en:"0.03 < 0.1."}},
+{type:"mc",q:{hu:"Melyik igaz mindig?",en:"Which is always true?"},
+opts:{hu:["P(A és B) ≤ P(A)","P(A és B) ≥ P(A)","P(A és B) = P(A) + P(B)"],en:["P(A and B) ≤ P(A)","P(A and B) ≥ P(A)","P(A and B) = P(A) + P(B)"]},a:0,ex:{hu:"Ezt sérti a Linda-válasz.",en:"The Linda answer violates this."}},
+{type:"num",q:{hu:"Kapsz 2000 $-t, majd 50% eséllyel elveszítesz 1000 $-t. Mekkora a várható végösszeg ($)?",en:"You get $2,000, then lose $1,000 with 50% probability. What is the expected final amount ($)?"},a:1500,tol:0,
+hint:{hu:"0,5 · 1000 + 0,5 · 2000",en:"0.5 · 1000 + 0.5 · 2000"},ex:{hu:"1500 $ – ugyanannyi, mint a biztos lehetőség.",en:"$1,500 – the same as the sure option."}},
+{type:"mc",q:{hu:"Veszteségként keretezve az emberek jellemzően…",en:"When framed as losses, people typically…"},
+opts:{hu:["a kockázatos lehetőséget választják","a biztos lehetőséget választják","közömbösek"],en:["choose the risky option","choose the sure option","are indifferent"]},a:0,ex:{hu:"Nyereségnél a biztosat.",en:"With gains, the sure one."}},
+{type:"num",q:{hu:"Hány pontot kaptak átlagosan a bronzérmesek a boldogság-skálán?",en:"What average happiness score did bronze medalists get?"},a:7.1,tol:0.05,
+hint:{hu:"Az ezüstérmesek 4,8-at.",en:"Silver medalists got 4.8."},ex:{hu:"7,1.",en:"7.1."}},
+{type:"mc",q:{hu:"Mit jelent a veszteségkerülés?",en:"What does loss aversion mean?"},
+opts:{hu:["A veszteség jobban fáj, mint amennyire az ugyanakkora nyereség örül","Az emberek kerülik a kockázatot","Az emberek nem vesznek el semmit"],en:["Losses hurt more than equal gains please","People avoid all risk","People never lose anything"]},a:0,ex:{hu:"„Losses loom larger than gains.”",en:"“Losses loom larger than gains.”"}},
+{type:"mc",q:{hu:"Az újévi fogadalmak gyakori feladása melyik jelenséget mutatja?",en:"Frequently abandoned New Year's resolutions illustrate…"},
+opts:{hu:["Önkontroll-probléma / jelen torzítás","Csalihatás","Együttes előfordulás tévedése"],en:["Self-control problem / present bias","The decoy effect","The conjunction fallacy"]},a:0,ex:{hu:"Időben következetlen preferenciák.",en:"Time-inconsistent preferences."}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
