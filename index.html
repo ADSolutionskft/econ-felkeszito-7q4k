@@ -3843,6 +3843,777 @@ opts:{hu:["Igen, beruházás, oktatás és technológiai változás révén","Ne
 ex:{hu:"A következő óra: segíthet-e ebben a kormány?",en:"Next class: can government help?"}}]}
 ]});
 
+const c08arrow=`<defs><marker id="ar8" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c08scale(l){const T=l==="hu"?["Átlagköltség / autó (ezer $)","Éves gyártott mennyiség (ezer autó)","hazai piac: 50 ezer → 30 ezer $","hatékony méret: 200 ezer → 15 ezer $","AC = F / Q + c"]:["Average cost per car ($ thousand)","Annual output (thousand cars)","domestic market: 50k → $30k","efficient scale: 200k → $15k","AC = F / Q + c"];
+const X=q=>60+q*1.6,Y=c=>215-c*5;const pts=[];for(let q=40;q<=240;q+=5)pts.push(X(q)+","+Y(10+1000/q));
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c08arrow}<line x1="60" y1="215" x2="450" y2="215" stroke="#1f2328" marker-end="url(#ar8)"/><line x1="60" y1="215" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar8)"/>
+<polyline points="${pts.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<line x1="${X(0)}" y1="${Y(10)}" x2="${X(240)}" y2="${Y(10)}" stroke="#999" stroke-dasharray="4 4"/><text x="${X(240)}" y="${Y(10)-6}" font-size="11" fill="#777" text-anchor="end">c = 10</text>
+<circle cx="${X(50)}" cy="${Y(30)}" r="6" fill="#b3261e"/><text x="${X(50)+10}" y="${Y(30)-4}" font-size="12" fill="#b3261e">${T[2]}</text>
+<circle cx="${X(200)}" cy="${Y(15)}" r="6" fill="#1d7a46"/><text x="${X(240)}" y="${Y(22)}" font-size="12" fill="#1d7a46" text-anchor="end">${T[3]}</text>
+<text x="${X(70)}" y="${Y(13)}" font-size="12" fill="#1d5fa8">${T[4]}</text>
+<text x="56" y="${Y(30)+4}" font-size="11" text-anchor="end">30</text><text x="56" y="${Y(15)+4}" font-size="11" text-anchor="end">15</text><text x="${X(50)}" y="230" font-size="11" text-anchor="middle">50</text><text x="${X(200)}" y="230" font-size="11" text-anchor="middle">200</text>
+<text x="66" y="20" font-size="12">${T[0]}</text><text x="450" y="250" text-anchor="end" font-size="12">${T[1]}</text></svg>
+<figcaption class="note">${l==="hu"?"Szemléltető számok: 1 milliárd $ fix költség (F) és 10 ezer $ autónkénti változó költség (c). A csak 50 ezer autós hazai piacra gyártó gyárban egy autó kétszer annyiba kerül, mint a hatékony, 200 ezres méretben.":"Illustrative numbers: $1 billion fixed cost (F) and $10,000 variable cost per car (c). A plant serving only the 50,000-car domestic market makes each car at twice the cost of the efficient 200,000 scale."}</figcaption></figure>`;}
+function c08dwl(l){const T=l==="hu"?["Ár","Mennyiség","kereslet","hazai kínálat","világár = 40","P vámmal = 50","vámbevétel = 200","holtteher-veszteség (50 + 50)","import vámmal: 20"]:["Price","Quantity","demand","domestic supply","world P = 40","P + tariff = 50","tariff revenue = 200","deadweight loss (50 + 50)","imports with tariff: 20"];
+const X=q=>60+q*5.2,Y=p=>220-p*2.6;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c08arrow}<line x1="60" y1="220" x2="450" y2="220" stroke="#1f2328" marker-end="url(#ar8)"/><line x1="60" y1="220" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar8)"/>
+<polygon points="${X(30)},${Y(50)} ${X(50)},${Y(50)} ${X(50)},${Y(40)} ${X(30)},${Y(40)}" fill="#cfe0f5"/>
+<polygon points="${X(20)},${Y(40)} ${X(30)},${Y(50)} ${X(30)},${Y(40)}" fill="#f4c7c3"/><polygon points="${X(50)},${Y(50)} ${X(60)},${Y(40)} ${X(50)},${Y(40)}" fill="#f4c7c3"/>
+<line x1="${X(30)}" y1="${Y(70)}" x2="${X(62)}" y2="${Y(38)}" stroke="#1d5fa8" stroke-width="3"/><line x1="${X(0)}" y1="${Y(20)}" x2="${X(55)}" y2="${Y(75)}" stroke="#1d7a46" stroke-width="3"/>
+<line x1="60" y1="${Y(40)}" x2="${X(62)}" y2="${Y(40)}" stroke="#555" stroke-dasharray="5 4"/><line x1="60" y1="${Y(50)}" x2="${X(62)}" y2="${Y(50)}" stroke="#b3261e" stroke-dasharray="5 4"/>
+<text x="${X(31)}" y="${Y(72)}" font-size="12" fill="#1d5fa8">${T[2]}</text><text x="${X(55)}" y="${Y(75)}" font-size="12" fill="#1d7a46">${T[3]}</text>
+<text x="${X(63)}" y="${Y(40)+4}" font-size="10" fill="#555">${T[4]}</text><text x="${X(63)}" y="${Y(50)+4}" font-size="10" fill="#b3261e">${T[5]}</text>
+<text x="${X(40)}" y="${Y(45)+4}" font-size="10" text-anchor="middle">${T[6]}</text>
+<text x="${X(1)}" y="${Y(12)}" font-size="11" fill="#b3261e">${T[7]}</text><text x="${X(1)}" y="${Y(6)}" font-size="11" fill="#555">${T[8]}</text>
+${[20,30,50,60].map(q=>`<text x="${X(q)}" y="234" font-size="10" text-anchor="middle">${q}</text>`).join("")}
+<text x="66" y="20" font-size="12">${T[0]}</text><text x="450" y="252" text-anchor="end" font-size="12">${T[1]}</text></svg>
+<figcaption class="note">${l==="hu"?"Kitalált számok: kereslet Q = 100 − P, hazai kínálat Q = P − 20. 40-es világpiaci árnál 60 egységet vesznek, ebből 20 hazai, 40 import. 10-es vám után az ár 50: 50 egységet vesznek, 30 hazai, 20 import. Kék: vámbevétel; piros háromszögek: holtteher-veszteség.":"Invented numbers: demand Q = 100 − P, domestic supply Q = P − 20. At the world price of 40, 60 units are bought: 20 domestic, 40 imported. With a tariff of 10 the price is 50: 50 units bought, 30 domestic, 20 imported. Blue: tariff revenue; red triangles: deadweight loss."}</figcaption></figure>`;}
+function c08infant(l){const T=l==="hu"?["Egységköltség","Év","világpiaci ár = 100","hazai költség (tanulás közben csökken)","a fogyasztók többletköltsége","versenyképes"]:["Unit cost","Year","world price = 100","domestic cost (falls with learning)","extra cost to consumers","competitive"];
+const X=t=>60+t*34,Y=c=>215-(c-60)*1.9;const pts=[];for(let t=0;t<=10;t++)pts.push(X(t)+","+Y(Math.max(150-10*t,80)));
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c08arrow}<line x1="60" y1="215" x2="450" y2="215" stroke="#1f2328" marker-end="url(#ar8)"/><line x1="60" y1="215" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar8)"/>
+<polygon points="${X(0)},${Y(150)} ${X(5)},${Y(100)} ${X(0)},${Y(100)}" fill="#f4c7c3"/>
+<line x1="${X(0)}" y1="${Y(100)}" x2="${X(10.5)}" y2="${Y(100)}" stroke="#555" stroke-dasharray="5 4"/>
+<polyline points="${pts.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<circle cx="${X(5)}" cy="${Y(100)}" r="6" fill="#1d7a46"/><text x="${X(5)+10}" y="${Y(100)-10}" font-size="12" fill="#1d7a46">${T[5]} (5.)</text>
+<text x="${X(10.5)}" y="${Y(100)+16}" font-size="11" fill="#555" text-anchor="end">${T[2]}</text><text x="${X(1.3)}" y="${Y(150)-2}" font-size="12" fill="#1d5fa8">${T[3]}</text>
+<text x="${X(0.2)}" y="${Y(100)+16}" font-size="11" fill="#b3261e">${T[4]}</text>
+${[0,5,10].map(t=>`<text x="${X(t)}" y="230" font-size="11" text-anchor="middle">${t}</text>`).join("")}<text x="56" y="${Y(150)+4}" font-size="11" text-anchor="end">150</text><text x="56" y="${Y(100)+4}" font-size="11" text-anchor="end">100</text><text x="56" y="${Y(80)+4}" font-size="11" text-anchor="end">80</text>
+<text x="66" y="20" font-size="12">${T[0]}</text><text x="450" y="250" text-anchor="end" font-size="12">${T[1]}</text></svg>
+<figcaption class="note">${l==="hu"?"Kitalált csecsemőipar: a hazai költség 150-ről évi 10-zel csökken (gyakorlás közbeni tanulás), és az 5. évre eléri a 100-as világpiaci árat, később 80-ra esik. A piros terület a vámvédelem költsége a fogyasztóknak.":"An invented infant industry: domestic cost falls from 150 by 10 a year (learning by doing), reaching the world price of 100 by year 5 and later falling to 80. The red area is the cost of tariff protection to consumers."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c08",n:8,
+title:{hu:"Kormányzat és konvergencia",en:"Government and convergence"},
+intro:{hu:"Részletes kivonat: hogyan segítette a kormányzat a felzárkózást; Allen „standard modellje” (USA, Németország, Japán), Kína és India korlátai; a 20. század három útja: szovjet tervgazdaság, latin-amerikai importhelyettesítés, kelet-ázsiai exportorientáció; kormányzati politika a növekedési modellben (A, k, h); vámok és szabad kereskedelem, holtteher-veszteség; a csecsemőipar-érv és problémái.",
+en:"Detailed summary: how government has helped catch-up; Allen's “standard model” (US, Germany, Japan) and the constraints on China and India; the 20th century's three routes: Soviet planning, Latin American import substitution, East Asian export orientation; government policy in the growth model (A, k, h); tariffs versus free trade and deadweight loss; the infant-industry argument and its problems."},
+blocks:[
+/* 0 */
+{title:{hu:"A mai kérdés: hogyan segítette a kormányzat a felzárkózást?",en:"Today's question: how has government helped catch-up?"},
+body:{
+hu:`<p>A nagy kérdés továbbra is: hogyan és mikor fejlődtek más országok Nagy-Britannia után? Láttuk a <b>nagy (19. századi) divergenciát</b> és a <b>második világháború utáni konvergenciát</b>. <b>Ma:</b> hogyan segítette a <b>kormányzat</b> a felzárkózást?</p>
+<h4>A mai kérdés részletesen</h4>
+<ul><li>Nagy-Britannia iparosodott <b>elsőként</b>. A többi ország más problémával szembesült: hogyan zárkózzon fel egy <b>ipari éllovashoz</b>.</li>
+<li>Múlt órán: a komparatív előny a <b>meglévő</b> specializációs mintákból eredő nyereséget magyarázza.</li>
+<li>De az országok <b>megváltoztathatják</b>, miben jók.</li>
+<li>Történelmi kérdés: milyen szerepet játszottak ebben a <b>kormányok</b>? Előbb a történetet nézzük, aztán a közgazdaságtant.</li></ul>
+<h4>Clark tézise: a növekedés „hokiütője”</h4>
+<ul><li>Az átlagjövedelmek a <b>paleolitikumtól az ipari forradalomig</b> nem változtak tartósan.</li>
+<li>Az ingadozások feltűnőbbek voltak, mint bármilyen jelentős felfelé mutató trend.</li>
+<li>Az emberiség ugyanabban a „csapdában” volt, mint más fajok: a <b>népesség mérete</b> a rendelkezésre álló <b>erőforrásokhoz</b> igazodik (malthusi csapda).</li>
+<li>Ez a minta az ipari forradalom alatt (miatt?) megváltozott – <b>de csak egyes társadalmakban</b>.</li></ul>
+<p class="note">A grafikon (Our World in Data, Maddison-adatok, 1820–2018) olyan, mint egy hokiütő: hosszú vízszintes nyél, aztán hirtelen felfelé ívelő penge – de a penge régiónként nagyon eltérő magasságú.</p>
+<div class="box"><b>A mai óra felépítése:</b> 1) a 19. századi „standard modell” (USA, Németország, Japán) és Kína/India korlátai; 2) a 20. század három útja (szovjet tervgazdaság, importhelyettesítés, exportorientáció); 3) a kormányzat a növekedési modellben; 4) vámok kontra szabad kereskedelem és a csecsemőipar-érv.</div>`,
+en:`<p>The big question is still: how and when did other countries develop after Britain? We have seen the <b>Great (nineteenth-century) Divergence</b> and <b>post-World War II convergence</b>. <b>Today:</b> how has <b>government</b> helped catch-up?</p>
+<h4>Today's question in detail</h4>
+<ul><li>Britain industrialised <b>first</b>. Other countries faced a different problem: how to catch up with an <b>industrial leader</b>.</li>
+<li>Last class: comparative advantage explains gains from <b>existing</b> patterns of specialisation.</li>
+<li>But countries can <b>change</b> what they are good at producing.</li>
+<li>Historical question: what role did <b>governments</b> play in this process? We look at the history first, then the economics.</li></ul>
+<h4>Clark's thesis: the “hockey stick of growth”</h4>
+<ul><li>No (permanent) change in average incomes from the <b>palaeolithic to the Industrial Revolution</b>.</li>
+<li>Fluctuations were more noticeable than any significant upward trend.</li>
+<li>Mankind was caught in the same “trap” as other species: the <b>size of the population</b> adjusts to the <b>resources</b> available (the Malthusian trap).</li>
+<li>This pattern changed during (because of?) the Industrial Revolution – <b>but only for some societies</b>.</li></ul>
+<p class="note">The graph (Our World in Data, Maddison data, 1820–2018) looks like a hockey stick: a long flat handle, then a sudden upward blade – but the blade's height differs greatly by region.</p>
+<div class="box"><b>Today's plan:</b> 1) the 19th-century “standard model” (US, Germany, Japan) and the constraints on China/India; 2) the 20th century's three routes (Soviet planning, import substitution, export orientation); 3) government in the growth model; 4) tariffs versus free trade and the infant-industry argument.</div>`},
+terms:[
+{en:"Catch-up",hu:"felzárkózás",def_hu:"Egy lemaradt ország gyorsabb növekedéssel közelít az éllovashoz.",def_en:"A lagging country approaches the leader by growing faster."},
+{en:"Industrial leader",hu:"ipari éllovas",def_hu:"Az elsőként iparosodó, technológiailag vezető ország (itt Nagy-Britannia).",def_en:"The first-industrialising, technologically leading country (here Britain)."},
+{en:"Hockey stick of growth",hu:"a növekedés hokiütője",def_hu:"Clark képe: évezredekig lapos jövedelem, majd az ipari forradalom után meredek emelkedés.",def_en:"Clark's image: flat income for millennia, then a steep rise after the Industrial Revolution."}],
+quiz:[
+{type:"mc",q:{hu:"Mi a mai óra fő kérdése?",en:"What is the main question of today's class?"},
+opts:{hu:["Hogyan segítette a kormányzat a felzárkózást?","Miért Angliában kezdődött az ipari forradalom?","Mi a komparatív előny?"],en:["How has government helped catch-up?","Why did the Industrial Revolution start in England?","What is comparative advantage?"]},a:0,
+ex:{hu:"A kormányzat szerepe a felzárkózásban.",en:"The role of government in catch-up."}},
+{type:"mc",q:{hu:"Mit állít Clark „hokiütő” tézise?",en:"What does Clark's “hockey stick” thesis claim?"},
+opts:{hu:["Évezredekig nem nőtt tartósan a jövedelem, majd az ipari forradalom után egyes társadalmakban meredeken","A jövedelem mindig egyenletesen nőtt","Az ipari forradalom minden országot egyszerre gazdagított"],en:["Income did not rise permanently for millennia, then rose steeply in some societies after the Industrial Revolution","Income always grew steadily","The Industrial Revolution enriched every country at once"]},a:0,
+ex:{hu:"„De csak egyes társadalmakban.”",en:"“But only for some societies.”"}},
+{type:"mc",q:{hu:"Milyen problémával szembesültek a Nagy-Britannia után iparosodó országok?",en:"What problem did countries industrialising after Britain face?"},
+opts:{hu:["Hogyan zárkózzanak fel egy már meglévő ipari éllovashoz","Hogyan találják fel a gőzgépet","Hogyan csökkentsék a népességet"],en:["How to catch up with an existing industrial leader","How to invent the steam engine","How to reduce population"]},a:0,
+ex:{hu:"Ők már egy versenyképes Nagy-Britanniával találkoztak.",en:"They faced an already competitive Britain."}}]},
+/* 1 */
+{title:{hu:"Kormányzat és a nagy divergencia: Allen „standard modellje”",en:"Government and the Great Divergence: Allen's “standard model”"},
+body:{
+hu:`<h4>Kormányzat és a nagy divergencia</h4>
+<ul><li>Nagy-Britannia ipari forradalma után <b>divergencia</b> nyílik „Északnyugat-Európa és leszármazottjai” és a világ többi része között.</li>
+<li>Miért nem vesz át minden ország jó intézményeket, és miért nem nő?</li>
+<li>Az <b>Egyesült Államok</b> a 19. század végére / 20. század elejére a világ gazdasági vezetőjévé válik:
+<ul><li>a 19. századi fejlődés <b>„standard modelljét”</b> testesíti meg;</li>
+<li><b>tömegpiac</b> létrehozása, beruházás a tőkébe és az oktatásba;</li>
+<li>a <b>piacméret</b> fontossága.</li></ul></li>
+<li>Ehhez meg kell értenünk a <b>tőkebefektetés</b>, a <b>humántőke-befektetés</b> és az <b>innováció</b> különbségeit.</li>
+<li>Általános tanulság: a <b>kormányzati politika – a politika</b> – fontossága a gazdasági fejlődés történetében.</li></ul>
+<h4>Az iparosodás különböző útjai</h4>
+<ul><li><b>Nagy-Britannia</b>: az első ipari forradalom (előző órák).</li>
+<li><b>19. század</b>: az USA és Németország felzárkózik; Japán elkezd iparosodni; Kína és India komoly korlátokkal néz szembe.</li>
+<li><b>20. század</b>: szovjet központi tervezés, latin-amerikai importhelyettesítés, kelet-ázsiai exportvezérelt növekedés.</li>
+<li>Ezek a stratégiák különböző viszonyt jelentettek a <b>kormányok, a magáncégek és a nemzetközi piacok</b> között.</li></ul>
+<h4>A 19. századi felzárkózás „standard modellje” (Allen)</h4>
+<ol><li><b>Nagy hazai piac</b> létrehozása: a belső akadályok lebontása és közlekedési infrastruktúra építése.</li>
+<li>Az <b>oktatás</b> és a munkaerő készségeinek bővítése.</li>
+<li>Az ipari beruházások <b>finanszírozáshoz jutásának</b> javítása (bankok).</li>
+<li><b>Vámok</b> használata, hogy egyes hazai termelőket megvédjenek a már befutott külföldi versenytársaktól.</li></ol>
+<p class="note">Nem rögzített recept: az országok a politikák különböző kombinációit alkalmazták.</p>
+<div class="box"><b>Memo a négy elemhez:</b> <b>P</b>iac – <b>O</b>ktatás – <b>B</b>ankok – <b>V</b>ámok („POBV”). Mind a négy a növekedési modell valamelyik tényezőjét erősíti: piac és vám → A (méret, tanulás); oktatás → h; bankok → k.</div>`,
+en:`<h4>Government and the Great Divergence</h4>
+<ul><li>After Britain's Industrial Revolution there is a <b>divergence</b> between “north-west Europe and its offshoots” and other parts of the world.</li>
+<li>Why don't all countries adopt good institutions and grow?</li>
+<li>The <b>United States</b> becomes the world economic leader by the late 19th or early 20th century:
+<ul><li>it exemplifies a <b>“standard model”</b> of 19th-century development;</li>
+<li>creation of a <b>mass market</b>, with investments in capital and education;</li>
+<li>the importance of <b>market scale</b>.</li></ul></li>
+<li>To understand this we need to understand differences in <b>investment in capital</b>, <b>investment in human capital</b>, and <b>innovation</b>.</li>
+<li>General lesson: the importance of <b>government policy – politics –</b> in the history of economic development.</li></ul>
+<h4>Different routes to industrialisation</h4>
+<ul><li><b>Britain</b>: the first Industrial Revolution (previous classes).</li>
+<li><b>19th century</b>: the US and Germany catch up; Japan begins industrialising; China and India face major constraints.</li>
+<li><b>20th century</b>: Soviet central planning, Latin American import substitution, and East Asian export-led growth.</li>
+<li>These strategies involved different relationships between <b>governments, private firms and international markets</b>.</li></ul>
+<h4>The standard model of 19th-century catch-up (Allen)</h4>
+<ol><li>Create a <b>large domestic market</b>: remove internal barriers and build transport infrastructure.</li>
+<li>Expand <b>education</b> and the skills of the workforce.</li>
+<li>Improve <b>access to finance</b> for industrial investment (banks).</li>
+<li>Use <b>tariffs</b> to shelter some domestic producers from established foreign competitors.</li></ol>
+<p class="note">Not a fixed recipe: countries used different combinations of policies.</p>
+<div class="box"><b>Memory aid:</b> <b>M</b>arket – <b>E</b>ducation – <b>B</b>anks – <b>T</b>ariffs (“MEBT”). Each strengthens one factor of the growth model: market and tariffs → A (scale, learning); education → h; banks → k.</div>`},
+terms:[
+{en:"Standard model (Allen)",hu:"standard modell (Allen)",def_hu:"A 19. századi felzárkózás négy eleme: nagy hazai piac, oktatás, banki finanszírozás, védővámok.",def_en:"Four elements of 19th-century catch-up: large domestic market, education, bank finance, protective tariffs."},
+{en:"Mass market",hu:"tömegpiac",def_hu:"Nagy, egységes piac sok vásárlóval, amely tömegtermelést tesz lehetővé.",def_en:"A large, unified market with many buyers, enabling mass production."},
+{en:"Infrastructure",hu:"infrastruktúra",def_hu:"Alapvető létesítmények: utak, vasutak, csatornák, kikötők.",def_en:"Basic facilities: roads, railways, canals, ports."},
+{en:"Access to finance",hu:"finanszírozáshoz jutás",def_hu:"Mennyire könnyen jutnak a cégek hitelhez, tőkéhez a beruházásokhoz.",def_en:"How easily firms can obtain credit and capital for investment."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik NEM eleme Allen „standard modelljének”?",en:"Which is NOT part of Allen's “standard model”?"},
+opts:{hu:["Központi tervezés és állami árak","Nagy hazai piac","Oktatás bővítése"],en:["Central planning and state prices","A large domestic market","Expanding education"]},a:0,
+ex:{hu:"A központi tervezés a 20. századi szovjet út.",en:"Central planning is the 20th-century Soviet route."}},
+{type:"mc",q:{hu:"Melyik ország testesíti meg leginkább a „standard modellt”?",en:"Which country best exemplifies the “standard model”?"},
+opts:{hu:["Az Egyesült Államok","India","A Szovjetunió"],en:["The United States","India","The Soviet Union"]},a:0,
+ex:{hu:"Tömegpiac, tőke- és oktatási beruházás, vámok.",en:"Mass market, investment in capital and education, tariffs."}},
+{type:"mc",q:{hu:"Mire szolgáltak a vámok a standard modellben?",en:"What were tariffs for in the standard model?"},
+opts:{hu:["Hazai termelők védelmére a befutott külföldi versenytársakkal szemben","A belső piac szétdarabolására","Az oktatás finanszírozására"],en:["To shelter domestic producers from established foreign competitors","To fragment the internal market","To finance education"]},a:0,
+ex:{hu:"Pl. az amerikai ipar védelme a brit versennyel szemben.",en:"E.g. shielding US industry from British competition."}},
+{type:"num",q:{hu:"Hány eleme van Allen standard modelljének?",en:"How many elements does Allen's standard model have?"},a:4,tol:0,
+hint:{hu:"Piac, oktatás, bankok, ...",en:"Market, education, banks, ..."},ex:{hu:"Négy: piac, oktatás, finanszírozás, vámok.",en:"Four: market, education, finance, tariffs."}}]},
+/* 2 */
+{title:{hu:"Belső és külső vámok; az USA nemzeti piacot épít",en:"Internal versus external tariffs; the US builds a national market"},
+body:{
+hu:`<h4>Vámok: belső és külső</h4>
+<p>A <b>vám</b> a határt átlépő árukra kivetett adó. Két történelmileg fontos típus:</p>
+<ul><li><b>Belső vámok</b>: államok vagy régiók között mozgó árukra kivetett adók.
+<ul><li>Lebontásuk <b>nagyobb, egységes hazai piacot</b> teremt.</li>
+<li>Példa: a német <b>Zollverein</b>; az <b>Európai Unió</b>.</li></ul></li>
+<li><b>Külső vámok</b>: más országokból importált árukra kivetett adók.
+<ul><li>Drágábbá teszik a külföldi árut.</li>
+<li>Megvédhetik a hazai termelőket a külföldi versenytől.</li></ul></li></ul>
+<p>A 19. századi „standard modell” a <b>belső akadályok lebontását</b> kombinálta a <b>külföldi verseny elleni védelemmel</b>.</p>
+<div class="calc" data-say="Számpélda, kitalált adatokkal. Egy brit szövet ára tíz dollár, az amerikai szövet előállítása tizenkét dollárba kerül. Vám nélkül mindenki a britet veszi. Ha az USA harminc százalékos vámot vet ki, a brit szövet ára tíz szorozva egy egész három tizeddel, vagyis tizenhárom dollár lesz. Így a tizenkét dolláros amerikai szövet már olcsóbb, és az amerikai gyár talpon marad. Az ár viszont a fogyasztónak tízről tizenkettőre nő."><b>Számpélda – hogyan véd a külső vám (kitalált adatok):</b><br>
+Brit szövet: 10 $; amerikai szövet előállítási költsége: 12 $. Vám nélkül mindenki a britet veszi.<br>
+30%-os vám: brit szövet ára = 10 · (1 + 0,30) = <b>13 $</b> &gt; 12 $ ⇒ az amerikai szövet versenyképes lesz.<br>
+De a fogyasztó 10 $ helyett <b>12 $-t</b> fizet – ez a védelem ára (lásd később: holtteher-veszteség).</div>
+<h4>Egyesült Államok: nemzeti piac építése</h4>
+<ul><li>A <b>nagy és bővülő belső piac</b> támogatta a specializációt és az ipari méretű termelést.</li>
+<li>Az állami cselekvés segített összekapcsolni ezt a piacot:
+<ul><li><b>Közlekedési infrastruktúra</b>: csatornák (pl. az <b>Erie-csatorna</b>), vasutak és utak, állami és magánbefektetések keverékéből finanszírozva.</li>
+<li>A <b>tömeges iskoláztatás</b> bővülése, különösen a „Common School” (közös iskola) mozgalom.</li></ul></li>
+<li><b>Banki reformok</b> segítették a megtakarítások mozgósítását és a beruházások finanszírozását.</li>
+<li><b>Védővámok</b>, főleg a 19. században, megóvtak egyes amerikai iparcikkeket a brit versenytől.</li></ul>`,
+en:`<h4>Tariffs: internal versus external</h4>
+<p>A <b>tariff</b> is a tax on goods crossing a border. Two historically important types:</p>
+<ul><li><b>Internal tariffs</b>: taxes on goods moving between states or regions.
+<ul><li>Removing them creates a <b>larger, integrated domestic market</b>.</li>
+<li>Example: the German <b>Zollverein</b>; the <b>European Union</b>.</li></ul></li>
+<li><b>External tariffs</b>: taxes on goods imported from other countries.
+<ul><li>Make foreign goods more expensive.</li>
+<li>Can protect domestic producers from foreign competition.</li></ul></li></ul>
+<p>The 19th-century “standard model” combined the <b>removal of internal barriers</b> with <b>protection against foreign competition</b>.</p>
+<div class="calc" data-say="A numerical example with invented data. British cloth costs ten dollars; American cloth costs twelve dollars to make. Without a tariff everyone buys British. If the US imposes a thirty percent tariff, British cloth costs ten times one point three, that is thirteen dollars. Now the twelve-dollar American cloth is cheaper, and the American factory survives. But the price to consumers rises from ten to twelve."><b>Numerical example – how an external tariff protects (invented data):</b><br>
+British cloth: $10; American cloth costs $12 to make. Without a tariff everyone buys British.<br>
+30% tariff: price of British cloth = 10 · (1 + 0.30) = <b>$13</b> &gt; $12 ⇒ American cloth becomes competitive.<br>
+But consumers pay <b>$12</b> instead of $10 – the price of protection (see later: deadweight loss).</div>
+<h4>The United States: building a national market</h4>
+<ul><li>A <b>large and expanding internal market</b> supported specialisation and industrial-scale production.</li>
+<li>Public action helped connect that market:
+<ul><li><b>Transport infrastructure</b>: canals (e.g. the <b>Erie Canal</b>), railways and roads, financed by mixtures of public and private investment.</li>
+<li>Expansion of <b>mass schooling</b>, especially the Common School Movement.</li></ul></li>
+<li><b>Banking reforms</b> helped mobilise savings and finance investment.</li>
+<li><b>Protective tariffs</b>, particularly in the 19th century, sheltered some US manufactures from British competition.</li></ul>`},
+terms:[
+{en:"Internal tariff",hu:"belső vám",def_hu:"Egy országon belül, régiók vagy államok között mozgó árukra kivetett adó.",def_en:"A tax on goods moving between regions or states within a country."},
+{en:"External tariff",hu:"külső vám",def_hu:"Más országokból importált árukra kivetett adó.",def_en:"A tax on goods imported from other countries."},
+{en:"Customs union",hu:"vámunió",def_hu:"Országok/államok társulása belső vámok nélkül, közös külső vámmal (pl. Zollverein, EU).",def_en:"A group of countries/states with no internal tariffs and a common external tariff (e.g. Zollverein, EU)."},
+{en:"Protective tariff",hu:"védővám",def_hu:"A hazai termelők külföldi versennyel szembeni védelmét szolgáló vám.",def_en:"A tariff meant to protect domestic producers from foreign competition."},
+{en:"Common School Movement",hu:"közös iskola mozgalom",def_hu:"A 19. századi amerikai mozgalom az ingyenes, állami tömegoktatásért.",def_en:"The 19th-century US movement for free, public mass schooling."}],
+quiz:[
+{type:"mc",q:{hu:"Mi történik, ha egy ország lebontja belső vámjait?",en:"What happens when a country removes its internal tariffs?"},
+opts:{hu:["Nagyobb, egységes hazai piac jön létre","A külföldi áru drágul","Csökken a piacméret"],en:["A larger, integrated domestic market is created","Foreign goods become more expensive","Market size falls"]},a:0,
+ex:{hu:"Pl. Zollverein, EU.",en:"E.g. Zollverein, EU."}},
+{type:"num",q:{hu:"Egy import termék ára 20 $, a vám 25%. Mennyi az ára vámmal ($)?",en:"An imported good costs $20 and the tariff is 25%. What is its price with the tariff ($)?"},a:25,tol:0,
+hint:{hu:"20 · 1,25",en:"20 · 1.25"},ex:{hu:"20 · 1,25 = 25 $.",en:"20 · 1.25 = $25."}},
+{type:"num",q:{hu:"A brit áru 10 $, a hazai előállítás 12 $. Legalább hány százalékos vám kell, hogy a hazai áru ne legyen drágább?",en:"The British good costs $10, domestic production $12. What is the minimum tariff (%) so the domestic good is not more expensive?"},a:20,tol:0.5,
+hint:{hu:"10 · (1 + t) = 12",en:"10 · (1 + t) = 12"},ex:{hu:"t = 12/10 − 1 = 20%.",en:"t = 12/10 − 1 = 20%."}},
+{type:"mc",q:{hu:"Melyik NEM az USA felzárkózásának eszköze volt?",en:"Which was NOT a tool of US catch-up?"},
+opts:{hu:["Ötéves tervek","Erie-csatorna és vasutak","Common School mozgalom"],en:["Five-Year Plans","The Erie Canal and railways","The Common School Movement"]},a:0,
+ex:{hu:"Az ötéves terv a szovjet út.",en:"Five-Year Plans are the Soviet route."}}]},
+/* 3 */
+{title:{hu:"Németország, Japán, Kína és India a 19. században",en:"Germany, Japan, China and India in the 19th century"},
+body:{
+hu:`<h4>Németország: hasonló stratégia, más intézmények</h4>
+<ul><li>A <b>Zollverein</b> (vámunió, 1834) a német államok közötti akadályok lebontásával bővítette a piacot.</li>
+<li>A <b>vasutak</b> összekötötték a termelőket, beszállítókat és fogyasztókat.</li>
+<li><b>Ipari és univerzális bankok</b> biztosították a finanszírozást; a <b>műszaki oktatás</b> támogatta a mérnöki tudományokat és a tudományt.</li>
+<li>A külső vámpolitika változott; <b>1879-ben erősebb védelmet</b> vezettek be.</li>
+<li>A 19. század végére Németország versenyképes lett a <b>vegyiparban, a gépgyártásban és az elektrotechnikában</b>.</li></ul>
+<h4>Japán: kormány vezette modernizáció 1868 után</h4>
+<ul><li>Az 1850-es években a nyugati nyomás a kereskedelem megnyitására <b>egyenlőtlen szerződésekhez</b> vezetett, amelyek korlátozták Japán vámautonómiáját (nem szabhatott szabadon vámot).</li>
+<li>A <b>Meidzsi-restauráció (1868)</b> után az állam fel akart zárkózni a nyugati hatalmakhoz:
+<ul><li>centralizáció, adóreform, <b>tömegoktatás</b> és vasutak;</li>
+<li>gépek és szakértelem <b>importja</b>; <b>mintagyárak</b> létrehozása és a modern ipar támogatása.</li></ul></li>
+<li>Később a <b>magáncégek</b> váltak fontos termelőkké és exportőrökké.</li>
+<li>Japán úgy iparosodott, hogy ennek az időszaknak nagy részében <b>alig rendelkezett a vámjai felett</b>.</li></ul>
+<h4>Kína és India: imperializmus és szűk mozgástér</h4>
+<ul><li>Az <b>ópiumháború (1839–42)</b> után Nagy-Britannia egyenlőtlen kereskedelmi szerződéseket kényszerített Kínára; más hatalmak is engedményeket szereztek.</li>
+<li>Indiában a <b>gyarmati uralom</b> korlátozta, milyen kereskedelem- és iparpolitikát választhattak az indiai döntéshozók.</li>
+<li>A katonai nyomás és a külföldi befolyás számított, de a <b>belpolitikai zűrzavar</b> és a beruházási feltételek is.</li>
+<li>A <b>politikai hatalom</b> befolyásolta, milyen gazdaságpolitikát választhattak a kormányok.</li></ul>
+<h4>A 19. századi felzárkózás összefoglalása</h4>
+<table class="t" data-say="Táblázat. Egyesült Államok: nagy piac, infrastruktúra, iskoláztatás és vámok. Németország: vámunió, vasutak, ipari finanszírozás és oktatás. Japán: aktív modernizáció a vámok feletti korlátozott rendelkezés ellenére. Kína és India: külső korlátok a gazdaságpolitikán, más akadályok mellett."><tr><th>Ország</th><th>Jellemző</th></tr>
+<tr><td>Egyesült Államok</td><td>Nagy piac, infrastruktúra, iskoláztatás, vámok</td></tr>
+<tr><td>Németország</td><td>Vámunió, vasutak, ipari finanszírozás, oktatás</td></tr>
+<tr><td>Japán</td><td>Aktív modernizáció a vámkorlátok ellenére</td></tr>
+<tr><td>Kína / India</td><td>Külső korlátok a gazdaságpolitikán, más akadályok mellett</td></tr></table>
+<ul><li>A felzárkózáshoz <b>tőkébe, készségekbe és technológiába</b> kellett befektetni.</li>
+<li>A kormányzati politika gyakran meghatározta, milyen lehetőségek nyíltak ezekre a beruházásokra.</li></ul>`,
+en:`<h4>Germany: a similar strategy, different institutions</h4>
+<ul><li>The <b>Zollverein</b> (customs union, 1834) helped enlarge the market by removing barriers among German states.</li>
+<li><b>Railways</b> linked producers, suppliers and consumers.</li>
+<li><b>Industrial and universal banks</b> supplied finance; <b>technical education</b> supported engineering and science.</li>
+<li>External tariff policy changed over time, with <b>stronger protection introduced in 1879</b>.</li>
+<li>By the late 19th century Germany was competitive in <b>chemicals, machinery and electrical equipment</b>.</li></ul>
+<h4>Japan: government-led modernisation after 1868</h4>
+<ul><li>Western pressure to open trade in the 1850s led to <b>unequal treaties</b>, restricting Japan's tariff autonomy (it could not freely set tariffs).</li>
+<li>After the <b>Meiji Restoration (1868)</b>, the state sought to catch up with the Western powers:
+<ul><li>centralisation, tax reform, <b>mass education</b> and railways;</li>
+<li><b>importing</b> machines and expertise; establishing <b>demonstration factories</b> and supporting modern industry.</li></ul></li>
+<li><b>Private firms</b> subsequently became important producers and exporters.</li>
+<li>Japan industrialised despite having <b>limited control over tariffs</b> for much of this period.</li></ul>
+<h4>China and India: imperialism and policy constraints</h4>
+<ul><li>Following the <b>Opium War (1839–42)</b>, Britain imposed unequal trade treaties on China; other powers gained concessions.</li>
+<li><b>Colonial rule</b> in India constrained the range of trade and industrial policies available to Indian decision-makers.</li>
+<li>Military pressure and foreign influence mattered, but <b>domestic political disruption</b> and investment conditions mattered too.</li>
+<li><b>Political power</b> affected which economic policies governments could choose.</li></ul>
+<h4>Nineteenth-century catch-up: summary</h4>
+<table class="t" data-say="Table. United States: large market, infrastructure, schooling and tariffs. Germany: customs union, railways, industrial finance and education. Japan: active modernisation despite constraints on tariffs. China and India: external constraints on policy, alongside other obstacles."><tr><th>Country</th><th>Notable feature</th></tr>
+<tr><td>United States</td><td>Large market, infrastructure, schooling and tariffs</td></tr>
+<tr><td>Germany</td><td>Customs union, railways, industrial finance and education</td></tr>
+<tr><td>Japan</td><td>Active modernisation despite constraints on tariffs</td></tr>
+<tr><td>China / India</td><td>External constraints on policy, alongside other obstacles</td></tr></table>
+<ul><li>Catch-up required investment in <b>capital, skills and technology</b>.</li>
+<li>Government policy often shaped the opportunities to make those investments.</li></ul>`},
+terms:[
+{en:"Zollverein",hu:"Zollverein (német vámunió)",def_hu:"Az 1834-es német vámunió, amely lebontotta a német államok közötti vámokat.",def_en:"The 1834 German customs union that removed tariffs between German states."},
+{en:"Universal bank",hu:"univerzális bank",def_hu:"Kereskedelmi és befektetési banki tevékenységet is végző bank; Németországban az ipart finanszírozta.",def_en:"A bank doing both commercial and investment banking; in Germany it financed industry."},
+{en:"Unequal treaties",hu:"egyenlőtlen szerződések",def_hu:"Nyugati hatalmak által kikényszerített szerződések, amelyek pl. korlátozták a vámszabást (Japán, Kína).",def_en:"Treaties imposed by Western powers that e.g. restricted tariff-setting (Japan, China)."},
+{en:"Tariff autonomy",hu:"vámautonómia",def_hu:"Egy ország joga, hogy maga határozza meg a vámjait.",def_en:"A country's right to set its own tariffs."},
+{en:"Meiji Restoration",hu:"Meidzsi-restauráció",def_hu:"Az 1868-as japán fordulat, amely után az állam gyors modernizációba kezdett.",def_en:"The 1868 Japanese turning point after which the state pursued rapid modernisation."}],
+quiz:[
+{type:"num",q:{hu:"Melyik évben jött létre a Zollverein?",en:"In which year was the Zollverein created?"},a:1834,tol:0,
+hint:{hu:"1830-as évek",en:"1830s"},ex:{hu:"1834.",en:"1834."}},
+{type:"mc",q:{hu:"Miben lett versenyképes Németország a 19. század végére?",en:"In what had Germany become competitive by the late 19th century?"},
+opts:{hu:["Vegyipar, gépgyártás, elektrotechnika","Gyapottermesztés","Selyemgyártás"],en:["Chemicals, machinery, electrical equipment","Cotton growing","Silk production"]},a:0,
+ex:{hu:"Műszaki oktatás + ipari bankok.",en:"Technical education + industrial banks."}},
+{type:"mc",q:{hu:"Mi volt különleges Japán iparosodásában?",en:"What was special about Japan's industrialisation?"},
+opts:{hu:["Korlátozott vámautonómia mellett iparosodott","Erős védővámokkal iparosodott","Gyarmati uralom alatt iparosodott"],en:["It industrialised with limited tariff autonomy","It industrialised behind high protective tariffs","It industrialised under colonial rule"]},a:0,
+ex:{hu:"Az egyenlőtlen szerződések korlátozták a vámjait.",en:"The unequal treaties limited its tariffs."}},
+{type:"mc",q:{hu:"Mi korlátozta Kína gazdaságpolitikai mozgásterét a 19. században?",en:"What constrained China's policy options in the 19th century?"},
+opts:{hu:["Az ópiumháború utáni egyenlőtlen szerződések (és belső zűrzavar)","A Zollverein","A tömegoktatás"],en:["Unequal treaties after the Opium War (and domestic disruption)","The Zollverein","Mass education"]},a:0,
+ex:{hu:"Ópiumháború: 1839–42.",en:"Opium War: 1839–42."}},
+{type:"num",q:{hu:"Melyik évben volt a Meidzsi-restauráció?",en:"In which year was the Meiji Restoration?"},a:1868,tol:0,
+hint:{hu:"1860-as évek vége",en:"Late 1860s"},ex:{hu:"1868.",en:"1868."}}]},
+/* 4 */
+{title:{hu:"A 20. század három útja; a szovjet „nagy lökés”",en:"The 20th century's three routes; the Soviet “big push”"},
+body:{
+hu:`<h4>A 20. század: három különböző megközelítés</h4>
+<ol><li><b>Központi tervezés</b> (Szovjetunió): az állam nagyrészt maga határozza meg a beruházást, a termelést és az árakat.</li>
+<li><b>Importhelyettesítő iparosítás</b> (Latin-Amerika nagy része): hazai ipar építése kereskedelmi korlátok mögött.</li>
+<li><b>Exportorientált iparosítás</b> (Kelet-Ázsia): új iparágak támogatása, miközben a világpiacra adnak el.</li></ol>
+<p>Mindhárom <b>beavatkozással</b> jár, de nagyon <b>eltérő ösztönzőket</b> adnak a termelőknek. Az országok kiinduló feltételei és a nemzetközi támogatás is különbözött.</p>
+<h4>Szovjetunió: „nagy lökés” iparosítás</h4>
+<ul><li><b>1928-tól</b> a szovjet kormány <b>ötéves terveket</b> vezetett be a nehézipar gyors kiépítésére.</li>
+<li>A beruházást és a munkaerőt a <b>mezőgazdaságból</b> az acélgyártás, gépgyártás, energia és gyárak felé irányították.</li>
+<li>Az állami tervezők <b>termelési célokat</b> szabtak és erőforrásokat osztottak el, ahelyett, hogy elsősorban a piaci árakra és magánbefektetésre támaszkodtak volna.</li>
+<li>Gyors ipari átalakulás, főleg a nehéziparban. De hogyan értékeljük az eredményt?</li></ul>
+<h4>Kibocsátás kontra jólét</h4>
+<ul><li>A nehézipari termelés nőtt, de a <b>fogyasztás és az életszínvonal</b> nem ugyanígy.</li>
+<li>A kényszerkollektivizálás, az éhínség és az erőszak <b>katasztrofális emberi áldozatokkal</b> járt.</li>
+<li>A tervezés <b>ösztönzési problémákat</b> is teremtett:
+<ul><li>a mért kibocsátási célok teljesítése fontosabb lehetett a <b>minőségnél</b>;</li>
+<li>versenynyomás nélkül a nem hatékony termelés fennmaradhatott.</li></ul></li>
+<li>Nem mindig következetes: <b>1932-ben a rozsliszt 12,6 kopejka/kg volt, a rozskenyér 10,5 kopejka/kg</b> – a kenyér olcsóbb volt, mint az alapanyaga!</li></ul>
+<h4>Szocializmus Szovjet-Oroszországban – számok</h4>
+<ul><li>A szovjet gazdaság <b>agrárból ipari</b> országgá alakult:
+<ul><li>az acéltermelés <b>megnégyszereződött</b>;</li>
+<li>a városi munkaerő: <b>11,3 millió</b> (1922–28) → <b>22,8 millió</b> (1932) → <b>39 millió</b> (1939);</li>
+<li>az ipari munkások aránya a munkaerőben: <b>8% → 26%</b>.</li></ul></li>
+<li>A fogyasztás <b>visszaszorult</b>, hogy a növekedést támogassa:
+<ul><li>a fogyasztás a nemzeti jövedelem <b>82%-áról 55%-ára</b> esett 1928 és 1937 között (Frieden);</li>
+<li>a lakótér-normák <b>harmadával</b> csökkentek (Mazower).</li></ul></li></ul>
+<div class="calc" data-say="Számoljunk. Ha a nemzeti jövedelem száz, a fogyasztás nyolcvankettőről ötvenötre esett, vagyis a felhalmozásra, főleg beruházásra jutó rész tizennyolcról negyvenöt egységre nőtt: két és félszeresére. A városi munkaerő ezerkilencszázhuszonnyolc és harminckilenc között tizenegy egész három tized millióról harminckilenc millióra nőtt, ez körülbelül három és félszeres. Ez a nagy lökés lényege: a ma fogyasztásáról lemondanak a holnapi tőkéért."><b>Számolás – mit jelent a „nagy lökés”?</b><br>
+Nemzeti jövedelem = 100. Fogyasztás: 82 → 55 ⇒ a <b>nem fogyasztott</b> (főleg beruházott) rész: 18 → 45, vagyis <b>2,5-szeresére</b> nőtt.<br>
+Városi munkaerő: 11,3 → 39 millió ⇒ 39 / 11,3 ≈ <b>3,5-szeres</b>.<br>
+A „nagy lökés” lényege: <b>a mai fogyasztásról lemondanak a holnapi tőkéért</b> (magas k, a Solow-modell nyelvén: kényszerített magas megtakarítási ráta).</div>`,
+en:`<h4>The twentieth century: three different approaches</h4>
+<ol><li><b>Central planning</b> (Soviet Union): the state largely determines investment, production and prices.</li>
+<li><b>Import-substitution industrialisation</b> (much of Latin America): build domestic industry behind trade barriers.</li>
+<li><b>Export-oriented industrialisation</b> (East Asia): promote new industries while selling into world markets.</li></ol>
+<p>All three involve <b>intervention</b>, but they provide very <b>different incentives</b> to producers. Countries also differed in initial conditions and international support.</p>
+<h4>The Soviet Union: big-push industrialisation</h4>
+<ul><li><b>From 1928</b>, the Soviet government introduced <b>Five-Year Plans</b> aimed at rapidly building heavy industry.</li>
+<li>Investment and labour were redirected from <b>agriculture</b> towards steel, machinery, energy and factories.</li>
+<li>State planners set <b>production targets</b> and allocated resources, rather than relying primarily on market prices and private investment.</li>
+<li>Rapid industrial transformation, particularly in heavy industry. But how should we evaluate the results?</li></ul>
+<h4>Output versus welfare</h4>
+<ul><li>Heavy industrial output expanded, but <b>consumption and living standards</b> did not rise in the same way.</li>
+<li>Compulsory collectivisation, famine and coercion imposed <b>catastrophic human costs</b>.</li>
+<li>Planning also created <b>incentive problems</b>:
+<ul><li>meeting measured output targets could take priority over <b>quality</b>;</li>
+<li>without competitive pressure, inefficient production could persist.</li></ul></li>
+<li>Not always consistent: <b>in 1932 rye flour cost 12.6 kopecks per kilo, rye bread 10.5 kopecks per kilo</b> – bread was cheaper than its raw material!</li></ul>
+<h4>Socialism in Soviet Russia – the numbers</h4>
+<ul><li>The Soviet economy was transformed from a <b>rural to an industrial</b> nation:
+<ul><li>steel output <b>quadrupled</b>;</li>
+<li>urban labour force: <b>11.3 m</b> (1922–28) → <b>22.8 m</b> (1932) → <b>39 m</b> (1939);</li>
+<li>industrial workers rose from <b>8% to 26%</b> of the labour force.</li></ul></li>
+<li>Consumption was <b>squeezed</b> to support growth:
+<ul><li>consumption fell from <b>82% to 55%</b> of national income between 1928 and 1937 (Frieden);</li>
+<li>living-space norms fell by <b>a third</b> (Mazower).</li></ul></li></ul>
+<div class="calc" data-say="Let's calculate. If national income is one hundred, consumption fell from eighty-two to fifty-five, so the part not consumed, mainly investment, rose from eighteen to forty-five units: two and a half times. The urban labour force grew from eleven point three million to thirty-nine million, about three and a half times. That is the essence of the big push: giving up consumption today for capital tomorrow."><b>Calculation – what does the “big push” mean?</b><br>
+National income = 100. Consumption: 82 → 55 ⇒ the <b>non-consumed</b> (mainly invested) share: 18 → 45, i.e. <b>2.5 times</b> as large.<br>
+Urban labour force: 11.3 → 39 million ⇒ 39 / 11.3 ≈ <b>3.5 times</b>.<br>
+The essence of the “big push”: <b>giving up consumption today for capital tomorrow</b> (high k; in Solow-model terms, a forced high saving rate).</div>`},
+terms:[
+{en:"Central planning",hu:"központi tervezés (tervgazdaság)",def_hu:"Az állam határozza meg a beruházást, a termelést és az árakat.",def_en:"The state determines investment, production and prices."},
+{en:"Big push industrialisation",hu:"„nagy lökés” iparosítás",def_hu:"Gyors, államilag irányított, tömeges beruházás a nehéziparba (pl. szovjet ötéves tervek).",def_en:"Rapid, state-directed mass investment in heavy industry (e.g. Soviet Five-Year Plans)."},
+{en:"Five-Year Plan",hu:"ötéves terv",def_hu:"A szovjet tervgazdaság termelési céljait rögzítő terv (1928-tól).",def_en:"The Soviet plan setting production targets (from 1928)."},
+{en:"Collectivisation",hu:"kollektivizálás",def_hu:"A magángazdaságok kényszerű összevonása állami/kollektív gazdaságokba.",def_en:"Forced merging of private farms into state/collective farms."},
+{en:"Import-substitution industrialisation (ISI)",hu:"importhelyettesítő iparosítás",def_hu:"A korábban importált termékek hazai előállítása kereskedelmi korlátok mögött.",def_en:"Producing at home goods previously imported, behind trade barriers."},
+{en:"Export-oriented industrialisation",hu:"exportorientált iparosítás",def_hu:"Új iparágak támogatása, amelyek a világpiacra termelnek.",def_en:"Promoting new industries that sell into world markets."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik út jellemezte Latin-Amerikát a 20. században?",en:"Which route characterised Latin America in the 20th century?"},
+opts:{hu:["Importhelyettesítő iparosítás","Központi tervezés","Exportorientált iparosítás"],en:["Import-substitution industrialisation","Central planning","Export-oriented industrialisation"]},a:0,
+ex:{hu:"Szovjetunió: tervezés; Kelet-Ázsia: export.",en:"USSR: planning; East Asia: exports."}},
+{type:"num",q:{hu:"Melyik évtől vezettek be ötéves terveket a Szovjetunióban?",en:"From which year did the Soviet Union introduce Five-Year Plans?"},a:1928,tol:0,
+hint:{hu:"1920-as évek vége",en:"Late 1920s"},ex:{hu:"1928.",en:"1928."}},
+{type:"num",q:{hu:"A fogyasztás a nemzeti jövedelem 82%-áról 55%-ára esett. Hány százalékpont a csökkenés?",en:"Consumption fell from 82% to 55% of national income. By how many percentage points?"},a:27,tol:0,
+hint:{hu:"82 − 55",en:"82 − 55"},ex:{hu:"27 százalékpont.",en:"27 percentage points."}},
+{type:"mc",q:{hu:"Mit mutat, hogy 1932-ben a rozsliszt drágább volt, mint a rozskenyér?",en:"What does it show that in 1932 rye flour cost more than rye bread?"},
+opts:{hu:["A tervezett árak nem mindig voltak következetesek","A piac tökéletesen működött","A kenyér minősége rossz volt"],en:["Planned prices were not always consistent","The market worked perfectly","The bread was of poor quality"]},a:0,
+ex:{hu:"12,6 > 10,5 kopejka: az alapanyag drágább, mint a késztermék.",en:"12.6 > 10.5 kopecks: the input costs more than the product."}},
+{type:"mc",q:{hu:"Melyik a tervgazdaság ösztönzési problémája?",en:"Which is an incentive problem of central planning?"},
+opts:{hu:["A mennyiségi célok teljesítése a minőség rovására mehet","Túl erős a verseny","Túl alacsony a beruházás"],en:["Meeting quantity targets can come at the expense of quality","Competition is too strong","Investment is too low"]},a:0,
+ex:{hu:"Versenynyomás nélkül a nem hatékony termelés is fennmarad.",en:"Without competition, inefficient production persists."}}]},
+/* 5 */
+{title:{hu:"Latin-Amerika: importhelyettesítés és a méret problémája",en:"Latin America: import substitution and the problem of scale"},
+body:{
+hu:`<h4>Importhelyettesítő iparosítás (ISI)</h4>
+<ul><li>Sok kormány (pl. <b>Argentína, Brazília, Mexikó</b>) igyekezett itthon előállítani a korábban importált termékeket.</li>
+<li><b>Vámok, kvóták, kedvezményes hitel és állami vállalatok</b> ösztönözték a hazai feldolgozóipart.</li>
+<li>Ez segített <b>ipari munkahelyeket</b> és új termelési képességeket teremteni.</li>
+<li>De a hazai piacok néha <b>túl kicsik</b> voltak ahhoz, hogy modern ipari méretben hatékonyan termeljenek.</li>
+<li>A védett cégek úgy is fennmaradhattak, hogy <b>nem váltak nemzetközileg versenyképessé</b>.</li></ul>
+<h4>Egy konkrét probléma: az autógyártás mérete</h4>
+<ul><li>A modern gyáraknak gyakran <b>magas a fix költségük</b>: az átlagköltség csökken, ahogy nő a termelés.</li>
+<li>Allen szemléltető adatai Argentína védett autóiparáról:</li></ul>
+<table class="t" data-say="Táblázat. Az argentin hazai autópiac évi ötvenezer autó. A hatékony méret az autó-összeszerelésben évi kétszázezer autó, a motorgyártásban évi egymillió motor."><tr><th>Releváns méret</th><th>Éves volumen</th></tr>
+<tr><td>Hazai autópiac</td><td>50 000 autó</td></tr>
+<tr><td>Hatékony méret: autó-összeszerelés</td><td>200 000 autó</td></tr>
+<tr><td>Hatékony méret: motorgyártás</td><td>1 000 000 motor</td></tr></table>
+<ul><li>Egy csak erre a piacra termelő gyárnak <b>magas lehet az egységköltsége</b>.</li>
+<li>Egy exportőr elvileg sokkal nagyobb piacra adhat el – de meg kell felelnie a <b>külföldi versenynek</b>.</li></ul>
+${c08scale("hu")}
+<div class="calc" data-say="Számoljunk szemléltető adatokkal. A gyár fix költsége egymilliárd dollár, minden autó változó költsége tízezer dollár. Az átlagköltség a fix költség osztva a darabszámmal, plusz a változó költség. Ötvenezer autónál egymilliárd osztva ötvenezerrel, az húszezer, plusz tízezer: harmincezer dollár. Kétszázezer autónál egymilliárd osztva kétszázezerrel, az ötezer, plusz tízezer: tizenötezer dollár. A hazai piacra gyártó argentin autó tehát kétszer annyiba kerül. A motoroknál, ahol a hatékony méret egymillió, a hátrány még nagyobb."><b>Számolás (szemléltető adatok):</b> fix költség F = 1 milliárd $, változó költség c = 10 000 $ / autó. <b>Átlagköltség: AC = F / Q + c</b>.<br>
+Q = 50 000 (csak hazai piac): AC = 1 000 000 000 / 50 000 + 10 000 = 20 000 + 10 000 = <b>30 000 $</b><br>
+Q = 200 000 (hatékony méret): AC = 1 000 000 000 / 200 000 + 10 000 = 5 000 + 10 000 = <b>15 000 $</b><br>
+⇒ A csak hazai piacra gyártott autó <b>kétszer annyiba</b> kerül. A motoroknál (hatékony méret 1 millió) a hátrány még nagyobb. Ezért kellett tartós vámvédelem – és ezért nem lett versenyképes az ipar.</div>`,
+en:`<h4>Import-substitution industrialisation (ISI)</h4>
+<ul><li>Many governments (e.g. <b>Argentina, Brazil and Mexico</b>) sought to produce at home goods previously imported.</li>
+<li><b>Tariffs, quotas, subsidised credit and public enterprises</b> encouraged domestic manufacturing.</li>
+<li>This helped create <b>industrial jobs</b> and new productive capabilities.</li>
+<li>But domestic markets were sometimes <b>too small</b> to allow efficient production at modern industrial scale.</li>
+<li>Protected firms could survive <b>without becoming internationally competitive</b>.</li></ul>
+<h4>A concrete problem: the scale of car production</h4>
+<ul><li>Modern factories often have <b>high fixed costs</b>: average cost falls as output expands.</li>
+<li>Allen's illustrative figures for Argentina's protected car industry:</li></ul>
+<table class="t" data-say="Table. Argentina's domestic car market is fifty thousand cars a year. The efficient scale for car assembly is two hundred thousand cars a year, and for engines one million engines a year."><tr><th>Relevant scale</th><th>Annual volume</th></tr>
+<tr><td>Domestic market for cars</td><td>50,000 cars</td></tr>
+<tr><td>Efficient scale for car assembly</td><td>200,000 cars</td></tr>
+<tr><td>Efficient scale for engines</td><td>1,000,000 engines</td></tr></table>
+<ul><li>A factory serving only this market could face <b>high unit costs</b>.</li>
+<li>An exporter can potentially sell into a much larger market – but must meet <b>foreign competition</b>.</li></ul>
+${c08scale("en")}
+<div class="calc" data-say="Let's calculate with illustrative numbers. The plant's fixed cost is one billion dollars, and each car's variable cost is ten thousand dollars. Average cost is the fixed cost divided by output, plus the variable cost. At fifty thousand cars: one billion divided by fifty thousand is twenty thousand, plus ten thousand: thirty thousand dollars. At two hundred thousand cars: one billion divided by two hundred thousand is five thousand, plus ten thousand: fifteen thousand dollars. So the Argentine car made for the home market costs twice as much. For engines, where the efficient scale is one million, the disadvantage is even bigger."><b>Calculation (illustrative numbers):</b> fixed cost F = $1 billion, variable cost c = $10,000 per car. <b>Average cost: AC = F / Q + c</b>.<br>
+Q = 50,000 (home market only): AC = 1,000,000,000 / 50,000 + 10,000 = 20,000 + 10,000 = <b>$30,000</b><br>
+Q = 200,000 (efficient scale): AC = 1,000,000,000 / 200,000 + 10,000 = 5,000 + 10,000 = <b>$15,000</b><br>
+⇒ The car made only for the home market costs <b>twice as much</b>. For engines (efficient scale 1 million) the disadvantage is even bigger. Hence permanent tariff protection was needed – and the industry never became competitive.</div>`},
+terms:[
+{en:"Quota",hu:"kvóta",def_hu:"Az import mennyiségi korlátozása.",def_en:"A quantity limit on imports."},
+{en:"Subsidised credit",hu:"kedvezményes hitel",def_hu:"Piaci kamatnál olcsóbb, államilag támogatott hitel.",def_en:"State-supported credit cheaper than market rates."},
+{en:"Public enterprise",hu:"állami vállalat",def_hu:"Az állam tulajdonában lévő cég.",def_en:"A state-owned firm."},
+{en:"Fixed cost",hu:"fix költség",def_hu:"A termelt mennyiségtől független költség (pl. gyár, gyártósor).",def_en:"A cost that does not depend on output (e.g. plant, production line)."},
+{en:"Average cost",hu:"átlagköltség",def_hu:"Az összes költség osztva a termelt mennyiséggel (AC = F / Q + c).",def_en:"Total cost divided by output (AC = F / Q + c)."},
+{en:"Efficient scale",hu:"hatékony méret",def_hu:"Az a termelési mennyiség, amelynél az átlagköltség már alacsony.",def_en:"The output level at which average cost is low."}],
+quiz:[
+{type:"mc",q:{hu:"Mi volt az importhelyettesítés fő problémája Argentína autóiparában?",en:"What was the main problem of import substitution in Argentina's car industry?"},
+opts:{hu:["A hazai piac túl kicsi volt a hatékony mérethez","Túl erős volt a külföldi verseny","Nem volt elég munkaerő"],en:["The home market was too small for efficient scale","Foreign competition was too strong","There was not enough labour"]},a:0,
+ex:{hu:"50 ezer autós piac vs. 200 ezres hatékony méret.",en:"A 50,000-car market vs. 200,000 efficient scale."}},
+{type:"num",q:{hu:"F = 1 milliárd $, c = 10 000 $. Mennyi az átlagköltség 100 000 autónál ($)?",en:"F = $1 billion, c = $10,000. What is the average cost at 100,000 cars ($)?"},a:20000,tol:0,
+hint:{hu:"1 000 000 000 / 100 000 + 10 000",en:"1,000,000,000 / 100,000 + 10,000"},ex:{hu:"10 000 + 10 000 = 20 000 $.",en:"10,000 + 10,000 = $20,000."}},
+{type:"num",q:{hu:"Hányszorosa a hatékony összeszerelési méret (200 ezer) az argentin hazai piacnak (50 ezer)?",en:"How many times the Argentine home market (50,000) is the efficient assembly scale (200,000)?"},a:4,tol:0,
+hint:{hu:"200 / 50",en:"200 / 50"},ex:{hu:"Négyszerese.",en:"Four times."}},
+{type:"mc",q:{hu:"Melyik eszközt NEM használta az importhelyettesítés?",en:"Which tool did import substitution NOT use?"},
+opts:{hu:["Exportcélok és nemzetközi verseny","Vámok és kvóták","Kedvezményes hitel"],en:["Export targets and international competition","Tariffs and quotas","Subsidised credit"]},a:0,
+ex:{hu:"Az exportcél a dél-koreai modell jellemzője.",en:"Export targets are a feature of the South Korean model."}}]},
+/* 6 */
+{title:{hu:"Kelet-Ázsia: Japán, Dél-Korea, Tajvan és Kína",en:"East Asia: Japan, South Korea, Taiwan and China"},
+body:{
+hu:`<h4>Japán 1945 után: ipari felzárkózás exporttal</h4>
+<ul><li>A háború utáni újjáépítést tartós beruházás, technológia-átvétel és a feldolgozóipari termelékenység növekedése követte.</li>
+<li>A kormányzati politika támogatta az <b>infrastruktúrát, a technológiát, a finanszírozáshoz jutást</b> és kiválasztott iparágakat.</li>
+<li>A magáncégek <b>versenyeztek</b> itthon és egyre inkább nagy nemzetközi piacokon, köztük az USA-ban.</li>
+<li>Az export megérte a <b>nagy szériákat</b>, és igényes vevőknek, versenytársaknak tette ki a cégeket.</li>
+<li>Az állami támogatás és a piaci verseny <b>kiegészítették</b> egymást, nem ellentétei voltak.</li></ul>
+<h4>Dél-Korea: exportteljesítményhez kötött támogatás</h4>
+<ul><li>Az 1960-as években a politika egyre inkább a feldolgozóipari exportot hangsúlyozta, mint a növekedés és a <b>devizabevétel</b> forrását.</li>
+<li>Az <b>állam által irányított banki hitel</b> és egyéb támogatás segítette a magáncégek beruházásait.</li>
+<li>A cégek <b>exportcélokkal</b> és külföldi versennyel szembesültek; az exportsiker befolyásolhatta a további támogatást („fegyelem”).</li>
+<li>Az 1970-es években a <b>nehéz- és vegyipar</b> (acél, hajóépítés) került előtérbe.</li>
+<li>Az oktatás, a magas beruházás és a külföldi piacokhoz való hozzáférés is számított.</li></ul>
+<h4>Tajvan: rokon, de eltérő exportstratégia</h4>
+<ul><li>Az 1950-es évek importhelyettesítéséről az 1960-as években <b>exportösztönzésre</b> váltottak.</li>
+<li>A kormány infrastruktúrát, exportösztönzőket és ipari létesítményeket fejlesztett, köztük <b>exportfeldolgozó övezeteket</b>.</li>
+<li>A <b>kis- és középvállalkozások</b> különösen fontos szerepet játszottak az iparcikk-exportban.</li>
+<li>Állami vállalatok és később technológiapolitika támogatták az ipari rendszer egyes részeit.</li>
+<li><b>Nem létezett egyetlen „kelet-ázsiai modell”.</b></li></ul>
+<h4>Kína: az állami tervezéstől a hibrid stratégiáig</h4>
+<ul><li><b>1978 előtt</b>: állami tulajdon, kollektív mezőgazdaság, nehézipari beruházás – ipari kapacitás, de súlyos zavarok.</li>
+<li><b>1978-tól</b>: reformok bővítették a gazdálkodók és vállalatok ösztönzőit, és több piaci alapú termelést engedtek.</li>
+<li><b>Különleges gazdasági övezetek</b>, külföldi befektetés és hozzáférés a világ exportpiacaihoz támogatták a feldolgozóipar bővülését.</li>
+<li>Az állam továbbra is alakította az infrastruktúrát, a finanszírozást, a földhasználatot és a stratégiai beruházásokat.</li></ul>
+<h4>A háború utáni fejlődés: a „fegyelem” különböző forrásai</h4>
+<table class="t" data-say="Táblázat. Szovjet tervgazdaság: az állam irányítja a termelést és a beruházást; a termelőkre a tervcélok nehezednek, gyenge a piaci fegyelem. Latin-amerikai importhelyettesítés: az állam védi és támogatja a hazai ipart; csak hazai verseny van, kevés külföldi. Kelet-ázsiai exportstratégiák: az állam beruház, ösztönöz vagy finanszíroz iparágakat; erősebb az exportpiaci verseny. Kína ezerkilencszázhetvennyolc után: állami beruházás és piaci reformok; növekvő hazai és exportverseny."><tr><th>Megközelítés</th><th>Az állam szerepe</th><th>Nyomás a termelőkön</th></tr>
+<tr><td>Szovjet tervgazdaság</td><td>Irányítja a termelést és a beruházást</td><td>Tervcélok; gyenge piaci fegyelem</td></tr>
+<tr><td>Latin-amerikai importhelyettesítés</td><td>Védi és támogatja a hazai ipart</td><td>Hazai verseny; kevés külföldi verseny</td></tr>
+<tr><td>Kelet-ázsiai exportstratégiák</td><td>Beruház, ösztönöz, finanszíroz iparágakat</td><td>Erősebb exportpiaci verseny</td></tr>
+<tr><td>Kína 1978 után</td><td>Állami beruházás + piaci reformok</td><td>Növekvő hazai és exportverseny</td></tr></table>
+<p>Mindegyik kormányzati beavatkozással járt, de a politika kialakítása és az eredmények élesen különböztek. Ezek <b>tág minták</b>, nem minden ország teljes leírása.</p>`,
+en:`<h4>Japan after 1945: industrial catch-up through exports</h4>
+<ul><li>Postwar reconstruction was followed by sustained investment, technological adoption and growth in manufacturing productivity.</li>
+<li>Government policy supported <b>infrastructure, technology, access to finance</b> and selected industries.</li>
+<li>Private firms <b>competed</b> at home and increasingly in large international markets, including the United States.</li>
+<li>Exporting made <b>large production runs</b> worthwhile and exposed firms to demanding customers and competitors.</li>
+<li>State support and market competition were <b>complements</b>, not opposites.</li></ul>
+<h4>South Korea: support linked to export performance</h4>
+<ul><li>In the 1960s, policy increasingly emphasised manufacturing exports as a source of growth and <b>foreign exchange</b>.</li>
+<li><b>Government-directed bank credit</b> and other assistance supported investment by private firms.</li>
+<li>Firms faced <b>export targets</b> and competition abroad; success in exporting could affect access to further support (“discipline”).</li>
+<li>In the 1970s, policy placed more emphasis on <b>heavy and chemical industries</b>, including steel and shipbuilding.</li>
+<li>Education, high investment and access to foreign markets mattered too.</li></ul>
+<h4>Taiwan: a related, but different, export strategy</h4>
+<ul><li>Policies shifted from import substitution in the 1950s towards <b>export promotion</b> in the 1960s.</li>
+<li>Government developed infrastructure, export incentives and industrial facilities, including <b>export-processing zones</b>.</li>
+<li><b>Small and medium-sized</b> private firms played a particularly important role in manufactured exports.</li>
+<li>Public enterprises and later technology policies supported parts of the wider industrial system.</li>
+<li><b>There was no single “East Asian model”.</b></li></ul>
+<h4>China: from state planning to a hybrid strategy</h4>
+<ul><li><b>Before 1978</b>: state ownership, collective agriculture and heavy industrial investment – industrial capacity but severe disruptions.</li>
+<li><b>From 1978</b>: reforms expanded incentives for farmers and enterprises and permitted more market-based production.</li>
+<li><b>Special economic zones</b>, foreign investment and access to world export markets supported manufacturing expansion.</li>
+<li>The state continued to shape infrastructure, finance, land use and strategic investment.</li></ul>
+<h4>Postwar development: different sources of discipline</h4>
+<table class="t" data-say="Table. Soviet central planning: the state directs output and investment; producers face plan targets, with weak market discipline. Latin American import substitution: the state shelters and supports domestic industry; there is domestic competition but limited foreign competition. East Asian export strategies: the state invests in, promotes or finances industries; there is stronger export-market competition. China after 1978: state investment plus market reforms; growing domestic and export competition."><tr><th>Approach</th><th>Role of the state</th><th>Pressure on producers</th></tr>
+<tr><td>Soviet central planning</td><td>Directs output and investment</td><td>Plan targets; weak market discipline</td></tr>
+<tr><td>Latin American import substitution</td><td>Shelters and supports domestic industry</td><td>Domestic competition; limited foreign competition</td></tr>
+<tr><td>East Asian export strategies</td><td>Invests, promotes or finances industries</td><td>Stronger export-market competition</td></tr>
+<tr><td>China after 1978</td><td>State investment plus market reforms</td><td>Growing domestic and export competition</td></tr></table>
+<p>All involved government intervention, but policy design and outcomes differed sharply. These are <b>broad patterns</b>, not complete descriptions of every country.</p>`},
+terms:[
+{en:"Foreign exchange",hu:"deviza",def_hu:"Külföldi fizetőeszköz; az export hozza, az importhoz kell.",def_en:"Foreign currency; earned by exports, needed for imports."},
+{en:"Export target",hu:"exportcél",def_hu:"A cégnek előírt exportteljesítmény; Dél-Koreában a támogatás feltétele.",def_en:"Required export performance; in South Korea a condition for support."},
+{en:"Export-processing zone",hu:"exportfeldolgozó övezet",def_hu:"Különleges terület, ahol kedvezményes feltételekkel termelnek exportra.",def_en:"A special area where goods are produced for export on favourable terms."},
+{en:"Special economic zone",hu:"különleges gazdasági övezet",def_hu:"Kínai terület piaci szabályokkal és külföldi befektetőknek kedvező feltételekkel (1978 után).",def_en:"A Chinese area with market rules and favourable terms for foreign investors (after 1978)."},
+{en:"Market discipline",hu:"piaci fegyelem",def_hu:"A verseny nyomása, amely hatékonyságra kényszeríti a cégeket.",def_en:"Competitive pressure forcing firms to be efficient."}],
+quiz:[
+{type:"mc",q:{hu:"Mi kötötte össze Dél-Koreában az állami támogatást és a piacot?",en:"What linked state support and the market in South Korea?"},
+opts:{hu:["A támogatás az exportteljesítménytől függött","A támogatás feltétel nélküli volt","Csak állami cégek exportálhattak"],en:["Support depended on export performance","Support was unconditional","Only state firms could export"]},a:0,
+ex:{hu:"Exportcélok = fegyelem.",en:"Export targets = discipline."}},
+{type:"mc",q:{hu:"Kik játszottak különösen fontos szerepet Tajvan exportjában?",en:"Who played a particularly important role in Taiwan's exports?"},
+opts:{hu:["Kis- és középvállalkozások","Óriási állami konglomerátumok","Külföldi gyarmati cégek"],en:["Small and medium-sized firms","Giant state conglomerates","Foreign colonial firms"]},a:0,
+ex:{hu:"Nem létezett egyetlen kelet-ázsiai modell.",en:"There was no single East Asian model."}},
+{type:"num",q:{hu:"Melyik évben kezdődtek a kínai piaci reformok?",en:"In which year did China's market reforms begin?"},a:1978,tol:0,
+hint:{hu:"1970-es évek vége",en:"Late 1970s"},ex:{hu:"1978.",en:"1978."}},
+{type:"mc",q:{hu:"Miért segítette az export a japán cégeket?",en:"Why did exporting help Japanese firms?"},
+opts:{hu:["Nagy szériák és igényes vevők, versenytársak","Mert az exportot nem adóztatták","Mert külföldön nem volt verseny"],en:["Large production runs and demanding customers, competitors","Because exports were untaxed","Because there was no competition abroad"]},a:0,
+ex:{hu:"Állami támogatás és verseny kiegészítették egymást.",en:"State support and competition were complements."}},
+{type:"mc",q:{hu:"Hol volt a leggyengébb a piaci fegyelem?",en:"Where was market discipline weakest?"},
+opts:{hu:["A szovjet tervgazdaságban","A kelet-ázsiai exportstratégiákban","Kínában 1978 után"],en:["In Soviet central planning","In East Asian export strategies","In China after 1978"]},a:0,
+ex:{hu:"Ott tervcélok voltak, nem piaci verseny.",en:"There were plan targets, not market competition."}}]},
+/* 7 */
+{title:{hu:"Összegzés a háború utáni korszakról; a kormányzat a növekedési modellben",en:"Post-war summary; government in the growth model"},
+body:{
+hu:`<h4>Összefoglalás: konvergencia a II. világháború után</h4>
+<ul><li>A II. világháború óta <b>konvergencia</b> zajlik a „Nyugat” és a világ más részei között:
+<ul><li>legfeltűnőbben a kelet-ázsiai <b>„tigrisek”</b> és Kína esetében;</li>
+<li>a <b>dekolonizáció</b> korszakával együtt: pl. a független Közel-Kelet a fosszilis energia forrásaként egyre erősebb.</li></ul></li>
+<li>A 19. századdal ellentétben a kormányok <b>beavatkozóbb</b> szerepet vállaltak:
+<ul><li>világszerte egyre inkább a kormányok feleltek a gazdaság irányításáért;</li>
+<li>próbálták ösztönözni (kikényszeríteni) a <b>megtakarítást és a tőkefelhalmozást</b>, később a humántőkét;</li>
+<li>különösen szélsőséges volt ez a Szovjetunióban, de a <b>„fejlesztő állam”</b> különböző változataiban is megjelent.</li></ul></li>
+<li>Az <b>1990-es években</b> egyre nagyobb az egyetértés a <b>szabad piacok</b> és a nemzetközi kereskedelem iránti nyitottság fontosságáról.</li></ul>
+<h4>Történelmi tanulságok</h4>
+<ul><li>Az iparosodás gyakran <b>aktív kormányzati politikával</b> járt: infrastruktúra, oktatás, finanszírozás, vámok, ipari beruházás.</li>
+<li>A kormányok segítettek egyes országoknak <b>új iparágakat</b> kifejleszteni ahelyett, hogy egyszerűen követték volna kezdeti komparatív előnyüket.</li>
+<li>A védelem és a tervezés <b>nem garantálta a sikert</b>.</li>
+<li><b>Egyetlen politika sem mindig szükséges vagy elégséges</b> a növekedéshez.</li></ul>
+<h4>A kormányzati politika és a neoklasszikus növekedési modell</h4>
+<p>Ismétlés: a modell <b>feltételes konvergenciát</b> jósol – az országok akkor zárkóznak fel, ha ugyanazok az alapjellemzőik. Miért nem másolják a szegények egyszerűen a gazdagok politikáját, technológiáját? (Üdv a fejlődésgazdaságtanban!) Nagy-Britannia ipari forradalmában (szinte) nem volt állami beavatkozás – az utóbbi évtizedekben ez egyre gyakoribb.</p>
+<p>Hosszú távon az egy dolgozóra jutó jövedelem: <b>y = A · k<sup>α</sup> · h<sup>β</sup></b> – technológia (A), fizikai tőke / munkás (k, tehát megtakarítás), humántőke / munkás (h, tehát oktatás). <b>Gazdaságpolitikai következmény:</b> a kormánynak ösztönöznie (vagy kikényszerítenie) kell a megtakarítást, az oktatást és a technológiai fejlődést.</p>
+<table class="t" data-say="Táblázat. Fizikai tőke, k: infrastruktúra, beruházási bankok, a megtakarítás ösztönzése vagy kikényszerítése; példák: amerikai csatornák és vasutak, német bankok, szovjet ipari beruházás. Humántőke, h: tömegoktatás, műszaki képzés; példák: USA és Németország, Meidzsi-kori Japán, Dél-Korea és Tajvan. Technológia és termelékenység, A: technológia-átvétel ösztönzése, iparágak támogatása, piacbővítés; példák: japán technológiai felzárkózás, kelet-ázsiai exportösztönzés, latin-amerikai importhelyettesítés."><tr><th>Tényező</th><th>Kormányzati politika</th><th>Történelmi példák</th></tr>
+<tr><td>Fizikai tőke (k)</td><td>Infrastruktúra, beruházási bankok, a megtakarítás ösztönzése (vagy kikényszerítése)</td><td>USA csatornák és vasutak; német bankok; szovjet ipari beruházás</td></tr>
+<tr><td>Humántőke (h)</td><td>Tömegoktatás, műszaki képzés</td><td>USA és Németország; Meidzsi Japán; Dél-Korea, Tajvan</td></tr>
+<tr><td>Technológia és termelékenység (A)</td><td>Technológia-átvétel, iparágak támogatása, piacbővítés</td><td>Japán felzárkózás; kelet-ázsiai exportösztönzés; latin-amerikai importhelyettesítés</td></tr></table>
+<p>⇒ Különböző politikák, de <b>közös cél</b>: a fejlődés és a felzárkózás gyorsítása.</p>
+<div class="calc" data-say="Számpélda a modellből, alfa és béta egyharmad. Ha egy kormány tömegoktatással megduplázza a humántőkét, a jövedelem kettő a harmadikon gyökével, körülbelül egy egész huszonhatszorosára nő. Ha a megtakarítás kikényszerítésével a tőkét is megduplázza, akkor együtt kettő a kétharmadikon, körülbelül egy egész ötvenkilencszeresére. A technológia, A, viszont egy az egyben szorozza a jövedelmet: tíz százalékkal jobb technológia tíz százalékkal több jövedelmet ad."><b>Számpélda (α = β = 1/3, kitalált):</b><br>
+Tömegoktatás: h duplázódik ⇒ y szorzója 2<sup>1/3</sup> ≈ <b>1,26</b> (+26%).<br>
+Kikényszerített megtakarítás is: k is duplázódik ⇒ 2<sup>1/3</sup> · 2<sup>1/3</sup> = 2<sup>2/3</sup> ≈ <b>1,59</b> (+59%).<br>
+Technológia: A +10% ⇒ y <b>+10%</b> (A egy az egyben szoroz, nincs csökkenő hozadék).</div>
+<h4>A tényezőárak endogenitása</h4>
+<ul><li>Indukált innováció: a termelési inputok <b>relatív árai</b> alakítják az innovációt és a terjedést is.</li>
+<li>De adottak-e a tényezőárak közötti különbségek? <b>Nem feltétlenül</b>:
+<ul><li>a tényezők relatív bősége: <b>bevándorlási politika</b>, az ország vonzereje a külföldi befektetőknek / migránsoknak;</li>
+<li>az erőforrás-bőség: függ a közlekedési kapcsolatoktól és az ország méretétől;</li>
+<li>a piacméret: a technológiától és a közlekedéstől függ.</li></ul></li>
+<li>⇒ <b>Nagy szerep jut a kormányzati beavatkozásnak</b> – vámpolitika, oktatás, fejlesztési klaszterek stb. révén is.</li></ul>`,
+en:`<h4>Summary: post-WWII convergence</h4>
+<ul><li>The period since WWII has seen <b>convergence</b> between the “West” and other parts of the world:
+<ul><li>most notably the East Asian <b>“Tigers”</b> and China;</li>
+<li>alongside the era of <b>decolonisation</b>: e.g. an independent Middle East increasingly powerful as a source of fossil fuels.</li></ul></li>
+<li>In contrast to the 19th century, governments took a more <b>interventionist</b> role:
+<ul><li>governments increasingly responsible for managing the economy worldwide;</li>
+<li>attempts to incentivise (force) <b>savings and capital accumulation</b>, later human capital;</li>
+<li>particularly extreme in the Soviet Union, but also in various versions of the <b>“Development State”</b>.</li></ul></li>
+<li>The <b>1990s</b> see increasing consensus on the importance of <b>free markets</b> and openness to international trade.</li></ul>
+<h4>Historical take-aways</h4>
+<ul><li>Industrialisation has often involved <b>active government policy</b>: infrastructure, education, finance, tariffs and industrial investment.</li>
+<li>Governments have helped some countries develop <b>new industries</b> rather than simply follow their initial comparative advantage.</li>
+<li>Protection and planning <b>did not guarantee success</b>.</li>
+<li><b>No single policy is always necessary or sufficient</b> for growth.</li></ul>
+<h4>Government policy and the neoclassical growth model</h4>
+<p>Recap: the model predicts <b>conditional convergence</b> – countries catch up if they share the same underlying characteristics. Why don't poorer countries simply copy the policies and technology of the rich? (Welcome to development economics!) Britain had (almost) no government intervention in its Industrial Revolution – over recent decades this has become increasingly common.</p>
+<p>In the long run, income per worker is <b>y = A · k<sup>α</sup> · h<sup>β</sup></b> – technology (A), physical capital per worker (k, hence savings), human capital per worker (h, hence education). <b>Policy implication:</b> to assist development, government should encourage (or force) savings, education and technological development.</p>
+<table class="t" data-say="Table. Physical capital, k: infrastructure, investment banks, encouraging or forcing savings; examples: US canals and railways, German banks, Soviet industrial investment. Human capital, h: mass education, technical training; examples: the US and Germany, Meiji Japan, South Korea and Taiwan. Technology and productivity, A: promoting technology adoption, supporting industries, expanding market access; examples: Japanese technological catch-up, East Asian export promotion, Latin American import substitution."><tr><th>Factor</th><th>Government policies</th><th>Historical examples</th></tr>
+<tr><td>Physical capital (k)</td><td>Infrastructure, investment banks, encouraging (or forcing) savings</td><td>US canals and railways; German banks; Soviet industrial investment</td></tr>
+<tr><td>Human capital (h)</td><td>Mass education, technical training</td><td>US and Germany; Meiji Japan; South Korea and Taiwan</td></tr>
+<tr><td>Technology and productivity (A)</td><td>Promoting technology adoption, supporting industries, expanding market access</td><td>Japanese catch-up; East Asian export promotion; Latin American import substitution</td></tr></table>
+<p>⇒ Different policies, but a <b>common objective</b>: accelerating economic development and catch-up.</p>
+<div class="calc" data-say="A numerical example from the model, with alpha and beta equal to one third. If a government doubles human capital through mass education, income rises by the cube root of two, about one point two six times. If it also doubles capital by forcing savings, the combined effect is two to the power two thirds, about one point five nine times. Technology, A, multiplies income one for one: ten percent better technology gives ten percent more income."><b>Numerical example (α = β = 1/3, invented):</b><br>
+Mass education: h doubles ⇒ y multiplied by 2<sup>1/3</sup> ≈ <b>1.26</b> (+26%).<br>
+Forced saving too: k also doubles ⇒ 2<sup>1/3</sup> · 2<sup>1/3</sup> = 2<sup>2/3</sup> ≈ <b>1.59</b> (+59%).<br>
+Technology: A +10% ⇒ y <b>+10%</b> (A multiplies one for one, no diminishing returns).</div>
+<h4>Endogeneity of factor prices</h4>
+<ul><li>Induced innovation: the <b>relative prices</b> of production inputs shape both innovation and diffusion.</li>
+<li>But are differences in factor prices a given? <b>Not necessarily</b>:
+<ul><li>relative abundance of factors: <b>immigration policy</b>, the country's attractiveness to foreign investors / migrants;</li>
+<li>resource abundance: depends on transport links and the size of the country;</li>
+<li>market scale: endogenous to technology and transport links.</li></ul></li>
+<li>⇒ A <b>large role for government intervention</b> – also through tariff policy, education, development clusters, etc.</li></ul>`},
+terms:[
+{en:"Development State",hu:"fejlesztő állam",def_hu:"Olyan állam, amely aktívan irányítja és ösztönzi az iparosodást (pl. Dél-Korea, Japán).",def_en:"A state that actively steers and promotes industrialisation (e.g. South Korea, Japan)."},
+{en:"Decolonisation",hu:"dekolonizáció",def_hu:"A gyarmatok függetlenné válása a II. világháború után.",def_en:"Colonies becoming independent after WWII."},
+{en:"Interventionist",hu:"beavatkozó (intervencionista)",def_hu:"Olyan gazdaságpolitika, amelyben az állam aktívan alakítja a gazdaságot.",def_en:"Economic policy in which the state actively shapes the economy."},
+{en:"Endogenous",hu:"endogén (belülről meghatározott)",def_hu:"A modellen / rendszeren belül meghatározott, nem kívülről adott.",def_en:"Determined within the model/system, not given from outside."}],
+quiz:[
+{type:"mc",q:{hu:"A növekedési modell melyik tényezőjét erősíti a tömegoktatás?",en:"Which factor of the growth model does mass education strengthen?"},
+opts:{hu:["h (humántőke)","k (fizikai tőke)","α"],en:["h (human capital)","k (physical capital)","α"]},a:0,
+ex:{hu:"Oktatás → h.",en:"Education → h."}},
+{type:"mc",q:{hu:"Melyik a k (fizikai tőke) növelésének történelmi példája?",en:"Which is a historical example of raising k (physical capital)?"},
+opts:{hu:["Amerikai csatornák és vasutak, német bankok","Meidzsi tömegoktatás","Exportcélok Dél-Koreában"],en:["US canals and railways, German banks","Meiji mass education","Export targets in South Korea"]},a:0,
+ex:{hu:"Infrastruktúra és beruházási bankok.",en:"Infrastructure and investment banks."}},
+{type:"num",q:{hu:"α = β = 1/3. Ha k és h is duplázódik, hányszorosára nő y? (két tizedes)",en:"α = β = 1/3. If both k and h double, by what factor does y rise? (two decimals)"},a:1.59,tol:0.02,
+hint:{hu:"2^(2/3)",en:"2^(2/3)"},ex:{hu:"2^(2/3) ≈ 1,59.",en:"2^(2/3) ≈ 1.59."}},
+{type:"mc",q:{hu:"Mi a „történelmi tanulság” a védelemről és a tervezésről?",en:"What is the “historical take-away” on protection and planning?"},
+opts:{hu:["Nem garantálták a sikert; egyetlen politika sem mindig szükséges vagy elégséges","Mindig sikerhez vezettek","Mindig kudarchoz vezettek"],en:["They did not guarantee success; no single policy is always necessary or sufficient","They always led to success","They always failed"]},a:0,
+ex:{hu:"A politika kialakítása számít.",en:"Policy design matters."}},
+{type:"mc",q:{hu:"Miért lehetnek a tényezőárak „endogének”?",en:"Why can factor prices be “endogenous”?"},
+opts:{hu:["Mert pl. a bevándorlási politika, a közlekedés és a piacméret is alakítja őket","Mert a természet rögzíti őket","Mert csak a technológia számít"],en:["Because e.g. immigration policy, transport and market size shape them","Because nature fixes them","Because only technology matters"]},a:0,
+ex:{hu:"Így a kormánynak nagy szerepe lehet.",en:"So government can play a large role."}}]},
+/* 8 */
+{title:{hu:"Vámok kontra szabad kereskedelem; a holtteher-veszteség",en:"Tariffs versus free trade; the deadweight loss"},
+body:{
+hu:`<h4>Komparatív előny kontra standard modell – a feszültség</h4>
+<ul><li>A komparatív előny szerint a <b>specializáció és a kereskedelem</b> jó a növekedésnek és a termelésnek ⇒ a kereskedelmet támogató politika – a <b>szabad kereskedelem</b> – jó, ezért a közgazdászok alacsony vámokat javasolnak.</li>
+<li>A standard modell szerint viszont a <b>vámok</b> – az importra kivetett adók – <b>segítettek</b> a mai gazdag országoknak meggazdagodni (19. század, de a 20. században is, pl. a kelet-ázsiai tigrisek, Dél-Korea).</li>
+<li>Hogyan illeszthető ez a komparatív előny modelljéhez (melyik feltevést kellene újragondolni)? És miért támogatják ma is a közgazdászok a szabad kereskedelmet?</li></ul>
+<p class="note">Allen ábrája a világ feldolgozóipari termeléséről emlékeztet: a birodalmi hatalmak által uralt országok (Kína, India) nem iparosodtak a 19. században.</p>
+<h4>Miért használnak az országok vámokat?</h4>
+<ul><li>A komparatív előny szerint a piacok jók ⇒ a standard tanács a <b>szabad kereskedelem</b>: minden akadály lebontása.</li>
+<li>A vám drágábbá teszi a kereskedelmet, és a <b>kereskedelem nyereségének elvesztésével</b> jár. (Vannak <b>nem vámjellegű akadályok</b> is, pl. az országok eltérő szabályozása.)</li>
+<li>Másképp: a vám <b>holtteher-veszteséget</b> okoz (pontosan úgy, mint egy ÁFA).</li>
+<li>Mégis a legtöbb ország vet ki vámot… miért?
+<ul><li><b>bevételszerzés</b>;</li>
+<li>bizonyos <b>csoportok támogatása</b>;</li>
+<li><b>függetlenség</b> stratégiai fontosságú területeken;</li>
+<li>a <b>csecsemőiparok</b> támogatása.</li></ul></li></ul>
+<h4>Vámok és gazdasági fejlődés</h4>
+<ul><li>Minta: a <b>birodalmi hatalmak által uralt</b> országok nem iparosodtak a 19. században.</li>
+<li>Utaló bizonyíték, hogy a <b>vámszabás képtelensége</b> komoly hátrány volt.</li>
+<li>De miért? Hiszen komparatív előnyük volt a mezőgazdaságban!
+<ul><li>A komparatív előny nem mondja meg, <b>hogyan oszlik meg a nyereség</b>.</li>
+<li><b>Csecsemőipar-érv</b>: az országok megváltoztathatják, miben van előnyük.</li></ul></li></ul>
+<h4>A holtteher-veszteség – kidolgozott példa</h4>
+${c08dwl("hu")}
+<div class="calc" data-say="Kitalált számok. A kereslet Q egyenlő száz mínusz P, a hazai kínálat Q egyenlő P mínusz húsz. Negyvenes világpiaci árnál hatvan egységet vesznek, ebből húsz hazai, negyven import. Tízes vám után az ár ötven: ötven egységet vesznek, harminc hazai, húsz import. A fogyasztók vesztesége a negyven és ötven közötti sáv a kereslet alatt: hatvan plusz ötven, osztva kettővel, szorozva tízzel, az ötszázötven. A hazai termelők nyeresége: húsz plusz harminc, osztva kettővel, szorozva tízzel, az kétszázötven. Az állam vámbevétele tíz szorozva húsz importtal, az kétszáz. Ötszázötven mínusz kétszázötven mínusz kétszáz, az száz: ez a holtteher-veszteség, amit senki sem kap meg. Két háromszögből áll: a túl drága hazai termelésből, ötven, és az elmaradt fogyasztásból, ötven."><b>Számolás (kitalált):</b> kereslet Q<sub>D</sub> = 100 − P, hazai kínálat Q<sub>S</sub> = P − 20, világpiaci ár 40, vám 10.<br>
+Vám nélkül (P = 40): Q<sub>D</sub> = 60, Q<sub>S</sub> = 20, import = 40.<br>
+Vámmal (P = 50): Q<sub>D</sub> = 50, Q<sub>S</sub> = 30, import = 20.<br>
+Fogyasztói veszteség = (60 + 50) / 2 · 10 = <b>550</b><br>
+Termelői nyereség = (20 + 30) / 2 · 10 = <b>250</b><br>
+Vámbevétel = 10 · 20 = <b>200</b><br>
+<b>Holtteher-veszteség</b> = 550 − 250 − 200 = <b>100</b> = ½ · 10 · 10 (túl drága hazai termelés) + ½ · 10 · 10 (elmaradt fogyasztás).</div>`,
+en:`<h4>Comparative advantage versus the standard model – the tension</h4>
+<ul><li>Comparative advantage tells us <b>specialisation and trade</b> are good for growth and production ⇒ policies supporting trade – <b>free trade</b> – are good, so economists recommend low tariffs.</li>
+<li>The standard model says <b>tariffs</b> – a tax on imports – <b>helped</b> today's rich countries become rich (19th century, but also 20th-century industrialisations, e.g. the East Asian tigers, South Korea).</li>
+<li>How can we fit this with comparative advantage (which assumptions should we reconsider)? And why do economists still support free trade today?</li></ul>
+<p class="note">Allen's world manufacturing figure reminds us: countries dominated by imperial powers (China, India) failed to industrialise in the 19th century.</p>
+<h4>Why do countries use tariffs?</h4>
+<ul><li>Comparative advantage tells us markets are good ⇒ the standard advice is <b>free trade</b>: remove any barriers to trade.</li>
+<li>A tariff makes trade more costly and means <b>losing gains from trade</b>. (There are also <b>non-tariff barriers</b>, e.g. differences in regulation across countries.)</li>
+<li>Another way of looking at it: tariffs create a <b>deadweight loss</b> (exactly the same as adding VAT).</li>
+<li>But most countries impose tariffs… why?
+<ul><li><b>revenue raising</b>;</li>
+<li>to <b>support particular groups</b>;</li>
+<li><b>independence</b> in areas of strategic importance;</li>
+<li>to support <b>infant industries</b>.</li></ul></li></ul>
+<h4>Tariffs and economic development</h4>
+<ul><li>Pattern: countries <b>dominated by imperial powers</b> failed to industrialise in the 19th century.</li>
+<li>Suggestive evidence that the <b>inability to set tariffs</b> was a major drawback.</li>
+<li>But why? After all, they had a comparative advantage in agriculture!
+<ul><li>Comparative advantage doesn't tell us <b>how the gains are distributed</b>.</li>
+<li><b>Infant-industry argument</b>: countries can change their area of advantage.</li></ul></li></ul>
+<h4>The deadweight loss – a worked example</h4>
+${c08dwl("en")}
+<div class="calc" data-say="Invented numbers. Demand is Q equals one hundred minus P; domestic supply is Q equals P minus twenty. At the world price of forty, sixty units are bought: twenty domestic and forty imported. With a tariff of ten the price is fifty: fifty units are bought, thirty domestic and twenty imported. Consumers lose the band between forty and fifty under demand: sixty plus fifty, divided by two, times ten, that is five hundred and fifty. Domestic producers gain twenty plus thirty, divided by two, times ten, that is two hundred and fifty. Government tariff revenue is ten times twenty imports, that is two hundred. Five hundred and fifty minus two hundred and fifty minus two hundred is one hundred: the deadweight loss that nobody receives. It is two triangles: too-expensive domestic production, fifty, and lost consumption, fifty."><b>Calculation (invented):</b> demand Q<sub>D</sub> = 100 − P, domestic supply Q<sub>S</sub> = P − 20, world price 40, tariff 10.<br>
+No tariff (P = 40): Q<sub>D</sub> = 60, Q<sub>S</sub> = 20, imports = 40.<br>
+With tariff (P = 50): Q<sub>D</sub> = 50, Q<sub>S</sub> = 30, imports = 20.<br>
+Consumer loss = (60 + 50) / 2 · 10 = <b>550</b><br>
+Producer gain = (20 + 30) / 2 · 10 = <b>250</b><br>
+Tariff revenue = 10 · 20 = <b>200</b><br>
+<b>Deadweight loss</b> = 550 − 250 − 200 = <b>100</b> = ½ · 10 · 10 (too-costly domestic production) + ½ · 10 · 10 (lost consumption).</div>`},
+terms:[
+{en:"Non-tariff barrier",hu:"nem vámjellegű akadály",def_hu:"Kereskedelmi akadály, amely nem vám (pl. eltérő szabályozás, kvóta).",def_en:"A trade barrier that is not a tariff (e.g. different regulations, quotas)."},
+{en:"Deadweight loss",hu:"holtteher-veszteség",def_hu:"Az a jóléti veszteség, amelyet senki sem nyer meg (pl. vám vagy adó miatt).",def_en:"The welfare loss that nobody gains (e.g. due to a tariff or tax)."},
+{en:"Tariff revenue",hu:"vámbevétel",def_hu:"Az állam bevétele a vámból: vám × importált mennyiség.",def_en:"Government income from the tariff: tariff × imported quantity."},
+{en:"Consumer surplus",hu:"fogyasztói többlet",def_hu:"Amennyivel többet érne a fogyasztóknak a termék, mint amennyit fizetnek érte.",def_en:"How much more a good is worth to consumers than what they pay."},
+{en:"Strategic independence",hu:"stratégiai függetlenség",def_hu:"Kritikus területeken (pl. élelmiszer, fegyver) ne függjön az ország külföldtől.",def_en:"Not depending on foreign suppliers in critical areas (e.g. food, arms)."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik NEM ok arra, hogy egy ország vámot vessen ki?",en:"Which is NOT a reason for a country to impose tariffs?"},
+opts:{hu:["A kereskedelem nyereségének növelése","Bevételszerzés","Csecsemőiparok támogatása"],en:["Increasing the gains from trade","Raising revenue","Supporting infant industries"]},a:0,
+ex:{hu:"A vám csökkenti a kereskedelem nyereségét.",en:"Tariffs reduce the gains from trade."}},
+{type:"num",q:{hu:"A példában (vám 10, import vámmal 20) mennyi a vámbevétel?",en:"In the example (tariff 10, imports with tariff 20), what is tariff revenue?"},a:200,tol:0,
+hint:{hu:"vám · import",en:"tariff · imports"},ex:{hu:"10 · 20 = 200.",en:"10 · 20 = 200."}},
+{type:"num",q:{hu:"A példában mennyi a holtteher-veszteség?",en:"In the example, what is the deadweight loss?"},a:100,tol:0,
+hint:{hu:"550 − 250 − 200",en:"550 − 250 − 200"},ex:{hu:"100 (két 50-es háromszög).",en:"100 (two triangles of 50)."}},
+{type:"num",q:{hu:"Kereslet Q = 100 − P, hazai kínálat Q = P − 20, ár vámmal 60. Mennyi az import?",en:"Demand Q = 100 − P, domestic supply Q = P − 20, price with tariff 60. What are imports?"},a:0,tol:0,
+hint:{hu:"Q_D = 40, Q_S = 40",en:"Q_D = 40, Q_S = 40"},ex:{hu:"40 − 40 = 0: ez már tiltó vám.",en:"40 − 40 = 0: a prohibitive tariff."}},
+{type:"mc",q:{hu:"Milyen mintát mutat a 19. század a vámokról?",en:"What 19th-century pattern concerns tariffs?"},
+opts:{hu:["A birodalmi hatalmak által uralt, vámot szabni nem tudó országok nem iparosodtak","A vámokat szabó országok mind elszegényedtek","A vámoknak nem volt hatásuk"],en:["Countries dominated by imperial powers, unable to set tariffs, failed to industrialise","All countries setting tariffs became poor","Tariffs had no effect"]},a:0,
+ex:{hu:"Pl. India, Kína.",en:"E.g. India, China."}}]},
+/* 9 */
+{title:{hu:"A csecsemőipar-érv és problémái; összefoglalás",en:"The infant-industry argument and its problems; summary"},
+body:{
+hu:`<h4>Miért vám? A csecsemőipar-érv</h4>
+<ul><li>Megkérdőjelezi, hogy a komparatív előny <b>változatlan</b> (gyakorlás közbeni tanulás):
+<ul><li>Ricardo az éghajlatra alapozta érvét – a technológia más lehet;</li>
+<li>talán a komparatív előny változhat, főleg ha van <b>gyakorlás közbeni tanulás</b> a termelésben.</li></ul></li>
+<li><b>A csecsemőipar-érv:</b>
+<ul><li>kezdetben egy új iparág (cég) nagyon <b>nem hatékony</b>;</li>
+<li>ezért magas a költsége, és nem tud versenyezni a nemzetközi piacon (pl. amerikai textilcégek 1800-ban);</li>
+<li>szabad kereskedelem mellett a cégek tönkremennek;</li>
+<li>de idővel <b>hatékonnyá válnának</b>, ha nem mennének csődbe: <b>gyakorlás közbeni tanulás</b> (hatékonyság a termelés révén) és <b>méretgazdaságosság</b> (a nagyobb termelés olcsóbb).</li></ul></li>
+<li>Ezen iparágak felnevelésével egy ország komparatív előnye <b>megváltozhat</b>: pl. mezőgazdaságból iparba.</li></ul>
+${c08infant("hu")}
+<div class="calc" data-say="Kitalált számpélda. A világpiaci ár száz. A hazai csecsemőipar költsége az első évben százötven, és évente tízzel csökken. Ötven százalékos vám mellett a hazai termelés túléli. Ha évente ezer darabot vesznek, a fogyasztók az első öt évben, a háromszögnek megfelelően, kb. ötven, negyven, harminc, húsz és tíz egységgel fizetnek többet darabonként: összesen százötven szorozva ezerrel, vagyis százötvenezer. Ha a hazai költség később nyolcvanra esik, az húsz megtakarítás darabonként, évi húszezer. Százötvenezer osztva húszezerrel, az hét és fél év: ennyi idő alatt térül meg a védelem, de csak akkor, ha a vámot tényleg lebontják, és az iparág tényleg versenyképes lesz."><b>Számolás – megéri-e? (kitalált)</b><br>
+Világpiaci ár = 100. Hazai költség: 150, 140, 130, 120, 110, 100 … (évente −10), később 80-ig esik. Évente 1000 darabot vesznek.<br>
+A védelem költsége az első 5 évben (a fogyasztó a hazai költséget fizeti): (50 + 40 + 30 + 20 + 10) · 1000 = <b>150 000</b><br>
+Későbbi nyereség, ha a költség 80: (100 − 80) · 1000 = <b>20 000 / év</b><br>
+Megtérülés: 150 000 / 20 000 = <b>7,5 év</b> – <i>de csak ha</i> a vámot lebontják, és az iparág tényleg versenyképes lesz.</div>
+<h4>A csecsemőipar-érv problémái</h4>
+<ul><li>Elméletben remekül hangzik, és a standard modell + a kelet-ázsiai tigrisek szerint a gyakorlatban is működött. Akkor miért támogatják a közgazdászok a szabad kereskedelmet?</li>
+<li><b>A vámok nem ingyenesek:</b>
+<ul><li>folyamatos veszteség a fogyasztóknak: <b>drágább</b> termékek;</li>
+<li>elvész a komparatív előny szerinti specializáció nyeresége;</li>
+<li>ez a költség <b>nagyobb</b>, mint a magasabb adóbevétel és a cégek profitjának közvetlen haszna (<b>holtteher-veszteség</b>).</li></ul></li>
+<li>Hogy a támogatás indokolt legyen, ezt a veszteséget valamikor <b>kompenzálnia kell</b> a jövőbeli növekedésnek: a vámot <b>lebontják</b>, és az iparág nemzetközileg versenyképes lesz. Meg fog ez történni?</li></ul>
+<p><b>Okok a szkepszisre:</b></p>
+<ul><li><b>Ösztönzők:</b> mi ösztönzi a cégeket a hatékonyságra – különösen, ha a hatékonyság jutalma a védelem <b>elvesztése</b>?</li>
+<li><b>Információs problémák:</b> honnan tudja a kormány, mely iparágakat / cégeket válassza? Honnan tudja a jövő nemzetközi termelési mintáit, technológiáit?</li>
+<li><b>Lobbizás / klientelizmus:</b> a vámokkal nem hatékony cégeket is védhetnek – korrupció vagy az iparág általi „foglyul ejtés” (elfogult információ) miatt.</li>
+<li>Miért nem finanszírozhatják a beruházást a <b>magánbefektetők</b>, ha az tényleg megtérül?</li></ul>
+<div class="box"><b>Vizsgára:</b><br>
+<b>Fogalmak:</b> „nagy lökés” iparosítás; fejlesztő állam; vámok és csecsemőipar-védelem.<br>
+<b>Empirikus minták / történelmi események:</b> a 19. századi standard modell (USA, Németország, Japán); a 20. századi államvezérelt iparosítás (Szovjetunió, Latin-Amerika, Kelet-Ázsia).<br>
+<b>Fogalmi összefüggések:</b> kormányzati politika és a neoklasszikus modell (A, k, h); változó komparatív előny – a csecsemőipar-érv; a protekcionizmus költségei és kockázatai.<br>
+<b>Számolás:</b> ár vámmal, átlagköltség és méret (AC = F/Q + c), holtteher-veszteség, a csecsemőipar-védelem megtérülése.</div>`,
+en:`<h4>Why use tariffs? The infant-industry argument</h4>
+<ul><li>It questions the idea that comparative advantage is <b>unchanging</b> (learning by doing):
+<ul><li>Ricardo based his argument on climate – technology might be different;</li>
+<li>perhaps comparative advantage can change, particularly if there is <b>learning by doing</b> in production.</li></ul></li>
+<li><b>The infant-industry argument:</b>
+<ul><li>at the beginning, a new industry (company) will be very <b>inefficient</b>;</li>
+<li>as a result it has high costs and cannot compete in an international market (e.g. American textile companies in 1800);</li>
+<li>with free trade, firms will go out of business;</li>
+<li>but eventually they would <b>become efficient</b>, if they don't go bankrupt: <b>learning by doing</b> (efficiency through production) and <b>economies of scale</b> (larger-scale production is cheaper).</li></ul></li>
+<li>By growing these industries, a country's comparative advantage can <b>change</b>: e.g. from agriculture to industry.</li></ul>
+${c08infant("en")}
+<div class="calc" data-say="An invented numerical example. The world price is one hundred. The domestic infant industry's cost is one hundred and fifty in the first year, falling by ten each year. With a fifty percent tariff, domestic production survives. If one thousand units are bought each year, in the first five years consumers pay roughly fifty, forty, thirty, twenty and ten more per unit, following the triangle: in total one hundred and fifty times one thousand, that is one hundred and fifty thousand. If the domestic cost later falls to eighty, that is a saving of twenty per unit, twenty thousand a year. One hundred and fifty thousand divided by twenty thousand is seven and a half years: that is how long protection takes to pay back, but only if the tariff is really removed and the industry really becomes competitive."><b>Calculation – does it pay? (invented)</b><br>
+World price = 100. Domestic cost: 150, 140, 130, 120, 110, 100 … (−10 a year), later falling to 80. 1,000 units bought each year.<br>
+Cost of protection in the first 5 years (consumers pay the domestic cost): (50 + 40 + 30 + 20 + 10) · 1,000 = <b>150,000</b><br>
+Later gain if cost is 80: (100 − 80) · 1,000 = <b>20,000 per year</b><br>
+Payback: 150,000 / 20,000 = <b>7.5 years</b> – <i>but only if</i> the tariff is removed and the industry really becomes competitive.</div>
+<h4>Infant-industry argument: problems</h4>
+<ul><li>It sounds great in theory, and the standard model + East Asian tigers suggest it worked in practice. So why do economists support free trade?</li>
+<li><b>Tariffs are not cost-free:</b>
+<ul><li>continuous losses to consumers: <b>higher cost</b> of goods;</li>
+<li>loss of the gains from specialisation under comparative advantage;</li>
+<li>this cost <b>outweighs</b> the direct benefit of higher tax revenue and firms' profits (<b>deadweight loss</b>).</li></ul></li>
+<li>For infant-industry support to be justified, at some point this loss must be <b>compensated</b> by future growth: tariffs <b>removed</b> and the industry internationally competitive. Will this happen?</li></ul>
+<p><b>Reasons to be sceptical:</b></p>
+<ul><li><b>Incentives:</b> what are firms' incentives to become efficient – particularly if the result of efficiency is <b>losing</b> government protection?</li>
+<li><b>Informational problems:</b> how does government know which industries / firms to choose? How can it know future international production patterns and technologies?</li>
+<li><b>Lobbying / cronyism:</b> tariffs can be used to protect inefficient firms – through corruption or industry capture (biased information from industry).</li>
+<li>Why can't <b>private investors</b> finance the investment, if it really pays off?</li></ul>
+<div class="box"><b>For the exam:</b><br>
+<b>Key terms:</b> big-push industrialisation; the Development State; tariffs and infant-industry protection.<br>
+<b>Empirical patterns / historical events:</b> the 19th-century standard model (US, Germany, Japan); 20th-century state-led industrialisation (USSR, Latin America, East Asia).<br>
+<b>Concepts:</b> government policies and the neoclassical growth model (A, k, h); changing comparative advantage – the infant-industry argument; costs and risks of protectionism.<br>
+<b>Calculations:</b> price with a tariff, average cost and scale (AC = F/Q + c), deadweight loss, payback of infant-industry protection.</div>`},
+terms:[
+{en:"Infant industry",hu:"csecsemőipar",def_hu:"Új, még nem hatékony iparág, amely idővel versenyképessé válhat.",def_en:"A new, not yet efficient industry that may become competitive over time."},
+{en:"Infant-industry argument",hu:"csecsemőipar-érv",def_hu:"Az érv, hogy az új iparágakat ideiglenesen védeni kell, amíg tanulással és mérettel versenyképessé válnak.",def_en:"The argument that new industries should be protected temporarily until learning and scale make them competitive."},
+{en:"Cronyism",hu:"klientelizmus (haverkapitalizmus)",def_hu:"A politikai kapcsolatokkal rendelkező cégek előnyben részesítése.",def_en:"Favouring politically connected firms."},
+{en:"Industry capture",hu:"az iparág általi foglyul ejtés",def_hu:"A szabályozó/kormány az iparág érdekeit szolgálja, mert tőle kap (elfogult) információt.",def_en:"The regulator/government serves the industry's interests because it relies on its (biased) information."},
+{en:"Protectionism",hu:"protekcionizmus",def_hu:"A hazai termelők védelme a külföldi versennyel szemben.",def_en:"Protecting domestic producers from foreign competition."}],
+quiz:[
+{type:"mc",q:{hu:"Mi a csecsemőipar-érv lényege?",en:"What is the core of the infant-industry argument?"},
+opts:{hu:["Az új iparágakat ideiglenesen védeni kell, amíg tanulással és mérettel versenyképessé válnak","A vámokat örökre fenn kell tartani","A szabad kereskedelem mindig jobb"],en:["New industries should be protected temporarily until learning and scale make them competitive","Tariffs should be kept forever","Free trade is always better"]},a:0,
+ex:{hu:"A komparatív előny így megváltozhat.",en:"Comparative advantage can thus change."}},
+{type:"num",q:{hu:"A védelem 150 000-be került, a későbbi nyereség évi 30 000. Hány év alatt térül meg?",en:"Protection cost 150,000; the later gain is 30,000 a year. How many years to pay back?"},a:5,tol:0,
+hint:{hu:"150 000 / 30 000",en:"150,000 / 30,000"},ex:{hu:"5 év.",en:"5 years."}},
+{type:"mc",q:{hu:"Melyik az ösztönzési probléma a csecsemőipar-védelemnél?",en:"Which is the incentive problem with infant-industry protection?"},
+opts:{hu:["Ha a cég hatékony lesz, elveszíti a védelmet – ezért nem érdeke hatékonnyá válni","A cégek túl gyorsan tanulnak","A fogyasztók túl keveset fizetnek"],en:["If the firm becomes efficient it loses protection – so it has no interest in becoming efficient","Firms learn too fast","Consumers pay too little"]},a:0,
+ex:{hu:"Ezen kívül: információs probléma és lobbizás.",en:"Also: information problems and lobbying."}},
+{type:"mc",q:{hu:"Melyik információs probléma?",en:"Which is an informational problem?"},
+opts:{hu:["A kormány nem tudja, mely iparágakat válassza","A cégek nem ismerik a saját költségeiket","A fogyasztók nem látják az árakat"],en:["Government does not know which industries to pick","Firms don't know their own costs","Consumers can't see prices"]},a:0,
+ex:{hu:"És a jövő technológiáit sem látja előre.",en:"Nor can it foresee future technologies."}},
+{type:"text",q:{hu:"Hogy nevezzük azt a jóléti veszteséget, amelyet a vám okoz és senki sem nyer meg? (angolul vagy magyarul)",en:"What is the welfare loss caused by a tariff that nobody gains called?"},a:{hu:["holtteher-veszteség","holtteher veszteség","deadweight loss"],en:["deadweight loss","dead-weight loss","deadweight"]},
+ex:{hu:"Holtteher-veszteség (deadweight loss).",en:"Deadweight loss."}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
