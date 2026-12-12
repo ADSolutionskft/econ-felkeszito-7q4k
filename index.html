@@ -375,6 +375,15 @@ const MODULES=[
  {from:17,to:20,hu:"5. modul · Állam és nemzetközi gazdaság",en:"Module 5 · Government and the international economy"}];
 const TITLES={1:["Bevezetés: a gazdaságtörténet rövid áttekintése","Introduction: a brief tour of economic history"],2:["Földrajz és gazdasági fejlődés","Geography and economic development"],3:["Intézmények és gazdasági fejlődés","Institutions and economic development"],4:["A malthusi csapda","The Malthusian trap"],5:["Az ipari forradalom","The Industrial Revolution"],6:["Modern gazdasági növekedés: konvergencia és divergencia","Modern economic growth: convergence and divergence"],7:["Konvergencia, divergencia és nemzetközi kereskedelem","Convergence, divergence and international trade"],8:["Az állam szerepe a felzárkózásban","The role of government in convergence"],9:["A kereslet–kínálat modell","The demand and supply framework"],10:["Állami beavatkozás a kereslet–kínálat modellben","Government policy in the demand and supply model"],11:["Fogyasztói döntések","Consumer decision-making"],12:["Vállalati döntések","Firm decision-making"],13:["Piaci kudarcok","Market failures"],14:["További piaci kudarcok","More market failure"],15:["Stratégiai interakció és társadalmi dilemmák","Strategic interaction and social dilemmas"],16:["Játékelmélet, társas preferenciák és várakozások","Game theory, social preferences and beliefs"],17:["Makrogazdasági politika","Macroeconomic policy"],18:["Makrogazdasági válságok és az állam","Macroeconomic crises and the state"],19:["Állam és egyenlőtlenség","Government and inequality"],20:["Globalizáció és egyenlőtlenség","Globalization and inequality"]};
 
+
+/* ---------- glossary (auto-built from section terms) ---------- */
+function variants(x){const out=new Set();String(x).split(/[\/,;]| or | vagy /).forEach(v=>{v=v.replace(/\(.*?\)/g,"").trim();if(v)out.add(v);});out.add(String(x).replace(/\(.*?\)/g,"").trim());return [...out];}
+function addGlossary(les){if(les.blocks.some(b=>b.gloss))return;const terms=[];les.blocks.forEach(b=>(b.terms||[]).forEach(t=>terms.push(t)));if(!terms.length)return;
+  const quiz=terms.map(t=>({type:"text",q:{hu:`Hogy mondjuk angolul: <b>${t.hu}</b>? <span class="muted">(${t.def_hu})</span>`,en:`Which term means: <b>${t.def_en}</b>?`},
+    a:{hu:variants(t.en),en:variants(t.en)},hint:{hu:"Kezdőbetű: "+t.en.trim()[0]+"…",en:"First letter: "+t.en.trim()[0]+"…"},ex:{hu:`${t.en} = ${t.hu}`,en:`${t.en} (${t.hu})`}}));
+  les.blocks.push({gloss:true,noAudio:true,title:{hu:"Szószedet és szószedet-kvíz",en:"Glossary and glossary quiz"},
+    body:{hu:`<p>Az előadás összes fontos fogalma magyarul és angolul. A vizsga angol nyelvű, ezért a kvízben az <b>angol</b> kifejezést kell beírnod.</p>`,en:`<p>All key terms of this lecture in English and Hungarian. Type the <b>English</b> term in the quiz.</p>`},terms,quiz});}
+
 /* ---------- state ---------- */
 const KEY="lillus-econ-v1";
 let S=JSON.parse(localStorage.getItem(KEY)||"{}");
@@ -401,6 +410,7 @@ function render(){
   updScore();
   const app=document.getElementById("app");
   if(view.page==="home"){app.innerHTML=homeHTML();document.getElementById("player").style.display="none";return;}
+  if(view.page==="gloss"){app.innerHTML=glossHTML();document.getElementById("player").style.display="none";const f=document.getElementById("gsearch");f.oninput=()=>{const v=norm(f.value);document.querySelectorAll("#gtab tr[data-k]").forEach(r=>r.style.display=!v||r.dataset.k.includes(v)?"":"none");};return;}
   const les=LESSONS.find(l=>l.id===view.id);app.innerHTML=lessonHTML(les);bindQuiz(les);
   document.getElementById("player").style.display="block";
 }
@@ -408,12 +418,17 @@ function both(fn){ // returns html in selected language layout
   if(S.lang==="both")return `<div class="cols"><div class="col"><div class="lang">MAGYAR</div>${fn("hu")}</div><div class="col"><div class="lang">ENGLISH</div>${fn("en")}</div></div>`;
   return fn(S.lang);
 }
+function glossHTML(){const en=S.lang==="en";let rows="";
+  LESSONS.forEach(l=>{const g=l.blocks.find(b=>b.gloss);if(!g)return;g.terms.forEach(t=>{rows+=`<tr data-k="${esc(norm(t.en+t.hu+t.def_hu+t.def_en))}"><td><b>${esc(t.en)}</b></td><td>${esc(t.hu)}</td><td>${esc(en?t.def_en:t.def_hu)}</td><td class="muted">${l.n}.</td></tr>`;});});
+  return `<div class="card"><a href="#" onclick="go('home');return false">← ${en?"All lectures":"Összes előadás"}</a><h1>${en?"Full glossary":"Teljes szószedet"}</h1>
+  <input id="gsearch" class="ans" style="width:100%;margin:8px 0" placeholder="${en?"Search…":"Keresés…"}">
+  <table class="terms" id="gtab"><tr><th>English</th><th>Magyar</th><th>${en?"Meaning":"Jelentés"}</th><th>${en?"Lect.":"Ea."}</th></tr>${rows}</table></div>`;}
 function homeHTML(){
   const en=S.lang==="en";
   let h=`<div class="card"><h1>${en?"Exam preparation":"Vizsgafelkészítő"}</h1>
   <p>${en?"Each lecture is summarised in plain language, with key terms and calculations explained. After every section there is a short quiz: you only move on once you give the correct answer. First round in Hungarian, then the same questions in English.":"Minden előadás közérthető kivonata, a fogalmak és a számolások magyarázatával. Minden szakasz végén rövid kvíz van: csak a helyes válasz után léphetsz tovább. Előbb magyar kör, utána ugyanez angolul."}</p>
   <div class="box"><b>${en?"About the exam":"A vizsgáról"}</b><br>${en?"Final exam in January, in person, written: multiple choice + short open questions. Calculator and paper notes allowed. Final exam = 75% (midterm 25%), or the final alone if that is better. <b>The exam is based on the slides</b>; the CORE textbook is optional.":"Januári írásbeli záróvizsga, személyesen: feleletválasztós + rövid kifejtős kérdések. Számológép és papír jegyzet használható. A záróvizsga 75%, a midterm 25% (vagy csak a záróvizsga, ha az jobb). <b>A vizsga a diák anyagára épül</b>, a CORE tankönyv csak ajánlott."}</div>
-  <p class="note">${en?"Points: 10 for a correct first try, 5 for the second, 1 after that. Progress is saved in this browser.":"Pontozás: első próbára helyes válasz 10 pont, másodikra 5, utána 1. A haladás ebben a böngészőben mentődik."}</p></div>`;
+  <p><button class="btn ghost" onclick="go('gloss')">📖 ${en?"Full glossary (all lectures)":"Teljes szószedet (minden előadás)"}</button></p><p class="note">${en?"Points: 10 for a correct first try, 5 for the second, 1 after that. Progress is saved in this browser.":"Pontozás: első próbára helyes válasz 10 pont, másodikra 5, utána 1. A haladás ebben a böngészőben mentődik."}</p></div>`;
   for(const m of MODULES){
     h+=`<div class="module">${en?m.en:m.hu}</div><div class="lessons">`;
     for(let n=m.from;n<=m.to;n++){
@@ -444,7 +459,7 @@ function lessonHTML(les){
   let unlocked=true;
   les.blocks.forEach((b,bi)=>{
     const lockedNow=!unlocked;
-    h+=`<div class="card" id="blk${bi}"><div class="blockhead"><div class="blocknum">${en?"Section":"Szakasz"} ${bi+1} / ${les.blocks.length}</div><button class="play" onclick="playFrom(${bi})">🔊 ${en?"Listen":"Meghallgatom"}</button></div>`;
+    h+=`<div class="card" id="blk${bi}"><div class="blockhead"><div class="blocknum">${en?"Section":"Szakasz"} ${bi+1} / ${les.blocks.length}</div>${b.noAudio?"":`<button class="play" onclick="playFrom(${bi})">🔊 ${en?"Listen":"Meghallgatom"}</button>`}</div>`;
     h+=`<div class="${lockedNow?"locked":""}"><div class="readable" data-bi="${bi}">${both(l=>`<h2>${esc(b.title[l])}</h2>${blockBody(b,l)}`)}</div>`;
     h+=lockedNow?"":quizHTML(les,b,bi,round);
     h+=`</div>${lockedNow?`<div class="lockmsg">🔒 ${en?"Answer the previous quiz correctly to unlock":"Az előző szakasz kvízének helyes kitöltése után nyílik meg"}</div>`:""}</div>`;
@@ -497,12 +512,12 @@ function audioSrc(bi,lang){const k=akey(bi,lang);if(window.AUDIO&&AUDIO[k])retur
 function playFrom(bi){
   const les=LESSONS.find(l=>l.id===view.id);const lang=document.getElementById("pLang").value;
   stopAll();tts={queue:[],idx:0,bi,playing:true,paused:false,lang,tok:Math.random()};
-  const src=audioSrc(bi,lang);
+  const src=les.blocks[bi].noAudio?null:audioSrc(bi,lang);if(les.blocks[bi].noAudio){tts.playing=false;updPlayer();return;}
   if(src){mode="audio";AUD.src=src;AUD.playbackRate=parseFloat(document.getElementById("pRate").value);AUD.play().catch(()=>{});mark();updPlayer();return;}
   mode="tts";if(!synth){alert("Ez a böngésző nem tud felolvasni.");return;}
   tts.queue=sentences(blockText(les,bi,lang));speakNext();}
 function mark(){document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));const r=document.querySelector(`.readable[data-bi="${tts.bi}"]`);if(r){r.classList.add("speaking");r.scrollIntoView({behavior:"smooth",block:"start"});}}
-function nextBlock(){const les=LESSONS.find(l=>l.id===view.id);const nb=tts.bi+1;if(nb<les.blocks.length)playFrom(nb);else{tts.playing=false;updPlayer();document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));}}
+function nextBlock(){const les=LESSONS.find(l=>l.id===view.id);const nb=tts.bi+1;if(nb<les.blocks.length&&!les.blocks[nb].noAudio)playFrom(nb);else{tts.playing=false;updPlayer();document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));}}
 AUD.onended=()=>{if(mode==="audio"&&tts.playing)nextBlock();};
 AUD.ontimeupdate=()=>{if(mode==="audio"&&AUD.duration){const f=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");document.getElementById("pTime").textContent=f(AUD.currentTime)+" / "+f(AUD.duration);}};
 function stopAll(){if(synth)synth.cancel();AUD.pause();}
@@ -525,6 +540,7 @@ document.getElementById("pFwd").onclick=()=>{if(mode==="audio")AUD.currentTime=M
 document.getElementById("pRate").value=S.rate;document.getElementById("pRate").onchange=e=>{S.rate=e.target.value;save();AUD.playbackRate=parseFloat(S.rate);if(mode==="tts"&&tts.playing&&!tts.paused){tts.tok=Math.random();synth.cancel();speakNext();}};
 document.getElementById("pLang").onchange=()=>{if(tts.playing)playFrom(tts.bi);};
 if(synth)synth.onvoiceschanged=()=>{};
+LESSONS.forEach(addGlossary);LESSONS.sort((a,b)=>a.n-b.n);
 setLang(S.lang);
 </script>
 </body>
