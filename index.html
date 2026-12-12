@@ -1029,6 +1029,770 @@ opts:{hu:["Ausztrália","Egyik sem","Csak Portugália"],en:["Australia","None","
 ex:{hu:"Ausztrália, Új-Zéland, Argentína (1913-ig).",en:"Australia, New Zealand, Argentina (until 1913)."}}]}
 ]});
 
+const c04arrow=`<defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c04mpl(l){const L=[0,1,2,3,4],Y=[0,10,15,18,19];const X=v=>50+v*90,YY=v=>200-v*8.5;
+const T=l==="hu"?["Termelés (Y)","Munkások száma (L)","+10","+5","+3","+1","csökkenő határtermék"]:["Output (Y)","Number of workers (L)","+10","+5","+3","+1","diminishing marginal product"];
+return `<figure><svg viewBox="0 0 460 240" width="100%" style="max-width:460px">${c04arrow}<line x1="50" y1="200" x2="440" y2="200" stroke="#1f2328" marker-end="url(#ar4)"/><line x1="50" y1="200" x2="50" y2="15" stroke="#1f2328" marker-end="url(#ar4)"/>
+<polyline points="${L.map((v,i)=>X(v)+","+YY(Y[i])).join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+${L.map((v,i)=>`<circle cx="${X(v)}" cy="${YY(Y[i])}" r="5" fill="#1d5fa8"/><text x="${X(v)}" y="218" text-anchor="middle" font-size="12">${v}</text><text x="${X(v)-6}" y="${YY(Y[i])-10}" text-anchor="end" font-size="12">${Y[i]}</text>`).join("")}
+${[1,2,3,4].map(i=>`<text x="${(X(L[i-1])+X(L[i]))/2+8}" y="${(YY(Y[i-1])+YY(Y[i]))/2+18}" font-size="12" fill="#b3261e">${T[i+1]}</text>`).join("")}
+<text x="56" y="22" font-size="13">${T[0]}</text><text x="440" y="236" text-anchor="end" font-size="13">${T[1]}</text><text x="300" y="150" font-size="13" fill="#b3261e">${T[6]}</text></svg>
+<figcaption class="note">${l==="hu"?"Minden újabb munkás egyre kevesebbet tesz hozzá a termeléshez (a föld és a tőke rögzített).":"Each extra worker adds less and less to output (land and capital are fixed)."}</figcaption></figure>`;}
+function c04scissors(l){const T=l==="hu"?["Születési és halálozási ráta","Jövedelem / fő (y)","születési ráta","halálozási ráta","y* (létminimum)","Jövedelem / fő (y)","Népesség (N)","N*","technológia (A)"]:["Birth and death rates","Income per person (y)","birth rate","death rate","y* (subsistence)","Income per person (y)","Population (N)","N*","technology (A)"];
+const Ys=230;return `<figure><svg viewBox="0 0 460 430" width="100%" style="max-width:460px">${c04arrow}
+<line x1="60" y1="190" x2="440" y2="190" stroke="#1f2328" marker-end="url(#ar4)"/><line x1="60" y1="190" x2="60" y2="15" stroke="#1f2328" marker-end="url(#ar4)"/>
+<line x1="70" y1="170" x2="420" y2="40" stroke="#1d7a46" stroke-width="3"/><line x1="70" y1="40" x2="420" y2="170" stroke="#b3261e" stroke-width="3"/>
+<text x="425" y="40" font-size="12" fill="#1d7a46" text-anchor="end" dy="-6">${T[2]}</text><text x="100" y="72" font-size="12" fill="#b3261e">${T[3]}</text>
+<line x1="245" y1="105" x2="245" y2="${Ys+170}" stroke="#555" stroke-dasharray="5 4"/><text x="245" y="206" text-anchor="middle" font-size="12" font-weight="bold">${T[4]}</text>
+<text x="66" y="22" font-size="12">${T[0]}</text><text x="440" y="186" text-anchor="end" font-size="11">${T[1]}</text>
+<line x1="60" y1="${Ys+170}" x2="440" y2="${Ys+170}" stroke="#1f2328" marker-end="url(#ar4)"/><line x1="60" y1="${Ys+170}" x2="60" y2="${Ys+5}" stroke="#1f2328" marker-end="url(#ar4)"/>
+<path d="M90,${Ys+25} Q200,${Ys+80} 420,${Ys+150}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<line x1="60" y1="${Ys+87}" x2="245" y2="${Ys+87}" stroke="#555" stroke-dasharray="5 4"/><text x="54" y="${Ys+91}" text-anchor="end" font-size="12" font-weight="bold">N*</text>
+<text x="66" y="${Ys+14}" font-size="12">${T[6]}</text><text x="440" y="${Ys+186}" text-anchor="end" font-size="11">${T[5]}</text><text x="330" y="${Ys+105}" font-size="12" fill="#1d5fa8">${T[8]}</text></svg>
+<figcaption class="note">${l==="hu"?"A „malthusi olló”. Fent: ha y* fölött van a jövedelem, több a születés, mint a halál, így nő a népesség. Lent: nagyobb népesség ⇒ alacsonyabb jövedelem/fő (csökkenő hozadék). Hosszú távon a jövedelem mindig visszatér y*-ra, a népesség N*-ra.":"The “Malthusian scissors”. Top: if income is above y*, births exceed deaths and population grows. Bottom: a larger population ⇒ lower income per person (diminishing returns). In the long run income always returns to y* and population to N*."}</figcaption></figure>`;}
+function c04hockey(l){const T=l==="hu"?["Jövedelem / fő (stilizált)","Év","létminimum körüli szint évezredekig","ipari forradalom (≈1800)"]:["Income per person (stylized)","Year","around subsistence for millennia","Industrial Revolution (≈1800)"];
+const X=y=>60+(y+1000)/3000*380,Y=v=>200-v*16;const pts=[];for(let y=-1000;y<=2000;y+=25){let v=1+0.08*Math.sin(y/70)+0.06*Math.sin(y/23);if(y>1780)v+=Math.pow((y-1780)/220,2.2)*9.5;pts.push(X(y)+","+Y(v));}
+return `<figure><svg viewBox="0 0 470 250" width="100%" style="max-width:470px">${c04arrow}<line x1="60" y1="200" x2="450" y2="200" stroke="#1f2328" marker-end="url(#ar4)"/><line x1="60" y1="200" x2="60" y2="15" stroke="#1f2328" marker-end="url(#ar4)"/>
+<polyline points="${pts.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+${[-1000,0,1000,2000].map(y=>`<text x="${X(y)}" y="218" text-anchor="middle" font-size="12">${y}</text>`).join("")}
+<text x="66" y="22" font-size="13">${T[0]}</text><text x="450" y="238" text-anchor="end" font-size="13">${T[1]}</text>
+<text x="150" y="168" font-size="12" fill="#555">${T[2]}</text><line x1="${X(1800)}" y1="200" x2="${X(1800)}" y2="60" stroke="#b3261e" stroke-dasharray="5 4"/><text x="${X(1800)-6}" y="55" text-anchor="end" font-size="12" fill="#b3261e">${T[3]}</text></svg>
+<figcaption class="note">${l==="hu"?"A „hokiütő”: hosszú, lapos nyél (évezredekig nincs tartós növekedés), majd 1800 körül meredeken felfelé ívelő penge.":"The “hockey stick”: a long flat handle (no lasting growth for millennia), then a steep blade rising from about 1800."}</figcaption></figure>`;}
+function c04geom(l){const P=[1,2,4,8,16,32,64,128,256],F=[1,2,3,4,5,6,7,8,9];const X=i=>60+i*45,Y=v=>210-v*0.72;
+const T=l==="hu"?["Mennyiség (kiinduló = 1)","Időszak (pl. 25 évenként)","népesség: mértani (×2)","élelem: számtani (+1)"]:["Quantity (start = 1)","Period (e.g. every 25 years)","population: geometric (×2)","food: arithmetic (+1)"];
+return `<figure><svg viewBox="0 0 470 250" width="100%" style="max-width:470px">${c04arrow}<line x1="60" y1="210" x2="450" y2="210" stroke="#1f2328" marker-end="url(#ar4)"/><line x1="60" y1="210" x2="60" y2="15" stroke="#1f2328" marker-end="url(#ar4)"/>
+<polyline points="${P.map((v,i)=>X(i)+","+Y(v)).join(" ")}" fill="none" stroke="#b3261e" stroke-width="3"/><polyline points="${F.map((v,i)=>X(i)+","+Y(v)).join(" ")}" fill="none" stroke="#1d7a46" stroke-width="3"/>
+${P.map((v,i)=>`<text x="${X(i)}" y="226" text-anchor="middle" font-size="11">${i}</text>`).join("")}
+<text x="${X(8)-6}" y="${Y(256)+4}" text-anchor="end" font-size="12" fill="#b3261e">256</text><text x="${X(8)}" y="${Y(9)-8}" text-anchor="middle" font-size="12" fill="#1d7a46">9</text>
+<text x="66" y="22" font-size="13">${T[0]}</text><text x="450" y="244" text-anchor="end" font-size="12">${T[1]}</text>
+<text x="160" y="120" font-size="12" fill="#b3261e">${T[2]}</text><text x="105" y="194" font-size="12" fill="#1d7a46">${T[3]}</text></svg>
+<figcaption class="note">${l==="hu"?"Malthus érve: ha a népesség minden időszakban megduplázódik (1, 2, 4, 8 …), az élelem pedig csak eggyel nő (1, 2, 3, 4 …), akkor 8 időszak után 256 ember jut 9 egységnyi élelemre.":"Malthus's argument: if population doubles each period (1, 2, 4, 8 …) while food rises by only one unit (1, 2, 3, 4 …), after 8 periods 256 people share 9 units of food."}</figcaption></figure>`;}
+function c04tech(l){const T=l==="hu"?["Jövedelem / fő (y)","Népesség (N)","idő","y*","N* (régi)","N** (új, nagyobb)","technológiai javulás"]:["Income per person (y)","Population (N)","time","y*","N* (old)","N** (new, larger)","technology improves"];
+const X=t=>70+t*3.6;let y=[],n=[];for(let t=0;t<=100;t+=2){let yy=t<20?0:30*Math.exp(-(t-20)/18);let nn=t<20?0:1-Math.exp(-(t-20)/18);y.push(X(t)+","+(80-yy));n.push(X(t)+","+(220-nn*45));}
+return `<figure><svg viewBox="0 0 470 270" width="100%" style="max-width:470px">${c04arrow}
+<line x1="70" y1="120" x2="450" y2="120" stroke="#1f2328" marker-end="url(#ar4)"/><line x1="70" y1="120" x2="70" y2="15" stroke="#1f2328" marker-end="url(#ar4)"/>
+<line x1="70" y1="80" x2="440" y2="80" stroke="#555" stroke-dasharray="4 4"/><text x="64" y="84" text-anchor="end" font-size="12" font-weight="bold">${T[3]}</text>
+<polyline points="${y.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/><text x="76" y="22" font-size="12">${T[0]}</text>
+<line x1="70" y1="250" x2="450" y2="250" stroke="#1f2328" marker-end="url(#ar4)"/><line x1="70" y1="250" x2="70" y2="145" stroke="#1f2328" marker-end="url(#ar4)"/>
+<polyline points="${n.join(" ")}" fill="none" stroke="#b3261e" stroke-width="3"/><text x="76" y="152" font-size="12">${T[1]}</text>
+<text x="64" y="224" text-anchor="end" font-size="11">N*</text><text x="64" y="179" text-anchor="end" font-size="11">N**</text><line x1="70" y1="175" x2="440" y2="175" stroke="#555" stroke-dasharray="4 4"/>
+<line x1="${X(20)}" y1="20" x2="${X(20)}" y2="250" stroke="#1d7a46" stroke-dasharray="5 4"/><text x="${X(20)+6}" y="36" font-size="12" fill="#1d7a46">${T[6]}</text>
+<text x="450" y="136" text-anchor="end" font-size="11">${T[2]}</text><text x="450" y="266" text-anchor="end" font-size="11">${T[2]}</text></svg>
+<figcaption class="note">${l==="hu"?"Technológiai javulás a malthusi világban: a jövedelem/fő először felugrik, de a népesség nőni kezd, és a jövedelem fokozatosan visszatér y*-ra. A végeredmény: ugyanaz az életszínvonal, csak több ember.":"A technology improvement in a Malthusian world: income per person jumps at first, but population starts to grow and income gradually returns to y*. End result: the same living standard, just more people."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c04",n:4,
+title:{hu:"Gazdasági növekedés és a malthusi csapda",en:"Economic growth and the Malthusian trap"},
+intro:{hu:"Részletes kivonat: mi a gazdasági növekedés és hogyan mérjük (GDP, nominális és reál), a termelési függvény és a teljes tényezőtermelékenység, átlag- és határtermék, a bér és a határtermék kapcsolata, Malthus modellje lépésről lépésre, a malthusi csapda, a sokkok hatása, a történeti bizonyítékok (fekete halál), végül kiegészítő anyag.",
+en:"Detailed summary: what economic growth is and how we measure it (GDP, nominal and real), the production function and total factor productivity, average and marginal product, wages and the marginal product, Malthus's model step by step, the Malthusian trap, the effect of shocks, the historical evidence (Black Death), and finally additional material."},
+blocks:[
+/* 0 */
+{title:{hu:"Hol tartunk? A növekedés „hokiütője”",en:"Where are we? The “hockey stick” of growth"},
+body:{
+hu:`<p><b>Eddig</b> azokat a tényezőket néztük, amelyek a hosszú távú emberi fejlődést alakították: <b>földrajz</b>, <b>betegségek</b>, <b>intézmények</b>, <b>innováció</b>. Különösen azt vizsgáltuk, mi a szerepük a korai európai birodalmak kialakulásában.</p>
+<p><b>A következő órák témája:</b> az életszínvonal és a gazdasági növekedés modelljei: (1) a <b>malthusi modell</b>, (2) az <b>ipari forradalom</b>. <b>Ma</b> három kérdés: hogyan modellezzük a növekedést? Mi Malthus elmélete? Alátámasztják-e az adatok?</p>
+<div class="box"><b>Clark tézise: a növekedés „hokiütője”</b> (Gregory Clark, <i>A Farewell to Alms</i>)
+<ul><li>A kőkorszaktól (paleolitikum) az ipari forradalomig az átlagos jövedelem <b>tartósan nem változott</b>.</li>
+<li>Az <b>ingadozások</b> (jó és rossz évek, évtizedek) feltűnőbbek voltak, mint bármilyen felfelé tartó trend.</li>
+<li>Az emberiség ugyanabban a <b>„csapdában”</b> volt, mint a többi faj: <b>a népesség mérete alkalmazkodik a rendelkezésre álló erőforrásokhoz</b>. Ha több az élelem, több ember él, de nem jobban.</li>
+<li>Ez a minta az ipari forradalom idején (vagy éppen miatta?) változott meg, de <b>csak egyes társadalmakban</b>. Ezért nőttek meg a mai különbségek az országok között.</li></ul></div>
+<p>Az „Our World in Data” ábrája (a világ egy főre jutó GDP-je 1820 és 2018 között) ugyanezt mutatja: 1820 után, majd különösen 1950 után meredek emelkedés, de régiónként nagyon eltérő ütemben.</p>
+<p><b>Oksági láncok.</b> Az európai terjeszkedésre sokféle magyarázat van (földrajz, betegség, intézmények, innováció). A kurzus ezeket <b>oksági láncokként</b> elemzi: mi minek az oka (például földrajz → mezőgazdaság → népsűrűség → államok és technológia). Az előadás kérdőjeles diája („Maybe?”) arra utal, hogy a láncok egyes láncszemei vitatottak, és a növekedés is része lehet a láncnak.</p>
+<p><b>Ma:</b> az OECD-adatok szerint a fejlett gazdaságok jellemzően évi néhány százalékkal nőnek; ez az ipari forradalom előtti világban elképzelhetetlen ütem volt.</p>`,
+en:`<p><b>So far</b> we have looked at the factors that shaped long-run human development: <b>geography</b>, <b>disease</b>, <b>institutions</b>, <b>innovation</b>. In particular, we tried to understand their role in shaping the development of the early European empires.</p>
+<p><b>Next few classes:</b> living standards and models of economic growth: (1) the <b>Malthusian model</b>, (2) the <b>Industrial Revolution</b>. <b>Today</b> three questions: how do we model economic growth? What is Malthus's theory? Is it supported by the evidence?</p>
+<div class="box"><b>Clark's thesis: the “hockey stick of growth”</b> (Gregory Clark, <i>A Farewell to Alms</i>)
+<ul><li>There was <b>no permanent change</b> in average incomes from the Palaeolithic to the Industrial Revolution.</li>
+<li><b>Fluctuations</b> (good and bad years or decades) were more noticeable than any significant upward trend.</li>
+<li>Mankind was caught in the same <b>“trap”</b> as other species: <b>the size of the population adjusts to the amount of resources available</b>. More food meant more people, not better-off people.</li>
+<li>This pattern changed during (or because of?) the Industrial Revolution, but <b>only for some societies</b>. That is why today's gaps between countries became so large.</li></ul></div>
+<p>The “Our World in Data” chart (world GDP per capita, 1820–2018) shows the same: a steep rise after 1820 and especially after 1950, but at very different speeds across regions.</p>
+<p><b>Causal chains.</b> There are many possible explanations of European expansion (geography, disease, institutions, innovation). The course analyses them as <b>causal chains</b>: what causes what (for example geography → agriculture → population density → states and technology). The slide marked “Maybe?” signals that some links are disputed, and growth itself may be part of the chain.</p>
+<p><b>Today:</b> OECD data show that advanced economies typically grow by a few percent a year, a pace unimaginable in the world before the Industrial Revolution.</p>`},
+terms:[
+{en:"Hockey stick of growth",hu:"a növekedés „hokiütője”",def_hu:"Évezredekig lapos jövedelem, majd 1800 körül meredek emelkedés (Clark).",def_en:"Flat income for millennia, then a steep rise around 1800 (Clark)."},
+{en:"Living standards",hu:"életszínvonal",def_hu:"Az átlagember anyagi jóléte; általában az egy főre jutó jövedelemmel vagy reálbérrel mérjük.",def_en:"The material well-being of the average person; usually measured by income per person or real wages."},
+{en:"Causal chain",hu:"oksági lánc",def_hu:"Okok és következmények egymásra épülő sora (pl. földrajz → mezőgazdaság → államok).",def_en:"A sequence of causes and effects building on each other (e.g. geography → agriculture → states)."}],
+quiz:[
+{type:"mc",q:{hu:"Mi Clark „hokiütő” tézisének lényege?",en:"What is the essence of Clark's “hockey stick” thesis?"},
+opts:{hu:["Az átlagjövedelem évezredekig nem nőtt tartósan, majd az ipari forradalommal meredeken emelkedni kezdett","A jövedelem a történelem során mindig egyenletesen nőtt","A jövedelem az ipari forradalom után csökkent"],en:["Average income did not rise permanently for millennia, then rose steeply with the Industrial Revolution","Income always grew steadily throughout history","Income fell after the Industrial Revolution"]},a:0,
+ex:{hu:"Hosszú lapos nyél, meredek penge.",en:"A long flat handle, a steep blade."}},
+{type:"mc",q:{hu:"Clark szerint milyen „csapdában” volt az emberiség, mint a többi faj?",en:"According to Clark, what “trap” was mankind caught in, like other species?"},
+opts:{hu:["A népesség mérete alkalmazkodik a rendelkezésre álló erőforrásokhoz","Az emberek nem tudtak kereskedni","Az államok túl nagy adót szedtek"],en:["Population size adjusts to the resources available","People could not trade","States collected too much tax"]},a:0,
+ex:{hu:"Több erőforrás → több ember, nem magasabb életszínvonal.",en:"More resources → more people, not higher living standards."}},
+{type:"mc",q:{hu:"Az ipari forradalom után minden társadalomban egyszerre indult meg a tartós növekedés?",en:"Did sustained growth start in all societies at the same time after the Industrial Revolution?"},
+opts:{hu:["Nem, csak egyes társadalmakban","Igen, mindenhol egyszerre"],en:["No, only in some societies","Yes, everywhere at once"]},a:0,
+ex:{hu:"Ezért alakultak ki a mai nagy különbségek.",en:"That is why today's large gaps emerged."}}]},
+/* 1 */
+{title:{hu:"A GDP és a gazdasági növekedés mérése",en:"GDP and measuring economic growth"},
+body:{
+hu:`<p>A gazdasági fejlettséget általában az <b>egy főre jutó GDP</b>-vel (GDP per capita) mérjük.</p>
+<div class="box"><b>GDP (bruttó hazai termék, Gross Domestic Product):</b> egy országban egy adott időszak (általában egy év) alatt megtermelt összes <b>végső</b> áru és szolgáltatás <b>piaci értéke</b>. A GDP egyben a gazdaság <b>teljes jövedelme</b> is (amit megtermelnek, azt valaki jövedelemként megkapja: bér, profit, bérleti díj).</div>
+<p><b>Miért csak a „végső” termékek?</b> Hogy ne számoljunk semmit kétszer. Ha a pék 1 euróért vesz lisztet, és 3 euróért adja el a kenyeret, a GDP-be csak a kenyér 3 eurója kerül, mert a liszt értéke már benne van a kenyér árában.</p>
+<p><b>Gazdasági növekedés</b> = a GDP százalékos változása, általában évről évre. Ez a gazdaság bővülése (pozitív szám) vagy szűkülése (negatív szám, recesszió). Pontosabban a <b>reál GDP</b> változását akarjuk mérni (lásd a következő blokkokat).</p>
+<div class="calc" data-say="A növekedési ráta egyenlő: az idei GDP mínusz a tavalyi GDP, osztva a tavalyi GDP-vel, szorozva százzal. Első példa: kétszáz milliárdról kétszáztíz milliárdra nő a GDP. Tíz osztva kétszázzal az nulla egész öt század, vagyis öt százalék. Második példa: ötszázról négyszázkilencvenre csökken: mínusz tíz osztva ötszázzal az mínusz két százalék, ez visszaesés.">
+<b>Növekedési ráta</b> = (GDP<sub>idei</sub> − GDP<sub>tavalyi</sub>) ÷ GDP<sub>tavalyi</sub> × 100%<br>
+<b>1. példa:</b> 200 → 210 milliárd: (210 − 200) ÷ 200 = 10 ÷ 200 = 0,05 = <b>5%</b><br>
+<b>2. példa:</b> 500 → 490 milliárd: (490 − 500) ÷ 500 = −10 ÷ 500 = −0,02 = <b>−2%</b> (visszaesés)</div>
+<p><b>Egy főre jutó GDP:</b> y = Y ÷ N, ahol Y a teljes GDP, N a népesség. Ha a GDP 5%-kal, a népesség 3%-kal nő, az egy főre jutó GDP csak kb. <b>2%</b>-kal nő (5 − 3). A teljes GDP nőhet pusztán azért, mert több ember dolgozik; az átlagos életszínvonalat az egy főre jutó érték mutatja.</p>
+<h4>Miért nehéz a gyakorlatban mérni?</h4>
+<ul><li><b>Mit termeltek?</b> Különösen a múltban, vagy gyenge állami kapacitású országokban nincs jó statisztika.</li>
+<li><b>Nem piaci termelés:</b> nehéz megbecsülni például a feketepiac vagy a háztartásban végzett munka értékét.</li>
+<li><b>Árváltozás:</b> ha az árak nőnek, a GDP pénzben mért értéke akkor is nő, ha nem termeltek többet. Hosszú időtávon különösen nehéz jó <b>árindexet</b> készíteni (például hogyan hasonlítsunk egy 1700-as és egy mai „kosarat”, amikor a mai termékek nagy része akkor nem is létezett?).</li></ul>`,
+en:`<p>We usually measure economic development with <b>GDP per capita</b>.</p>
+<div class="box"><b>GDP (Gross Domestic Product):</b> the <b>market value</b> of all <b>final</b> goods and services produced in a country during a given period (usually a year). GDP also equals the economy's <b>total income</b> (whatever is produced is received by someone as income: wages, profits, rents).</div>
+<p><b>Why only “final” goods?</b> To avoid counting anything twice. If a baker buys flour for €1 and sells bread for €3, only the €3 of bread enters GDP, because the value of the flour is already inside the price of the bread.</p>
+<p><b>Economic growth</b> = the % change in GDP, normally year-on-year. It is the expansion (a positive number) or contraction (a negative number, a recession) of the economy. Specifically, we want to measure changes in <b>real GDP</b> (see the next blocks).</p>
+<div class="calc" data-say="The growth rate equals this year's GDP minus last year's GDP, divided by last year's GDP, times 100. Example 1: GDP rises from 200 to 210 billion. 10 divided by 200 is 0.05, which is 5 percent. Example 2: it falls from 500 to 490: minus 10 divided by 500 is minus 2 percent, a contraction.">
+<b>Growth rate</b> = (GDP<sub>this year</sub> − GDP<sub>last year</sub>) ÷ GDP<sub>last year</sub> × 100%<br>
+<b>Example 1:</b> 200 → 210 billion: (210 − 200) ÷ 200 = 10 ÷ 200 = 0.05 = <b>5%</b><br>
+<b>Example 2:</b> 500 → 490 billion: (490 − 500) ÷ 500 = −10 ÷ 500 = −0.02 = <b>−2%</b> (contraction)</div>
+<p><b>GDP per capita:</b> y = Y ÷ N, where Y is total GDP and N is population. If GDP grows by 5% and population by 3%, GDP per capita grows by only about <b>2%</b> (5 − 3). Total GDP can rise simply because more people work; average living standards are shown by the per-capita figure.</p>
+<h4>Why is it hard to measure in practice?</h4>
+<ul><li><b>What was produced?</b> Especially in the past, or in countries with limited state capacity, there are no good statistics.</li>
+<li><b>Non-market production:</b> it is hard to estimate, for example, black-market output or work done within the household.</li>
+<li><b>Price changes:</b> if prices rise, GDP measured in money rises even if nothing more is produced. Over long horizons it is especially hard to build a correct <b>price index</b> (how do you compare a “basket” in 1700 with one today, when most of today's products did not exist then?).</li></ul>`},
+terms:[
+{en:"GDP (Gross Domestic Product)",hu:"GDP (bruttó hazai termék)",def_hu:"Egy országban egy év alatt megtermelt összes végső áru és szolgáltatás piaci értéke.",def_en:"The market value of all final goods and services produced in a country in a year."},
+{en:"Final goods",hu:"végső termékek",def_hu:"A végső felhasználónak eladott termékek; a köztes termékeket (pl. liszt) nem számoljuk külön.",def_en:"Goods sold to the final user; intermediate goods (e.g. flour) are not counted separately."},
+{en:"GDP per capita",hu:"egy főre jutó GDP",def_hu:"GDP osztva a népességgel; az átlagos életszínvonal mérőszáma.",def_en:"GDP divided by population; a measure of average living standards."},
+{en:"Economic growth",hu:"gazdasági növekedés",def_hu:"A (reál) GDP százalékos változása, általában évről évre.",def_en:"The % change in (real) GDP, usually year-on-year."},
+{en:"Price index",hu:"árindex",def_hu:"Az árszínvonal változását mutató szám egy bázisévhez képest.",def_en:"A number showing the change in the price level relative to a base year."}],
+quiz:[
+{type:"num",q:{hu:"Egy ország GDP-je 400-ról 420 milliárdra nő. Hány százalékos a növekedés?",en:"A country's GDP rises from 400 to 420 billion. What is the growth rate in percent?"},a:5,tol:0.01,
+hint:{hu:"(420 − 400) ÷ 400 × 100",en:"(420 − 400) ÷ 400 × 100"},ex:{hu:"20 ÷ 400 = 0,05 = 5%.",en:"20 ÷ 400 = 0.05 = 5%."}},
+{type:"num",q:{hu:"A GDP 800-ról 780-ra csökken. Hány százalék a változás? (előjellel)",en:"GDP falls from 800 to 780. What is the change in percent? (with sign)"},a:-2.5,tol:0.01,
+hint:{hu:"(780 − 800) ÷ 800 × 100",en:"(780 − 800) ÷ 800 × 100"},ex:{hu:"−20 ÷ 800 = −0,025 = −2,5%.",en:"−20 ÷ 800 = −0.025 = −2.5%."}},
+{type:"num",q:{hu:"A GDP 4%-kal, a népesség 1%-kal nő. Kb. hány százalékkal nő az egy főre jutó GDP?",en:"GDP grows by 4% and population by 1%. By roughly how many percent does GDP per capita grow?"},a:3,tol:0.1,
+hint:{hu:"Közelítés: GDP-növekedés − népességnövekedés.",en:"Approximation: GDP growth − population growth."},ex:{hu:"4 − 1 = kb. 3%.",en:"4 − 1 = about 3%."}},
+{type:"mc",q:{hu:"Miért csak a végső termékeket számoljuk a GDP-be?",en:"Why do we count only final goods in GDP?"},
+opts:{hu:["Hogy ne számoljunk semmit kétszer","Mert a köztes termékeknek nincs ára","Mert a köztes termékeket külföldön állítják elő"],en:["To avoid double counting","Because intermediate goods have no price","Because intermediate goods are produced abroad"]},a:0,
+ex:{hu:"A liszt értéke már benne van a kenyér árában.",en:"The value of the flour is already in the price of the bread."}}]},
+/* 2 */
+{title:{hu:"Reál és nominális mennyiségek; Bob fizetése",en:"Real versus nominal quantities; Bob's salary"},
+body:{
+hu:`<p>Fontos megkülönböztetni a <b>reál</b> és a <b>nominális</b> mennyiségeket. Ez nemcsak a GDP-re igaz, hanem a bérekre, profitokra, kamatlábakra stb. is.</p>
+<ul><li><b>Nominális érték:</b> pénzben kifejezett érték, az <b>adott időpont</b> pénznemében és áraiban (pl. „ennyi euró volt a fizetésem 2021-ben”).</li>
+<li><b>Reál érték:</b> figyelembe veszi a <b>vásárlóerőt</b>, vagyis kiigazítja az árszínvonal különbségeivel.</li></ul>
+<div class="box"><b>Kulcsgondolat:</b> a megtermelt és elfogyasztott áruk és szolgáltatások <b>mennyisége</b> érdekel minket, <b>nem az áraik</b>. Ha mindennek duplájára nő az ára és a fizetésem is duplájára nő, valójában semmi sem változott.</div>
+<p><b>Mikor fontos a különbség?</b> Amikor <b>időben</b> vagy <b>térben</b> hasonlítunk össze:</p>
+<ul><li>Ugyanaz a fizetés többet ér Olaszországban, mint Londonban; Pugliában többet, mint Bolognában.</li>
+<li>Az árak 100 éve sokkal alacsonyabbak voltak, mint ma.</li></ul>
+<p>A gyakorlatban a <b>nominális</b> mennyiséget mérjük, majd <b>kiigazítjuk</b> az árkülönbségekkel:</p>
+<ul><li><b>időben</b>: <b>infláció</b> (az árszínvonal emelkedése) vagy <b>defláció</b> (csökkenése) szerint;</li>
+<li><b>térben</b> (országok között): <b>vásárlóerő-paritás</b> (PPP, purchasing power parity) szerint, ami azt méri, mennyi pénz kell ugyanannak a kosárnak a megvásárlásához különböző helyeken.</li></ul>
+<div class="calc" data-say="Általános képlet: a nominális érték egyenlő ár szorozva mennyiséggel. A reál érték egyenlő a nominális érték osztva az árral.">Nominális érték = ár × mennyiség &nbsp;&nbsp;⇒&nbsp;&nbsp; <b>Reál érték = nominális érték ÷ ár(szint)</b></div>
+<h4>Kidolgozott példa: Bob fizetése</h4>
+<div class="calc" data-say="Bob kétezer-huszonegyben százezer dollárt keresett, kétezer-huszonkettőben százhúszezret. Mindkét évben ugyanazt a kosarat fogyasztja: ez kétezer-huszonegyben ötvenezer dollárba került, kétezer-huszonkettőben ötvenötezerbe. A nominális fizetése húsz százalékkal nőtt. A reálfizetés kétezer-huszonegyben: száz osztva ötvennel, az két kosár. Kétezer-huszonkettőben: százhúsz osztva ötvenöttel, az körülbelül két egész tizennyolc század kosár. A reálfizetés növekedése: két egész tizennyolc század osztva kettővel, mínusz egy, ez körülbelül kilenc százalék. Az árak tíz százalékkal nőttek, így a közelítés: húsz mínusz tíz, az tíz százalék; a pontos érték kilenc egész egy tized százalék.">
+Bob <b>2021</b>-ben <b>100 000 $</b>-t keresett, <b>2022</b>-ben <b>120 000 $</b>-t.<br>
+Ugyanazt a „kosarat” fogyasztja mindkét évben: ez 2021-ben <b>50 000 $</b>, 2022-ben <b>55 000 $</b>.<br><br>
+<b>1. lépés, nominális növekedés:</b> (120 − 100) ÷ 100 = <b>20%</b><br>
+<b>2. lépés, reálfizetés 2021:</b> 100 ÷ 50 = <b>2</b> kosár<br>
+<b>3. lépés, reálfizetés 2022:</b> 120 ÷ 55 ≈ <b>2,18</b> kosár<br>
+<b>4. lépés, reálnövekedés:</b> 2,18 ÷ 2 − 1 ≈ <b>0,09 = 9%</b><br>
+<b>Ellenőrzés:</b> az árak 10%-kal nőttek (50 → 55). Közelítés: reálnövekedés ≈ nominális − infláció = 20 − 10 = 10%. Pontosan: 1,20 ÷ 1,10 − 1 = <b>9,1%</b>.</div>
+<p class="note">Tanulság: Bob fizetése papíron 20%-kal nőtt, de valójában csak kb. 9%-kal többet tud vásárolni belőle.</p>`,
+en:`<p>It is important to distinguish between <b>real</b> and <b>nominal</b> quantities. This applies not only to GDP but also to wages, profits, interest rates, etc.</p>
+<ul><li><b>Nominal value:</b> the money value in the currency and prices of the <b>time</b> (e.g. “my salary was this many euros in 2021”).</li>
+<li><b>Real value:</b> accounts for <b>purchasing power</b> by adjusting for differences in price levels.</li></ul>
+<div class="box"><b>Key idea:</b> we care about the <b>quantity</b> of goods and services produced and consumed, <b>not their prices</b>. If every price doubles and my salary doubles too, nothing has really changed.</div>
+<p><b>When does the difference matter?</b> When comparing across <b>time</b> or <b>place</b>:</p>
+<ul><li>The same salary buys more in Italy than in London; more in Puglia than in Bologna.</li>
+<li>Prices 100 years ago were much lower than now.</li></ul>
+<p>In practice we measure the <b>nominal</b> quantity and then <b>adjust</b> for price differences:</p>
+<ul><li><b>across time</b>: for <b>inflation</b> (rising price level) or <b>deflation</b> (falling price level);</li>
+<li><b>across places</b> (countries): for <b>purchasing power parity</b> (PPP), which measures how much money is needed to buy the same basket in different places.</li></ul>
+<div class="calc" data-say="General formula: nominal value equals price times quantity. Real value equals nominal value divided by the price.">Nominal value = price × quantity &nbsp;&nbsp;⇒&nbsp;&nbsp; <b>Real value = nominal value ÷ price (level)</b></div>
+<h4>Worked example: Bob's salary</h4>
+<div class="calc" data-say="In 2021 Bob earned 100,000 dollars; in 2022 he earns 120,000. He consumes the same basket in both years: it cost 50,000 dollars in 2021 and 55,000 in 2022. His nominal salary grew by 20 percent. Real salary in 2021: 100 divided by 50, which is 2 baskets. In 2022: 120 divided by 55, about 2.18 baskets. Real growth: 2.18 divided by 2, minus 1, about 9 percent. Prices rose by 10 percent, so the approximation is 20 minus 10, which is 10 percent; the exact value is 9.1 percent.">
+In <b>2021</b> Bob earned <b>$100,000</b>; in <b>2022</b> he receives <b>$120,000</b>.<br>
+He consumes the same “basket” in both years: it cost <b>$50,000</b> in 2021 and <b>$55,000</b> in 2022.<br><br>
+<b>Step 1, nominal growth:</b> (120 − 100) ÷ 100 = <b>20%</b><br>
+<b>Step 2, real salary 2021:</b> 100 ÷ 50 = <b>2</b> baskets<br>
+<b>Step 3, real salary 2022:</b> 120 ÷ 55 ≈ <b>2.18</b> baskets<br>
+<b>Step 4, real growth:</b> 2.18 ÷ 2 − 1 ≈ <b>0.09 = 9%</b><br>
+<b>Check:</b> prices rose by 10% (50 → 55). Approximation: real growth ≈ nominal − inflation = 20 − 10 = 10%. Exactly: 1.20 ÷ 1.10 − 1 = <b>9.1%</b>.</div>
+<p class="note">Lesson: Bob's salary rose by 20% on paper, but he can actually buy only about 9% more with it.</p>`},
+terms:[
+{en:"Nominal value",hu:"nominális érték",def_hu:"Az adott időpont pénznemében és áraiban kifejezett érték.",def_en:"Value in the currency and prices of the time."},
+{en:"Real value",hu:"reál érték",def_hu:"Árszínvonallal kiigazított érték; a vásárlóerőt mutatja.",def_en:"Value adjusted for the price level; shows purchasing power."},
+{en:"Purchasing power",hu:"vásárlóerő",def_hu:"Hogy egy pénzösszegből mennyi árut és szolgáltatást lehet venni.",def_en:"How many goods and services a sum of money can buy."},
+{en:"Inflation",hu:"infláció",def_hu:"Az általános árszínvonal emelkedése.",def_en:"A rise in the general price level."},
+{en:"Purchasing power parity (PPP)",hu:"vásárlóerő-paritás",def_hu:"Országok közti árszint-különbségek kiigazítása: ugyanannak a kosárnak az ára különböző helyeken.",def_en:"Adjusting for price-level differences across countries: the cost of the same basket in different places."}],
+quiz:[
+{type:"num",q:{hu:"Bob nominális fizetése 100 000-ről 120 000 $-ra nőtt. Hány százalék a nominális növekedés?",en:"Bob's nominal salary rose from $100,000 to $120,000. What is the nominal growth in percent?"},a:20,tol:0.01,
+hint:{hu:"(120 − 100) ÷ 100",en:"(120 − 100) ÷ 100"},ex:{hu:"20 ÷ 100 = 20%.",en:"20 ÷ 100 = 20%."}},
+{type:"num",q:{hu:"Bob kosara 2022-ben 55 000 $. Hány kosarat ér a 120 000 $-os fizetése? (2 tizedesjegy)",en:"Bob's basket costs $55,000 in 2022. How many baskets is his $120,000 salary worth? (2 decimals)"},a:2.18,tol:0.01,
+hint:{hu:"120 ÷ 55",en:"120 ÷ 55"},ex:{hu:"120 ÷ 55 ≈ 2,18 kosár.",en:"120 ÷ 55 ≈ 2.18 baskets."}},
+{type:"num",q:{hu:"Kb. hány százalékkal nőtt Bob reálfizetése (egész számra kerekítve)?",en:"By roughly how many percent did Bob's real salary grow (rounded to a whole number)?"},a:9,tol:0.6,
+hint:{hu:"2,18 ÷ 2 − 1",en:"2.18 ÷ 2 − 1"},ex:{hu:"≈ 0,09 = 9%.",en:"≈ 0.09 = 9%."}},
+{type:"num",q:{hu:"Új példa: a fizetésed 1000-ről 1100 euróra nő, az árak 5%-kal emelkednek. Kb. hány százalékkal nő a reálfizetésed? (közelítő képlet)",en:"New example: your salary rises from €1000 to €1100 and prices rise by 5%. By roughly how many percent does your real salary grow? (approximation)"},a:5,tol:0.3,
+hint:{hu:"Nominális növekedés − infláció = 10 − 5",en:"Nominal growth − inflation = 10 − 5"},ex:{hu:"Kb. 5% (pontosan 1,10 ÷ 1,05 − 1 ≈ 4,8%).",en:"About 5% (exactly 1.10 ÷ 1.05 − 1 ≈ 4.8%)."}},
+{type:"mc",q:{hu:"Mivel igazítjuk ki az országok közti árszint-különbségeket?",en:"What do we use to adjust for price-level differences between countries?"},
+opts:{hu:["Vásárlóerő-paritással (PPP)","Kamatlábbal","Népességszámmal"],en:["Purchasing power parity (PPP)","The interest rate","Population size"]},a:0,
+ex:{hu:"Időben inflációval, térben PPP-vel.",en:"Across time: inflation; across places: PPP."}}]},
+/* 3 */
+{title:{hu:"Nominális és reál GDP: kenyér és hajvágás",en:"Nominal and real GDP: bread and haircuts"},
+body:{
+hu:`<p>Hogyan mérjük egy gazdaság teljes termelésének értékét? Képzeljünk el egy gazdaságot, amely csak <b>kenyeret</b> és <b>hajvágást</b> állít elő.</p>
+<table class="t" data-say="A táblázat: kétezer-huszonegyben száz kenyér két dolláros áron, az kétszáz dollár, és tíz hajvágás húsz dolláros áron, az kétszáz dollár; a nominális GDP négyszáz dollár. Kétezer-huszonkettőben ugyanannyi kenyér három dollárért, az háromszáz dollár, és tíz hajvágás harminc dollárért, az háromszáz dollár; a nominális GDP hatszáz dollár.">
+<tr><th></th><th>2021</th><th>2022</th></tr>
+<tr><td>Kenyér</td><td>100 × 2 $ = 200 $</td><td>100 × 3 $ = 300 $</td></tr>
+<tr><td>Hajvágás</td><td>10 × 20 $ = 200 $</td><td>10 × 30 $ = 300 $</td></tr>
+<tr><td><b>Nominális GDP</b></td><td><b>400 $</b></td><td><b>600 $</b></td></tr></table>
+<p><b>Mennyivel nőtt a nominális GDP?</b> (600 − 400) ÷ 400 = <b>50%</b>.<br>
+<b>Többet termelt a gazdaság?</b> <b>Nem!</b> Ugyanannyi kenyér és hajvágás készült, csak az <b>árak</b> nőttek 50%-kal.</p>
+<div class="calc" data-say="Reál GDP kétezer-huszonkettőben, kétezer-huszonegyes árakon: száz kenyér szorozva két dollárral, plusz tíz hajvágás szorozva húsz dollárral, az négyszáz dollár. Ugyanannyi, mint kétezer-huszonegyben, tehát a reál GDP nem változott, a reálnövekedés nulla.">
+<b>Reál GDP 2022-ben, 2021-es (állandó) árakon:</b><br>100 × 2 $ + 10 × 20 $ = <b>400 $</b> → ugyanannyi, mint 2021-ben, tehát a <b>reálnövekedés 0%</b>.</div>
+<h4>Bővített példa: amikor a mennyiség is változik</h4>
+<div class="calc" data-say="Kétezer-huszonháromban százhúsz kenyér készül három dollárért és tizenkét hajvágás harminc dollárért. A nominális GDP: háromszázhatvan plusz háromszázhatvan, az hétszázhúsz dollár, ez nyolcvan százalékkal több, mint kétezer-huszonegyben. A reál GDP kétezer-huszonegyes árakon: százhúsz szorozva kettővel, az kétszáznegyven, plusz tizenkettő szorozva húszzal, az kétszáznegyven, összesen négyszáznyolcvan dollár. A reálnövekedés kétezer-huszonegyhez képest húsz százalék. A GDP-deflátor: hétszázhúsz osztva négyszáznyolcvannal, szorozva százzal, az százötven, vagyis az árak ötven százalékkal magasabbak.">
+<b>2023:</b> 120 kenyér × 3 $ és 12 hajvágás × 30 $.<br>
+<b>Nominális GDP:</b> 360 $ + 360 $ = <b>720 $</b> (2021-hez képest +80%)<br>
+<b>Reál GDP (2021-es árakon):</b> 120 × 2 $ + 12 × 20 $ = 240 $ + 240 $ = <b>480 $</b><br>
+<b>Reálnövekedés 2021-hez képest:</b> (480 − 400) ÷ 400 = <b>20%</b> (ennyivel termeltek többet)<br>
+<b>GDP-deflátor</b> (árszint-mutató): nominális ÷ reál × 100 = 720 ÷ 480 × 100 = <b>150</b> → az árak 50%-kal magasabbak.</div>
+<div class="box"><b>Kulcsdefiníciók</b><br>
+<b>GDP:</b> az összes végső áru és szolgáltatás piaci értéke egy országban egy adott időszak alatt.<br>
+<b>Nominális GDP:</b> az adott időszak áraival számolt GDP (<b>folyó áron</b>).<br>
+<b>Reál GDP:</b> az árváltozások hatásától megtisztított GDP (<b>állandó áron</b>).<br>
+<b>A lényeg:</b> a nominális GDP nőhet, mert nőnek az árak, mert nő a termelés, vagy mindkettő miatt. <b>A reál GDP a termelés változását méri.</b></div>
+<p>A brit statisztikai hivatal (ONS) ábráján a nominális GDP jóval gyorsabban nő, mint a reál GDP: a különbség az infláció. A történeti inflációs ábra azt mutatja, hogy az árszint hosszú távon óriásit nőtt, ezért régi és mai adatokat csak reálértékben lehet értelmesen összehasonlítani.</p>`,
+en:`<p>How do we measure the total value of goods and services produced in an economy? Consider an economy producing only <b>bread</b> and <b>haircuts</b>.</p>
+<table class="t" data-say="The table: in 2021, 100 loaves at 2 dollars make 200 dollars, and 10 haircuts at 20 dollars make 200 dollars; nominal GDP is 400 dollars. In 2022, the same 100 loaves at 3 dollars make 300 dollars, and 10 haircuts at 30 dollars make 300 dollars; nominal GDP is 600 dollars.">
+<tr><th></th><th>2021</th><th>2022</th></tr>
+<tr><td>Bread</td><td>100 × $2 = $200</td><td>100 × $3 = $300</td></tr>
+<tr><td>Haircuts</td><td>10 × $20 = $200</td><td>10 × $30 = $300</td></tr>
+<tr><td><b>Nominal GDP</b></td><td><b>$400</b></td><td><b>$600</b></td></tr></table>
+<p><b>By how much has nominal GDP increased?</b> (600 − 400) ÷ 400 = <b>50%</b>.<br>
+<b>Has the economy produced more?</b> <b>No!</b> The same amount of bread and haircuts was produced; only <b>prices</b> rose by 50%.</p>
+<div class="calc" data-say="Real GDP in 2022 at 2021 prices: 100 loaves times 2 dollars plus 10 haircuts times 20 dollars, which is 400 dollars. The same as in 2021, so real GDP is unchanged; real growth is zero.">
+<b>Real GDP in 2022 at 2021 (constant) prices:</b><br>100 × $2 + 10 × $20 = <b>$400</b> → the same as in 2021, so <b>real growth is 0%</b>.</div>
+<h4>Extended example: when quantities change too</h4>
+<div class="calc" data-say="In 2023, 120 loaves are produced at 3 dollars and 12 haircuts at 30 dollars. Nominal GDP: 360 plus 360 equals 720 dollars, 80 percent more than in 2021. Real GDP at 2021 prices: 120 times 2 is 240, plus 12 times 20 is 240, total 480 dollars. Real growth relative to 2021 is 20 percent. The GDP deflator: 720 divided by 480, times 100, equals 150, so prices are 50 percent higher.">
+<b>2023:</b> 120 loaves × $3 and 12 haircuts × $30.<br>
+<b>Nominal GDP:</b> $360 + $360 = <b>$720</b> (+80% vs 2021)<br>
+<b>Real GDP (2021 prices):</b> 120 × $2 + 12 × $20 = $240 + $240 = <b>$480</b><br>
+<b>Real growth vs 2021:</b> (480 − 400) ÷ 400 = <b>20%</b> (this is how much more was produced)<br>
+<b>GDP deflator</b> (price-level index): nominal ÷ real × 100 = 720 ÷ 480 × 100 = <b>150</b> → prices are 50% higher.</div>
+<div class="box"><b>Key definitions</b><br>
+<b>GDP:</b> the market value of all final goods and services produced in a country during a given period.<br>
+<b>Nominal GDP:</b> GDP measured using the prices of that period (<b>at current prices</b>).<br>
+<b>Real GDP:</b> GDP adjusted to remove the effects of price changes over time (<b>at constant prices</b>).<br>
+<b>Key distinction:</b> nominal GDP can increase because prices rise, because production increases, or both. <b>Real GDP measures changes in production.</b></div>
+<p>In the UK Office for National Statistics chart, nominal GDP grows much faster than real GDP: the gap is inflation. The historical inflation chart shows that the price level has risen enormously over the long run, so old and modern data can only be compared meaningfully in real terms.</p>`},
+terms:[
+{en:"Nominal GDP",hu:"nominális GDP",def_hu:"Folyó (az adott évi) árakon számolt GDP.",def_en:"GDP at current prices."},
+{en:"Real GDP",hu:"reál GDP",def_hu:"Állandó (bázisévi) árakon számolt GDP; a termelés változását méri.",def_en:"GDP at constant (base-year) prices; measures changes in production."},
+{en:"Constant prices",hu:"állandó árak",def_hu:"Egy bázisév árai, amelyekkel minden évet számolunk.",def_en:"The prices of a base year, used to value every year."},
+{en:"GDP deflator",hu:"GDP-deflátor",def_hu:"Nominális GDP ÷ reál GDP × 100; az árszint mutatója.",def_en:"Nominal GDP ÷ real GDP × 100; an index of the price level."}],
+quiz:[
+{type:"num",q:{hu:"A kenyér–hajvágás példában a nominális GDP 400-ról 600 $-ra nőtt. Hány százalék ez?",en:"In the bread–haircut example nominal GDP rose from $400 to $600. What percentage is that?"},a:50,tol:0.01,
+hint:{hu:"(600 − 400) ÷ 400",en:"(600 − 400) ÷ 400"},ex:{hu:"200 ÷ 400 = 50%.",en:"200 ÷ 400 = 50%."}},
+{type:"num",q:{hu:"Mennyi a 2022-es reál GDP 2021-es árakon (dollárban)?",en:"What is real GDP in 2022 at 2021 prices (in dollars)?"},a:400,tol:0.01,
+hint:{hu:"100 × 2 + 10 × 20",en:"100 × 2 + 10 × 20"},ex:{hu:"400 $, tehát nincs reálnövekedés.",en:"$400, so no real growth."}},
+{type:"num",q:{hu:"2023-ban 120 kenyér és 12 hajvágás készül. Mennyi a reál GDP 2021-es árakon ($2 és $20)?",en:"In 2023, 120 loaves and 12 haircuts are produced. What is real GDP at 2021 prices ($2 and $20)?"},a:480,tol:0.01,
+hint:{hu:"120 × 2 + 12 × 20",en:"120 × 2 + 12 × 20"},ex:{hu:"240 + 240 = 480 $.",en:"240 + 240 = $480."}},
+{type:"num",q:{hu:"A nominális GDP 720, a reál GDP 480. Mennyi a GDP-deflátor?",en:"Nominal GDP is 720 and real GDP is 480. What is the GDP deflator?"},a:150,tol:0.01,
+hint:{hu:"720 ÷ 480 × 100",en:"720 ÷ 480 × 100"},ex:{hu:"150: az árak 50%-kal magasabbak a bázisévinél.",en:"150: prices are 50% higher than in the base year."}},
+{type:"mc",q:{hu:"Melyik méri a termelés változását?",en:"Which one measures changes in production?"},
+opts:{hu:["A reál GDP","A nominális GDP","Mindkettő ugyanúgy"],en:["Real GDP","Nominal GDP","Both equally"]},a:0,
+ex:{hu:"A nominális az árak miatt is nőhet.",en:"Nominal GDP can also rise because of prices."}}]},
+/* 4 */
+{title:{hu:"A termelési függvény és a teljes tényezőtermelékenység (TFP)",en:"The production function and total factor productivity (TFP)"},
+body:{
+hu:`<p>A <b>termelési függvény</b> azt írja le, hogyan alakulnak át az <b>inputok</b> (ráfordítások) <b>outputtá</b> (termeléssé). Például: hogyan függ egy cég termelése a munkások számától; hány óra tanulásból lesz milyen jegy; vagy hány munkásból és mennyi földből lesz mennyi élelem (ez a malthusi modell).</p>
+<div class="calc" data-say="Az aggregált termelési függvény: nagy Y egyenlő A szorozva F-fel, ahol F a K, L és Z függvénye. Y a teljes kibocsátás, A a teljes tényezőtermelékenység, K a tőke, L a munka, Z a föld, F pedig azt mutatja, hogyan kombinálódnak a tényezők."><b>Y = A · F(K, L, Z)</b><br>
+<b>Y</b> = aggregált (teljes) kibocsátás<br>
+<b>A</b> = <b>teljes tényezőtermelékenység</b> (TFP): mennyi termelés jön ki adott mennyiségű inputból<br>
+<b>K</b> = tőkeállomány, <b>L</b> = munkaállomány, <b>Z</b> = föld<br>
+<b>F</b> = hogyan kombinálódnak a tényezők</div>
+<p><b>Nem kell</b> ismerni a függvény pontos alakját, de érteni kell a <b>különbséget A és a termelési tényezők között</b>: K, L, Z <b>inputok</b>; A a társadalom <b>termelékenységi szintje</b> (tudás, technológia, szervezettség).</p>
+<h4>A három termelési tényező</h4>
+<ul><li><b>Munka (L):</b> a munkások száma, de a munkavégzés mintázata is (pl. szülési szabadság, nyugdíjba vonulás, munkaórák).</li>
+<li><b>Tőke (K):</b> gépek, épületek, informatikai eszközök stb. (amit korábban megtermeltek, és most a termeléshez használnak).</li>
+<li><b>Föld (Z):</b> mezőgazdasági földterület (a természeti erőforrás).</li></ul>
+<div class="box"><b>Miért nőhet a kibocsátás?</b> Két ok:<br>
+1. <b>Több inputot használunk</b> (több munkás, több gép, több föld).<br>
+2. <b>Ugyanannyi inputból többet termelünk</b>: A nő, vagyis <b>technológiai javulás</b>.<br>
+A gazdasági növekedés mindkettőből származhat.</div>
+<h4>A modell két feltevése</h4>
+<ol><li><b>Nem-redundancia:</b> bármely inputból több mindig több termelést jelent.</li>
+<li><b>Határhozadék (határtermék):</b> mennyivel változik a termelés, ha egy tényezőből egy egységgel többet használunk, <b>a többi tényezőt változatlanul tartva</b>. Szinte mindig <b>csökkenőnek</b> feltételezzük: ez a <b>csökkenő határhozadék törvénye</b>.</li></ol>
+<h4>A teljes kibocsátástól az életszínvonalig</h4>
+<p>A nagyobb teljes kibocsátás nem feltétlenül jelent magasabb életszínvonalat: lehet, hogy csak <b>több ember</b> van. Ezért az <b>egy főre jutó kibocsátást</b> nézzük: <b>y = Y ÷ N</b> (N a népesség). Az egy főre jutó kibocsátás (az életszínvonal) két okból nőhet:</p>
+<ul><li>nő az <b>egy munkásra jutó tőke vagy föld</b>;</li>
+<li>nő a <b>technológia</b> (A).</li></ul>
+<h4>Mi az A növekedése?</h4>
+<p>Az A-t <b>teljes tényezőtermelékenységnek</b> (TFP) vagy többtényezős termelékenységnek is hívják: azt méri, <b>milyen hatékonyan</b> használjuk fel az összes inputot. Az A növekedését <b>„Solow-maradékként”</b> becsüljük: a kibocsátás-növekedésnek az a része, amit <b>nem magyaráz</b> a tőke, a munka és a föld változása. Mivel maradékként számoljuk, gyakran <b>„tudatlanságunk mértékének”</b> is nevezik: nehéz közvetlenül mérni vagy elemezni (hogyan ragadjuk meg az „innovációt”?).</p>
+<div class="calc" data-say="Számpélda a Solow-maradékra. Clark alapegyenlete: az egy munkásra jutó kibocsátás növekedése egyenlő alfa szorozva a tőke növekedésével, plusz gamma szorozva a föld növekedésével, plusz az A növekedése. Tegyük fel, hogy az egy munkásra jutó kibocsátás évi két százalékkal nő, az egy munkásra jutó tőke évi két százalékkal, a tőke jövedelemrészesedése, vagyis alfa, nulla egész három tized, a földet pedig elhanyagoljuk. Ekkor a tőke hozzájárulása nulla egész három tized szorozva kettővel, az nulla egész hat tized százalék. A maradék, vagyis az A növekedése: kettő mínusz nulla egész hat tized, az egy egész négy tized százalék. A növekedés hetven százaléka a technológiából jön.">
+<b>Számpélda (Solow-maradék):</b> Clark „alapegyenlete”: g<sub>y</sub> = α·g<sub>k</sub> + γ·g<sub>z</sub> + g<sub>A</sub><br>
+(g = növekedési ütem; y, k, z = egy munkásra jutó kibocsátás, tőke, föld; α, γ = a tőke és a föld jövedelemrészesedése)<br>
+Legyen g<sub>y</sub> = 2%, g<sub>k</sub> = 2%, α = 0,3, a földet hagyjuk el.<br>
+Tőke hozzájárulása: 0,3 × 2% = <b>0,6%</b><br>
+<b>g<sub>A</sub> = 2% − 0,6% = 1,4%</b> → a növekedés 1,4 ÷ 2 = <b>70%</b>-a technológia (TFP).</div>
+<h4>Melyik ok a fontosabb?</h4>
+<ul><li>A modern gazdaságokban a <b>földet</b> (Z) nyugodtan figyelmen kívül hagyhatjuk.</li>
+<li>Viszont számolni kell a <b>humántőkével</b> (képzett munkaerő); erre később visszatérünk.</li>
+<li>A tőke jövedelemrészesedése időben elég állandó. A kibocsátás-növekedésnek csak <b>14–35%</b>-át magyarázza a tőkeállomány változása (Clark, 10.1 táblázat).</li>
+<li><b>A technológiai fejlődés a döntő!</b></li></ul>`,
+en:`<p>A <b>production function</b> describes how <b>inputs</b> are transformed into <b>output</b>. For instance: how a firm's output depends on the number of workers; how many hours of study convert into grades; or how many workers and how much land convert into food (the Malthusian model).</p>
+<div class="calc" data-say="The aggregate production function: Y equals A times F of K, L and Z. Y is aggregate output, A is total factor productivity, K is capital, L is labour, Z is land, and F shows how the factors combine."><b>Y = A · F(K, L, Z)</b><br>
+<b>Y</b> = aggregate output<br>
+<b>A</b> = <b>total factor productivity</b> (TFP): how much output can be produced from a given amount of inputs<br>
+<b>K</b> = capital stock, <b>L</b> = stock of labour, <b>Z</b> = land<br>
+<b>F</b> = how the factors combine to produce output</div>
+<p>You do <b>not</b> need to know the details of this function, but you should understand the <b>conceptual difference between A and the factors of production</b>: K, L, Z are <b>inputs</b>; A measures the <b>level of productivity</b> in society (knowledge, technology, organisation).</p>
+<h4>The three factors of production</h4>
+<ul><li><b>Labour (L):</b> the number of workers, but also work patterns (e.g. parental leave, retirement, hours).</li>
+<li><b>Capital (K):</b> machines, buildings, IT, etc. (things produced earlier and now used in production).</li>
+<li><b>Land (Z):</b> agricultural land (the natural resource).</li></ul>
+<div class="box"><b>Why can output increase?</b> Two reasons:<br>
+1. <b>We use more inputs</b> (more workers, machines, land).<br>
+2. <b>We produce more from the same inputs</b>: an increase in A, i.e. <b>technological improvement</b>.<br>
+Economic growth can result from either.</div>
+<h4>Two assumptions of the model</h4>
+<ol><li><b>Non-redundancy:</b> more of any input always means more production.</li>
+<li><b>Marginal returns (marginal product):</b> how much production changes as we add one more unit of one factor, <b>keeping all other factors constant</b>. Nearly always assumed to be <b>diminishing</b>: the <b>law of diminishing marginal returns</b>.</li></ol>
+<h4>From aggregate output to living standards</h4>
+<p>Higher aggregate output does not necessarily mean higher living standards: there might simply be <b>more people</b>. So we look at <b>output per capita</b>: <b>y = Y ÷ N</b> (N is population). Output per capita (living standards) can grow for two reasons:</p>
+<ul><li>growth in the amount of <b>capital or land per worker</b>;</li>
+<li>growth in <b>technology</b> (A).</li></ul>
+<h4>What is growth in A?</h4>
+<p>A is also called <b>total factor productivity</b> (TFP) or multi-factor productivity: it measures <b>how effectively</b> all inputs are used. Growth in A is estimated as the <b>“Solow residual”</b>: the part of output growth that <b>cannot be explained</b> by changes in capital, labour and land. Because it is a residual, it is often called <b>“a measure of our ignorance”</b>: it is hard to measure directly or to analyse (how do you capture “innovation”?).</p>
+<div class="calc" data-say="Numerical example of the Solow residual. Clark's fundamental equation: growth of output per worker equals alpha times growth of capital per worker, plus gamma times growth of land per worker, plus growth of A. Suppose output per worker grows 2 percent a year, capital per worker 2 percent, the capital share alpha is 0.3, and we ignore land. The contribution of capital is 0.3 times 2, which is 0.6 percent. The residual, growth in A, is 2 minus 0.6, which is 1.4 percent. 70 percent of growth comes from technology.">
+<b>Numerical example (Solow residual):</b> Clark's “fundamental equation”: g<sub>y</sub> = α·g<sub>k</sub> + γ·g<sub>z</sub> + g<sub>A</sub><br>
+(g = growth rate; y, k, z = output, capital, land per worker; α, γ = income shares of capital and land)<br>
+Let g<sub>y</sub> = 2%, g<sub>k</sub> = 2%, α = 0.3, ignore land.<br>
+Contribution of capital: 0.3 × 2% = <b>0.6%</b><br>
+<b>g<sub>A</sub> = 2% − 0.6% = 1.4%</b> → 1.4 ÷ 2 = <b>70%</b> of growth is technology (TFP).</div>
+<h4>Which cause is more important?</h4>
+<ul><li>In modern economies we can safely ignore <b>land</b> (Z).</li>
+<li>But we do have to account for <b>human capital</b> (skilled labour); we will return to this later.</li>
+<li>The share of capital in income is fairly constant over time. Only <b>14–35%</b> of output growth is explained by changes in the capital stock (Clark, Table 10.1).</li>
+<li><b>Technological growth is what matters!</b></li></ul>`},
+terms:[
+{en:"Production function",hu:"termelési függvény",def_hu:"Megmutatja, hogyan alakulnak át az inputok (munka, tőke, föld) outputtá.",def_en:"Shows how inputs (labour, capital, land) are turned into output."},
+{en:"Factors of production",hu:"termelési tényezők",def_hu:"A termelés inputjai: munka (L), tőke (K), föld (Z).",def_en:"The inputs to production: labour (L), capital (K), land (Z)."},
+{en:"Total factor productivity (TFP)",hu:"teljes tényezőtermelékenység",def_hu:"A: mennyi termelés jön ki adott inputokból; a technológia szintje.",def_en:"A: how much output is produced from given inputs; the level of technology."},
+{en:"Solow residual",hu:"Solow-maradék",def_hu:"A növekedésnek az a része, amit a tőke, munka és föld változása nem magyaráz; így becsüljük a TFP növekedését.",def_en:"The part of growth not explained by changes in capital, labour and land; used to estimate TFP growth."},
+{en:"Non-redundancy",hu:"nem-redundancia",def_hu:"Feltevés: bármely inputból több mindig több termelést jelent.",def_en:"Assumption: more of any input always means more output."},
+{en:"Human capital",hu:"humántőke",def_hu:"A munkaerő tudása és képzettsége.",def_en:"The knowledge and skills of the workforce."}],
+quiz:[
+{type:"mc",q:{hu:"Az Y = A·F(K, L, Z) függvényben mit jelöl az A?",en:"In Y = A·F(K, L, Z), what does A denote?"},
+opts:{hu:["A teljes tényezőtermelékenységet (technológia)","A földet","A munkások számát"],en:["Total factor productivity (technology)","Land","The number of workers"]},a:0,
+ex:{hu:"K, L, Z inputok; A a termelékenység szintje.",en:"K, L, Z are inputs; A is the level of productivity."}},
+{type:"mc",q:{hu:"Melyik NEM termelési tényező a modellben?",en:"Which is NOT a factor of production in the model?"},
+opts:{hu:["Az árszínvonal","A tőke","A föld","A munka"],en:["The price level","Capital","Land","Labour"]},a:0,
+ex:{hu:"A tényezők: K, L, Z.",en:"The factors are K, L, Z."}},
+{type:"mc",q:{hu:"Mi a „Solow-maradék”?",en:"What is the “Solow residual”?"},
+opts:{hu:["A növekedésnek az inputok változásával nem magyarázható része","A tőke értékcsökkenése","Az infláció és a növekedés különbsége"],en:["The part of growth not explained by changes in inputs","Depreciation of capital","The difference between inflation and growth"]},a:0,
+ex:{hu:"Ezért „tudatlanságunk mértéke”.",en:"Hence “a measure of our ignorance”."}},
+{type:"num",q:{hu:"g<sub>y</sub> = 3%, g<sub>k</sub> = 3%, α = 0,3, föld nincs. Hány százalék a g<sub>A</sub>?",en:"g<sub>y</sub> = 3%, g<sub>k</sub> = 3%, α = 0.3, no land. What is g<sub>A</sub> in percent?"},a:2.1,tol:0.01,
+hint:{hu:"g<sub>A</sub> = g<sub>y</sub> − α·g<sub>k</sub> = 3 − 0,9",en:"g<sub>A</sub> = g<sub>y</sub> − α·g<sub>k</sub> = 3 − 0.9"},ex:{hu:"3 − 0,3 × 3 = 2,1%.",en:"3 − 0.3 × 3 = 2.1%."}},
+{type:"mc",q:{hu:"Clark szerint a kibocsátás-növekedés mekkora részét magyarázza a tőkeállomány változása?",en:"According to Clark, what share of output growth is explained by changes in the capital stock?"},
+opts:{hu:["Csak 14–35%-át","Kb. 90%-át","Teljes egészét"],en:["Only 14–35%","About 90%","All of it"]},a:0,
+ex:{hu:"A technológia a döntő.",en:"Technology is what matters."}}]},
+/* 5 */
+{title:{hu:"Átlag- és határtermék, csökkenő hozadék",en:"Average and marginal product, diminishing returns"},
+body:{
+hu:`<p>A közgazdaságtanban két fontos fogalompár az <b>átlag</b> és a <b>határ</b> (marginális) mennyiség.</p>
+<ul><li><b>Átlag:</b> egy mennyiség teljes összege osztva az egységek számával.</li>
+<li><b>Határ (marginális):</b> a teljes mennyiség változása, ha az egységek számát egy kicsit (általában eggyel) növeljük.</li></ul>
+<div class="calc" data-say="A munka átlagterméke egyenlő a teljes termelés osztva a munkások számával. Példa: száz munkás kétezer egységet termel, az átlagtermék kétezer osztva százzal, vagyis húsz. A munka határterméke egyenlő a teljes termelés változása osztva a munkások számának változásával. Példa: egy újabb munkással a termelés kétezer-tízre nő, a határtermék kétezer-tíz mínusz kétezer, osztva eggyel, az tíz.">
+<b>A munka átlagterméke (APL)</b> = teljes termelés ÷ munkások száma<br>
+Példa: 100 munkás 2000 egységet termel → APL = 2000 ÷ 100 = <b>20</b><br><br>
+<b>A munka határterméke (MPL)</b> = Δ teljes termelés ÷ Δ munkások száma<br>
+Példa: egy újabb munkással 2010 egység lesz → MPL = (2010 − 2000) ÷ 1 = <b>10</b></div>
+<p>A Δ jel <b>változást</b> jelent. Az MPL-nél fontos, hogy <b>a többi tényezőt</b> (föld, tőke) <b>változatlanul tartjuk</b>.</p>
+<h4>A csökkenő határhozadék törvénye: kidolgozott táblázat</h4>
+<p>A kibocsátás (Y) nő, ha bármely tényezőből többet használunk, de a <b>növekmény egyre kisebb</b>. Legyen a föld Z = 1 és a tőke K = 1 rögzített:</p>
+<table class="t" data-say="A táblázat: egy munkással a termelés tíz, az átlagtermék tíz, az első munkás határterméke tíz. Két munkással a termelés tizenöt, az átlagtermék hét egész öt tized, a második munkás határterméke öt. Három munkással a termelés tizennyolc, az átlagtermék hat, a harmadik munkás határterméke három. Négy munkással a termelés tizenkilenc, az átlagtermék négy egész hetvenöt század, a negyedik munkás határterméke egy.">
+<tr><th>L (munkás)</th><th>Y (termelés)</th><th>APL = Y ÷ L</th><th>MPL (az L-edik munkásé)</th></tr>
+<tr><td>1</td><td>10</td><td>10</td><td>10 − 0 = 10</td></tr>
+<tr><td>2</td><td>15</td><td>7,5</td><td>15 − 10 = 5</td></tr>
+<tr><td>3</td><td>18</td><td>6</td><td>18 − 15 = 3</td></tr>
+<tr><td>4</td><td>19</td><td>4,75</td><td>19 − 18 = 1</td></tr></table>
+<p class="note"><b>Figyelem a dián lévő jelölésre:</b> a dia minden sor mellé a <b>következő</b> munkás határtermékét írja (L = 1 mellett MPL = 5, L = 2 mellett 3, L = 3 mellett 1), ezért az L = 4 sorban <b>„?”</b> áll: nem tudjuk, mennyit termelne az ötödik munkás, mert nincs adat az L = 5 esetre. Vizsgán mindig nézd meg, melyik munkás határtermékét kérdezik!</p>
+${c04mpl("hu")}
+<div class="box"><b>Miért csökken a határtermék?</b> Mert a föld és a tőke rögzített: minden újabb munkásnak egyre kevesebb föld és szerszám jut. Az első munkás a legjobb földet műveli; a negyedik már alig tud mit hozzátenni.<br>
+<b>Fontos összefüggés:</b> a csökkenő határtermék <b>csökkenő átlagterméket</b> is jelent (10 → 7,5 → 6 → 4,75). Ha minden új munkás az átlagnál kevesebbet tesz hozzá, az átlag lefelé húzódik.</div>`,
+en:`<p>Two important concepts in economics are <b>average</b> and <b>marginal</b> quantities.</p>
+<ul><li><b>Average:</b> the total sum of a quantity divided by the number of units.</li>
+<li><b>Marginal:</b> the change in a total quantity resulting from a small change (usually one unit) in the number of units.</li></ul>
+<div class="calc" data-say="The average product of labour equals total output divided by the number of workers. Example: 100 workers produce 2000 units, so the average product is 2000 divided by 100, which is 20. The marginal product of labour equals the change in total output divided by the change in workers. Example: with one more worker output rises to 2010, so the marginal product is 2010 minus 2000, divided by 1, which is 10.">
+<b>Average product of labour (APL)</b> = total output ÷ number of workers<br>
+Example: 100 workers produce 2000 units → APL = 2000 ÷ 100 = <b>20</b><br><br>
+<b>Marginal product of labour (MPL)</b> = Δ total output ÷ Δ workers<br>
+Example: with one more worker output is 2010 → MPL = (2010 − 2000) ÷ 1 = <b>10</b></div>
+<p>The Δ sign means <b>change</b>. For the MPL it matters that <b>other factors</b> (land, capital) are <b>kept fixed</b>.</p>
+<h4>The law of diminishing marginal returns: worked table</h4>
+<p>Output (Y) increases as we use more of any factor, but the <b>increment gets smaller</b>. Keep land Z = 1 and capital K = 1 fixed:</p>
+<table class="t" data-say="The table: with 1 worker output is 10, the average product is 10, the first worker's marginal product is 10. With 2 workers output is 15, the average product is 7.5, the second worker's marginal product is 5. With 3 workers output is 18, the average product is 6, the third worker's marginal product is 3. With 4 workers output is 19, the average product is 4.75, the fourth worker's marginal product is 1.">
+<tr><th>L (workers)</th><th>Y (output)</th><th>APL = Y ÷ L</th><th>MPL (of the L-th worker)</th></tr>
+<tr><td>1</td><td>10</td><td>10</td><td>10 − 0 = 10</td></tr>
+<tr><td>2</td><td>15</td><td>7.5</td><td>15 − 10 = 5</td></tr>
+<tr><td>3</td><td>18</td><td>6</td><td>18 − 15 = 3</td></tr>
+<tr><td>4</td><td>19</td><td>4.75</td><td>19 − 18 = 1</td></tr></table>
+<p class="note"><b>Note the notation on the slide:</b> the slide writes the marginal product of the <b>next</b> worker beside each row (MPL = 5 beside L = 1, 3 beside L = 2, 1 beside L = 3), which is why the L = 4 row shows <b>“?”</b>: we do not know what a fifth worker would add, because there is no data for L = 5. In the exam, always check which worker's marginal product is being asked!</p>
+${c04mpl("en")}
+<div class="box"><b>Why does the marginal product fall?</b> Because land and capital are fixed: each new worker has less land and fewer tools to work with. The first worker farms the best land; the fourth can hardly add anything.<br>
+<b>Important link:</b> a diminishing marginal product also implies a <b>diminishing average product</b> (10 → 7.5 → 6 → 4.75). If each new worker adds less than the average, the average is pulled down.</div>`},
+terms:[
+{en:"Average product of labour (APL)",hu:"a munka átlagterméke",def_hu:"Teljes termelés osztva a munkások számával.",def_en:"Total output divided by the number of workers."},
+{en:"Marginal product of labour (MPL)",hu:"a munka határterméke",def_hu:"Mennyivel nő a termelés egy további munkással, a többi tényező változatlansága mellett.",def_en:"How much output rises with one more worker, other factors held fixed."},
+{en:"Law of diminishing marginal returns",hu:"a csökkenő határhozadék törvénye",def_hu:"Egy tényezőt növelve (a többi rögzített) a termelés egyre kisebb mértékben nő.",def_en:"Adding more of one factor (others fixed) raises output by ever smaller amounts."},
+{en:"Marginal",hu:"határ- (marginális)",def_hu:"Egy egységnyi változásra eső változás.",def_en:"The change resulting from a one-unit change."}],
+quiz:[
+{type:"num",q:{hu:"50 munkás 1500 egységet termel. Mennyi a munka átlagterméke?",en:"50 workers produce 1500 units. What is the average product of labour?"},a:30,tol:0.01,
+hint:{hu:"1500 ÷ 50",en:"1500 ÷ 50"},ex:{hu:"30 egység/munkás.",en:"30 units per worker."}},
+{type:"num",q:{hu:"Egy 51. munkással a termelés 1500-ról 1520-ra nő. Mennyi a határtermék?",en:"With a 51st worker output rises from 1500 to 1520. What is the marginal product?"},a:20,tol:0.01,
+hint:{hu:"(1520 − 1500) ÷ 1",en:"(1520 − 1500) ÷ 1"},ex:{hu:"20 egység.",en:"20 units."}},
+{type:"num",q:{hu:"A táblázatban (Y = 10, 15, 18, 19) mennyi az átlagtermék 4 munkásnál?",en:"In the table (Y = 10, 15, 18, 19), what is the average product with 4 workers?"},a:4.75,tol:0.01,
+hint:{hu:"19 ÷ 4",en:"19 ÷ 4"},ex:{hu:"19 ÷ 4 = 4,75.",en:"19 ÷ 4 = 4.75."}},
+{type:"num",q:{hu:"Mennyi a harmadik munkás határterméke (15 → 18)?",en:"What is the marginal product of the third worker (15 → 18)?"},a:3,tol:0.01,
+hint:{hu:"18 − 15",en:"18 − 15"},ex:{hu:"3 egység.",en:"3 units."}},
+{type:"mc",q:{hu:"Ha a határtermék csökken, mi történik az átlagtermékkel?",en:"If the marginal product falls, what happens to the average product?"},
+opts:{hu:["Szintén csökken","Nő","Nem változik"],en:["It also falls","It rises","It does not change"]},a:0,
+ex:{hu:"Az átlagnál kisebb növekmény lehúzza az átlagot.",en:"An increment below the average pulls the average down."}}]},
+/* 6 */
+{title:{hu:"Határtermék és bérek: miért w = MPL?",en:"Marginal product and wages: why w = MPL?"},
+body:{
+hu:`<p><b>Versenypiacon a reálbér egyenlő a munka határtermékével:</b> <b>w = MPL</b>. (A reálbér = a bér, amit termékben, például gabonában mérünk, nem pénzben.)</p>
+<div class="calc" data-say="A példa: egy gazda két munkást foglalkoztat, akik tizenöt egység gabonát termelnek. Egy harmadik munkás felvételével a termelés tizennyolc egységre nő. A harmadik munkás határterméke tehát három egység gabona.">
+<b>Példa:</b> egy gazda <b>2 munkást</b> foglalkoztat, ők <b>15 egység</b> gabonát termelnek.<br>
+Egy <b>3. munkás</b> felvételével a termelés <b>18 egységre</b> nő.<br>
+A 3. munkás határterméke: 18 − 15 = <b>3 egység gabona</b>.</div>
+<div class="box"><b>1. kérdés: kifizetne-e a gazda a 3. munkásnak 4 egység gabonát?</b><br>
+<b>Nem!</b> A munkás többe kerülne (4 egység), mint amennyit hozzátesz a termeléshez (3 egység): a gazda 1 egységet veszítene rajta. <b>A határtermék szabja meg, legfeljebb mennyit hajlandó fizetni</b> a gazda egy további munkásért.</div>
+<div class="box"><b>2. kérdés: miért nem fizet a gazda csak 1 egységet?</b><br>
+Mert <b>más gazdák</b> hajlandók lennének 1-nél többet, például 2,5 egységet is fizetni, hogy megszerezzék a munkást (nekik is megérné, hiszen 3 egységet termel). A <b>munkáltatók közötti verseny felhajtja a béreket</b> a határtermék szintjéig. Ezért versenypiacon <b>w = MPL</b>.</div>
+<p><b>Elgondolkodtató kérdés:</b> mi van, ha <b>csak egy munkáltató</b> van a faluban? Ekkor nincs verseny a munkásokért, és a munkáltató az MPL-nél <b>alacsonyabb</b> bért is fizethet (ezt monopszóniának hívják). Tehát a „versenypiac” feltevés fontos, és nem mindig teljesül.</p>
+<p><b>Miért fontos ez a malthusi modellhez?</b> Ha w = MPL, és a csökkenő határhozadék miatt több munkásnál kisebb az MPL, akkor <b>nagyobb népesség alacsonyabb reálbért jelent</b>. Ez lesz Malthus első feltevése.</p>
+<div class="calc" data-say="Összefoglalva a táblázatból: ha két munkás van, a bér a második munkás határterméke, öt egység. Ha három, a bér három egység. Ha négy, a bér egy egység. Több munkás, alacsonyabb bér.">
+A táblázatból: L = 2 → w = 5; L = 3 → w = 3; L = 4 → w = 1. <b>Több munkás ⇒ alacsonyabb bér.</b></div>`,
+en:`<p><b>In a competitive market the real wage equals the marginal product of labour:</b> <b>w = MPL</b>. (The real wage = the wage measured in goods, e.g. grain, not in money.)</p>
+<div class="calc" data-say="The example: a farmer employs two workers who produce 15 units of grain. Hiring a third worker raises production to 18 units. So the marginal product of the third worker is 3 units of grain.">
+<b>Example:</b> a farmer employs <b>2 workers</b>, producing <b>15 units</b> of grain.<br>
+Hiring a <b>3rd worker</b> raises production to <b>18 units</b>.<br>
+Marginal product of the 3rd worker: 18 − 15 = <b>3 units of grain</b>.</div>
+<div class="box"><b>Question 1: would the farmer pay the third worker 4 units of grain?</b><br>
+<b>No!</b> The worker would cost more (4) than the extra output they produce (3): the farmer would lose 1 unit. <b>The marginal product determines the most the farmer is willing to pay</b> an additional worker.</div>
+<div class="box"><b>Question 2: why doesn't the farmer simply pay the worker 1 unit of grain?</b><br>
+Because <b>other farmers</b> would be willing to pay more than 1, e.g. 2.5 units, to attract the worker (it would pay off for them too, since the worker produces 3). <b>Competition between employers bids up wages</b> toward the marginal product of labour. Hence in a competitive market <b>w = MPL</b>.</div>
+<p><b>To think about:</b> what if there is <b>only one employer</b> in the village? Then there is no competition for workers, and the employer can pay <b>less</b> than the MPL (this is called monopsony). So the “competitive market” assumption matters, and it does not always hold.</p>
+<p><b>Why does this matter for the Malthusian model?</b> If w = MPL, and with diminishing returns the MPL is smaller with more workers, then <b>a larger population means a lower real wage</b>. This will be Malthus's first assumption.</p>
+<div class="calc" data-say="Summing up from the table: with 2 workers the wage is the second worker's marginal product, 5 units. With 3, the wage is 3 units. With 4, the wage is 1 unit. More workers, lower wage.">
+From the table: L = 2 → w = 5; L = 3 → w = 3; L = 4 → w = 1. <b>More workers ⇒ lower wage.</b></div>`},
+terms:[
+{en:"Real wage",hu:"reálbér",def_hu:"A bér vásárlóereje: termékben (pl. gabonában) vagy árszínvonallal kiigazítva mérve.",def_en:"The purchasing power of the wage: measured in goods (e.g. grain) or adjusted for prices."},
+{en:"Competitive market",hu:"versenypiac",def_hu:"Sok vevő és eladó; a munkáltatók versenye a bért az MPL-ig hajtja.",def_en:"Many buyers and sellers; competition between employers pushes the wage up to the MPL."},
+{en:"Monopsony",hu:"monopszónia",def_hu:"Egyetlen vevő (pl. egyetlen munkáltató) a piacon; az MPL-nél kisebb bért fizethet.",def_en:"A single buyer (e.g. a single employer) in a market; it can pay less than the MPL."}],
+quiz:[
+{type:"num",q:{hu:"2 munkás 15, 3 munkás 18 egységet termel. Versenypiacon mennyi a 3. munkás reálbére (gabonában)?",en:"2 workers produce 15 units, 3 workers 18. In a competitive market, what is the 3rd worker's real wage (in grain)?"},a:3,tol:0.01,
+hint:{hu:"w = MPL = 18 − 15",en:"w = MPL = 18 − 15"},ex:{hu:"3 egység.",en:"3 units."}},
+{type:"mc",q:{hu:"Miért nem fizet a gazda 4 egységet egy 3 egység határtermékű munkásnak?",en:"Why won't the farmer pay 4 units to a worker whose marginal product is 3?"},
+opts:{hu:["Mert a munkás többe kerülne, mint amennyit hozzátesz","Mert a törvény tiltja","Mert a munkás nem akar dolgozni"],en:["Because the worker would cost more than they add","Because the law forbids it","Because the worker doesn't want to work"]},a:0,
+ex:{hu:"Veszteséges lenne: 4 &gt; 3.",en:"It would be a loss: 4 &gt; 3."}},
+{type:"mc",q:{hu:"Mi hajtja fel a bért a határtermék szintjéig?",en:"What pushes the wage up to the marginal product?"},
+opts:{hu:["A munkáltatók közötti verseny","A kormány","A munkások száma"],en:["Competition between employers","The government","The number of workers"]},a:0,
+ex:{hu:"Más gazdák többet ajánlanának.",en:"Other farmers would offer more."}},
+{type:"text",q:{hu:"Hogy hívják azt a helyzetet, amikor csak egy munkáltató van, és az MPL alatt fizethet? (egy szó)",en:"What is the situation called when there is only one employer, who can pay below the MPL? (one word)"},
+a:{hu:["monopszónia","monopsony","monopszonia"],en:["monopsony"]},hint:{hu:"Mono… (egy vevő)",en:"Mono… (one buyer)"},ex:{hu:"Monopszónia.",en:"Monopsony."}}]},
+/* 7 */
+{title:{hu:"Malthus modellje: a három feltevés és a malthusi olló",en:"Malthus's model: the three assumptions and the Malthusian scissors"},
+body:{
+hu:`<p><b>A nagy kérdés:</b> az ipari forradalommal kezdődik a <b>tartós</b> gazdasági növekedés, amit főleg a technológiai fejlődés és a növekvő termelékenység magyaráz (ugyanannyi inputból több termék; emellett a tőke is nőtt). A növekedés megértéséhez tehát az <b>innovációt és a feltalálást</b> kell megérteni (a vállalati döntéshozatalt is). Két kérdés: <b>miért nem volt</b> növekedés az ipari forradalom előtt (→ <b>malthusi csapda</b>)? És hogyan tört ki ebből Európa/Nagy-Britannia?</p>
+<p>Clark adatai szerint az ipari forradalom előtt is volt némi növekedés, de <b>nem volt tartós</b>; a „termelési hatékonyság” 1790 körül lódult meg.</p>
+<h4>Thomas Malthus (1798)</h4>
+<p><i>Tanulmány a népesedés elvéről</i> (An Essay on the Principle of Population): a <b>népességnövekedés aláássa a tartós gazdasági növekedést</b>. Az ipari forradalom (talán) cáfolta, de sokan úgy gondolják, hogy előtte a világ malthusi volt, és talán ma is sok ország az.</p>
+<p><b>Malthus két „törvénye”:</b> (1) az ember létezéséhez <b>élelem</b> kell; (2) a nemek közötti vonzalom szükséges, és nagyjából mindig ilyen marad. Ebből következik: a népesség, ha semmi nem fékezi, <b>mértani</b> arányban nő (1, 2, 4, 8, 16 …), a megélhetési javak csak <b>számtani</b> arányban (1, 2, 3, 4, 5 …). Richard Cantillon hasonlata: az emberek úgy szaporodnak, mint az egerek a csűrben, ha korlátlan az élelem.</p>
+${c04geom("hu")}
+<div class="box"><b>A modern értelmezés három feltevése:</b><br>
+<b>1.</b> Népesség ↑ → reálbér ↓<br>
+<b>2.</b> Reálbér ↑ → születési ráta ↑<br>
+<b>3.</b> Reálbér ↑ → halálozási ráta ↓</div>
+${c04scissors("hu")}
+<p><b>A malthusi olló leolvasása:</b> a felső ábrán a születési ráta a jövedelemmel <b>nő</b>, a halálozási ráta <b>csökken</b>. Ahol a két egyenes metszi egymást, ott van <b>y*</b>, a <b>létminimum-jövedelem</b> (subsistence income): az a jövedelem/fő, amelynél a népesség <b>állandó</b> (születés = halálozás). Fontos: y* <b>nem</b> azonos az éhhalál szintjével, csak azzal a szinttel, ahol a népesség nem nő és nem csökken. Az alsó ábra a termelési függvényből jön: minél nagyobb a népesség, annál kisebb a jövedelem/fő. Az y*-hoz tartozó népesség <b>N*</b>.</p>
+<ul><li>Ha y &gt; y*: születés &gt; halálozás → a népesség <b>nő</b> → a jövedelem/fő <b>csökken</b> y* felé.</li>
+<li>Ha y &lt; y*: halálozás &gt; születés → a népesség <b>csökken</b> → a jövedelem/fő <b>nő</b> y* felé.</li></ul>
+<h4>Miért igaz az 1. feltevés (több ember → alacsonyabb bér)?</h4>
+<p>A <b>csökkenő határhozadék</b> miatt: rögzített földön minden újabb munkás határterméke kisebb, és versenypiacon w = MPL. (Elgondolkodtató: jó feltevés-e a versenypiac? Mikor nem teljesül?)</p>
+<h4>Miért igaz a 2. feltevés (magasabb bér → több születés)? A megelőző fék</h4>
+<p>Malthus <b>megelőző féke</b> (preventive check): ha kisebb a jövedelem, az emberek <b>később házasodnak vagy nem vállalnak gyereket</b>. Malthus példája: a munkás, aki napi tizennyolc pennyből egyedül szerényen megél, kétszer is meggondolja, hogy ezt az épp egy embernek elég keveset négy-öt felé ossza. További csatornák: fogamzásgátlás és a szülések közötti idő megnyújtása; kevés házasságon kívüli születés; csecsemőgyilkosság; és a jobb táplálkozás több terhességet és több túlélő gyereket tesz lehetővé.</p>
+<h4>Miért igaz a 3. feltevés (magasabb bér → kevesebb halál)? A pozitív fék</h4>
+<p>Malthus <b>pozitív féke</b> (positive check): ha a népesség túl nagy az élelemhez képest, a halálozás nő. Malthus drámai leírásában előbb az emberi bűnök (háború) pusztítanak, ha ez nem elég, betegséges évszakok, járványok és pestis jönnek, és ha még ez sem elég, végül a hatalmas, elkerülhetetlen <b>éhínség</b> egyetlen csapással az élelemhez igazítja a népességet.</p>`,
+en:`<p><b>The big question:</b> the Industrial Revolution marks the start of <b>persistent</b> economic growth, mainly explained by technological improvement and growing productivity (more output from the same inputs; capital grew too). So to understand growth we need to understand <b>innovation and invention</b> (including firm-level decision-making). Two questions: <b>why wasn't there</b> growth before the Industrial Revolution (→ the <b>Malthusian trap</b>)? And how did Europe/Britain break out of this trap?</p>
+<p>Clark's data show there was some growth before the Industrial Revolution, but it was <b>not sustained</b>; “production efficiency” took off after around 1790.</p>
+<h4>Thomas Malthus (1798)</h4>
+<p><i>An Essay on the Principle of Population</i>: <b>population growth undercuts sustained economic growth</b>. The Industrial Revolution (perhaps) invalidated it, but many believe the world was Malthusian before that point, and maybe many countries still are today.</p>
+<p><b>Malthus's two “laws”:</b> (1) <b>food</b> is necessary to the existence of man; (2) the passion between the sexes is necessary and will remain nearly as it is. Hence: population, when unchecked, increases in a <b>geometric</b> ratio (1, 2, 4, 8, 16 …), subsistence only in an <b>arithmetic</b> ratio (1, 2, 3, 4, 5 …). Richard Cantillon's simile: men multiply like mice in a barn if they have unlimited means of subsistence.</p>
+${c04geom("en")}
+<div class="box"><b>The three assumptions of the modern interpretation:</b><br>
+<b>1.</b> Population ↑ → real wages ↓<br>
+<b>2.</b> Real wages ↑ → birth rate ↑<br>
+<b>3.</b> Real wages ↑ → death rate ↓</div>
+${c04scissors("en")}
+<p><b>Reading the Malthusian scissors:</b> in the top panel the birth rate <b>rises</b> with income and the death rate <b>falls</b>. Where the two lines cross is <b>y*</b>, the <b>subsistence income</b>: the income per person at which population is <b>constant</b> (births = deaths). Important: y* is <b>not</b> the same as starvation income, just the level at which population neither grows nor shrinks. The bottom panel comes from the production function: the larger the population, the lower income per person. The population that goes with y* is <b>N*</b>.</p>
+<ul><li>If y &gt; y*: births &gt; deaths → population <b>grows</b> → income per person <b>falls</b> toward y*.</li>
+<li>If y &lt; y*: deaths &gt; births → population <b>shrinks</b> → income per person <b>rises</b> toward y*.</li></ul>
+<h4>Why does assumption 1 hold (more people → lower wages)?</h4>
+<p>Because of <b>diminishing marginal returns</b>: on fixed land each extra worker's marginal product is smaller, and in a competitive market w = MPL. (To think about: is the competitive market assumption a good one? When might it fail?)</p>
+<h4>Why does assumption 2 hold (higher wages → more births)? The preventive check</h4>
+<p>Malthus's <b>preventive check</b>: when incomes are lower, people <b>marry later or stop having children</b>. Malthus's example: a labourer who earns eighteen pence a day and lives in some comfort as a single man will hesitate before dividing that small sum, barely enough for one, among four or five. Further channels: contraception and birth spacing; low illegitimacy rates; infanticide; and better nutrition allows more pregnancies and more children to survive.</p>
+<h4>Why does assumption 3 hold (higher wages → fewer deaths)? The positive check</h4>
+<p>Malthus's <b>positive check</b>: when population is too large for the food supply, mortality rises. In Malthus's dramatic description, human vices (war) depopulate first; if that fails, sickly seasons, epidemics, pestilence and plague follow; and if success is still incomplete, gigantic inevitable <b>famine</b> levels the population with the food supply in one mighty blow.</p>`},
+terms:[
+{en:"Malthusian model",hu:"malthusi modell",def_hu:"A népesség az erőforrásokhoz igazodik, így hosszú távon a jövedelem/fő a létminimum körül marad.",def_en:"Population adjusts to resources, so in the long run income per person stays around subsistence."},
+{en:"Subsistence income (y*)",hu:"létminimum-jövedelem",def_hu:"Az a jövedelem/fő, amelynél a népesség állandó (születés = halálozás); nem azonos az éhhalállal.",def_en:"Income per person at which population is constant (births = deaths); not starvation income."},
+{en:"Preventive check",hu:"megelőző fék",def_hu:"Alacsony jövedelemnél kevesebb születés: későbbi házasság, kevesebb gyerek.",def_en:"Fewer births when income is low: later marriage, fewer children."},
+{en:"Positive check",hu:"pozitív fék",def_hu:"Alacsony jövedelemnél több halál: éhínség, járvány, háború.",def_en:"More deaths when income is low: famine, epidemics, war."},
+{en:"Geometric ratio",hu:"mértani arány",def_hu:"Növekedés szorzással (1, 2, 4, 8 …).",def_en:"Growth by multiplication (1, 2, 4, 8 …)."},
+{en:"Arithmetic ratio",hu:"számtani arány",def_hu:"Növekedés összeadással (1, 2, 3, 4 …).",def_en:"Growth by addition (1, 2, 3, 4 …)."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik NEM tartozik a malthusi modell három feltevése közé?",en:"Which is NOT one of the three assumptions of the Malthusian model?"},
+opts:{hu:["Magasabb bér → több innováció","Népesség ↑ → reálbér ↓","Reálbér ↑ → születési ráta ↑","Reálbér ↑ → halálozási ráta ↓"],en:["Higher wages → more innovation","Population ↑ → real wages ↓","Real wages ↑ → birth rate ↑","Real wages ↑ → death rate ↓"]},a:0,
+ex:{hu:"Az innováció nem része a három feltevésnek.",en:"Innovation is not one of the three assumptions."}},
+{type:"mc",q:{hu:"Mit jelent y* (a létminimum-jövedelem)?",en:"What does y* (subsistence income) mean?"},
+opts:{hu:["Azt a jövedelmet, amelynél a népesség állandó","Az éhhalál szintjét","A legmagasabb lehetséges jövedelmet"],en:["The income at which population is constant","The starvation level","The highest possible income"]},a:0,
+ex:{hu:"Születés = halálozás; nem azonos az éhhalállal.",en:"Births = deaths; not starvation."}},
+{type:"mc",q:{hu:"Ha a jövedelem/fő y* fölött van, mi történik?",en:"If income per person is above y*, what happens?"},
+opts:{hu:["A népesség nő, és a jövedelem visszaesik y* felé","A népesség csökken","Semmi nem változik"],en:["Population grows and income falls back toward y*","Population shrinks","Nothing changes"]},a:0,
+ex:{hu:"Több születés, mint halál → csökkenő hozadék.",en:"More births than deaths → diminishing returns."}},
+{type:"mc",q:{hu:"A későbbi házasság és kevesebb gyerek Malthus melyik fékje?",en:"Later marriage and fewer children is which of Malthus's checks?"},
+opts:{hu:["Megelőző fék","Pozitív fék"],en:["Preventive check","Positive check"]},a:0,
+ex:{hu:"A születéseken keresztül hat.",en:"It works through births."}},
+{type:"num",q:{hu:"Ha a népesség minden időszakban duplázódik 1-ről indulva, mennyi lesz 5 időszak után?",en:"If population doubles each period starting from 1, what is it after 5 periods?"},a:32,tol:0.01,
+hint:{hu:"2<sup>5</sup>",en:"2<sup>5</sup>"},ex:{hu:"1 → 2 → 4 → 8 → 16 → 32 (az élelem számtani úton csak 6 lenne).",en:"1 → 2 → 4 → 8 → 16 → 32 (food, growing arithmetically, would be only 6)."}}]},
+/* 8 */
+{title:{hu:"A malthusi csapda: technológia, születés, halálozás",en:"The Malthusian trap: technology, births, deaths"},
+body:{
+hu:`<div class="box"><b>A malthusi csapda:</b> növelhetjük-e az életszínvonalat a technológia javításával? Egy technológiai „sokk” <b>átmenetileg</b> magasabb reálbért enged, de csak átmenetileg, mert a népesség alkalmazkodik. <b>A jobb technológia nagyobb népességet tesz lehetővé, de nem magasabb életszínvonalat</b> (hosszú távon). Ezért „csapda”.</div>
+<h4>1. eset: technológiai javulás (A nő)</h4>
+<ol><li>Új technológia (pl. jobb eke): ugyanannyi emberrel több élelem → az alsó ábrán a görbe <b>kifelé tolódik</b>.</li>
+<li>Rövid távon a jövedelem/fő <b>y* fölé ugrik</b>.</li>
+<li>y &gt; y* → születés &gt; halálozás → a népesség <b>nőni kezd</b>.</li>
+<li>A csökkenő hozadék miatt a jövedelem/fő fokozatosan <b>visszaesik</b>.</li>
+<li>Új egyensúly: a jövedelem <b>újra y*</b>, a népesség viszont <b>nagyobb</b> (N** &gt; N*).</li></ol>
+${c04tech("hu")}
+<h4>2. eset: a születési görbe eltolódása (pl. az emberek minden jövedelemszinten kevesebb gyereket vállalnak)</h4>
+<ol><li>A születési ráta görbéje <b>lefelé tolódik</b> → a metszéspont (y*) <b>jobbra</b>, magasabb jövedelemhez kerül.</li>
+<li>A régi jövedelemnél most halálozás &gt; születés → a népesség <b>csökken</b>.</li>
+<li>Kevesebb ember → nagyobb jövedelem/fő, amíg el nem éri az <b>új, magasabb y*</b>-ot.</li>
+<li>Eredmény: <b>tartósan magasabb életszínvonal, kisebb népesség</b>.</li></ol>
+<h4>3. eset: a halálozási görbe eltolódása (pl. több háború, rosszabb egészségügyi viszonyok, minden jövedelemszinten több halál)</h4>
+<ol><li>A halálozási ráta görbéje <b>felfelé tolódik</b> → y* <b>jobbra</b>, magasabb jövedelemhez kerül.</li>
+<li>A népesség csökken, a jövedelem/fő nő az új y*-ig.</li>
+<li>Eredmény: <b>magasabb életszínvonal, kisebb népesség</b>. (Fordítva: ha javul az egészségügy és csökken a halálozás, y* <b>csökken</b>!)</li></ol>
+<div class="box"><b>Malthusi „gazdaságpolitikai ajánlások”</b> (paradox következtetések):<br>
+• Születési ráta ↑ → népesség ↑ → létminimum-bér ↓. Tehát a <b>népességszabályozás</b> magasabb életszínvonalat enged.<br>
+• Halálozási ráta ↑ → népesség ↓ → létminimum-bér ↑. Tehát (ijesztő módon) <b>a háború és az éhínség</b> magasabb életszínvonalat hoz a túlélőknek.<br>
+• A technológia a malthusi világban csak a <b>népességet</b> növeli, az életszínvonalat nem.</div>
+<table class="t" data-say="Összefoglaló táblázat. Technológiai javulás: hosszú távon a jövedelem változatlan, a népesség nagyobb. Kevesebb születés: magasabb jövedelem, kisebb népesség. Több halál: magasabb jövedelem, kisebb népesség. Kevesebb halál: alacsonyabb jövedelem, nagyobb népesség.">
+<tr><th>Változás</th><th>Jövedelem/fő hosszú távon</th><th>Népesség hosszú távon</th></tr>
+<tr><td>Technológia javul (A ↑)</td><td>változatlan (y*)</td><td>nagyobb</td></tr>
+<tr><td>Kevesebb születés minden szinten</td><td>magasabb</td><td>kisebb</td></tr>
+<tr><td>Több halál minden szinten</td><td>magasabb</td><td>kisebb</td></tr>
+<tr><td>Kevesebb halál minden szinten</td><td>alacsonyabb</td><td>nagyobb</td></tr></table>`,
+en:`<div class="box"><b>The Malthusian trap:</b> can we increase living standards by improving technology? A technological “shock” does allow a higher real wage, but only <b>temporarily</b>, because population adjusts. <b>Better technology allows a higher population, but not a higher standard of living</b> (in the long run). That is why it is a “trap”.</div>
+<h4>Case 1: a technology improvement (A rises)</h4>
+<ol><li>A new technology (e.g. a better plough): more food with the same people → the curve in the bottom panel <b>shifts outwards</b>.</li>
+<li>In the short run income per person <b>jumps above y*</b>.</li>
+<li>y &gt; y* → births &gt; deaths → population <b>starts to grow</b>.</li>
+<li>Because of diminishing returns, income per person gradually <b>falls back</b>.</li>
+<li>New equilibrium: income is <b>back at y*</b>, but population is <b>larger</b> (N** &gt; N*).</li></ol>
+${c04tech("en")}
+<h4>Case 2: a shift in the birth schedule (e.g. people have fewer children at every income level)</h4>
+<ol><li>The birth-rate line <b>shifts down</b> → the crossing point (y*) moves <b>right</b>, to a higher income.</li>
+<li>At the old income, deaths now exceed births → population <b>falls</b>.</li>
+<li>Fewer people → higher income per person, until it reaches the <b>new, higher y*</b>.</li>
+<li>Result: <b>permanently higher living standards, smaller population</b>.</li></ol>
+<h4>Case 3: a shift in the death schedule (e.g. more war, worse sanitation: more deaths at every income level)</h4>
+<ol><li>The death-rate line <b>shifts up</b> → y* moves <b>right</b>, to a higher income.</li>
+<li>Population falls, income per person rises to the new y*.</li>
+<li>Result: <b>higher living standards, smaller population</b>. (Conversely: if health improves and mortality falls, y* <b>falls</b>!)</li></ol>
+<div class="box"><b>Malthusian “policy recommendations”</b> (paradoxical conclusions):<br>
+• Birth rate ↑ → population ↑ → subsistence wage ↓. So <b>population control</b> allows a higher standard of living.<br>
+• Death rate ↑ → population ↓ → subsistence wage ↑. So (shockingly) <b>war and famine</b> allow a higher standard of living for the survivors.<br>
+• In a Malthusian world, technology only raises <b>population</b>, not living standards.</div>
+<table class="t" data-say="Summary table. Technology improves: in the long run income is unchanged and population is larger. Fewer births: higher income, smaller population. More deaths: higher income, smaller population. Fewer deaths: lower income, larger population.">
+<tr><th>Change</th><th>Long-run income per person</th><th>Long-run population</th></tr>
+<tr><td>Technology improves (A ↑)</td><td>unchanged (y*)</td><td>larger</td></tr>
+<tr><td>Fewer births at every level</td><td>higher</td><td>smaller</td></tr>
+<tr><td>More deaths at every level</td><td>higher</td><td>smaller</td></tr>
+<tr><td>Fewer deaths at every level</td><td>lower</td><td>larger</td></tr></table>`},
+terms:[
+{en:"Malthusian trap",hu:"malthusi csapda",def_hu:"A jobb technológia csak nagyobb népességet hoz, magasabb életszínvonalat nem (hosszú távon).",def_en:"Better technology only brings a larger population, not higher living standards (in the long run)."},
+{en:"Technology shock",hu:"technológiai sokk",def_hu:"Hirtelen termelékenység-javulás (A nő).",def_en:"A sudden improvement in productivity (A rises)."},
+{en:"Birth schedule",hu:"születési görbe",def_hu:"A születési ráta és a jövedelem kapcsolata; eltolódhat (pl. kulturális okokból).",def_en:"The relationship between the birth rate and income; it can shift (e.g. for cultural reasons)."},
+{en:"Death schedule",hu:"halálozási görbe",def_hu:"A halálozási ráta és a jövedelem kapcsolata; eltolódhat (pl. háború, járvány, higiénia).",def_en:"The relationship between the death rate and income; it can shift (e.g. war, disease, hygiene)."}],
+quiz:[
+{type:"mc",q:{hu:"Malthusi világban mi a technológiai javulás hosszú távú hatása?",en:"In a Malthusian world, what is the long-run effect of a technology improvement?"},
+opts:{hu:["Nagyobb népesség, változatlan jövedelem/fő","Magasabb jövedelem/fő, változatlan népesség","Kisebb népesség"],en:["Larger population, unchanged income per person","Higher income per person, unchanged population","Smaller population"]},a:0,
+ex:{hu:"Ez a csapda.",en:"That is the trap."}},
+{type:"mc",q:{hu:"Ha az emberek minden jövedelemszinten kevesebb gyereket vállalnak, mi történik hosszú távon?",en:"If people have fewer children at every income level, what happens in the long run?"},
+opts:{hu:["Magasabb életszínvonal, kisebb népesség","Alacsonyabb életszínvonal","Semmi"],en:["Higher living standards, smaller population","Lower living standards","Nothing"]},a:0,
+ex:{hu:"A születési görbe lefelé tolódik, y* nő.",en:"The birth schedule shifts down, y* rises."}},
+{type:"mc",q:{hu:"Ha javul a higiénia és minden jövedelemszinten csökken a halálozás, mi történik y*-gal?",en:"If sanitation improves and mortality falls at every income level, what happens to y*?"},
+opts:{hu:["Csökken","Nő","Nem változik"],en:["It falls","It rises","It does not change"]},a:0,
+ex:{hu:"A halálozási görbe lefelé tolódik → több ember, alacsonyabb y*.",en:"The death schedule shifts down → more people, lower y*."}},
+{type:"mc",q:{hu:"Melyik malthusi „ajánlás” igaz?",en:"Which Malthusian “recommendation” is correct?"},
+opts:{hu:["A háború és az éhínség magasabb életszínvonalat hoz a túlélőknek","A technológia tartósan növeli az életszínvonalat","A magasabb születési ráta növeli a bért"],en:["War and famine raise living standards for the survivors","Technology permanently raises living standards","A higher birth rate raises wages"]},a:0,
+ex:{hu:"Halálozás ↑ → népesség ↓ → bér ↑.",en:"Deaths ↑ → population ↓ → wages ↑."}}]},
+/* 9 */
+{title:{hu:"A bizonyítékok: népesség, a fekete halál és a kitörés",en:"The evidence: population, the Black Death and the escape"},
+body:{
+hu:`<h4>Adatok a halandóságról és a termékenységről</h4>
+<p>1950 előtt a legtöbb országban <b>hiányosak</b> a korcsoportos termékenységi és halálozási adatsorok. A <b>történeti demográfia</b> kutatása nagyrészt abból áll, hogy ezeket az adatokat (kis területi egységek, például plébániák szintjén archiválva) összegyűjtik és megmagyarázzák. A legtöbb országról még mindig keveset tudunk.</p>
+<div class="calc" data-say="Nagyságrendek: a tizennyolcadik, tizenkilencedik századig a termékenység és a halandóság is nagyon magas volt, évi négy-öt százalék, vagyis negyven-ötven ezrelék. Ma jóval alacsonyabb: egy, másfél százalék, vagyis tíz-tizenöt ezrelék. A népesség növekedése a kettő különbsége: például negyven ezrelék születés mínusz harmincnyolc ezrelék halálozás az évi két ezrelék, azaz nulla egész két tized százalék.">
+<b>Nagyságrendek:</b> a 18–19. századig a termékenység és a halandóság is nagyon magas volt: <b>évi 4–5%</b> (<b>40–50 ezrelék</b>, ‰ = ezer főre jutó eset). Ma jóval alacsonyabb: <b>1–1,5%</b> (<b>10–15 ‰</b>).<br>
+A népesség növekedése = születési ráta − halálozási ráta. Pl. 40 ‰ − 38 ‰ = 2 ‰ = <b>0,2%/év</b>. Két nagy szám kis különbsége!</div>
+<h4>A világ népessége 1700-ig (durva történet)</h4>
+<p>Kicsi és kaotikus, de <b>pozitív</b> népességnövekedés. Időszámításunk kezdetén kb. <b>210 millió</b>, 1000-ben kb. <b>250 millió</b>, 1500-ban kb. <b>450 millió</b>, 1700-ban kb. <b>600 millió</b> ember. Tehát <b>nem volt teljes gazdasági stagnálás</b>: a világ népessége 0 és 1700 között majdnem megháromszorozódott (óriási szántóföld-bővülés, erdőirtás stb.). Malthusi szemmel: a technológia javult, de ez nagyobb népességben, nem magasabb életszínvonalban jelent meg.</p>
+<div class="calc" data-say="Kamatos kamat: kis különbségek sokat számítanak. Maddison becslése szerint az átlagos népességnövekedés évi nulla egész hat század százalék volt. Egy egész nulla nulla nulla hat az ezerhétszázadikon körülbelül kettő egész nyolc tized, vagyis majdnem háromszoros növekedés, ez megfelel a kétszáztíz millióról hatszáz millióra növekedésnek. Évi nulla egész két század százalékkal ezerhétszáz év alatt csak körülbelül egy egész négy tizedszeres lenne a növekedés; a dián egy egész három tized szerepel. Hasznos ökölszabály: a duplázódási idő körülbelül hetven osztva a százalékos növekedési ütemmel. Nulla egész hat század százaléknál ez körülbelül ezerkétszáz év, egy százaléknál hetven év.">
+<b>Kis különbségek sokat számítanak, ha évszázadokig tartanak!</b> (A dia durván n = 0,1%-ot ír; Maddison becslése <b>n = 0,06%</b>.)<br>
+1,0006<sup>1700</sup> ≈ <b>2,8</b>-szeres (≈ 210 → 600 millió ✔)<br>
+1,0002<sup>1700</sup> ≈ <b>1,4</b>-szeres (a dián kerekítve 1,3)<br>
+<b>Ökölszabály (70-es szabály):</b> duplázódási idő ≈ 70 ÷ növekedési ütem (%)<br>
+0,06% → 70 ÷ 0,06 ≈ <b>1170 év</b>; 1% → <b>70 év</b>; 2% → <b>35 év</b>.</div>
+<h4>A fekete halál mint malthusi sokk</h4>
+<p>A népesség reálbérre gyakorolt hatása elméletileg és empirikusan is <b>viszonylag vitathatatlan</b>.</p>
+<ul><li>A pestisjárvány (1347–1351) Európa népességének kb. <b>1/3-át</b> ölte meg (Angliában talán a felét); a várható élettartam <b>40-ről 20 évre</b> esett.</li>
+<li><b>Endogén vagy exogén volt?</b> Szerepe lehetett a rossz táplálkozásnak (ez endogén, malthusi pozitív fék lenne), de a betegséget a <b>kereskedelem</b> és a <b>mongol hódítás</b> terjesztette (ez kívülről jövő, exogén sokk).</li>
+<li>Több elmélet is összeköti a fekete halált Európa felemelkedésével (lásd a kiegészítő anyagot).</li></ul>
+<div class="box"><b>Klasszikus malthusi sokk? (Clark, 3.1 ábra)</b> A pestis után Angliában a <b>reálbérek jelentősen emelkedtek</b>, és a népesség lassú visszanövésével később fokozatosan visszaestek. Ez pontosan a csökkenő hozadék „visszafelé”: kevesebb munkás ugyanannyi földön → nagyobb határtermék → magasabb bér (w = MPL).</div>
+<h4>Malthus vége Angliában; kitörés a csapdából</h4>
+<p>Úgy tűnik, <b>Északnyugat-Európa</b> „tört ki” elsőként a malthusi csapdából. Mit jelent ez pontosan? A malthusi modell szerint a bér hosszú távon <b>csak a termékenység vagy a halandóság változása</b> miatt változhat; a „csapda” az, hogy a technológiai fejlődés hosszú távon csak nagyobb népességet hoz.</p>
+<p>A malthusi modell <b>logikailag konzisztens</b>: ha az előrejelzései nem teljesülnek, akkor valamelyik <b>feltevésében</b> kell lennie a hibának. A feltevések: (1) fordított kapcsolat a népesség és a bér között (csökkenő hozadék); (2) magasabb bér → alacsonyabb halandóság; (3) magasabb bér → több születés. <b>Mi változott?</b> Ez a következő óra kérdése.</p>
+<div class="box"><b>Összefoglalás</b><br>
+• Az életszínvonal 1800 előtt évezredekig legfeljebb nagyon lassan nőtt.<br>
+• Ebben nagy szerepe volt a malthusi folyamatoknak (népesség-ingadozás).<br>
+• A fekete halál jól mutatja, hogyan hat a kisebb népesség a reálbérekre.<br>
+• Vita van arról, hogy ez Malthus „fékei” miatt volt-e, vagy exogén sokkok miatt.<br>
+• Az biztos, hogy ez a kapcsolat 1750 után (ha nem előbb) megszakadt Északnyugat-Európában, ahol a bérek folyamatosan nőttek.<br><br>
+<b>A mai óra vizsgafogalmai:</b> gazdasági növekedés; termelési tényezők; teljes tényezőtermelékenység; a fekete halál és a reálbér-sokk; reál és nominális mennyiségek; a malthusi csapda.<br>
+<b>Következő óra:</b> kitörés a malthusi csapdából: az ipari forradalom. Elméletek: miért Európa? Miért Nagy-Britannia? Általánosabban: miért jön létre innováció?</div>`,
+en:`<h4>Data on mortality and fertility</h4>
+<p>Before 1950, fertility and mortality series by age group are <b>incomplete</b> for most countries. Research in <b>historical demography</b> largely consists of collecting such data (archived at a small-area level, e.g. parishes) and explaining the observed trends. We still know very little for most countries.</p>
+<div class="calc" data-say="Orders of magnitude: until the 18th and 19th centuries both fertility and mortality were very high, 4 to 5 percent a year, that is 40 to 50 per thousand. Today they are much lower: 1 to 1.5 percent, or 10 to 15 per thousand. Population growth is the difference: for example, 40 per thousand births minus 38 per thousand deaths gives 2 per thousand, or 0.2 percent a year.">
+<b>Orders of magnitude:</b> until the 18th–19th centuries, fertility and mortality were both very high: <b>4–5% a year</b> (<b>40–50 per thousand</b>). Now much lower: <b>1–1.5%</b> (<b>10–15 per thousand</b>).<br>
+Population growth = birth rate − death rate. E.g. 40‰ − 38‰ = 2‰ = <b>0.2% a year</b>. A small difference between two large numbers!</div>
+<h4>A crude history of world population up to 1700</h4>
+<p>Small and chaotic, but <b>positive</b> population growth. About <b>210 million</b> in year 0, about <b>250 million</b> in 1000, about <b>450 million</b> in 1500 and about <b>600 million</b> in 1700. So there was <b>no complete economic stagnation</b>: world population nearly tripled between 0 and 1700 (huge expansion of arable land, deforestation, etc.). Through Malthusian eyes: technology improved, but this showed up as a larger population, not higher living standards.</p>
+<div class="calc" data-say="Compounding: small differences matter. Maddison estimates average population growth of 0.06 percent a year. 1.0006 to the power of 1700 is about 2.8, nearly a tripling, consistent with 210 million rising to 600 million. At 0.02 percent a year over 1700 years the increase would only be about 1.4 times; the slide says 1.3. A useful rule of thumb: the doubling time is about 70 divided by the growth rate in percent. At 0.06 percent this is about 1,200 years; at 1 percent, 70 years.">
+<b>Small differences in growth rates matter a lot when they persist over centuries!</b> (The slide roughly says n = 0.1%; Maddison estimates <b>n = 0.06%</b>.)<br>
+1.0006<sup>1700</sup> ≈ <b>2.8</b> times (≈ 210 → 600 million ✔)<br>
+1.0002<sup>1700</sup> ≈ <b>1.4</b> times (rounded to 1.3 on the slide)<br>
+<b>Rule of thumb (rule of 70):</b> doubling time ≈ 70 ÷ growth rate (%)<br>
+0.06% → 70 ÷ 0.06 ≈ <b>1,170 years</b>; 1% → <b>70 years</b>; 2% → <b>35 years</b>.</div>
+<h4>The Black Death as a Malthusian shock</h4>
+<p>The effect of population on real wages is <b>relatively uncontroversial</b>, both theoretically and empirically.</p>
+<ul><li>The plague (1347–1351) killed around <b>1/3</b> of Europe's population (maybe 1/2 in England); life expectancy fell from <b>40 to 20 years</b>.</li>
+<li><b>Endogenous or exogenous?</b> Poor nutrition may have played a role (that would be endogenous, a Malthusian positive check), but the disease was spread by <b>trade</b> and the <b>Mongol invasion</b> (an external, exogenous shock).</li>
+<li>Several theories link the Black Death to the rise of Europe (see the additional material).</li></ul>
+<div class="box"><b>A classic Malthusian shock? (Clark, Figure 3.1)</b> After the plague, <b>real wages in England rose considerably</b>, and later fell back gradually as population slowly recovered. This is diminishing returns “in reverse”: fewer workers on the same land → higher marginal product → higher wages (w = MPL).</div>
+<h4>The end of Malthus in England; breaking out of the trap</h4>
+<p><b>North-Western Europe</b> appears to “break out of the Malthusian trap” first. What exactly does this mean? The Malthusian model says wages can change in the long run <b>only through changes in fertility or mortality</b>; the “trap” is that technological improvement just leads to a higher population in the long run.</p>
+<p>The Malthusian model is <b>logically consistent</b>: if its predictions are wrong, there must be a flaw in its <b>assumptions</b>. The assumptions: (1) an inverse relationship between population and wages (diminishing returns); (2) higher wages mean lower mortality; (3) higher wages mean more births. <b>So what changes?</b> That is the question for next time.</p>
+<div class="box"><b>Summary</b><br>
+• Living standards at best rose very slowly in the millennia before 1800.<br>
+• Malthusian processes (population fluctuations) played a large part in this.<br>
+• The Black Death is a stark example of how a reduced population affects real wages.<br>
+• There is a dispute about whether this was because of Malthus's “checks” or exogenous shocks.<br>
+• But it is clear that the link was broken after 1750 (if not before) in north-western Europe, with wages continually increasing.<br><br>
+<b>Exam terms from today:</b> economic growth; factors of production; total factor productivity; the Black Death and real-wage shocks; real versus nominal quantities; the Malthusian trap.<br>
+<b>Next time:</b> breaking out of the Malthusian trap: the Industrial Revolution. Theories: why Europe? Why Britain? More generally: why does innovation happen?</div>`},
+terms:[
+{en:"Historical demography",hu:"történeti demográfia",def_hu:"A múltbeli népesség, születés és halálozás kutatása (pl. plébániai anyakönyvekből).",def_en:"The study of past population, births and deaths (e.g. from parish registers)."},
+{en:"Black Death",hu:"fekete halál (pestis)",def_hu:"1347–1351-es pestisjárvány; Európa népességének kb. 1/3-a meghalt, a reálbérek nőttek.",def_en:"The 1347–1351 plague; about 1/3 of Europe died and real wages rose."},
+{en:"Exogenous shock",hu:"exogén (külső) sokk",def_hu:"A modellen kívülről érkező változás (pl. kereskedelem által terjesztett járvány).",def_en:"A change coming from outside the model (e.g. a disease spread by trade)."},
+{en:"Rule of 70",hu:"70-es szabály",def_hu:"Duplázódási idő ≈ 70 ÷ éves növekedési ütem (%).",def_en:"Doubling time ≈ 70 ÷ annual growth rate (%)."}],
+quiz:[
+{type:"num",q:{hu:"A születési ráta 42 ‰, a halálozási 39 ‰. Hány százalék a népesség éves növekedése?",en:"The birth rate is 42‰ and the death rate 39‰. What is annual population growth in percent?"},a:0.3,tol:0.01,
+hint:{hu:"42 − 39 = 3 ‰ = ? %",en:"42 − 39 = 3‰ = ? %"},ex:{hu:"3 ‰ = 0,3%.",en:"3‰ = 0.3%."}},
+{type:"num",q:{hu:"A 70-es szabály szerint évi 2%-os növekedésnél kb. hány év alatt duplázódik meg a népesség?",en:"By the rule of 70, how many years does it take for population to double at 2% a year?"},a:35,tol:0.5,
+hint:{hu:"70 ÷ 2",en:"70 ÷ 2"},ex:{hu:"Kb. 35 év.",en:"About 35 years."}},
+{type:"mc",q:{hu:"Kb. mekkora volt a világ népessége 1700-ban?",en:"Roughly what was world population in 1700?"},
+opts:{hu:["600 millió","210 millió","2 milliárd"],en:["600 million","210 million","2 billion"]},a:0,
+ex:{hu:"0-ban kb. 210 millió, 1700-ban kb. 600 millió.",en:"About 210 million in year 0, about 600 million in 1700."}},
+{type:"mc",q:{hu:"Mi történt a reálbérekkel a fekete halál után?",en:"What happened to real wages after the Black Death?"},
+opts:{hu:["Jelentősen nőttek","Csökkentek","Nem változtak"],en:["They rose considerably","They fell","They did not change"]},a:0,
+ex:{hu:"Kevesebb munkás → nagyobb határtermék.",en:"Fewer workers → higher marginal product."}},
+{type:"mc",q:{hu:"Ha a malthusi modell előrejelzése nem teljesül (a bérek tartósan nőnek), mi a következtetés?",en:"If the Malthusian model's prediction fails (wages rise persistently), what do we conclude?"},
+opts:{hu:["Valamelyik feltevése már nem érvényes","A matematika hibás","Az adatok mindig hamisak"],en:["One of its assumptions no longer holds","The maths is wrong","The data are always false"]},a:0,
+ex:{hu:"A modell logikailag konzisztens, tehát a feltevések változtak.",en:"The model is logically consistent, so the assumptions changed."}}]},
+/* 10 */
+{title:{hu:"Kiegészítő anyag (nem vizsgaanyag): reálbérek, Európa, demográfia",en:"Additional material (not for the exam): real wages, Europe, demography"},
+body:{
+hu:`<p class="note">Az előadás „Additional Slides” része; a tanár szerint <b>nem kell a vizsgához</b>, de segít megérteni a következő órákat.</p>
+<h4>Hogyan mérjük az életszínvonalat hosszú távon?</h4>
+<p>A gazdaságtörténészek fő mérőszáma a <b>reálbér</b>: a tényleges bér (w) osztva a megvásárolt javak árával, vagyis a bér <b>vásárlóereje</b>. Országok közti összehasonlításhoz történetileg a <b>„puszta létfenntartási kosarat”</b> (bare bones subsistence basket) használják: a legolcsóbb élelmiszer-, fűtés- és ruhakosár, amivel életben lehet maradni. Ma ennek megfelelője a napi kb. 1 dolláros szegénységi küszöb. (Allen adatai szerint a reálbérek a világban nagyon eltértek; Északnyugat-Európában voltak a legmagasabbak.)</p>
+<h4>Miért voltak magasak a bérek Európában? Magas halandóság</h4>
+<ul><li>Az európai városok különösen <b>egészségtelenek</b> voltak. A kínai városok általában egészségesebbek voltak a vidéknél: az emberi ürüléket (trágyaként) kiszállították a városból; több volt a vegetáriánus étel (kevesebb állat, lásd Diamond); a háborúk miatt épített városfalak viszont zsúfoltabbá tették az európai városokat.</li>
+<li>Európában sok volt a <b>háború</b>, és ez különösen pusztító volt, mert (vissza a földrajzhoz!) Európát folyók és hegyek szabdalják, míg Kína földrajzilag és éghajlatilag egységesebb, így ott a csapatmozgások kevesebb kárt okoztak.</li>
+<li>Malthusi logikával: magasabb halálozási görbe → magasabb y* (lásd a 3. esetet).</li></ul>
+<h4>Az európai házassági minta</h4>
+<p>Európa termékenységi mintája is eltért: az emberek <b>később házasodtak</b>, és <b>10–20%-uk soha nem házasodott meg</b>. Ez Malthus <b>megelőző fékje</b>. Csak a fekete halál után alakult ki: endogén volt-e?</p>
+<h4>Bizonyítékok a malthusi feltevésekre: vegyes kép</h4>
+<p>A malthusi alkalmazkodás bizonyítékai <b>kétértelműbbek</b>. A jelenlegi konszenzus: az egyéni halandóság és termékenység <b>legfeljebb gyengén</b> reagált a magasabb bérekre. A halálozási sokkokra adott válasz „felezési ideje” több mint egy évszázad (Lee és Anderson, 2002); a népességváltozásokat inkább <b>exogén sokkok</b> magyarázzák (Crafts és Mills, 2008).</p>
+<h4>Herlihy: a fekete halál széles körű hatásai</h4>
+<ul><li>Reálbérek ↑ (csökkenő hozadék működés közben); az elit megpróbálta korlátozni a béreket (versenypiac?).</li>
+<li>Földjáradékok ↓, mert föld szabadult fel más célokra.</li>
+<li>Felbomlottak a zárt céhek, új lehetőségek nyíltak a nők és a szegények előtt.</li>
+<li>Feltűnő fogyasztás, ahogy a szegények meggazdagodtak; magasabb életszínvonal-elvárások → erősebb megelőző fék?</li>
+<li><b>Tényezőhelyettesítés:</b> drága munkaerő → ösztönzés <b>munkamegtakarító</b> technológiákra: könyvnyomtatás, lőfegyverek, kisebb legénységű hajók.</li></ul>
+<h4>Miért maradtak meg a változások?</h4>
+<p>A fekete halál kb. 600 évvel az ipari forradalom előtt történt. Miért tartott ki a bérsokk? Elméletek: „Mars ajándéka”: több háború → tartósan magasabb halálozás; kulturális változás: a megváltozott elvárások tartósan csökkentik a termékenységet, vágy az új termékekre (kereskedelmi és „szorgalmi” forradalom), demográfiai átmenet; gazdasági változás: áttérés a tőkére és az új találmányokra (Herlihy szerint már a fekete halál után, Allen szerint később).</p>
+<h4>Allen: a magas bérek szerepe</h4>
+<p>Allen szerint a magas bérek magyarázzák az ipari forradalmat és az iparosodás terjedését. Angliában a magas bérek a kereskedelem és a városok növekedéséből fakadtak. A magas bér ösztönöz: a <b>szén</b> használatára (tényezőhelyettesítés), a mezőgazdasági termelékenység javítására, és az oktatásba való befektetésre. A „tisztességes kosár” (respectability basket) kulturális fogalom, szemben a puszta létfenntartási kosárral. Ennek megértéséhez új eszközök kellenek: <b>izoköltség- és izokvantgörbék</b> (következő órák).</p>
+<h4>Clark és kritikája</h4>
+<p>Clark szerint a 19. századi angol munkások kalóriafogyasztása és testmagassága alig tért el a mai gyűjtögető társadalmakétól, ráadásul többet dolgoztak. Allen (2008) kritikája: a gyűjtögetők medián magassága 165 cm, a legújabb brit adatoké 172 cm, ez nagy különbség; Clark a legszegényebbekre fókuszál; és ott vannak az új fogyasztási cikkek, amelyekért az emberek okkal dolgoztak keményen („nehéz elhinni, hogy Moll Flanders önként helyet cserélt volna egy barlanglakó nővel”).</p>
+<h4>A demográfia alapegyenlete</h4>
+<div class="calc" data-say="A demográfia alapegyenlete: a következő évi népesség egyenlő az idei népesség, plusz a születések, mínusz a halálozások, plusz a nettó migráció. A népességgel osztva: a népesség növekedési üteme egyenlő a termékenységi ráta, mínusz a halandósági ráta, plusz a nettó migrációs ráta. Példa: ezer fő, negyven születés, harmincöt halálozás, mínusz kettő nettó migráció: a következő évben ezerhárom fő, a növekedési ütem nulla egész három tized százalék.">
+N<sub>t+1</sub> = N<sub>t</sub> + B<sub>t</sub> − D<sub>t</sub> + NM<sub>t</sub> (népesség, születések, halálozások, nettó migráció)<br>
+N<sub>t</sub>-vel osztva: <b>n<sub>t</sub> = f<sub>t</sub> − m<sub>t</sub> + x<sub>t</sub></b> (növekedési ütem = termékenységi ráta − halandósági ráta + nettó migrációs ráta)<br>
+<b>Példa:</b> N = 1000, B = 40, D = 35, NM = −2 → N<sub>t+1</sub> = 1003; n = 4% − 3,5% − 0,2% = <b>0,3%</b></div>`,
+en:`<p class="note">This is the “Additional Slides” part of the lecture; according to the lecturer it is <b>not needed for the exam</b>, but it helps with the coming classes.</p>
+<h4>How can we measure living standards in the long run?</h4>
+<p>The main measure used by economic historians is the <b>real wage</b>: the actual wage (w) divided by the price of the goods bought, i.e. the <b>purchasing power</b> of the wage. To compare across countries, historians use the <b>“bare bones subsistence” basket</b>: the cheapest basket of food, fuel and clothing that keeps a person alive. Today's equivalent is the poverty line of roughly $1 a day. (Allen's data show real wages varied greatly across the world; they were highest in north-western Europe.)</p>
+<h4>Why were wages high in Europe? High mortality</h4>
+<ul><li>European cities were particularly <b>unhealthy</b>. Chinese cities were generally healthier than rural areas: night soil (sewage) was transported out of the city; diets were more vegetarian (fewer animals, see Diamond); European cities, built to withstand warfare, were more crowded.</li>
+<li>Europe also had a lot of <b>warfare</b>, which was particularly damaging because (back to geography!) Europe is divided by rivers and mountains, while China is more homogeneous in geography and climate, so troop movements there were less damaging.</li>
+<li>In Malthusian logic: a higher death schedule → a higher y* (see case 3).</li></ul>
+<h4>The European marriage pattern</h4>
+<p>Europe also differed in its fertility pattern: people <b>married later</b>, and <b>10–20% never married</b>. This is Malthus's <b>preventive check</b>. It only emerged after the Black Death: is it endogenous?</p>
+<h4>Is there evidence for the Malthusian assumptions? A mixed picture</h4>
+<p>The evidence for Malthusian adjustment is <b>more ambiguous</b>. The current consensus: individual mortality and fertility responded to higher wages <b>weakly at most</b>. The half-life of the response to mortality shocks is over a century (Lee and Anderson, 2002); <b>exogenous shocks</b> matter more for explaining population changes (Crafts and Mills, 2008).</p>
+<h4>Herlihy: the widespread effects of the Black Death</h4>
+<ul><li>Real wages ↑ (diminishing returns in action); elites tried to limit wages (competitive market?).</li>
+<li>Land rents ↓ as land was freed for other purposes.</li>
+<li>Closed guilds broke up, opening opportunities for women and the poor.</li>
+<li>Conspicuous consumption as the poor became wealthier; higher expected living standards → a stronger preventive check?</li>
+<li><b>Factor substitution:</b> expensive labour → incentives for <b>labour-saving</b> technology: the printing press, firearms, ships with smaller crews.</li></ul>
+<h4>Why do the changes persist?</h4>
+<p>The Black Death happened about 600 years before the Industrial Revolution. Why did the wage shock persist? Theories: the “Gift of Mars”: more warfare → a permanently higher death rate; cultural change: new aspirations permanently lower fertility, desire for new products (the commercial and “industrious” revolutions), the demographic transition; economic change: a shift to capital and new inventions (after the Black Death according to Herlihy, later according to Allen).</p>
+<h4>Allen: the role of high wages</h4>
+<p>Allen argues that high wages explain both the Industrial Revolution and the spread of industrialisation. In England high wages resulted from the growth of trade, commerce and cities. High wages create incentives: to take up <b>coal</b> (factor substitution), to improve agricultural productivity, and to invest in education. The “respectability basket” is a cultural concept, compared with the bare-bones basket. To understand this we need new tools: <b>isocosts and isoquants</b> (coming classes).</p>
+<h4>Clark and his critics</h4>
+<p>Clark argues that 19th-century English workers' calorie intake and heights were not very different from those of modern foraging societies, and they worked longer hours. Allen's (2008) critique: the median height of foragers is 165 cm versus 172 cm in the newest British data, a big difference; Clark focuses on the poorest; and there were new consumer goods that people worked hard for, for a reason (“it is hard to believe Moll Flanders would have willingly traded places with a cave woman”).</p>
+<h4>The fundamental demographic equation</h4>
+<div class="calc" data-say="The fundamental demographic equation: next year's population equals this year's population, plus births, minus deaths, plus net migration. Dividing by population: the population growth rate equals the fertility rate, minus the mortality rate, plus the net migration rate. Example: 1000 people, 40 births, 35 deaths, minus 2 net migration: next year 1003 people, a growth rate of 0.3 percent.">
+N<sub>t+1</sub> = N<sub>t</sub> + B<sub>t</sub> − D<sub>t</sub> + NM<sub>t</sub> (population, births, deaths, net migration)<br>
+Dividing by N<sub>t</sub>: <b>n<sub>t</sub> = f<sub>t</sub> − m<sub>t</sub> + x<sub>t</sub></b> (growth rate = fertility rate − mortality rate + net migration rate)<br>
+<b>Example:</b> N = 1000, B = 40, D = 35, NM = −2 → N<sub>t+1</sub> = 1003; n = 4% − 3.5% − 0.2% = <b>0.3%</b></div>`},
+terms:[
+{en:"Bare bones subsistence basket",hu:"puszta létfenntartási kosár",def_hu:"A legolcsóbb kosár, amellyel életben lehet maradni; a reálbérek országok közti összehasonlítására.",def_en:"The cheapest basket that keeps a person alive; used to compare real wages across countries."},
+{en:"European marriage pattern",hu:"európai házassági minta",def_hu:"Késői házasság, sokan soha nem házasodnak meg (megelőző fék).",def_en:"Late marriage, many never marry (preventive check)."},
+{en:"Factor substitution",hu:"tényezőhelyettesítés",def_hu:"Drága tényező helyett olcsóbb használata (pl. drága munka helyett gép vagy szén).",def_en:"Replacing an expensive factor with a cheaper one (e.g. machines or coal instead of expensive labour)."}],
+quiz:[
+{type:"mc",q:{hu:"Az európai házassági minta (késői házasság) Malthus melyik fékje?",en:"The European marriage pattern (late marriage) is which of Malthus's checks?"},
+opts:{hu:["Megelőző fék","Pozitív fék"],en:["Preventive check","Positive check"]},a:0,
+ex:{hu:"A születéseket csökkenti.",en:"It reduces births."}},
+{type:"num",q:{hu:"N = 2000, B = 80, D = 60, NM = 0. Hány százalék a népesség növekedési üteme?",en:"N = 2000, B = 80, D = 60, NM = 0. What is the population growth rate in percent?"},a:1,tol:0.01,
+hint:{hu:"(80 − 60) ÷ 2000",en:"(80 − 60) ÷ 2000"},ex:{hu:"20 ÷ 2000 = 1%.",en:"20 ÷ 2000 = 1%."}},
+{type:"mc",q:{hu:"Herlihy szerint a drága munkaerő milyen technológiákat ösztönzött a fekete halál után?",en:"According to Herlihy, what technologies did expensive labour encourage after the Black Death?"},
+opts:{hu:["Munkamegtakarító technológiákat (könyvnyomtatás, lőfegyverek)","Munkaigényes kézművességet","Semmilyet"],en:["Labour-saving technologies (printing press, firearms)","Labour-intensive crafts","None"]},a:0,
+ex:{hu:"Tényezőhelyettesítés.",en:"Factor substitution."}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
