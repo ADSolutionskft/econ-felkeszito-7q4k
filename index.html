@@ -3155,6 +3155,694 @@ opts:{hu:["A tőke és a bérek relatív költsége miatt","Az eltérő megtakar
 ex:{hu:"A megtakarítás a Solow-modell magyarázata.",en:"Savings is the Solow model's explanation."}}]}
 ]});
 
+const c07arrow=`<defs><marker id="ar7" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c07ppf(l){const T=l==="hu"?["Feldolgozóipari termék (M)","Gyapot (C)","Anglia","India","autarkia: (25 C, 150 M)","autarkia: (25 C, 25 M)"]:["Manufactures (M)","Cotton (C)","England","India","autarky: (25 C, 150 M)","autarky: (25 C, 25 M)"];
+const X=c=>60+c*3.4,Y=m=>220-m*0.95;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c07arrow}<line x1="60" y1="220" x2="450" y2="220" stroke="#1f2328" marker-end="url(#ar7)"/><line x1="60" y1="220" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar7)"/>
+<line x1="${X(0)}" y1="${Y(200)}" x2="${X(100)}" y2="${Y(0)}" stroke="#1d5fa8" stroke-width="3"/><line x1="${X(0)}" y1="${Y(50)}" x2="${X(50)}" y2="${Y(0)}" stroke="#b3261e" stroke-width="3"/>
+<circle cx="${X(25)}" cy="${Y(150)}" r="6" fill="#1d5fa8"/><text x="${X(25)+10}" y="${Y(150)-8}" font-size="12" fill="#1d5fa8">${T[4]}</text>
+<circle cx="${X(25)}" cy="${Y(25)}" r="6" fill="#b3261e"/><text x="${X(25)+10}" y="${Y(25)-12}" font-size="12" fill="#b3261e">${T[5]}</text>
+<text x="${X(62)}" y="${Y(85)}" font-size="13" font-weight="bold" fill="#1d5fa8">${T[2]}</text><text x="${X(3)}" y="${Y(60)}" font-size="13" font-weight="bold" fill="#b3261e">${T[3]}</text>
+<text x="56" y="${Y(200)+4}" font-size="11" text-anchor="end">200</text><text x="56" y="${Y(50)+4}" font-size="11" text-anchor="end">50</text><text x="${X(50)}" y="235" font-size="11" text-anchor="middle">50</text><text x="${X(100)}" y="235" font-size="11" text-anchor="middle">100</text>
+<text x="66" y="20" font-size="12">${T[0]}</text><text x="450" y="252" text-anchor="end" font-size="12">${T[1]}</text></svg>
+<figcaption class="note">${l==="hu"?"Termelési lehetőségek határa (PPF): Anglia minden erőforrásával 100 gyapotot vagy 200 iparcikket, India 50 gyapotot vagy 50 iparcikket tud előállítani (vagy bármilyen kombinációt a vonalon). A pontok a kereskedelem nélküli (autarkia) termelést mutatják.":"Production possibility frontiers (PPF): with all its resources England can make 100 cotton or 200 manufactures, India 50 cotton or 50 manufactures (or any combination on the line). The dots show production without trade (autarky)."}</figcaption></figure>`;}
+function c07world(l){const T=l==="hu"?["Feldolgozóipari termék (M)","Gyapot (C)","világ PPF","teljes specializáció: (50 C, 200 M)","autarkia: (50 C, 175 M)","India: 1 C = 1 M","Anglia: 1 C = 2 M"]:["Manufactures (M)","Cotton (C)","world PPF","full specialisation: (50 C, 200 M)","autarky: (50 C, 175 M)","India: 1 C = 1 M","England: 1 C = 2 M"];
+const X=c=>60+c*2.4,Y=m=>220-m*0.78;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c07arrow}<line x1="60" y1="220" x2="450" y2="220" stroke="#1f2328" marker-end="url(#ar7)"/><line x1="60" y1="220" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar7)"/>
+<polyline points="${X(0)},${Y(250)} ${X(50)},${Y(200)} ${X(150)},${Y(0)}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<circle cx="${X(50)}" cy="${Y(200)}" r="6" fill="#1d7a46"/><text x="${X(50)+10}" y="${Y(200)-6}" font-size="12" fill="#1d7a46">${T[3]}</text>
+<circle cx="${X(50)}" cy="${Y(175)}" r="6" fill="#b3261e"/><text x="${X(4)}" y="${Y(146)}" font-size="12" fill="#b3261e">${T[4]}</text>
+<text x="${X(4)}" y="${Y(192)}" font-size="11" fill="#555">${T[5]}</text><text x="${X(48)}" y="${Y(112)}" font-size="11" fill="#555">${T[6]}</text>
+<text x="56" y="${Y(250)+4}" font-size="11" text-anchor="end">250</text><text x="56" y="${Y(200)+4}" font-size="11" text-anchor="end">200</text><text x="${X(50)}" y="235" font-size="11" text-anchor="middle">50</text><text x="${X(150)}" y="235" font-size="11" text-anchor="middle">150</text>
+<text x="${X(108)}" y="${Y(98)}" font-size="12" fill="#1d5fa8">${T[2]}</text>
+<text x="66" y="20" font-size="12">${T[0]}</text><text x="450" y="252" text-anchor="end" font-size="12">${T[1]}</text></svg>
+<figcaption class="note">${l==="hu"?"A két ország együttes (világ-) termelési lehetősége. Az első 50 gyapotot az olcsóbban termelő India adja, utána már Angliának kell gyapotot termelnie, drágábban – ezért törik meg a vonal. A teljes specializáció a töréspontban van: ugyanannyi gyapot mellett 25-tel több iparcikk, mint autarkiában.":"The two countries' combined (world) production possibilities. The first 50 cotton come from India, the cheaper producer; beyond that England must make cotton, at a higher cost – hence the kink. Full specialisation is at the kink: the same cotton as under autarky but 25 more manufactures."}</figcaption></figure>`;}
+function c07tot(l){const T=l==="hu"?["Hány iparcikket ad Anglia 25 gyapotért?","minden nyereség Angliáé","mindkettő nyer (példa)","minden nyereség Indiáé"]:["Manufactures England gives for 25 cotton","England gets all the gains","both gain (example)","India gets all the gains"];
+const X=m=>60+(m-25)*14;
+return `<figure><svg viewBox="0 0 470 140" width="100%" style="max-width:470px"><line x1="${X(25)}" y1="70" x2="${X(50)}" y2="70" stroke="#1f2328" stroke-width="2"/><rect x="${X(25)}" y="62" width="${X(50)-X(25)}" height="16" fill="#e8f0fb"/>
+${[25,30,35,40,45,50].map(m=>`<line x1="${X(m)}" y1="62" x2="${X(m)}" y2="78" stroke="#1f2328"/><text x="${X(m)}" y="96" font-size="12" text-anchor="middle">${m}</text>`).join("")}
+<circle cx="${X(40)}" cy="70" r="7" fill="#1d7a46"/>
+<text x="${X(25)}" y="50" font-size="12" fill="#1d5fa8">${T[1]}</text><text x="${X(40)}" y="30" font-size="12" fill="#1d7a46" text-anchor="middle">${T[2]}: 40</text><text x="${X(50)}" y="50" font-size="12" fill="#b3261e" text-anchor="end">${T[3]}</text>
+<text x="${(X(25)+X(50))/2}" y="122" font-size="12" text-anchor="middle">${T[0]}</text></svg>
+<figcaption class="note">${l==="hu"?"A cserearány (terms of trade) 25 és 50 iparcikk között bárhol lehet 25 gyapotért. 25-nél India csak a saját alternatívaköltségét kapja vissza (Anglia nyer mindent), 50-nél Anglia csak annyit ad, amennyibe neki maga a gyapot kerülne (India nyer mindent).":"The terms of trade can be anywhere between 25 and 50 manufactures for 25 cotton. At 25 India only recovers its own opportunity cost (England gets all the gains); at 50 England gives as much as the cotton would cost it to make (India gets all the gains)."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c07",n:7,
+title:{hu:"Kereskedelem és gazdasági növekedés",en:"Trade and economic growth"},
+intro:{hu:"Részletes kivonat: mi a globalizáció és hogyan mérjük; a globalizáció három hulláma; a szállítási költségek csökkenése a 19. és a 20. században; alternatívaköltség, abszolút és komparatív előny; kidolgozott Anglia–India példa (PPF, autarkia, specializáció, kereskedelem, cserearány); a modell korlátai; iparágon belüli kereskedelem; hogyan segítheti a kereskedelem a növekedést (exportvezérelt növekedés, globális értékláncok).",
+en:"Detailed summary: what globalisation is and how we measure it; the three waves of globalisation; falling transport costs in the 19th and 20th centuries; opportunity cost, absolute and comparative advantage; a worked England–India example (PPF, autarky, specialisation, trade, terms of trade); limits of the model; intra-industry trade; how trade can support growth (export-led growth, global value chains)."},
+blocks:[
+/* 0 */
+{title:{hu:"Ismétlés, a mai kérdés és a komparatív előny előzetese",en:"Recap, today's question and a preview of comparative advantage"},
+body:{
+hu:`<p><b>A nagy kérdés</b> továbbra is: hogyan és mikor fejlődtek más országok Nagy-Britannia után? Láttuk a <b>nagy (19. századi) divergenciát</b> – az eredeti sikertörténetek (Észak-Európa, USA) és a „vesztesek” (Kína, India) –, majd a <b>második világháború utáni konvergenciát</b>.</p>
+<p><b>Mai kérdés:</b> mi volt a <b>nemzetközi kereskedelem</b> szerepe ezekben a mintázatokban?</p>
+<h4>Ismétlés</h4>
+<ul><li>A növekedés modellezése: <b>termelési tényezők</b> és <b>technológiai változás</b>.</li>
+<li>Egyszerű makromodell: <b>Y = A · F(K, L, Z)</b> – a kibocsátás nőhet, mert <b>több inputot</b> használunk (tőke K, munka L, föld Z), vagy mert ugyanannyi inputból <b>többet termelünk</b> (nő az A, vagyis technológiai javulás).</li>
+<li>Az (angol) ipari forradalom: <b>egymást erősítő forradalmak</b> sorozata.</li>
+<li>Az ipari forradalom után: 1) nagy divergencia, 2) sikertörténetek, 3) „vesztesek” (Kína, India, Afrika), 4) késői (20–21. századi) konvergencia. Vizsgált tényezők: ösztönzők, kormányzat és gyarmatosítás, és a <b>globalizáció</b> („a kutya, amelyik nem ugatott”).</li></ul>
+<h4>A kereskedelem klasszikus elmélete: komparatív előny – előzetes</h4>
+<ul><li>A klasszikus elmélet szerint a kereskedelem <b>mindkét országnak jó</b>: „kölcsönös nyereség a kereskedelemből”.</li>
+<li>Gyakorlatilag <b>minden országnak van komparatív előnye</b> valamiben – ez az <b>alternatívaköltség</b> fogalmából következik.</li>
+<li>Az országok abban a termékben <b>specializálódnak</b>, amelyben komparatív előnyük van.</li>
+<li>Ugyanez a logika minden együttműködésre igaz: <i>megkérnéd Einsteint, hogy leltározzon?</i> Lehet, hogy Einstein a leltározásban is gyorsabb lenne, de az ő ideje a fizikában sokkal értékesebb.</li>
+<li>Általános tanulság: a <b>specializáció növelheti az összes kibocsátást</b>. A kereskedelem megnyitása gazdasági növekedéshez vezethet – ez a <b>nagyobb piac</b> egyik előnye.</li>
+<li>Ez áll a közgazdászok körében elterjedt vélekedés mögött, hogy a <b>szabad kereskedelem</b> (nulla vám) kívánatos.</li></ul>`,
+en:`<p><b>The big question</b> is still: how and when did other countries develop after Britain? We have seen the <b>Great (nineteenth-century) Divergence</b> – the original success stories (Northern Europe, USA) and the “losers” (China, India) – and then <b>post-World War II convergence</b>.</p>
+<p><b>Today's question:</b> what was the role of <b>international trade</b> in these patterns?</p>
+<h4>Recap</h4>
+<ul><li>Modelling growth: <b>factors of production</b> and <b>technical change</b>.</li>
+<li>A simple macro model: <b>Y = A · F(K, L, Z)</b> – output can grow because we use <b>more inputs</b> (capital K, labour L, land Z), or because we <b>produce more</b> from the same inputs (A rises: technological improvement).</li>
+<li>The (British) Industrial Revolution: <b>multiple interlocking revolutions</b>.</li>
+<li>After the Industrial Revolution: 1) Great Divergence, 2) success stories, 3) “losers” (China, India, Africa), 4) Late (20th/21st-century) Convergence. Factors: incentives, government and colonisation, and <b>globalisation</b> (“the dog that didn't bark”).</li></ul>
+<h4>The classic theory of trade: comparative advantage – a preview</h4>
+<ul><li>The classic theory says trade is <b>good for both countries</b>: “mutual gains from trade”.</li>
+<li>(Basically) <b>every country has a comparative advantage</b> in something – this follows from the concept of <b>opportunity cost</b>.</li>
+<li>Countries <b>specialise</b> in the good where they have a comparative advantage.</li>
+<li>The same logic applies to all interactions: <i>would you ask Einstein to count inventory?</i> Einstein might be faster at counting too, but his time is far more valuable in physics.</li>
+<li>General lesson: <b>specialisation can increase total output</b>. Opening up to trade can lead to economic growth – a benefit of <b>larger markets</b>.</li>
+<li>This underpins the widespread belief among economists that <b>free trade</b> (zero tariffs) is desirable.</li></ul>`},
+terms:[
+{en:"International trade",hu:"nemzetközi kereskedelem",def_hu:"Áruk és szolgáltatások cseréje országok között.",def_en:"The exchange of goods and services between countries."},
+{en:"Mutual gains from trade",hu:"kölcsönös nyereség a kereskedelemből",def_hu:"Mindkét fél jobban jár a csere után, mint előtte.",def_en:"Both parties are better off after the exchange than before."},
+{en:"Specialisation",hu:"specializáció (szakosodás)",def_hu:"Egy ország (vagy ember) arra összpontosít, amit viszonylag a legjobban tud.",def_en:"A country (or person) concentrates on what it does relatively best."},
+{en:"Free trade",hu:"szabad kereskedelem",def_hu:"Kereskedelem vámok és egyéb korlátozások nélkül.",def_en:"Trade without tariffs or other restrictions."},
+{en:"Tariff",hu:"vám",def_hu:"Az importált termékekre kivetett adó.",def_en:"A tax on imported goods."}],
+quiz:[
+{type:"mc",q:{hu:"Mi a mai óra fő kérdése?",en:"What is the main question of today's class?"},
+opts:{hu:["Mi volt a nemzetközi kereskedelem szerepe a divergenciában és konvergenciában?","Miért Angliában kezdődött az ipari forradalom?","Hogyan működik a malthusi csapda?"],en:["What was the role of international trade in divergence and convergence?","Why did the Industrial Revolution start in England?","How does the Malthusian trap work?"]},a:0,
+ex:{hu:"A kereskedelem szerepét vizsgáljuk.",en:"We study the role of trade."}},
+{type:"mc",q:{hu:"Mit üzen az „Einstein és a leltár” példa?",en:"What is the point of the “Einstein and inventory” example?"},
+opts:{hu:["Mindenkinek abban érdemes dolgoznia, ahol a legkisebb az alternatívaköltsége","Einstein rossz volt a leltározásban","A leltározás fontosabb a fizikánál"],en:["Everyone should work where their opportunity cost is lowest","Einstein was bad at counting inventory","Inventory is more important than physics"]},a:0,
+ex:{hu:"Lehet, hogy mindkettőben jobb, de a fizikában sokkal nagyobb az előnye.",en:"He may be better at both, but his advantage is much bigger in physics."}},
+{type:"mc",q:{hu:"Miért támogatja a legtöbb közgazdász a szabad kereskedelmet?",en:"Why do most economists support free trade?"},
+opts:{hu:["Mert a specializáció növeli az összes kibocsátást","Mert a vám a legjobb bevételi forrás","Mert így kevesebbet kell dolgozni"],en:["Because specialisation increases total output","Because tariffs are the best source of revenue","Because people then work less"]},a:0,
+ex:{hu:"Kölcsönös nyereség a kereskedelemből.",en:"Mutual gains from trade."}},
+{type:"text",q:{hu:"Hogy nevezzük az importált termékekre kivetett adót? (egy szó)",en:"What is a tax on imported goods called? (one word)"},a:{hu:["vám"],en:["tariff"]},
+ex:{hu:"Vám: a szabad kereskedelem nulla vámot jelent.",en:"Tariff: free trade means zero tariffs."}}]},
+/* 1 */
+{title:{hu:"Mi a globalizáció és hogyan mérjük?",en:"What is globalisation and how do we measure it?"},
+body:{
+hu:`<p>A „globalizációt” gyakran lazán definiálják. Általában: az országok gazdaságai közötti <b>növekvő összefonódás</b>.</p>
+<h4>Két dimenziót érdemes megkülönböztetni</h4>
+<ol><li><b>A kereskedelem globalizációja</b>: áruk és szolgáltatások növekvő mozgása az országok között.
+<ul><li><b>Export</b>: az országból kifelé áramló áruk és szolgáltatások.</li><li><b>Import</b>: az országba befelé áramló áruk és szolgáltatások.</li></ul></li>
+<li><b>A termelési tényezők globalizációja</b> (a termelés inputjai):
+<ul><li><b>migráció</b> – vagyis a munka mozgása;</li><li><b>nemzetközi tőkeáramlás</b>.</li></ul></li></ol>
+<h4>Mérés</h4>
+<ul><li>A globalizáció mértékét az áruk vagy tényezők <b>áramlásának nagyságával</b> vizsgálhatjuk az időben – például az <b>export a GDP százalékában</b> különböző országokban.</li>
+<li>A kereskedelmi globalizációt általában a <b>GDP arányában</b> mérjük.</li>
+<li>Ahogy a gazdaság nő, a kereskedelem <b>volumene</b> nőhet, miközben az <b>aránya</b> csökken. Hogy melyik számít, az a kérdéstől függ.</li>
+<li>Érdemes lehet az importot és az exportot külön is vizsgálni.</li></ul>
+<div class="calc" data-say="Számpélda, kitalált adatokkal. Egy ország GDP-je ezer, exportja kétszáz: az export a GDP húsz százaléka. Később a GDP kétezer, az export háromszáz: a volumen ötven százalékkal nőtt, de az arány tizenöt százalékra csökkent. Tehát a kereskedelem nőtt is meg csökkent is, attól függően, mit mérünk."><b>Számpélda (kitalált adatok):</b><br>
+1. év: GDP = 1000, export = 200 ⇒ export / GDP = 200 / 1000 = <b>20%</b><br>
+2. év: GDP = 2000, export = 300 ⇒ export / GDP = 300 / 2000 = <b>15%</b><br>
+Az export <b>volumene</b> 50%-kal nőtt (200 → 300), de a GDP-hez viszonyított <b>aránya</b> csökkent (20% → 15%). Mindkettő igaz – a kérdéstől függ, melyiket nézzük.</div>`,
+en:`<p>“Globalisation” is often loosely defined. Generally: <b>growing interconnections</b> between the economies of different countries.</p>
+<h4>Two dimensions are useful to distinguish</h4>
+<ol><li><b>Globalisation of trade</b>: growing movement of goods and services between countries.
+<ul><li><b>Exports</b>: the flow of goods and services out of a country.</li><li><b>Imports</b>: the flow of goods and services into a country.</li></ul></li>
+<li><b>Globalisation of factors of production</b> (inputs into the production process):
+<ul><li><b>migration</b> – i.e. movement of labour;</li><li><b>international capital flows</b>.</li></ul></li></ol>
+<h4>Measurement</h4>
+<ul><li>One way to examine the extent of globalisation is to look at the <b>magnitude of the flow</b> of goods or factors over time – e.g. <b>exports as a share of GDP</b> in different countries.</li>
+<li>For trade globalisation we usually measure the <b>share of GDP</b>.</li>
+<li>As the economy grows we might get <b>more trade volume</b> but a <b>smaller percentage</b>. Which we care about depends on the question.</li>
+<li>We might also want to distinguish imports and exports.</li></ul>
+<div class="calc" data-say="A numerical example with invented data. A country's GDP is one thousand and its exports are two hundred: exports are twenty percent of GDP. Later GDP is two thousand and exports are three hundred: the volume rose by fifty percent, but the share fell to fifteen percent. So trade both rose and fell, depending on what we measure."><b>Numerical example (invented data):</b><br>
+Year 1: GDP = 1000, exports = 200 ⇒ exports / GDP = 200 / 1000 = <b>20%</b><br>
+Year 2: GDP = 2000, exports = 300 ⇒ exports / GDP = 300 / 2000 = <b>15%</b><br>
+Export <b>volume</b> rose by 50% (200 → 300), but its <b>share</b> of GDP fell (20% → 15%). Both are true – which one matters depends on the question.</div>`},
+terms:[
+{en:"Globalisation",hu:"globalizáció",def_hu:"Az országok gazdaságai közötti növekvő összefonódás (kereskedelem, migráció, tőkeáramlás).",def_en:"Growing interconnections between countries' economies (trade, migration, capital flows)."},
+{en:"Exports",hu:"export",def_hu:"Az országból kifelé áramló áruk és szolgáltatások.",def_en:"The flow of goods and services out of a country."},
+{en:"Imports",hu:"import",def_hu:"Az országba befelé áramló áruk és szolgáltatások.",def_en:"The flow of goods and services into a country."},
+{en:"Migration",hu:"migráció",def_hu:"A munkaerő (emberek) mozgása országok között.",def_en:"The movement of labour (people) between countries."},
+{en:"International capital flows",hu:"nemzetközi tőkeáramlás",def_hu:"Befektetések és hitelek mozgása országok között.",def_en:"The movement of investment and lending between countries."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik a termelési tényezők globalizációja?",en:"Which is globalisation of factors of production?"},
+opts:{hu:["Migráció és nemzetközi tőkeáramlás","Export és import","Turizmus"],en:["Migration and international capital flows","Exports and imports","Tourism"]},a:0,
+ex:{hu:"Az export és import a kereskedelem globalizációja.",en:"Exports and imports are globalisation of trade."}},
+{type:"mc",q:{hu:"Mi az export?",en:"What are exports?"},
+opts:{hu:["Az országból kifelé áramló áruk és szolgáltatások","Az országba érkező áruk","A külföldi munkavállalók"],en:["Goods and services flowing out of a country","Goods coming into a country","Foreign workers"]},a:0,
+ex:{hu:"Az import a befelé irányuló áramlás.",en:"Imports are the inward flow."}},
+{type:"num",q:{hu:"GDP = 500, export = 150. Hány százalék az export / GDP arány?",en:"GDP = 500, exports = 150. What is exports / GDP in percent?"},a:30,tol:0.5,
+hint:{hu:"150 / 500 · 100",en:"150 / 500 · 100"},ex:{hu:"150 / 500 = 0,3 = 30%.",en:"150 / 500 = 0.3 = 30%."}},
+{type:"mc",q:{hu:"Az export 200-ról 300-ra nő, a GDP 1000-ről 2000-re. Mi történt?",en:"Exports rise from 200 to 300, GDP from 1000 to 2000. What happened?"},
+opts:{hu:["A volumen nőtt, az arány csökkent (20% → 15%)","A volumen és az arány is nőtt","A volumen csökkent"],en:["Volume rose, the share fell (20% → 15%)","Both volume and share rose","Volume fell"]},a:0,
+ex:{hu:"300 / 2000 = 15%.",en:"300 / 2000 = 15%."}}]},
+/* 2 */
+{title:{hu:"A globalizáció rövid története és meghatározói",en:"A potted history of globalisation and its determinants"},
+body:{
+hu:`<h4>Rövid történet</h4>
+<ul><li>A nemzetközi kereskedelemnek <b>hosszú története</b> van (pl. Indiai-óceán, Selyemút), és a felfedezéseknek is (a vikingek Amerikában).</li>
+<li>Korábban már láttuk, amit Allen az <b>„első globalizációnak”</b> nevez: a kereskedelmi útvonalak bővülése a 15–17. században (gyakran Kolumbusztól datálják).</li>
+<li>Gyakran beszélnek a <b>globalizáció három hullámáról</b>:
+<ol><li>a 19. század közepétől az <b>első világháborúig</b>;</li>
+<li>a <b>második világháborútól az 1970-es évekig</b> (a „Bretton Woods-i rendszer”);</li>
+<li>az <b>1970-es évek után napjainkig</b>.</li></ol></li></ul>
+<p class="note">A diák ábrái (öt évszázad globalizációja, trendek, országonkénti eltérések) azt mutatják, hogy a kereskedelem GDP-hez viszonyított aránya hosszú távon nő, de a két világháború között visszaesett, és <b>országonként nagyon eltérő</b>.</p>
+<h4>A globalizáció meghatározói</h4>
+<ol><li><b>Szállítási költségek</b> – technológia kontra földrajz.</li>
+<li><b>Politikai tényezők</b>:
+<ul><li>gyarmatosítás;</li>
+<li>vámok és más protekcionista (a hazai termelést védő) intézkedések;</li>
+<li>árfolyamrendszerek;</li>
+<li>nemzetközi kapcsolatok és megállapodások (WTO, EU);</li>
+<li>háborúk és diplomáciai viták (pl. a „Pax Britannica”, a brit dominancia alatti viszonylagos béke);</li>
+<li>karantén.</li></ul></li></ol>`,
+en:`<h4>A potted history</h4>
+<ul><li>International trade has a <b>long history</b> (e.g. the Indian Ocean, the Silk Road), and so does exploration (the Vikings in America).</li>
+<li>Earlier we covered what Allen terms the <b>“First Globalisation”</b>: the expansion of trading routes in the 15th–17th centuries (often dated from Columbus).</li>
+<li>There is often discussion of the <b>“three waves of globalisation”</b>:
+<ol><li>mid-19th century to <b>World War I</b>;</li>
+<li><b>World War II to the 1970s</b> (the “Bretton Woods system”);</li>
+<li><b>post-1970s to the present</b>.</li></ol></li></ul>
+<p class="note">The slides' figures (globalisation over five centuries, trends, variation by country) show that trade as a share of GDP rises in the long run, but fell back between the two World Wars, and <b>varies a lot by country</b>.</p>
+<h4>Determinants of globalisation</h4>
+<ol><li><b>Transportation costs</b> – technology versus geography.</li>
+<li><b>Political factors</b>:
+<ul><li>colonialism;</li>
+<li>tariffs and other protectionist measures;</li>
+<li>exchange rate systems;</li>
+<li>international relations and agreements (WTO, EU);</li>
+<li>wars and diplomatic disputes (e.g. “Pax Britannica”, the relative peace under British dominance);</li>
+<li>quarantine.</li></ul></li></ol>`},
+terms:[
+{en:"First Globalisation",hu:"első globalizáció",def_hu:"Allen kifejezése: a kereskedelmi útvonalak bővülése a 15–17. században.",def_en:"Allen's term: the expansion of trading routes in the 15th–17th centuries."},
+{en:"Waves of globalisation",hu:"a globalizáció hullámai",def_hu:"Három szakasz: 19. sz. közepe–I. vh.; II. vh.–1970-es évek; 1970-es évek után.",def_en:"Three phases: mid-19th c.–WWI; WWII–1970s; post-1970s."},
+{en:"Bretton Woods system",hu:"Bretton Woods-i rendszer",def_hu:"A II. világháború utáni nemzetközi pénzügyi rendszer rögzített árfolyamokkal (az 1970-es évekig).",def_en:"The post-WWII international monetary system of fixed exchange rates (until the 1970s)."},
+{en:"Protectionism",hu:"protekcionizmus",def_hu:"A hazai termelők védelme a külföldi versennyel szemben (pl. vámokkal).",def_en:"Protecting domestic producers from foreign competition (e.g. with tariffs)."},
+{en:"Exchange rate",hu:"árfolyam",def_hu:"Egy valuta ára egy másik valutában kifejezve.",def_en:"The price of one currency in terms of another."}],
+quiz:[
+{type:"mc",q:{hu:"Mikor volt a globalizáció első hulláma?",en:"When was the first wave of globalisation?"},
+opts:{hu:["A 19. század közepétől az első világháborúig","A második világháborútól az 1970-es évekig","Az 1970-es évektől napjainkig"],en:["Mid-19th century to World War I","World War II to the 1970s","1970s to the present"]},a:0,
+ex:{hu:"A második hullám a Bretton Woods-i korszak.",en:"The second wave is the Bretton Woods era."}},
+{type:"mc",q:{hu:"Mit nevez Allen „első globalizációnak”?",en:"What does Allen call the “First Globalisation”?"},
+opts:{hu:["A kereskedelmi útvonalak bővülését a 15–17. században","Az internet megjelenését","Az első világháború utáni kereskedelmet"],en:["The expansion of trading routes in the 15th–17th centuries","The arrival of the internet","Trade after World War I"]},a:0,
+ex:{hu:"Gyakran Kolumbusztól datálják.",en:"Often dated from Columbus."}},
+{type:"mc",q:{hu:"Melyik NEM politikai meghatározója a globalizációnak?",en:"Which is NOT a political determinant of globalisation?"},
+opts:{hu:["A gőzhajó feltalálása","Vámok","Háborúk"],en:["The invention of the steamship","Tariffs","Wars"]},a:0,
+ex:{hu:"A gőzhajó technológia – a szállítási költségeken keresztül hat.",en:"The steamship is technology – it works through transport costs."}},
+{type:"num",q:{hu:"Hány hullámáról beszélünk a globalizációnak?",en:"How many waves of globalisation are usually discussed?"},a:3,tol:0,
+hint:{hu:"19. sz., Bretton Woods, 1970 után",en:"19th c., Bretton Woods, post-1970"},ex:{hu:"Három.",en:"Three."}}]},
+/* 3 */
+{title:{hu:"Szállítási költségek: technológia és piaci integráció",en:"Transport costs: technology and market integration"},
+body:{
+hu:`<p>A <b>piaci integrációt</b> részben a <b>távolság és a technológia</b> együttese határozza meg:</p>
+<ul><li>Versenyeznek-e egymással a különböző területeken működő cégek?</li>
+<li>Mennyibe kerül árut / szolgáltatást eljuttatni egyik helyről a másikra?</li>
+<li>Mennyibe kerül a fogyasztóknak megtudni az árakat / a piacot más helyeken?</li></ul>
+<p>⇒ A <b>technológiai fejlődés</b> az országokon belüli és az országok közötti piaci integráció egyik fő hajtóereje volt.</p>
+<p class="note">A diák egy 1736-os térképet (Moll) és további ábrákat mutatnak arról, hogyan zsugorodott az utazási idő.</p>
+<h4>Technológia: 19. századi szállítási költségek</h4>
+<ul><li>Előbb utak, aztán vasutak és… főleg <b>gőzhajók</b>:
+<ul><li>A korai gőzösöket belvizeken és folyókon használták: pl. a Szajnán és a Mississippin már az 1810-es években.</li>
+<li>Rendszeres transzatlanti utak 1838-ra (bár 1860 előtt főleg utasokat és nagy értékű árut vittek).</li>
+<li>Későbbi újítások (pl. hajócsavar, acéltest) és a <b>Szuezi-csatorna megnyitása (1869)</b> ezt megváltoztatta.</li>
+<li>1870-re a brit hajógyárakban a gőzhajó-tonnatartalom kétszerese volt a vitorlásokénak.</li>
+<li><b>Hűtőhajó 1876-ban</b>: sok gazdálkodó elvesztette a távolság nyújtotta „védelmet”.</li></ul></li>
+<li>A <b>távíró</b> felgyorsította az információáramlást: első tenger alatti kábel Dover és Calais között 1851-ben; New York–London 1864.</li>
+<li>Összesen <b>45 százalékpontos csökkenés</b> a szállítási költségekben 1870 és 1913 között.</li></ul>
+<p class="note">O'Rourke és Williamson ábrája a 19. századi piaci integrációt mutatja: a különböző piacok árai közelítettek egymáshoz.</p>
+<h4>20. századi csökkenés</h4>
+<ul><li>A szállítási költségek csökkenése a 20. században is fontos volt, de <b>kevésbé</b>: konténerek, robotok, internet stb.</li>
+<li><b>Jacks, Meissner és Novy (2011)</b> a kereskedelmi költségeket modellezik:
+<ul><li>Az első hullámban sokkal gyorsabb volt a csökkenés: az átlagos költség <b>23%-kal esett 40 év alatt</b> az I. világháborúig, míg <b>1950–2000 között 16%-kal</b>.</li>
+<li>1950–2000: a csökkenő kereskedelmi költségek a kereskedelem növekedésének csak <b>1/3-áért</b> feleltek, szemben a 19. századi <b>több mint felével</b>.</li>
+<li>A két világháború között a kibocsátás növekedése alapján a világkereskedelem volumenének <b>90%-os növekedése</b> lett volna várható – ehelyett <b>13%-kal csökkent</b>.</li></ul></li>
+<li>A 20. században a <b>vámok és a nemzetközi kereskedelempolitika</b> fontosabbak.</li></ul>
+<div class="calc" data-say="Számoljunk a két világháború közötti adattal. Ha a kereskedelem száz volt, a kibocsátás alapján százkilencvenre kellett volna nőnie. Ehelyett nyolcvanhétre esett. A tényleges érték tehát nyolcvanhét osztva száznyolcvannal, vagyis körülbelül negyvenhat százaléka a várhatónak: a kereskedelem több mint fele elmaradt. Ez a politika, a vámok és a válságok hatása."><b>Számolás – két világháború között:</b><br>
+Induló kereskedelem = 100. Várható: 100 · 1,90 = <b>190</b>. Tényleges: 100 · (1 − 0,13) = <b>87</b>.<br>
+87 / 190 ≈ <b>0,46</b> ⇒ a kereskedelem a várhatónak csak kb. 46%-a volt, vagyis <b>több mint a fele „elveszett”</b> – a vámok, a válság és a politika miatt, nem a szállítási költségek miatt.</div>`,
+en:`<p><b>Market integration</b> is determined partly by a combination of <b>distance and technology</b>:</p>
+<ul><li>Are firms in different areas competing with each other?</li>
+<li>How costly is it to ship goods / services from one area to another?</li>
+<li>How costly is it for consumers to learn about prices / the market in other places?</li></ul>
+<p>⇒ <b>Technological developments</b> have been a big driver of market integration both within and across countries.</p>
+<p class="note">The slides show a 1736 map (Moll) and further figures on how travel times shrank.</p>
+<h4>Technology: 19th-century transport costs</h4>
+<ul><li>First roads, then railways and… especially <b>steamships</b>:
+<ul><li>Early steamers were used on inland seas and rivers: e.g. journeys along the Seine and the Mississippi in the 1810s.</li>
+<li>Regular transatlantic journeys by 1838 (although before 1860 they focused on passengers and high-value goods).</li>
+<li>Later innovations (e.g. the screw propeller and steel hull) and the <b>opening of the Suez Canal (1869)</b> changed this.</li>
+<li>By 1870 steam tonnage was twice sail tonnage in British shipyards.</li>
+<li><b>Refrigerated ship in 1876</b>: removed protection for many farmers.</li></ul></li>
+<li>The <b>telegraph</b> sped up information flows: first submarine cable between Dover and Calais in 1851; New York to London 1864.</li>
+<li>Altogether a <b>45 percentage-point fall</b> in transport costs between 1870 and 1913.</li></ul>
+<p class="note">O'Rourke and Williamson's figure shows 19th-century market integration: prices in different markets converged.</p>
+<h4>The 20th-century decline</h4>
+<ul><li>Falling transport costs were also important in the 20th century, but <b>less so</b>: containerisation, robots, the internet, etc.</li>
+<li><b>Jacks, Meissner and Novy (2011)</b> model trade costs:
+<ul><li>A much faster drop in the first wave: the average cost fell <b>23% in 40 years</b> to WWI, then <b>16% in 1950–2000</b>.</li>
+<li>1950–2000: falling trade costs were responsible for only <b>1/3</b> of trade growth, compared with <b>more than half</b> in the 19th century.</li>
+<li>In the interwar years, output growth would have led us to expect world trade volumes to rise by <b>90%</b> – they actually <b>fell by 13%</b>.</li></ul></li>
+<li>In the 20th century <b>tariffs and international trade policy</b> are more important.</li></ul>
+<div class="calc" data-say="Let's calculate with the interwar data. If trade was one hundred, based on output it should have risen to one hundred and ninety. Instead it fell to eighty-seven. So the actual value was eighty-seven divided by one hundred and ninety, about forty-six percent of the expected value: more than half of trade was missing. This is the effect of policy, tariffs and crises."><b>Calculation – the interwar years:</b><br>
+Starting trade = 100. Expected: 100 · 1.90 = <b>190</b>. Actual: 100 · (1 − 0.13) = <b>87</b>.<br>
+87 / 190 ≈ <b>0.46</b> ⇒ trade was only about 46% of the expected level, so <b>more than half was “lost”</b> – because of tariffs, the depression and politics, not transport costs.</div>`},
+terms:[
+{en:"Market integration",hu:"piaci integráció",def_hu:"A különböző helyek piacai összekapcsolódnak, áraik közelítenek egymáshoz.",def_en:"Markets in different places become connected and their prices converge."},
+{en:"Transport costs",hu:"szállítási költségek",def_hu:"Az áruk egyik helyről a másikra juttatásának költsége.",def_en:"The cost of moving goods from one place to another."},
+{en:"Trade costs",hu:"kereskedelmi költségek",def_hu:"A külkereskedelem minden költsége: szállítás, vámok, információ stb.",def_en:"All costs of trading internationally: transport, tariffs, information, etc."},
+{en:"Containerisation",hu:"konténerizáció",def_hu:"Szabványos konténerek használata a szállításban – a 20. század egyik nagy költségcsökkentője.",def_en:"Use of standard containers in shipping – a major 20th-century cost-cutter."},
+{en:"Percentage point",hu:"százalékpont",def_hu:"Két százalékos érték különbsége (pl. 60%-ról 15%-ra = 45 százalékpont).",def_en:"The difference between two percentages (e.g. 60% to 15% = 45 percentage points)."}],
+quiz:[
+{type:"num",q:{hu:"Hány százalékponttal csökkentek a szállítási költségek 1870 és 1913 között?",en:"By how many percentage points did transport costs fall between 1870 and 1913?"},a:45,tol:0,
+hint:{hu:"A diák szerint 40 és 50 között",en:"According to the slides, between 40 and 50"},ex:{hu:"45 százalékpont.",en:"45 percentage points."}},
+{type:"mc",q:{hu:"Mikor nyílt meg a Szuezi-csatorna?",en:"When did the Suez Canal open?"},
+opts:{hu:["1869","1838","1913"],en:["1869","1838","1913"]},a:0,
+ex:{hu:"1838: rendszeres transzatlanti gőzhajózás.",en:"1838: regular transatlantic steam journeys."}},
+{type:"mc",q:{hu:"Miért vesztették el sok gazdálkodó „védelmét” 1876 után?",en:"Why did many farmers lose their “protection” after 1876?"},
+opts:{hu:["Megjelent a hűtőhajó, így a romlandó áru is messzire szállítható lett","Bevezették a vámokat","Megnyílt a Szuezi-csatorna"],en:["The refrigerated ship arrived, so perishable goods could travel far","Tariffs were introduced","The Suez Canal opened"]},a:0,
+ex:{hu:"A távolság addig természetes védelmet adott.",en:"Distance used to be a natural protection."}},
+{type:"mc",q:{hu:"Jacks, Meissner és Novy szerint 1950–2000 között a kereskedelem növekedésének mekkora részét magyarázzák a csökkenő kereskedelmi költségek?",en:"According to Jacks, Meissner and Novy, how much of trade growth in 1950–2000 is explained by falling trade costs?"},
+opts:{hu:["Kb. 1/3-át","Több mint felét","Az egészét"],en:["About 1/3","More than half","All of it"]},a:0,
+ex:{hu:"A 19. században több mint a felét; a 20. században a politika fontosabb.",en:"In the 19th century more than half; in the 20th policy matters more."}},
+{type:"num",q:{hu:"A két háború között a várt +90% helyett −13% lett. Induló érték 100: mennyi lett a tényleges kereskedelem?",en:"Between the wars, instead of the expected +90% trade fell 13%. Starting value 100: what was actual trade?"},a:87,tol:0,
+hint:{hu:"100 · (1 − 0,13)",en:"100 · (1 − 0.13)"},ex:{hu:"87 (a várt 190 helyett).",en:"87 (instead of the expected 190)."}}]},
+/* 4 */
+{title:{hu:"Alternatívaköltség, abszolút és komparatív előny",en:"Opportunity cost, absolute and comparative advantage"},
+body:{
+hu:`<h4>Alternatívaköltség általában</h4>
+<ul><li>Az <b>alternatívaköltség</b> a döntéskor feláldozott <b>következő legjobb lehetőség értéke</b>.</li>
+<li>Rávilágít minden döntés <b>átváltásaira</b>: ha egy lehetőséget választunk, egy másikról lemondunk.</li>
+<li>Kulcsfogalom az erőforrások elosztásának, a szűkösségnek és a döntéshozatalnak a megértéséhez.</li></ul>
+<p><b>Példák:</b></p>
+<ul><li>Ha egy projekten dolgozol, az alternatívaköltség a feláldozott szabadidő / más projektek.</li>
+<li>Ha egy cég egy gépen egy terméket gyárt, azon nem tud egy másikat gyártani.</li>
+<li>Ha laptopot veszel, kevesebb pénzed marad telefonra.</li></ul>
+<h4>Abszolút és komparatív előny</h4>
+<ul><li>A kereskedelmet itt az országok közötti <b>technológiai különbségek</b> alapján vizsgáljuk.</li>
+<li>Egy ország jobb lehet egy (vagy sok) termék előállításában, mint mások – ez az <b>abszolút előny</b>.</li>
+<li>Kulcsgondolat: egy dolog előállítása azzal jár, hogy <b>kevesebbet termelünk</b> valami másból.</li>
+<li><b>Alternatívaköltség a kereskedelemben</b>: az a mennyiség az egyik termékből, amelyről a gazdaságnak le kell mondania, hogy egy másik termékből előállítson ⇒ a <b>specializáció előnyökkel járhat</b>.</li>
+<li>Gondolhatjuk úgy, hogy mindkét országnak ugyanannyi erőforrása van (pl. munkaóra), csak eltérő a termelékenysége.</li>
+<li><b>Ricardo eredeti példája</b>: Portugália a posztót és a bort is hatékonyabban tudta előállítani, mint Anglia – mégis mindkettő nyert a kereskedelemből.</li>
+<li>Az előny eredhet <b>éghajlati különbségekből</b> vagy <b>technológiából</b>.</li></ul>
+<h4>Komparatív előny</h4>
+<ul><li>Egy országnak akkor van <b>komparatív előnye</b> egy termékben, ha azt <b>alacsonyabb alternatívaköltséggel</b> tudja előállítani, mint mások.</li>
+<li>→ Az országoknak azokra a termékekre kell specializálódniuk, amelyekben a <b>legalacsonyabb az alternatívaköltségük</b>.</li>
+<li>A specializáció révén <b>minden ország nyerhet</b> a kereskedelemből – még akkor is, ha viszonylag kevésbé hatékonyan termel.</li>
+<li>Pl. ha A ország alacsonyabb alternatívaköltséggel termel gyapotot, mint B, B pedig iparcikket, mindketten nyernek, ha specializálódnak és kereskednek.</li></ul>
+<div class="box"><b>Az abszolút és a komparatív előny különbsége:</b> abszolút előny = <i>többet</i> tudok előállítani ugyanannyi erőforrásból. Komparatív előny = <i>kevesebbről kell lemondanom</i> érte. A kereskedelem a <b>komparatív</b> előnyön alapul!</div>`,
+en:`<h4>Opportunity cost in general</h4>
+<ul><li><b>Opportunity cost</b> is the <b>value of the next best alternative</b> forgone when a decision is made.</li>
+<li>It highlights the <b>trade-offs</b> in any choice: choosing one option means giving up another.</li>
+<li>A key concept for understanding resource allocation, scarcity and decision-making.</li></ul>
+<p><b>Examples:</b></p>
+<ul><li>If you spend time working on a project, the opportunity cost is the leisure time / other projects you gave up.</li>
+<li>If a firm uses a machine to produce one good, it cannot produce another.</li>
+<li>Buying a laptop means you have less money to buy a phone.</li></ul>
+<h4>Absolute and comparative advantage</h4>
+<ul><li>We look at trade based on <b>differences in technologies</b> between countries.</li>
+<li>One country may be better at producing one good (or many goods) than other countries – this is <b>absolute advantage</b>.</li>
+<li>Key insight: producing one thing comes at the cost of <b>producing less</b> of something else.</li>
+<li><b>Opportunity cost in trade</b>: the amount of one good an economy has to give up to produce another ⇒ <b>specialisation can bring benefits</b>.</li>
+<li>We can think of both countries having the same amount of a resource (e.g. units of time) but different abilities to produce.</li>
+<li><b>Ricardo's original example</b>: Portugal could produce both cloth and wine more efficiently than England – yet both gained from trade.</li>
+<li>Advantages could be due to <b>climatic differences</b> or <b>technology</b>.</li></ul>
+<h4>Comparative advantage</h4>
+<ul><li>A country has a <b>comparative advantage</b> in a good if it can produce it at a <b>lower opportunity cost</b> than others.</li>
+<li>→ Countries should specialise in goods where they have the <b>lowest opportunity cost</b>.</li>
+<li>Specialisation allows <b>all countries to benefit</b> from trade, even if they have relatively inefficient production processes.</li>
+<li>E.g. if Country A can produce cotton at a lower opportunity cost than Country B, and B can produce manufactures at a lower opportunity cost, both benefit by specialising and trading.</li></ul>
+<div class="box"><b>Absolute versus comparative advantage:</b> absolute advantage = I can produce <i>more</i> from the same resources. Comparative advantage = I have to <i>give up less</i> to produce it. Trade is based on <b>comparative</b> advantage!</div>`},
+terms:[
+{en:"Opportunity cost",hu:"alternatívaköltség",def_hu:"A döntéskor feláldozott következő legjobb lehetőség értéke.",def_en:"The value of the next best alternative forgone when making a decision."},
+{en:"Trade-off",hu:"átváltás",def_hu:"Valamiből többet csak úgy kaphatunk, ha másból kevesebbet.",def_en:"Getting more of one thing means getting less of another."},
+{en:"Absolute advantage",hu:"abszolút előny",def_hu:"Ugyanannyi erőforrásból többet tud előállítani, mint a másik.",def_en:"Being able to produce more from the same resources than another."},
+{en:"Comparative advantage",hu:"komparatív előny",def_hu:"Egy termék előállítása alacsonyabb alternatívaköltséggel, mint másoknál.",def_en:"Producing a good at a lower opportunity cost than others."},
+{en:"Scarcity",hu:"szűkösség",def_hu:"Az erőforrások korlátozottak, ezért választani kell.",def_en:"Resources are limited, so choices must be made."}],
+quiz:[
+{type:"mc",q:{hu:"Mi az alternatívaköltség?",en:"What is opportunity cost?"},
+opts:{hu:["A feláldozott következő legjobb lehetőség értéke","Egy termék piaci ára","A szállítás költsége"],en:["The value of the next best alternative forgone","A good's market price","The cost of shipping"]},a:0,
+ex:{hu:"Nem pénzben, hanem feláldozott lehetőségben mérjük.",en:"Measured in forgone alternatives, not money."}},
+{type:"mc",q:{hu:"Mi alapján érdemes specializálódni?",en:"What should countries specialise on the basis of?"},
+opts:{hu:["Komparatív előny (legalacsonyabb alternatívaköltség)","Abszolút előny","A legnagyobb belföldi kereslet"],en:["Comparative advantage (lowest opportunity cost)","Absolute advantage","The largest domestic demand"]},a:0,
+ex:{hu:"Ricardo: még az abszolút előnnyel nem rendelkező ország is nyer.",en:"Ricardo: even a country with no absolute advantage gains."}},
+{type:"mc",q:{hu:"Ricardo példájában Portugália mindkét terméket hatékonyabban állította elő. Mi következik ebből?",en:"In Ricardo's example Portugal produced both goods more efficiently. What follows?"},
+opts:{hu:["A kereskedelem mégis mindkét országnak előnyös","Angliának nem érdemes kereskednie","Portugáliának mindent magának kell előállítania"],en:["Trade still benefits both countries","England should not trade","Portugal should produce everything itself"]},a:0,
+ex:{hu:"A komparatív előny számít, nem az abszolút.",en:"Comparative advantage matters, not absolute."}},
+{type:"text",q:{hu:"Melyik előny alapján kereskednek az országok: abszolút vagy komparatív?",en:"Which advantage is trade based on: absolute or comparative?"},a:{hu:["komparatív","komparatív előny"],en:["comparative","comparative advantage"]},
+ex:{hu:"Komparatív előny.",en:"Comparative advantage."}}]},
+/* 5 */
+{title:{hu:"Kidolgozott példa: Anglia és India – PPF és alternatívaköltség",en:"Worked example: England and India – PPF and opportunity cost"},
+body:{
+hu:`<p>Tegyük fel, hogy Anglia és India csak két terméket termel: <b>gyapotot (C)</b> és <b>feldolgozóipari terméket (M, iparcikk)</b>. Ha minden erőforrását egy termékre fordítja:</p>
+<ul><li><b>Anglia</b> vagy <b>100 gyapotot</b>, vagy <b>200 iparcikket</b> tud előállítani.</li>
+<li><b>India</b> vagy <b>50 gyapotot</b>, vagy <b>50 iparcikket</b>.</li></ul>
+<p>Anglia tehát <b>mindkét termékben abszolút előnnyel</b> rendelkezik (ez már az ipari forradalom utáni helyzet). Erőforrásait meg is oszthatja, és bármilyen kombinációt előállíthat a <b>termelési lehetőségek határán (PPF)</b>.</p>
+${c07ppf("hu")}
+<h4>Az alternatívaköltségek kiszámítása</h4>
+<p>Ha az egyik termékből többet termelünk, a másikból kevesebbet. Az alternatívaköltség megmutatja, mennyiről kell lemondani a másik termékből.</p>
+<table class="t" data-say="Táblázat. Anglia: egy gyapot költsége kétszáz osztva százzal, az két iparcikk; egy iparcikk költsége száz osztva kétszázzal, az fél gyapot. India: egy gyapot költsége ötven osztva ötvennel, az egy iparcikk; egy iparcikk költsége egy gyapot."><tr><th></th><th>1 gyapot költsége</th><th>1 iparcikk költsége</th></tr>
+<tr><td>Anglia</td><td>200M / 100C = <b>2 M</b></td><td>100C / 200M = <b>0,5 C</b></td></tr>
+<tr><td>India</td><td>50M / 50C = <b>1 M</b></td><td>50C / 50M = <b>1 C</b></td></tr></table>
+<ul><li>India <b>kevesebb iparcikkről</b> mond le egy gyapotért (1 &lt; 2) ⇒ Indiának <b>komparatív előnye van a gyapotban</b>.</li>
+<li>Anglia <b>kevesebb gyapotról</b> mond le egy iparcikkért (0,5 &lt; 1) ⇒ Angliának <b>komparatív előnye van az iparcikkekben</b>.</li>
+<li>A komparatív előny az <b>alternatívaköltségen</b> múlik, nem az abszolút termelőképességen.</li></ul>
+<div class="box"><b>Trükk:</b> a két alternatívaköltség egymás reciproka (2 és 0,5; 1 és 1). Ezért egy országnak <b>nem lehet mindkét termékben</b> komparatív előnye – ha az egyikben drágább, a másikban szükségképpen olcsóbb.</div>
+<p class="note">A diák címe („komparatív előny és a nagy divergencia?”) arra utal: ez a logika magyarázhatja, miért specializálódott Anglia iparra, India pedig nyersanyagra a 19. században.</p>`,
+en:`<p>Suppose England and India produce only two goods: <b>cotton (C)</b> and <b>manufactures (M)</b>. If each devotes all its resources to one good:</p>
+<ul><li><b>England</b> can produce either <b>100 cotton</b> or <b>200 manufactures</b>.</li>
+<li><b>India</b> can produce either <b>50 cotton</b> or <b>50 manufactures</b>.</li></ul>
+<p>England therefore has an <b>absolute advantage in both goods</b> (this is after the Industrial Revolution). Each country can also divide its resources, producing any combination along its <b>production possibility frontier (PPF)</b>.</p>
+${c07ppf("en")}
+<h4>Calculating opportunity costs</h4>
+<p>Producing more of one good means producing less of the other. The opportunity cost tells us how much of the other good must be given up.</p>
+<table class="t" data-say="Table. England: the cost of one cotton is two hundred divided by one hundred, that is two manufactures; the cost of one manufacture is one hundred divided by two hundred, that is half a cotton. India: the cost of one cotton is fifty divided by fifty, one manufacture; the cost of one manufacture is one cotton."><tr><th></th><th>Cost of 1 cotton</th><th>Cost of 1 manufacture</th></tr>
+<tr><td>England</td><td>200M / 100C = <b>2 M</b></td><td>100C / 200M = <b>0.5 C</b></td></tr>
+<tr><td>India</td><td>50M / 50C = <b>1 M</b></td><td>50C / 50M = <b>1 C</b></td></tr></table>
+<ul><li>India gives up <b>fewer manufactures</b> to produce cotton (1 &lt; 2) ⇒ India has a <b>comparative advantage in cotton</b>.</li>
+<li>England gives up <b>less cotton</b> to produce manufactures (0.5 &lt; 1) ⇒ England has a <b>comparative advantage in manufactures</b>.</li>
+<li>Comparative advantage depends on <b>opportunity cost</b>, not absolute productive capacity.</li></ul>
+<div class="box"><b>Tip:</b> the two opportunity costs are reciprocals (2 and 0.5; 1 and 1). So a country <b>cannot have a comparative advantage in both goods</b> – if it is more expensive in one, it is necessarily cheaper in the other.</div>
+<p class="note">The slide title (“comparative advantage and the Great Divergence?”) hints that this logic may explain why in the 19th century England specialised in industry and India in raw materials.</p>`},
+terms:[
+{en:"Production possibility frontier (PPF)",hu:"termelési lehetőségek határa",def_hu:"Azok a termékkombinációk, amelyeket egy ország adott erőforrásokkal legfeljebb előállíthat.",def_en:"The combinations of goods a country can produce at most with given resources."},
+{en:"Manufactures",hu:"feldolgozóipari termékek (iparcikkek)",def_hu:"Gyárakban előállított ipari termékek.",def_en:"Industrial goods made in factories."},
+{en:"Raw materials",hu:"nyersanyagok",def_hu:"Feldolgozatlan alapanyagok (pl. gyapot).",def_en:"Unprocessed inputs (e.g. cotton)."}],
+quiz:[
+{type:"num",q:{hu:"Anglia: 100 C vagy 200 M. Hány iparcikkbe kerül Angliának 1 gyapot?",en:"England: 100 C or 200 M. How many manufactures does 1 cotton cost England?"},a:2,tol:0,
+hint:{hu:"200 / 100",en:"200 / 100"},ex:{hu:"2 M.",en:"2 M."}},
+{type:"num",q:{hu:"Anglia: 100 C vagy 200 M. Hány gyapotba kerül Angliának 1 iparcikk?",en:"England: 100 C or 200 M. How much cotton does 1 manufacture cost England?"},a:0.5,tol:0.01,
+hint:{hu:"100 / 200",en:"100 / 200"},ex:{hu:"0,5 C.",en:"0.5 C."}},
+{type:"mc",q:{hu:"Kinek van komparatív előnye a gyapotban?",en:"Who has a comparative advantage in cotton?"},
+opts:{hu:["Indiának (1 M < 2 M)","Angliának, mert többet termel","Senkinek"],en:["India (1 M < 2 M)","England, because it produces more","Nobody"]},a:0,
+ex:{hu:"India kevesebb iparcikket áldoz fel egy gyapotért.",en:"India sacrifices fewer manufactures per cotton."}},
+{type:"mc",q:{hu:"Anglia mindkét termékben többet termel. Ez milyen előny?",en:"England produces more of both goods. What kind of advantage is this?"},
+opts:{hu:["Abszolút előny mindkettőben","Komparatív előny mindkettőben","Egyik sem"],en:["Absolute advantage in both","Comparative advantage in both","Neither"]},a:0,
+ex:{hu:"Komparatív előnye csak az egyikben lehet.",en:"It can have a comparative advantage in only one."}},
+{type:"num",q:{hu:"Egy ország 60 C-t vagy 30 M-et tud előállítani. Hány gyapotba kerül 1 iparcikk?",en:"A country can make 60 C or 30 M. How much cotton does 1 manufacture cost?"},a:2,tol:0,
+hint:{hu:"60 / 30",en:"60 / 30"},ex:{hu:"2 C (és 1 C = 0,5 M).",en:"2 C (and 1 C = 0.5 M)."}}]},
+/* 6 */
+{title:{hu:"Autarkia és specializáció: nő a világ termelése",en:"Autarky and specialisation: world output rises"},
+body:{
+hu:`<p>Három helyzetet hasonlítunk össze: <b>autarkia → specializáció → kereskedelem</b>.</p>
+<ol><li><b>Autarkia</b>: minden ország magának termel, nem kereskedhet.</li>
+<li><b>Specializáció</b>: minden ország arra a termékre szakosodik, amelyben komparatív előnye van. Nő-e a világ összes termelése?</li>
+<li><b>Kereskedelem</b>: az országok cserélnek. Fogyaszthat-e mindkettő többet, mint autarkiában?</li></ol>
+<h4>1. Autarkia</h4>
+<ul><li>Kereskedelem nélkül minden ország <b>csak azt fogyaszthatja, amit megtermel</b>.</li>
+<li>A termelés a hazai preferenciáktól függ; az inputok lineárisan oszthatók meg az ágazatok között.</li>
+<li>Tegyük fel: India 50–50%-ban osztja meg erőforrásait, Anglia 25%-ot gyapotra, 75%-ot iparcikkre fordít.</li></ul>
+<table class="t" data-say="Táblázat. Autarkiában Anglia huszonöt gyapotot és százötven iparcikket termel, India huszonöt gyapotot és huszonöt iparcikket. Összesen ötven gyapot és százhetvenöt iparcikk."><tr><th></th><th>Gyapot</th><th>Iparcikk</th></tr>
+<tr><td>Anglia (25% / 75%)</td><td>0,25 · 100 = 25</td><td>0,75 · 200 = 150</td></tr>
+<tr><td>India (50% / 50%)</td><td>0,5 · 50 = 25</td><td>0,5 · 50 = 25</td></tr>
+<tr><td><b>Összesen</b></td><td><b>50</b></td><td><b>175</b></td></tr></table>
+<h4>Miért specializálódjunk?</h4>
+<p>Vigyük át <b>25 gyapot</b> termelését Angliából Indiába:</p>
+<table class="t" data-say="Táblázat. Anglia mínusz huszonöt gyapotot, de plusz ötven iparcikket termel. India plusz huszonöt gyapotot és mínusz huszonöt iparcikket. A világ összesen: nulla változás gyapotban, plusz huszonöt iparcikk."><tr><th></th><th>Gyapot változása</th><th>Iparcikk változása</th></tr>
+<tr><td>Anglia</td><td>−25 C</td><td>+50 M</td></tr>
+<tr><td>India</td><td>+25 C</td><td>−25 M</td></tr>
+<tr><td><b>Világ összesen</b></td><td><b>0 C</b></td><td><b>+25 M</b></td></tr></table>
+<ul><li>India pótolja a gyapotot, amelyet Anglia már nem termel.</li>
+<li>De India csak <b>25 iparcikkről</b> mond le, Anglia pedig <b>50-et nyer</b>.</li>
+<li>A gyapot Angliában „drága”, Indiában „olcsó” – nem pénzben, hanem a <b>feláldozott iparcikkekben</b> mérve.</li>
+<li>⇒ Ugyanannyi gyapot mellett <b>25 iparcikkel több</b> termelődik.</li></ul>
+<h4>Teljes specializáció</h4>
+<table class="t" data-say="Táblázat. Autarkiában Anglia huszonöt gyapot, százötven iparcikk; specializációval nulla gyapot, kétszáz iparcikk. India autarkiában huszonöt, huszonöt; specializációval ötven gyapot, nulla iparcikk. Összesen autarkiában ötven és százhetvenöt, specializációval ötven és kétszáz."><tr><th></th><th>Autarkia (C, M)</th><th>Specializáció (C, M)</th></tr>
+<tr><td>Anglia</td><td>(25, 150)</td><td>(0, 200)</td></tr>
+<tr><td>India</td><td>(25, 25)</td><td>(50, 0)</td></tr>
+<tr><td><b>Összesen</b></td><td><b>(50, 175)</b></td><td><b>(50, 200)</b></td></tr></table>
+<p>A teljes specializáció lehetővé teszi, hogy a világ <b>25-tel több iparcikket</b> állítson elő, <b>gyapotveszteség nélkül</b>.</p>
+${c07world("hu")}`,
+en:`<p>We compare three situations: <b>autarky → specialisation → trade</b>.</p>
+<ol><li><b>Autarky</b>: each country produces for itself and cannot trade.</li>
+<li><b>Specialisation</b>: each country produces the good in which it has a comparative advantage. Does total world production rise?</li>
+<li><b>Trade</b>: the countries exchange goods. Can both consume more than under autarky?</li></ol>
+<h4>1. Autarky</h4>
+<ul><li>With no trade each country can <b>only consume what it produces</b>.</li>
+<li>Production depends on domestic preferences; inputs can be allocated linearly between sectors.</li>
+<li>Suppose India allocates 50% of its resources to each good, while England allocates 25% to cotton and 75% to manufactures.</li></ul>
+<table class="t" data-say="Table. Under autarky England produces twenty-five cotton and one hundred and fifty manufactures, India twenty-five cotton and twenty-five manufactures. In total, fifty cotton and one hundred and seventy-five manufactures."><tr><th></th><th>Cotton</th><th>Manufactures</th></tr>
+<tr><td>England (25% / 75%)</td><td>0.25 · 100 = 25</td><td>0.75 · 200 = 150</td></tr>
+<tr><td>India (50% / 50%)</td><td>0.5 · 50 = 25</td><td>0.5 · 50 = 25</td></tr>
+<tr><td><b>Total</b></td><td><b>50</b></td><td><b>175</b></td></tr></table>
+<h4>Why specialise?</h4>
+<p>Move the production of <b>25 cotton</b> from England to India:</p>
+<table class="t" data-say="Table. England: minus twenty-five cotton, but plus fifty manufactures. India: plus twenty-five cotton, minus twenty-five manufactures. World total: no change in cotton, plus twenty-five manufactures."><tr><th></th><th>Change in cotton</th><th>Change in manufactures</th></tr>
+<tr><td>England</td><td>−25 C</td><td>+50 M</td></tr>
+<tr><td>India</td><td>+25 C</td><td>−25 M</td></tr>
+<tr><td><b>World total</b></td><td><b>0 C</b></td><td><b>+25 M</b></td></tr></table>
+<ul><li>India replaces the cotton that England stops producing.</li>
+<li>But India gives up only <b>25 manufactures</b>, while England <b>gains 50</b>.</li>
+<li>Cotton is “expensive” in England and “cheap” in India – not financially, but in the <b>manufactures sacrificed</b>.</li>
+<li>⇒ The same amount of cotton is produced, together with <b>25 additional manufactures</b>.</li></ul>
+<h4>Full specialisation</h4>
+<table class="t" data-say="Table. England under autarky twenty-five cotton and one hundred and fifty manufactures; with specialisation zero cotton and two hundred manufactures. India under autarky twenty-five and twenty-five; with specialisation fifty cotton and no manufactures. Totals: fifty and one hundred and seventy-five under autarky, fifty and two hundred with specialisation."><tr><th></th><th>Autarky (C, M)</th><th>Specialisation (C, M)</th></tr>
+<tr><td>England</td><td>(25, 150)</td><td>(0, 200)</td></tr>
+<tr><td>India</td><td>(25, 25)</td><td>(50, 0)</td></tr>
+<tr><td><b>Total</b></td><td><b>(50, 175)</b></td><td><b>(50, 200)</b></td></tr></table>
+<p>Full specialisation allows the world to produce <b>25 more manufactures</b> <b>without losing any cotton</b>.</p>
+${c07world("en")}`},
+terms:[
+{en:"Autarky",hu:"autarkia",def_hu:"Kereskedelem nélküli állapot: az ország csak azt fogyasztja, amit maga termel.",def_en:"A state of no trade: a country consumes only what it produces."},
+{en:"Full specialisation",hu:"teljes specializáció",def_hu:"Az ország minden erőforrását egyetlen termékre fordítja.",def_en:"A country devotes all its resources to a single good."},
+{en:"World PPF",hu:"világ termelési lehetőségek határa",def_hu:"Az országok együttes termelési lehetőségei.",def_en:"The combined production possibilities of the countries."}],
+quiz:[
+{type:"num",q:{hu:"Autarkiában Anglia erőforrásai 75%-át iparcikkre fordítja (max. 200 M). Hány iparcikket termel?",en:"Under autarky England puts 75% of its resources into manufactures (max 200 M). How many does it produce?"},a:150,tol:0,
+hint:{hu:"0,75 · 200",en:"0.75 · 200"},ex:{hu:"150 M.",en:"150 M."}},
+{type:"num",q:{hu:"Ha 25 gyapot termelését Angliából Indiába visszük, mennyivel nő a világ iparcikk-termelése?",en:"If 25 cotton are moved from England to India, by how much do world manufactures rise?"},a:25,tol:0,
+hint:{hu:"Anglia +50, India −25",en:"England +50, India −25"},ex:{hu:"+50 − 25 = +25 M.",en:"+50 − 25 = +25 M."}},
+{type:"mc",q:{hu:"Miért „drága” a gyapot Angliában?",en:"Why is cotton “expensive” in England?"},
+opts:{hu:["Mert minden gyapotért 2 iparcikkről kell lemondania","Mert a gyapot ára magas a piacon","Mert Angliában nem nő gyapot"],en:["Because each cotton costs it 2 manufactures","Because cotton's market price is high","Because cotton does not grow in England"]},a:0,
+ex:{hu:"Az alternatívaköltségben drága, nem pénzben.",en:"Expensive in opportunity cost, not money."}},
+{type:"mc",q:{hu:"Mi a világ összes termelése teljes specializációval?",en:"What is total world production with full specialisation?"},
+opts:{hu:["(50 C, 200 M)","(50 C, 175 M)","(100 C, 250 M)"],en:["(50 C, 200 M)","(50 C, 175 M)","(100 C, 250 M)"]},a:0,
+ex:{hu:"Autarkiában (50, 175) volt.",en:"Under autarky it was (50, 175)."}},
+{type:"text",q:{hu:"Hogy nevezzük a kereskedelem nélküli állapotot? (egy szó)",en:"What do we call the state of no trade? (one word)"},a:{hu:["autarkia"],en:["autarky"]},
+ex:{hu:"Autarkia.",en:"Autarky."}}]},
+/* 7 */
+{title:{hu:"Kereskedelem: cserearány és a nyereség megosztása",en:"Trade: terms of trade and dividing the gains"},
+body:{
+hu:`<h4>Miért kereskedjünk?</h4>
+<ul><li>A teljes specializáció növeli a világ termelését, de a termelési „csomagok” szélsőségesek:
+<ul><li>Anglia 200 iparcikket termel, de gyapotot nem;</li><li>India 50 gyapotot termel, de iparcikket nem.</li></ul></li>
+<li>Hogy mindkét terméket fogyaszthassák, <b>kereskedniük kell</b>. Tudnak-e úgy kereskedni, hogy <b>mindketten jobban járjanak</b>, mint autarkiában?</li></ul>
+<h4>A cserearány megválasztása</h4>
+<p>Tegyük fel, India <b>25 gyapotot exportál</b> Angliába. Mit kell Angliának adnia cserébe?</p>
+<ul><li>India 25 iparcikkről mondott le, hogy ezt a gyapotot megtermelje → <b>25 iparcikknél kevesebbért nem adja</b>.</li>
+<li>Ha Anglia maga termelné a 25 gyapotot, az <b>50 iparcikkjébe</b> kerülne → <b>legfeljebb 50-et ajánl</b>.</li>
+<li>Bármely csere <b>25 és 50 iparcikk között</b> 25 gyapotért legalább olyan jó mindkét országnak, mint az autarkia.</li></ul>
+<h4>Nyereség a kereskedelemből</h4>
+<p>Pl. mindkét ország teljesen specializálódik; Anglia <b>40 iparcikket</b> exportál Indiába, India cserébe <b>25 gyapotot</b> küld.</p>
+<table class="t" data-say="Táblázat. Anglia autarkiában huszonöt gyapotot és százötven iparcikket fogyasztott, kereskedelem után huszonöt gyapotot és százhatvan iparcikket: tíz iparcikkel többet. India autarkiában huszonöt, huszonöt; kereskedelem után huszonöt gyapot és negyven iparcikk: tizenöttel több."><tr><th></th><th>Autarkia (C, M)</th><th>Kereskedelem után (C, M)</th><th>Nyereség</th></tr>
+<tr><td>Anglia</td><td>(25, 150)</td><td>(25, 160)</td><td><b>+10 M</b></td></tr>
+<tr><td>India</td><td>(25, 25)</td><td>(25, 40)</td><td><b>+15 M</b></td></tr></table>
+<div class="calc" data-say="Számoljuk végig. Anglia kétszáz iparcikket termel, negyvenet exportál, marad százhatvan; kap huszonöt gyapotot. India ötven gyapotot termel, huszonötöt exportál, marad huszonöt; kap negyven iparcikket. Anglia tízzel, India tizenöttel fogyaszt több iparcikket, együtt huszonöttel – pontosan annyival, amennyivel a specializáció növelte a világ termelését."><b>Végigszámolva:</b><br>
+Anglia: termel (0 C, 200 M) → ad 40 M-et, kap 25 C-t ⇒ fogyaszt (25, 200 − 40) = <b>(25, 160)</b><br>
+India: termel (50 C, 0 M) → ad 25 C-t, kap 40 M-et ⇒ fogyaszt (50 − 25, 40) = <b>(25, 40)</b><br>
+Összes nyereség: +10 + 15 = <b>+25 M</b> = éppen a specializáció többlete.</div>
+<p>Mindkét ország ugyanannyi gyapotot fogyaszt, mint autarkiában, de <b>több iparcikket</b>: <b>mindketten nyernek</b>. De miért kap India 15-öt a 25 többletből, Anglia pedig csak 10-et?</p>
+<h4>A cserearány és a nyereség megosztása</h4>
+<ul><li>A komparatív előny <b>nyereséget teremt</b>, de <b>nem határozza meg, hogyan oszlik meg</b>.</li>
+<li>Az <b>alkuerő</b> befolyásolja a megállapodás feltételeit.</li>
+<li>Példánkban India 25 gyapotot exportál; a cserearánytól függően Anglia 25 és 50 iparcikk közötti mennyiséget adhat érte. Mindkét ország hajlandó kereskedni ezen a skálán belül bárhol.</li></ul>
+${c07tot("hu")}`,
+en:`<h4>Why trade?</h4>
+<ul><li>Full specialisation increases world production, but the specialised bundles are extreme:
+<ul><li>England produces 200 manufactures but no cotton;</li><li>India produces 50 cotton but no manufactures.</li></ul></li>
+<li>To consume both goods, the countries <b>must trade</b>. Can they trade in a way that leaves <b>both better off</b> than under autarky?</li></ul>
+<h4>Choosing the terms of trade</h4>
+<p>Suppose India <b>exports 25 cotton</b> to England. What must England offer in return?</p>
+<ul><li>India gave up 25 manufactures to produce this cotton → it <b>will not trade for fewer than 25 manufactures</b>.</li>
+<li>Producing 25 cotton itself would have cost England <b>50 manufactures</b> → it will offer <b>no more than 50</b>.</li>
+<li>Any exchange <b>between 25 and 50 manufactures</b> for 25 cotton can make both countries at least as well off as under autarky.</li></ul>
+<h4>Gains from trade</h4>
+<p>E.g. both countries specialise completely; England exports <b>40 manufactures</b> to India, and India sends <b>25 cotton</b> in return.</p>
+<table class="t" data-say="Table. England consumed twenty-five cotton and one hundred and fifty manufactures under autarky, and twenty-five cotton and one hundred and sixty manufactures after trade: ten manufactures more. India: twenty-five and twenty-five under autarky; twenty-five cotton and forty manufactures after trade: fifteen more."><tr><th></th><th>Autarky (C, M)</th><th>After trade (C, M)</th><th>Gain</th></tr>
+<tr><td>England</td><td>(25, 150)</td><td>(25, 160)</td><td><b>+10 M</b></td></tr>
+<tr><td>India</td><td>(25, 25)</td><td>(25, 40)</td><td><b>+15 M</b></td></tr></table>
+<div class="calc" data-say="Let's work it through. England produces two hundred manufactures, exports forty, and keeps one hundred and sixty; it receives twenty-five cotton. India produces fifty cotton, exports twenty-five, and keeps twenty-five; it receives forty manufactures. England consumes ten and India fifteen more manufactures, twenty-five together: exactly the extra output created by specialisation."><b>Worked through:</b><br>
+England: produces (0 C, 200 M) → gives 40 M, receives 25 C ⇒ consumes (25, 200 − 40) = <b>(25, 160)</b><br>
+India: produces (50 C, 0 M) → gives 25 C, receives 40 M ⇒ consumes (50 − 25, 40) = <b>(25, 40)</b><br>
+Total gain: +10 + 15 = <b>+25 M</b> = exactly the extra output from specialisation.</div>
+<p>Both countries consume the same cotton as under autarky, but <b>more manufactures</b>: <b>both gain from trade</b>. But why does India receive 15 of the extra 25 manufactures, while England receives 10?</p>
+<h4>Terms of trade and the division of the gains</h4>
+<ul><li>Comparative advantage <b>creates gains</b> from trade, but <b>does not determine how they are divided</b>.</li>
+<li><b>Bargaining power</b> can affect the terms of a negotiated trade.</li>
+<li>In our example India exports 25 cotton; depending on the terms of trade, England could provide between 25 and 50 manufactures. Both countries would be willing to trade anywhere on this spectrum.</li></ul>
+${c07tot("en")}`},
+terms:[
+{en:"Terms of trade",hu:"cserearány (terms of trade)",def_hu:"Az az arány, amelyen az exportált termék importált termékre cserélődik (pl. 40 M 25 C-ért).",def_en:"The rate at which exported goods exchange for imported goods (e.g. 40 M for 25 C)."},
+{en:"Gains from trade",hu:"kereskedelemből származó nyereség",def_hu:"A kereskedelem után elérhető többletfogyasztás az autarkiához képest.",def_en:"The extra consumption possible after trade compared with autarky."},
+{en:"Bargaining power",hu:"alkuerő",def_hu:"Az a képesség, hogy valaki a megállapodást a saját javára alakítsa.",def_en:"The ability to shape a deal in one's own favour."}],
+quiz:[
+{type:"num",q:{hu:"Legalább hány iparcikket kér India 25 gyapotért?",en:"At least how many manufactures will India ask for 25 cotton?"},a:25,tol:0,
+hint:{hu:"Indiának 1 C = 1 M",en:"For India 1 C = 1 M"},ex:{hu:"25 M – ennyiről mondott le.",en:"25 M – what it gave up."}},
+{type:"num",q:{hu:"Legfeljebb hány iparcikket ad Anglia 25 gyapotért?",en:"At most how many manufactures will England give for 25 cotton?"},a:50,tol:0,
+hint:{hu:"Angliának 1 C = 2 M",en:"For England 1 C = 2 M"},ex:{hu:"50 M – ennyibe kerülne neki maga a gyapot.",en:"50 M – what the cotton would cost it to make."}},
+{type:"num",q:{hu:"Ha Anglia 30 iparcikket ad 25 gyapotért, hány iparcikket nyer India az autarkiához képest (autarkiában 25 M)?",en:"If England gives 30 manufactures for 25 cotton, how many manufactures does India gain versus autarky (25 M)?"},a:5,tol:0,
+hint:{hu:"30 − 25",en:"30 − 25"},ex:{hu:"India +5, Anglia pedig +20 (170 − 150).",en:"India +5, and England +20 (170 − 150)."}},
+{type:"mc",q:{hu:"Mi határozza meg, hogyan oszlik meg a kereskedelem nyeresége?",en:"What determines how the gains from trade are divided?"},
+opts:{hu:["A cserearány, amelyet pl. az alkuerő befolyásol","A komparatív előny","Mindig fele-fele arányban oszlik meg"],en:["The terms of trade, affected e.g. by bargaining power","Comparative advantage","It is always split 50–50"]},a:0,
+ex:{hu:"A komparatív előny csak a nyereség létét magyarázza.",en:"Comparative advantage only explains that gains exist."}},
+{type:"mc",q:{hu:"Ha Anglia 50 iparcikket ad 25 gyapotért, ki kapja a nyereséget?",en:"If England gives 50 manufactures for 25 cotton, who gets the gains?"},
+opts:{hu:["Az egészet India","Az egészet Anglia","Fele-fele"],en:["India gets it all","England gets it all","Split equally"]},a:0,
+ex:{hu:"Anglia ekkor 150 M-et fogyaszt, mint autarkiában; India 50-et (+25).",en:"England then consumes 150 M, as under autarky; India 50 (+25)."}}]},
+/* 8 */
+{title:{hu:"A modell korlátai, a 19. századi minta és az iparágon belüli kereskedelem",en:"Limits of the model, the 19th-century pattern and intra-industry trade"},
+body:{
+hu:`<h4>A komparatív előny elméletének korlátai</h4>
+<ul><li>Nincsenek <b>szállítási költségek</b> és vámok.</li>
+<li><b>Homogén</b> (egyforma) termékek.</li>
+<li>A két termékes, két ágazatos modell <b>leegyszerűsítő</b>.</li>
+<li><b>Tökéletesen versenyző piacok</b>, csökkenő hozadék és méretgazdaságosság nélkül.</li>
+<li>Az ágazatok közötti átcsoportosítás <b>költségmentes</b> (a tényezők tökéletesen mobilak) – a valóságban egy textilmunkás nem lesz egyik napról a másikra gépészmérnök.</li>
+<li><b>Statikus</b> modell: egy ország komparatív előnye <b>változhat</b> az időben a technológiai változás, a beruházás vagy az erőforrások változása miatt.</li>
+<li>A specializáció <b>sérülékenyebbé</b> teheti az országokat az ágazat-specifikus sokkokkal szemben (pl. ha a gyapot ára összeomlik).</li></ul>
+<h4>Komparatív előny a 19. századi gazdaságban</h4>
+<ul><li>A világkereskedelem mintázata a komparatív előny által várt irányba mozdul:
+<ul><li><b>Nagy-Britannia</b> az iparcikkekre specializálódik;</li>
+<li>a <b>magas bérű USA</b> követi;</li>
+<li><b>Kína és India</b> a mezőgazdaságra specializálódik.</li></ul></li>
+<li>De: <b>miért követi Nyugat-Európa Nagy-Britanniát?</b> (Erre a következő órán a kormányzat szerepe ad választ.)</li></ul>
+<p class="note">Allen (2011) ábrája a világ feldolgozóipari termelésének megoszlását mutatja: Kína és India részesedése a 19. században zuhan, a Nyugaté szárnyal – ez a „dezindusztrializáció”.</p>
+<h4>Miért kereskednek a hasonló országok?</h4>
+<ul><li>A komparatív előny az alternatívaköltségek <b>különbségein</b> alapuló kereskedelmet magyarázza.</li>
+<li>De Németország és Franciaország is <b>exportál és importál autót</b>. Miért?</li>
+<li>Két további gondolat:
+<ul><li><b>Méretgazdaságosság</b>: egy adott modellből többet gyártva csökken az átlagköltség.</li>
+<li><b>Termékdifferenciálás</b>: a fogyasztók értékelik, ha különböző változatok közül választhatnak.</li></ul></li>
+<li>A cégek bizonyos változatokra specializálódnak, és nemzetközileg értékesítik őket.</li>
+<li>⇒ <b>Iparágon belüli kereskedelem</b>: az országok ugyanabból az iparágból exportálnak és importálnak is.</li></ul>
+<div class="calc" data-say="Egy kitalált számpélda a méretgazdaságosságra. Egy autómodell fejlesztése és gyártósora egymilliárd euró fix költség, egy autó legyártása pedig tízezer euró. Ha csak a hazai piacra gyártanak százezer autót, az átlagköltség tízezer plusz tízezer, vagyis húszezer euró. Ha exportálnak is, és négyszázezer autót adnak el, az átlagköltség tízezer plusz kétezer-ötszáz, vagyis tizenkétezer-ötszáz euró. A nagyobb piac olcsóbb autót jelent."><b>Számpélda a méretgazdaságosságra (kitalált adatok):</b><br>
+Fix költség (fejlesztés, gyártósor) = 1 milliárd €, változó költség = 10 000 € / autó.<br>
+Csak hazai piac, 100 000 autó: átlagköltség = 10 000 + 1 000 000 000 / 100 000 = 10 000 + 10 000 = <b>20 000 €</b><br>
+Exporttal, 400 000 autó: átlagköltség = 10 000 + 1 000 000 000 / 400 000 = 10 000 + 2 500 = <b>12 500 €</b><br>
+⇒ A nagyobb piac <b>olcsóbb</b> autót jelent – ezért éri meg egy-egy modellre szakosodni és mindenhova eladni.</div>`,
+en:`<h4>Theory of comparative advantage: limitations</h4>
+<ul><li>No <b>transport costs</b> or tariff barriers.</li>
+<li><b>Homogeneous</b> goods.</li>
+<li>The two-good, two-sector model is <b>simplistic</b>.</li>
+<li><b>Perfectly competitive markets</b>, without diminishing returns or economies of scale.</li>
+<li><b>Costless</b> reallocation between sectors (perfectly mobile factors) – in reality a textile worker doesn't become a mechanical engineer overnight.</li>
+<li>A <b>static</b> model: a country's comparative advantage <b>may change</b> over time because of technological change, investment or changes in available resources.</li>
+<li>Specialisation can leave countries <b>more exposed</b> to sector-specific shocks (e.g. if the price of cotton collapses).</li></ul>
+<h4>Comparative advantage in the 19th-century economy</h4>
+<ul><li>The overall pattern of world trade shifts in the direction expected by comparative advantage:
+<ul><li><b>Britain</b> specialises in manufactures;</li>
+<li>the <b>high-wage US</b> follows;</li>
+<li><b>China and India</b> specialise in agriculture.</li></ul></li>
+<li>But: <b>why does Western Europe follow Britain?</b> (The role of government, next class, helps answer this.)</li></ul>
+<p class="note">Allen's (2011) figure shows shares of world manufacturing output: China's and India's shares collapse in the 19th century while the West's soar – this is “deindustrialisation”.</p>
+<h4>Why do similar countries trade?</h4>
+<ul><li>Comparative advantage explains trade based on <b>differences</b> in opportunity costs.</li>
+<li>But Germany and France both <b>import and export cars</b>. Why?</li>
+<li>Two additional ideas:
+<ul><li><b>Economies of scale</b>: producing more of a particular model lowers average costs.</li>
+<li><b>Product differentiation</b>: consumers value having different varieties to choose from.</li></ul></li>
+<li>Firms specialise in particular varieties and sell them internationally.</li>
+<li>⇒ <b>Intra-industry trade</b>: countries both import and export products from the same industry.</li></ul>
+<div class="calc" data-say="An invented numerical example of economies of scale. Developing a car model and its production line is a fixed cost of one billion euros, and making each car costs ten thousand euros. If they only produce one hundred thousand cars for the home market, the average cost is ten thousand plus ten thousand, that is twenty thousand euros. If they also export and sell four hundred thousand cars, the average cost is ten thousand plus two thousand five hundred, that is twelve thousand five hundred euros. A bigger market means cheaper cars."><b>Numerical example of economies of scale (invented data):</b><br>
+Fixed cost (design, production line) = €1 billion, variable cost = €10,000 per car.<br>
+Home market only, 100,000 cars: average cost = 10,000 + 1,000,000,000 / 100,000 = 10,000 + 10,000 = <b>€20,000</b><br>
+With exports, 400,000 cars: average cost = 10,000 + 1,000,000,000 / 400,000 = 10,000 + 2,500 = <b>€12,500</b><br>
+⇒ A bigger market means <b>cheaper</b> cars – which is why it pays to specialise in a model and sell it everywhere.</div>`},
+terms:[
+{en:"Homogeneous goods",hu:"homogén termékek",def_hu:"Teljesen egyforma, egymással felcserélhető termékek.",def_en:"Identical, interchangeable products."},
+{en:"Static model",hu:"statikus modell",def_hu:"Egy adott pillanatot vizsgál, az időbeli változást nem.",def_en:"Examines one moment, not change over time."},
+{en:"Sector-specific shock",hu:"ágazat-specifikus sokk",def_hu:"Egyetlen ágazatot érő váratlan esemény (pl. árzuhanás).",def_en:"An unexpected event hitting one sector (e.g. a price collapse)."},
+{en:"Product differentiation",hu:"termékdifferenciálás",def_hu:"Ugyanannak a terméknek különböző változatai, amelyeket a fogyasztók értékelnek.",def_en:"Different varieties of the same product that consumers value."},
+{en:"Intra-industry trade",hu:"iparágon belüli kereskedelem",def_hu:"Egy ország ugyanabból az iparágból exportál és importál is (pl. autók).",def_en:"A country both exports and imports goods from the same industry (e.g. cars)."},
+{en:"Deindustrialisation",hu:"dezindusztrializáció",def_hu:"Az ipar részesedésének csökkenése egy gazdaságban (pl. India a 19. században).",def_en:"A decline in industry's share of an economy (e.g. India in the 19th century)."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik a komparatív előny modelljének korlátja?",en:"Which is a limitation of the comparative advantage model?"},
+opts:{hu:["Statikus: nem veszi figyelembe, hogy a komparatív előny változhat","Túl sok terméket vizsgál","Figyelembe veszi a szállítási költségeket"],en:["It is static: comparative advantage may change over time","It studies too many goods","It includes transport costs"]},a:0,
+ex:{hu:"A modell két terméket vizsgál, szállítási költség nélkül.",en:"The model has two goods and no transport costs."}},
+{type:"mc",q:{hu:"Mire specializálódott Kína és India a 19. században?",en:"What did China and India specialise in during the 19th century?"},
+opts:{hu:["Mezőgazdaságra","Iparcikkekre","Szolgáltatásokra"],en:["Agriculture","Manufactures","Services"]},a:0,
+ex:{hu:"Nagy-Britannia és az USA az iparra.",en:"Britain and the US in industry."}},
+{type:"mc",q:{hu:"Miért exportál ÉS importál Németország is autót?",en:"Why does Germany both export AND import cars?"},
+opts:{hu:["Méretgazdaságosság és termékdifferenciálás miatt","Mert komparatív előnye van mindkettőben","Mert nincs autógyára"],en:["Because of economies of scale and product differentiation","Because it has comparative advantage in both","Because it has no car factories"]},a:0,
+ex:{hu:"Ez az iparágon belüli kereskedelem.",en:"This is intra-industry trade."}},
+{type:"num",q:{hu:"Fix költség 600 millió €, változó költség 8 000 €/autó, 200 000 autó. Mennyi az átlagköltség (€)?",en:"Fixed cost €600 million, variable cost €8,000 per car, 200,000 cars. What is the average cost (€)?"},a:11000,tol:0,
+hint:{hu:"8 000 + 600 000 000 / 200 000",en:"8,000 + 600,000,000 / 200,000"},ex:{hu:"8 000 + 3 000 = 11 000 €.",en:"8,000 + 3,000 = €11,000."}},
+{type:"text",q:{hu:"Hogy nevezzük, ha egy ország ugyanabból az iparágból exportál és importál is? (angolul vagy magyarul)",en:"What is it called when a country exports and imports goods from the same industry?"},a:{hu:["iparágon belüli kereskedelem","intra-industry trade","iparagon beluli kereskedelem"],en:["intra-industry trade","intra industry trade","intra-industry"]},
+ex:{hu:"Iparágon belüli kereskedelem (intra-industry trade).",en:"Intra-industry trade."}}]},
+/* 9 */
+{title:{hu:"Kereskedelem és növekedés: exportvezérelt növekedés, értékláncok, összefoglalás",en:"Trade and growth: export-led growth, value chains, summary"},
+body:{
+hu:`<h4>Hogyan járulhat hozzá a kereskedelem a növekedéshez?</h4>
+<p>A komparatív előny a <b>meglévő</b> erőforrásokkal és technológiával ad nyereséget. De a nemzetközi kereskedelem <b>idővel a termelékenység növekedését</b> is ösztönözheti:</p>
+<ul><li><b>Nagyobb piacok</b>: a cégek bővíthetik termelésüket és kihasználhatják a méretgazdaságosságot.</li>
+<li><b>Verseny</b>: erősebb ösztönzés a termelékenység javítására.</li>
+<li><b>Hozzáférés inputokhoz és ötletekhez</b>: a gépek és alkatrészek importja javíthatja a termelést.</li>
+<li><b>Gyakorlás közbeni tanulás</b>: a termelés és az exportálás tapasztalata idővel csökkentheti a költségeket.</li></ul>
+<p class="note">Fontos: ezek <b>lehetőségek, nem garanciák</b>. A globalizációnak vannak <b>nyertesei és vesztesei</b> – erről később a kurzusban.</p>
+<h4>20. századi kereskedelem: exportvezérelt növekedés</h4>
+<ul><li>1945 után <b>Japán, Dél-Korea és Tajvan</b> bővítette feldolgozóipari exportját; később <b>Kína</b> követte.</li>
+<li>Ezek a gazdaságok <b>új iparágakban</b> fejlesztettek képességeket, nem csak eredeti specializációjukat őrizték meg.</li>
+<li>Az exportpiacok lehetőséget adtak a <b>méretre, versenyre és tanulásra</b>.</li>
+<li>De a kereskedelem önmagában nem magyarázza sikerüket: a <b>beruházás, az oktatás, a technológia átvétele és a közpolitikák</b> is számítottak.</li>
+<li>Kérdés: miért profitáltak egyes országok sokkal többet a kereskedelemből, mint mások?</li></ul>
+<h4>21. századi kereskedelem: globális értékláncok</h4>
+<ul><li>A kereskedelem egyre inkább azt jelenti, hogy a <b>termelés különböző szakaszai különböző országokban</b> zajlanak.</li>
+<li>Példa: egy telefont az egyik országban terveznek, több másik országban készült alkatrészekből, és egy harmadikban szerelik össze.</li>
+<li>Az országok <b>feladatokra és alkatrészekre</b> is specializálódhatnak, nem csak késztermékekre.</li>
+<li>A globális termelési hálózatokban való részvétel lehetőséget teremthet a <b>tanulásra és az iparosodásra</b>.</li>
+<li>De a feljebb lépés a termelékenyebb, <b>nagyobb hozzáadott értékű</b> tevékenységekbe <b>nem automatikus</b>.</li></ul>
+<h4>Változik-e a komparatív előny az időben?</h4>
+<ul><li>Az alapmodell azt kérdezi, miben specializálódjanak az országok a <b>mai</b> termelékenység mellett.</li>
+<li>De az országok <b>beruházással, oktatással és technológiai változással</b> új képességeket fejleszthetnek ki.</li>
+<li>Alternatívaköltségeik – és így komparatív előnyeik – <b>megváltozhatnak</b>.</li>
+<li>A kereskedelem ösztönözheti ezt a folyamatot, de <b>meg is szilárdíthatja</b> a meglévő specializációt (pl. India a gyapotban ragad).</li>
+<li><b>Következő óra:</b> segíthetnek-e a kormányok abban, hogy egy ország megváltoztassa komparatív előnyét?</li></ul>
+<div class="box"><b>Vizsgára:</b><br>
+<b>Fogalmak:</b> export és import; cserearány (terms of trade); alternatívaköltség; abszolút és komparatív előny.<br>
+<b>Empirikus minták / történelmi események:</b> a világkereskedelem hosszú távú bővülése; a szállítási költségek történelmi csökkenése (19. sz.: −45 százalékpont 1870–1913; gőzhajó, Szuez, távíró; 20. sz.: lassabb csökkenés, a politika fontosabb).<br>
+<b>Számolás:</b> alternatívaköltség PPF-ből, komparatív előny meghatározása, autarkia vs. specializáció, a cserearány határai és a nyereség megosztása.</div>`,
+en:`<h4>How can trade contribute to economic growth?</h4>
+<p>Comparative advantage gives us gains from trade with <b>existing</b> resources and technology. But international trade can also encourage <b>productivity growth over time</b>:</p>
+<ul><li><b>Larger markets</b>: firms can expand production and exploit economies of scale.</li>
+<li><b>Competition</b>: firms have stronger incentives to become more productive.</li>
+<li><b>Access to inputs and ideas</b>: imports of machinery and components can improve production.</li>
+<li><b>Learning by doing</b>: experience in production and exporting may reduce costs over time.</li></ul>
+<p class="note">Note: these are <b>opportunities, not guarantees</b> of growth. Globalisation has <b>winners and losers</b> – see later in the course.</p>
+<h4>20th-century trade: export-led growth</h4>
+<ul><li>After 1945, <b>Japan, South Korea and Taiwan</b> expanded their manufacturing exports; <b>China</b> followed later.</li>
+<li>These economies developed capabilities in <b>new industries</b>, rather than simply preserving their original patterns of specialisation.</li>
+<li>Export markets offered opportunities for <b>scale, competition and learning</b>.</li>
+<li>But trade alone does not explain their success: <b>investment, education, technology adoption and public policies</b> also mattered.</li>
+<li>Question: why did some countries benefit much more from trade than others?</li></ul>
+<h4>21st-century trade: global value chains</h4>
+<ul><li>Trade increasingly involves <b>different stages of production taking place in different countries</b>.</li>
+<li>Example: a phone may be designed in one country, use components made in several others, and be assembled somewhere else.</li>
+<li>Countries can specialise in <b>tasks and components</b>, not just finished goods.</li>
+<li>Participating in global production networks can create opportunities to <b>learn and industrialise</b>.</li>
+<li>But moving into more productive, <b>higher-value</b> activities is <b>not automatic</b>.</li></ul>
+<h4>Does comparative advantage change over time?</h4>
+<ul><li>The basic model asks what countries should specialise in given <b>today's</b> productivity.</li>
+<li>But countries can develop new capabilities through <b>investment, education and technological change</b>.</li>
+<li>Their opportunity costs – and therefore their comparative advantages – <b>can change</b>.</li>
+<li>Trade can encourage this process, but may also <b>reinforce</b> existing patterns of specialisation (e.g. India stuck in cotton).</li>
+<li><b>Next class:</b> can governments help countries change their comparative advantages?</li></ul>
+<div class="box"><b>For the exam:</b><br>
+<b>Key terms:</b> exports and imports; terms of trade; opportunity cost; absolute vs comparative advantage.<br>
+<b>Empirical patterns / historical events:</b> the long-run expansion of global trade; historical declines in transport costs (19th c.: −45 percentage points 1870–1913; steamships, Suez, telegraph; 20th c.: slower decline, policy matters more).<br>
+<b>Calculations:</b> opportunity cost from a PPF, identifying comparative advantage, autarky vs specialisation, the bounds of the terms of trade and the division of the gains.</div>`},
+terms:[
+{en:"Export-led growth",hu:"exportvezérelt növekedés",def_hu:"Növekedési stratégia, amely az exportpiacokra épít (pl. Japán, Dél-Korea, Tajvan).",def_en:"A growth strategy built on export markets (e.g. Japan, South Korea, Taiwan)."},
+{en:"Global value chain",hu:"globális értéklánc",def_hu:"A termelés szakaszai különböző országokban zajlanak.",def_en:"Stages of production take place in different countries."},
+{en:"Value added",hu:"hozzáadott érték",def_hu:"Az az érték, amelyet egy termelési szakasz hozzátesz a termékhez.",def_en:"The value a production stage adds to a product."},
+{en:"Dynamic comparative advantage",hu:"dinamikus komparatív előny",def_hu:"A komparatív előny idővel változhat beruházás, oktatás és technológia révén.",def_en:"Comparative advantage can change over time through investment, education and technology."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik NEM csatorna, amelyen a kereskedelem a növekedést segítheti?",en:"Which is NOT a channel through which trade can support growth?"},
+opts:{hu:["A vámok emelése","Nagyobb piacok","Verseny"],en:["Raising tariffs","Larger markets","Competition"]},a:0,
+ex:{hu:"A négy csatorna: piac, verseny, inputok és ötletek, tanulás.",en:"The four channels: markets, competition, inputs and ideas, learning."}},
+{type:"mc",q:{hu:"Mely országok példázzák az exportvezérelt növekedést 1945 után?",en:"Which countries exemplify export-led growth after 1945?"},
+opts:{hu:["Japán, Dél-Korea, Tajvan (később Kína)","Nagy-Britannia és Franciaország","India és Pakisztán"],en:["Japan, South Korea, Taiwan (later China)","Britain and France","India and Pakistan"]},a:0,
+ex:{hu:"De a beruházás, oktatás és politika is számított.",en:"But investment, education and policy also mattered."}},
+{type:"mc",q:{hu:"Mi a globális értéklánc?",en:"What is a global value chain?"},
+opts:{hu:["A termelés szakaszai különböző országokban zajlanak","Egy ország minden terméket maga gyárt","Az áruk ingyenes szállítása"],en:["Stages of production take place in different countries","A country makes all goods itself","Free shipping of goods"]},a:0,
+ex:{hu:"Pl. telefon: tervezés, alkatrészek, összeszerelés különböző helyeken.",en:"E.g. a phone: design, components, assembly in different places."}},
+{type:"mc",q:{hu:"Változhat-e egy ország komparatív előnye?",en:"Can a country's comparative advantage change?"},
+opts:{hu:["Igen, beruházás, oktatás és technológiai változás révén","Nem, az éghajlat határozza meg örökre","Csak háború után"],en:["Yes, through investment, education and technological change","No, climate fixes it forever","Only after a war"]},a:0,
+ex:{hu:"A következő óra: segíthet-e ebben a kormány?",en:"Next class: can government help?"}}]}
+]});
+
 window.AUDIO_BASE="audio/";
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
