@@ -815,7 +815,7 @@ function bindQuiz(les){
 const synth=window.speechSynthesis;let tts={queue:[],idx:0,bi:0,playing:false,paused:false};
 function voiceFor(lang){const vs=synth?synth.getVoices():[];const pref=lang==="hu"?"hu":"en";const c=vs.filter(v=>v.lang.toLowerCase().startsWith(pref));return c.find(v=>/natural|online|google/i.test(v.name))||c[0]||null;}
 function sentences(text){return text.replace(/\s+/g," ").match(/[^.!?;:]+[.!?;:]*/g)||[text];}
-function blockText(les,bi,lang){const b=les.blocks[bi];const d=document.createElement("div");d.innerHTML=b.body[lang];d.querySelectorAll("figure").forEach(f=>f.remove());let t=b.title[lang]+". "+d.innerText;if(b.terms)t+=" "+(lang==="en"?"Key terms: ":"Fontos fogalmak: ")+b.terms.map(x=>lang==="en"?x.en+": "+x.def_en:x.hu+", angolul "+x.en+": "+x.def_hu).join(". ");return t;}
+function blockText(les,bi,lang){const b=les.blocks[bi];const d=document.createElement("div");d.innerHTML=b.body[lang].replace(/<br\s*\/?>/g,"\n").replace(/<\/(li|p|div|tr|h\d|figcaption)>/g,"\n$&").replace(/<\/t[dh]>/g,"; $&");d.querySelectorAll("figure").forEach(f=>f.remove());let t=b.title[lang]+". "+d.innerText;if(b.terms)t+=" "+(lang==="en"?"Key terms: ":"Fontos fogalmak: ")+b.terms.map(x=>lang==="en"?x.en+": "+x.def_en:x.hu+", angolul "+x.en+": "+x.def_hu).join(". ");return t;}
 const AUD=new Audio();let mode="tts";
 function akey(bi,lang){const les=LESSONS.find(l=>l.id===view.id);return les.id+"_"+lang+"_"+bi;}
 function audioSrc(bi,lang){const k=akey(bi,lang);if(window.AUDIO&&AUDIO[k])return AUDIO[k];if(window.AUDIO_BASE)return AUDIO_BASE+k+".mp3";return null;}
