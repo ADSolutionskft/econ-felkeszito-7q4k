@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Közgazdaságtan – Lillus vizsgafelkészítő</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--muted:#5f6670;--line:#e3dfd6;--accent:#1d5fa8;--accent2:#e8f0fa;--ok:#1d7a46;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbeaea;--gold:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;font-size:18px;margin-right:auto;cursor:pointer}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--accent);color:#fff}
+.score{font-weight:700;color:var(--gold);font-size:15px;white-space:nowrap}
+main{max-width:1200px;margin:0 auto;padding:16px 16px 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:14px 0}
+h1{font-size:26px;margin:6px 0 4px}h2{font-size:21px;margin:0 0 8px}h3{font-size:17px;margin:16px 0 6px}
+.muted{color:var(--muted)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lesson{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.lesson:hover{border-color:var(--accent)}
+.lesson.soon{opacity:.55;cursor:default}
+.lesson .n{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lesson .t{font-weight:600;margin:2px 0 8px}
+.pbar{height:6px;background:#eee;border-radius:3px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ok)}
+.module{margin:22px 0 6px;font-weight:700;color:var(--accent)}
+.cols{display:grid;grid-template-columns:1fr;gap:20px}
+.parallel .cols{grid-template-columns:1fr 1fr}
+@media(max-width:800px){.parallel .cols{grid-template-columns:1fr}}
+.col .lang{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-bottom:4px}
+.blockhead{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.blocknum{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.play{border:1px solid var(--accent);background:var(--accent2);color:var(--accent);border-radius:20px;padding:5px 12px;font-size:14px;cursor:pointer}
+.box{background:var(--accent2);border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin:10px 0}
+.calc{background:#fff8e6;border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin:10px 0}
+.terms{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.terms td,.terms th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.terms th{font-size:12px;color:var(--muted);text-transform:uppercase}
+.locked{filter:blur(5px);pointer-events:none;user-select:none;max-height:180px;overflow:hidden}
+.lockmsg{text-align:center;color:var(--muted);font-weight:600;margin-top:-90px;position:relative;padding-bottom:60px}
+.quiz{border-top:2px dashed var(--line);margin-top:18px;padding-top:14px}
+.quiz h3{margin-top:0}
+.q{margin:10px 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;margin:6px 0;cursor:pointer;font-size:16px;color:var(--ink)}
+.opt:hover{border-color:var(--accent)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+input.ans{font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:min(320px,100%)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.fb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:15px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.done{color:var(--ok);font-weight:700}
+.round{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--accent2);color:var(--accent);margin-left:6px}
+#player{position:fixed;left:0;right:0;bottom:0;background:#1f2328;color:#fff;z-index:30;display:none}
+#player .in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#player button,#player select{background:#2f353d;color:#fff;border:1px solid #444;border-radius:6px;padding:6px 10px;font-size:15px;cursor:pointer}
+#player .now{flex:1;min-width:160px;font-size:14px;color:#d0d4da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.speaking{outline:3px solid #f0c24b;outline-offset:4px;border-radius:6px}
+.note{font-size:13px;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand" onclick="go('home')">Közgazdaságtan · Introduction to Economics<small>Lillus vizsgafelkészítő · UNIBO 2026/27</small></div>
+  <div class="seg" id="langseg">
+    <button data-v="hu">Magyar</button><button data-v="en">English</button><button data-v="both">Párhuzamos</button>
+  </div>
+  <div class="score" id="score">★ 0 pont</div>
+</div></header>
+<main id="app"></main>
+<div id="player"><div class="in">
+  <button id="pPrev" title="Előző szakasz">⏮</button>
+  <button id="pBack" title="-15 mp">−15</button><button id="pPlay" title="Lejátszás / szünet">▶</button>
+  <button id="pFwd" title="+15 mp">+15</button><button id="pNext" title="Következő szakasz">⏭</button>
+  <button id="pStop" title="Leállítás">⏹</button>
+  <select id="pLang" title="Felolvasás nyelve"><option value="hu">🔊 Magyar</option><option value="en">🔊 English</option></select>
+  <select id="pRate" title="Sebesség"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option></select>
+  <span id="pTime" style="font-size:13px;color:#d0d4da"></span><div class="now" id="pNow"></div>
+</div></div>
+<script>
+const LESSONS=[];window.AUDIO=window.AUDIO||{};
+
+function c01box(x,y,w,h,t,fill){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill||'#e8f0fa'}" stroke="#1d5fa8"/>`+t.split("|").map((l,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*16}" text-anchor="middle" font-size="14">${l}</text>`).join("");}
+const c01arrow=`<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c01conf(l){const T=l==="hu"?["Tehetség, szorgalom,|családi háttér","Diploma","Magasabb jövedelem","rejtett közös ok?","oka-e? (?)"]:["Ability, effort,|family background","Degree","Higher income","hidden common cause?","does it cause? (?)"];
+return `<figure><svg viewBox="0 0 520 210" width="100%" style="max-width:520px">${c01arrow}${c01box(170,10,180,54,T[0],"#fff8e6")}${c01box(20,140,140,44,T[1])}${c01box(360,140,150,44,T[2])}
+<line x1="215" y1="64" x2="110" y2="138" stroke="#b7791f" stroke-width="2" marker-end="url(#ar)"/><line x1="305" y1="64" x2="420" y2="138" stroke="#b7791f" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="162" y1="162" x2="356" y2="162" stroke="#1f2328" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+<text x="260" y="154" text-anchor="middle" font-size="13">${T[4]}</text><text x="260" y="98" text-anchor="middle" font-size="12" fill="#b7791f">${T[3]}</text></svg>
+<figcaption class="note">${l==="hu"?"A diploma és a jövedelem együtt mozog (korreláció), de lehet, hogy egy harmadik tényező okozza mindkettőt.":"Degree and income move together (correlation), but a third factor may cause both."}</figcaption></figure>`;}
+function c01hockey(l){const pts=[];for(let i=0;i<=100;i++){const yr=-10000+i*120;const x=40+i*4.6;let v=1;if(yr>1750)v=1+Math.pow((yr-1750)/250,2)*14;pts.push(x+","+(200-v*11))}
+const T=l==="hu"?["Egy főre jutó jövedelem","Év","ipari forradalom (~1800)","mezőgazdasági forradalom","malthusi korszak: szinte nincs növekedés"]:["Income per person","Year","Industrial Revolution (~1800)","Agricultural Revolution","Malthusian era: almost no growth"];
+return `<figure><svg viewBox="0 0 540 240" width="100%" style="max-width:540px">${c01arrow}<line x1="40" y1="210" x2="520" y2="210" stroke="#1f2328" marker-end="url(#ar)"/><line x1="40" y1="210" x2="40" y2="20" stroke="#1f2328" marker-end="url(#ar)"/>
+<polyline points="${pts.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<text x="46" y="30" font-size="13">${T[0]}</text><text x="500" y="230" font-size="13" text-anchor="end">${T[1]}</text>
+<text x="40" y="228" font-size="11">−10 000</text><text x="270" y="228" font-size="11">−5000</text><text x="455" y="228" font-size="11">0</text><text x="508" y="228" font-size="11" text-anchor="end">2000</text>
+<text x="200" y="180" font-size="12" fill="#5f6670">${T[4]}</text><text x="470" y="60" font-size="12" text-anchor="end" fill="#b3261e">${T[2]} →</text>
+<line x1="45" y1="198" x2="45" y2="175" stroke="#1d7a46"/><text x="50" y="172" font-size="11" fill="#1d7a46">${T[3]}</text></svg>
+<figcaption class="note">${l==="hu"?"Vázlatos ábra (nem pontos adatok): a „hokiütő” hosszú lapos nyele és meredek feje.":"Schematic figure (not exact data): the long flat handle and steep blade of the “hockey stick”."}</figcaption></figure>`;}
+function c01chain(l){const T=l==="hu"?["Túl sok pizza","Elzáródott erek","Szívroham","Halál","végső ok","köztes ok","közvetlen ok"]:["Too much pizza","Blocked arteries","Heart attack","Death","ultimate cause","intermediate cause","proximate cause"];
+return `<figure><svg viewBox="0 0 560 110" width="100%" style="max-width:560px">${c01arrow}${c01box(5,20,120,44,T[0],"#fff8e6")}${c01box(150,20,125,44,T[1])}${c01box(300,20,120,44,T[2],"#fbeaea")}${c01box(445,20,110,44,T[3],"#eee")}
+<line x1="125" y1="42" x2="148" y2="42" stroke="#1f2328" stroke-width="2" marker-end="url(#ar)"/><line x1="275" y1="42" x2="298" y2="42" stroke="#1f2328" stroke-width="2" marker-end="url(#ar)"/><line x1="420" y1="42" x2="443" y2="42" stroke="#1f2328" stroke-width="2" marker-end="url(#ar)"/>
+<text x="65" y="88" text-anchor="middle" font-size="13" fill="#b7791f">${T[4]}</text><text x="212" y="88" text-anchor="middle" font-size="13" fill="#1d5fa8">${T[5]}</text><text x="360" y="88" text-anchor="middle" font-size="13" fill="#b3261e">${T[6]}</text></svg></figure>`;}
+function c01waves(l){const T=l==="hu"?["1. hullám","2. hullám (Bretton Woods)","3. hullám","I. vh.","II. vh."]:["1st wave","2nd wave (Bretton Woods)","3rd wave","WWI","WWII"];
+const X=y=>20+(y-1840)*2.8;return `<figure><svg viewBox="0 0 540 90" width="100%" style="max-width:540px"><line x1="20" y1="50" x2="520" y2="50" stroke="#1f2328"/>
+<rect x="${X(1850)}" y="34" width="${X(1914)-X(1850)}" height="32" fill="#e8f0fa" stroke="#1d5fa8"/><rect x="${X(1945)}" y="34" width="${X(1973)-X(1945)}" height="32" fill="#fff8e6" stroke="#b7791f"/><rect x="${X(1973)}" y="34" width="${X(2015)-X(1973)}" height="32" fill="#e6f4ec" stroke="#1d7a46"/>
+<text x="${(X(1850)+X(1914))/2}" y="27" text-anchor="middle" font-size="12">${T[0]}</text><text x="${(X(1945)+X(1973))/2}" y="27" text-anchor="middle" font-size="11">${T[1]}</text><text x="${(X(1973)+X(2015))/2}" y="27" text-anchor="middle" font-size="12">${T[2]}</text>
+${[1850,1914,1945,1973,2000].map(y=>`<text x="${X(y)}" y="84" text-anchor="middle" font-size="11">${y}</text>`).join("")}<text x="${X(1929)}" y="62" text-anchor="middle" font-size="10" fill="#b3261e">${T[3]}–${T[4]}</text></svg></figure>`;}
+LESSONS.push({
+id:"c01",n:1,
+title:{hu:"Bevezetés: a gazdaságtörténet rövid áttekintése",en:"Introduction: a brief tour of economic history"},
+intro:{hu:"Mivel foglalkozik a közgazdaságtan, hogyan gondolkodik az ok-okozatról, és mi a világgazdaság nagy története a mezőgazdaság kezdetétől az európai birodalmakig.",
+en:"What economics studies, how it thinks about cause and effect, and the big story of the world economy from the start of farming to the European empires."},
+blocks:[
+/* 1 */
+{title:{hu:"Mi a közgazdaságtan?",en:"What is economics?"},
+body:{
+hu:`<p>Két meghatározás a diákról:</p>
+<ul><li>„A tudásnak az az ága, amely a <b>vagyon előállításával, fogyasztásával és átadásával</b> foglalkozik.” (Oxford szótár)</li>
+<li>„Annak a vizsgálata, hogyan lépnek kapcsolatba az emberek egymással és a természeti környezetükkel, miközben megteremtik a megélhetésüket, és hogyan változik ez az idővel.” (CORE Econ, a kurzus tankönyve)</li></ul>
+<div class="box"><b>A két nagy terület:</b><br>
+<b>Makroökonómia</b> = a gazdaság egészét vizsgálja (pl. növekedés, infláció, munkanélküliség).<br>
+<b>Mikroökonómia</b> = az egyes szereplőket (vállalatok, háztartások) és a piacokat vizsgálja.</div>
+<p><b>A kurzus nagy kérdései:</b> Hogyan döntenek az egyének és a vállalatok? Mi okozza a gazdasági növekedést, és fontos-e? Hogyan működnek a piacok, és jók-e? Mi az állam szerepe? Adam Smith kérdése: mi „a nemzetek gazdagságának természete és oka”?</p>
+<p><b>A kurzus céljai:</b> (1) fontos gazdasági és politikai korszakok leírása (pl. ipari forradalom, nagy gazdasági világválság, a globalizáció három hulláma); (2) a társadalomtudományokban használt fogalmak megértése (pl. a makrogazdasági teljesítmény mérése, egyenlőtlenség, reál- és nominális értékek, „racionalitás”); (3) egyszerű modellek alkalmazása (kereslet–kínálat, fogyasztói és termelői elmélet, növekedési modellek).</p>
+<p>A gazdasági változásoknak társadalmi következményei vannak, ezeknek politikai hatásai, amelyek aztán újabb gazdasági változásokhoz vezetnek: a társadalomtudományok körben hatnak egymásra.</p>`,
+en:`<p>Two definitions from the slides:</p>
+<ul><li>“The branch of knowledge concerned with the <b>production, consumption, and transfer of wealth</b>.” (Oxford Dictionary)</li>
+<li>“The study of how people interact with each other and with their natural surroundings in producing their livelihoods, and how this changes over time.” (CORE Econ, the course textbook)</li></ul>
+<div class="box"><b>The two big fields:</b><br>
+<b>Macroeconomics</b> = the study of the overall economy (e.g. growth, inflation, unemployment).<br>
+<b>Microeconomics</b> = the study of individual agents (firms, households) and markets.</div>
+<p><b>Big questions of the course:</b> How do individuals and firms make decisions? What causes economic growth, and does it matter? How do markets work, and are they a good thing? What is the role of government? Adam Smith's question: what is “the nature and cause of the wealth of nations”?</p>
+<p><b>Course goals:</b> (1) describe important economic and political periods (e.g. the Industrial Revolution, the Great Depression, the three waves of globalization); (2) understand concepts used across the social sciences (measures of macroeconomic performance, inequality, real vs nominal quantities, “rationality”); (3) apply simple models (demand and supply, consumer and producer theory, growth models).</p>
+<p>Economic changes have social consequences, which have political impacts, which lead to new economic changes: the social sciences interact in a loop.</p>`},
+terms:[
+{en:"Macroeconomics",hu:"makroökonómia",def_hu:"A gazdaság egészének vizsgálata.",def_en:"The study of the overall economy."},
+{en:"Microeconomics",hu:"mikroökonómia",def_hu:"Az egyes szereplők (vállalatok, háztartások) és a piacok vizsgálata.",def_en:"The study of individual agents (firms, households) and markets."}],
+quiz:[
+{type:"mc",q:{hu:"Melyik terület vizsgálja egy ország teljes gazdasági növekedését?",en:"Which field studies the overall growth of a country's economy?"},
+opts:{hu:["Mikroökonómia","Makroökonómia","Ökonometria"],en:["Microeconomics","Macroeconomics","Econometrics"]},a:1,
+ex:{hu:"A makroökonómia a gazdaság egészével foglalkozik.",en:"Macroeconomics studies the overall economy."}},
+{type:"mc",q:{hu:"Egy háztartás eldönti, mennyit költ nyaralásra. Melyik terület témája ez?",en:"A household decides how much to spend on holidays. Which field is this?"},
+opts:{hu:["Makroökonómia","Mikroökonómia"],en:["Macroeconomics","Microeconomics"]},a:1,
+ex:{hu:"Egyéni szereplő döntése, tehát mikroökonómia.",en:"A decision by an individual agent, so microeconomics."}},
+{type:"text",q:{hu:"Melyik közgazdász kérdezte, mi „a nemzetek gazdagságának természete és oka”? (vezetéknév)",en:"Which economist asked about “the nature and cause of the wealth of nations”? (surname)"},
+a:{hu:["Smith","Adam Smith"],en:["Smith","Adam Smith"]},hint:{hu:"Skót közgazdász, keresztneve Adam.",en:"A Scottish economist, first name Adam."},
+ex:{hu:"Adam Smith, A nemzetek gazdagsága (1776).",en:"Adam Smith, The Wealth of Nations (1776)."}}]},
+
+/* 2 */
+{title:{hu:"Ok-okozat és a közgazdasági módszer",en:"Causality and the economic method"},
+body:{
+hu:`<p>A közgazdaságtan azt vizsgálja, <b>miért</b> történnek a dolgok, hogy tudjuk, hogyan lehet jobbá tenni őket. Példa: ha emelik az adókat, a fogyasztók kevesebbet költenek nyaralásra.</p>
+<div class="box"><b>A korreláció NEM okozat!</b> Attól, hogy két dolog együtt mozog (korrelál), még nem biztos, hogy az egyik okozza a másikat.</div>
+<p><b>Példa a diákról:</b> a diplomások átlagosan többet keresnek, mint a nem diplomások. De ebből még <i>nem</i> következik, hogy az egyetem <i>okozza</i> a magasabb jövedelmet: lehet, hogy eleve a tehetségesebb, szorgalmasabb vagy jobb hátterű emberek mennek egyetemre, és ők diploma nélkül is többet keresnének.</p>${c01conf('hu')}
+<p><b>A közgazdaságtan két eszközcsaládja</b> (ma az egész társadalomtudományban használják):</p>
+<ul><li><b>Elméleti modellek:</b> matematikával leegyszerűsítik az emberi interakciókat. Pl. kereslet–kínálat a piaci erők leírására, vagy a játékelmélet eszközei.</li>
+<li><b>Empirikus módszerek / ökonometria:</b> adatokkal tesztelik, van-e <i>oksági</i> kapcsolat a változók között. Pl. tényleg a diploma okozza-e a magasabb jövedelmet?</li></ul>
+<p><b>Exogén vs. endogén:</b></p>
+<ul><li><b>Exogén</b> = a modellen/rendszeren <i>kívül</i> határozódik meg (pl. egy ország éghajlata).</li>
+<li><b>Endogén</b> = a modellen/rendszeren <i>belül</i> határozódik meg (pl. egy ország jövedelme, ami sok más tényezőtől függ).</li></ul>
+<p>Ha valami exogén, könnyebb kimutatni az ok-okozati hatását.</p>`,
+en:`<p>Economics studies <b>why</b> things happen, so that we can understand how to change things for the better. Example: if taxes are increased, consumers will spend less on holidays.</p>
+<div class="box"><b>Correlation is NOT causation!</b> Two things moving together (correlation) does not prove that one causes the other.</div>
+<p><b>Example from the slides:</b> university graduates tend to earn more than non-graduates. That does <i>not</i> by itself mean that university education <i>causes</i> higher income: perhaps more talented, hard-working or advantaged people go to university and would earn more anyway.</p>${c01conf('en')}
+<p><b>Two sets of tools</b> (now widely used throughout the social sciences):</p>
+<ul><li><b>Theoretical models:</b> use mathematics to provide a simplified version of human interactions, e.g. “demand and supply” to identify market forces, or the tools of game theory.</li>
+<li><b>Empirical methods / econometrics:</b> test whether there are <i>causal</i> relationships between variables, e.g. does getting a degree cause higher income?</li></ul>
+<p><b>Exogenous vs endogenous:</b></p>
+<ul><li><b>Exogenous</b> = determined <i>outside</i> the model / system (e.g. a country's climate).</li>
+<li><b>Endogenous</b> = determined <i>within</i> the model / system (e.g. a country's income, which depends on many other factors).</li></ul>
+<p>If something is exogenous, it is easier to identify causality.</p>`},
+terms:[
+{en:"Correlation",hu:"korreláció",def_hu:"Két változó együttmozgása; nem bizonyít ok-okozatot.",def_en:"Two variables moving together; does not prove cause and effect."},
+{en:"Causation / causality",hu:"ok-okozat",def_hu:"Az egyik dolog ténylegesen előidézi a másikat.",def_en:"One thing actually brings about the other."},
+{en:"Econometrics",hu:"ökonometria",def_hu:"Statisztikai módszerek oksági kapcsolatok tesztelésére.",def_en:"Statistical methods to test causal relationships."},
+{en:"Exogenous",hu:"exogén",def_hu:"A modellen kívül meghatározott.",def_en:"Determined outside the model / system."},
+{en:"Endogenous",hu:"endogén",def_hu:"A modellen belül meghatározott.",def_en:"Determined within the model / system."}],
+quiz:[
+{type:"mc",q:{hu:"A diplomások többet keresnek. Mi a helyes következtetés?",en:"Graduates earn more. What is the correct conclusion?"},
+opts:{hu:["Az egyetem biztosan okozza a magasabb jövedelmet","Korreláció van, de ebből önmagában nem következik ok-okozat","Nincs kapcsolat a kettő között"],
+en:["University certainly causes higher income","There is a correlation, but that alone does not prove causation","There is no relationship"]},a:1,
+ex:{hu:"Korreláció ≠ okozat: más tényező (pl. tehetség, háttér) is magyarázhatja.",en:"Correlation ≠ causation: another factor (e.g. ability, background) may explain it."}},
+{type:"text",q:{hu:"Hogy hívjuk azt a tényezőt, amely a modellen KÍVÜL határozódik meg? (egy szó)",en:"What do we call a factor determined OUTSIDE the model? (one word)"},
+a:{hu:["exogén","exogen"],en:["exogenous"]},hint:{hu:"exo- = kívül",en:"exo- = outside"},
+ex:{hu:"Exogén (angolul exogenous). Az ellentéte az endogén.",en:"Exogenous. The opposite is endogenous."}},
+{type:"mc",q:{hu:"Melyik eszközzel teszteljük adatokon, hogy két változó között oksági kapcsolat van-e?",en:"Which tool tests with data whether there is a causal relationship between variables?"},
+opts:{hu:["Ökonometria (empirikus módszerek)","Elméleti modell","Merkantilizmus"],en:["Econometrics (empirical methods)","Theoretical model","Mercantilism"]},a:0,
+ex:{hu:"Az ökonometria az empirikus eszköz; az elméleti modell leegyszerűsített matematikai leírás.",en:"Econometrics is the empirical tool; a theoretical model is a simplified mathematical description."}}]},
+
+/* 3 */
+{title:{hu:"GDP per fő és a növekedés „hokiütője”",en:"GDP per capita and the “hockey stick” of growth"},
+body:{
+hu:`<p><b>Mezőgazdasági forradalom:</b> kb. 11 000 éve az ember a vadászó-gyűjtögető életmódról letelepedett földművelésre váltott. Ez a világ több pontján egymástól függetlenül történt: Termékeny Félhold kb. 11 000 éve, Észak-Kína 9 500, a mai Mexikó 5 500, az USA keleti része 4 500 éve (talán Afrika, Új-Guinea, Délkelet-Ázsia egyes részein is). Lassú, de forradalmi volt, mert <b>mezőgazdasági többletet</b> termelt: ebből el lehetett tartani papokat, uralkodókat, harcosokat.</p>
+<div class="calc"><b>Mérés: GDP per fő</b><br>
+<b>GDP</b> (bruttó hazai termék) = egy gazdaságban egy év alatt megtermelt összes áru és szolgáltatás értéke = a teljes jövedelem.<br>
+<div style='font-size:20px;text-align:center;margin:8px 0'><b>GDP per fő = GDP ÷ N</b></div>ahol <b>GDP</b> = az ország egy éves teljes termelése (jövedelme), <b>N</b> = a lakosok száma. Azt mutatja, átlagosan mennyi jövedelem jut egy emberre.<br>
+<i>Példa:</i> egy ország GDP-je 500 milliárd euró, a lakossága 10 millió fő → 500 000 000 000 ÷ 10 000 000 = <b>50 000 euró/fő</b>.<br>
+<b>GNP ≈ GDP + az állampolgárok külföldön szerzett jövedelme</b> (egyszerűsítve). A GNP, bruttó nemzeti termék tehát az ország <i>állampolgárainak</i> jövedelmét méri, akárhol élnek.</div>${c01hockey('hu')}
+<p><b>A növekedés „hokiütője”:</b> több ezer évig az egy főre jutó jövedelem szinte nem változott (az ütő nyele), majd kb. 1800 körül, az ipari forradalommal hirtelen meredeken emelkedni kezdett (az ütő feje).</p>
+<p><b>A világ 1500-ban:</b> néhány fejlett civilizáció (Japán, Korea, Kína, Indonézia, Indokína, India, iszlám Nyugat-Afrika, Európa, aztékok, inkák). A népesség a Föld felszínének mindössze 7%-án tömörült, és ma is a világ népességének 70%-a ugyanezen a területen él. A 15 legnagyobb város közül 9 Kínában volt; a legnagyobb Nanjing, aztán Vijayanagar (Dél-India), Kairó, majd Párizs.</p>
+<p><b>„A szerencse megfordulása” (Reversal of Fortune):</b> Acemoglu, Johnson és Robinson (2002) kimutatta, hogy azok a gyarmati területek, amelyek 1500-ban a leggazdagabbak voltak, ma jellemzően szegényebbek, és fordítva.</p>
+<p><b>Divergencia és konvergencia:</b> az ipari forradalom után a gazdag és szegény országok jövedelme szétnyílt (<b>divergencia</b>), az utóbbi évtizedekben több ország elkezdett felzárkózni (<b>konvergencia</b>). A világ ipari termelése korábban Kínában és Indiában összpontosult, később Európába tolódott.</p>`,
+en:`<p><b>Agricultural Revolution:</b> about 11,000 years ago people changed from hunter-gatherer to settled (sedentary) society. It happened independently in many parts of the world: the Fertile Crescent about 11,000 years ago, Northern China 9,500, modern-day Mexico 5,500, the Eastern U.S. 4,500 (maybe also parts of Africa, New Guinea and Southeast Asia). It was slow but revolutionary because it created an <b>agricultural surplus</b>, allowing groups of priests, rulers and warriors to develop.</p>
+<div class="calc"><b>Measuring development: GDP per capita</b><br>
+<b>GDP</b> (Gross Domestic Product) = total value of goods and services produced in an economy in a year = total income.<br>
+<div style='font-size:20px;text-align:center;margin:8px 0'><b>GDP per capita = GDP ÷ N</b></div>where <b>GDP</b> = the country's total output (income) in one year, <b>N</b> = number of residents. It shows how much income there is per person on average.<br>
+<i>Example:</i> a country's GDP is €500 billion and its population is 10 million → 500,000,000,000 ÷ 10,000,000 = <b>€50,000 per person</b>.<br>
+<b>GNP ≈ GDP + income earned by citizens abroad</b> (simplified). So GNP, Gross National Product, measures the income of the country's <i>citizens</i>, wherever they live.</div>${c01hockey('en')}
+<p><b>The “hockey stick of growth”:</b> for thousands of years income per person barely changed (the handle), then around 1800, with the Industrial Revolution, it started to rise steeply (the blade).</p>
+<p><b>The world in 1500:</b> a small number of highly developed civilizations (Japan, Korea, China, Indonesia, Indochina, India, Islamic West Africa, Europe, Aztec, Inca). Population was clustered on just 7% of the Earth's surface, and still today 70% of the world's population lives on the same area. 9 of the 15 largest cities were in China; the largest was Nanjing, then Vijayanagar (South India), Cairo, then Paris.</p>
+<p><b>Reversal of Fortune:</b> Acemoglu, Johnson and Robinson (2002) showed that the colonised areas that were richest in 1500 tend to be poorer today, and vice versa.</p>
+<p><b>Divergence and convergence:</b> after the Industrial Revolution the incomes of rich and poor countries pulled apart (<b>divergence</b>); in recent decades several countries started catching up (<b>convergence</b>). World manufacturing was once concentrated in China and India and later shifted to Europe.</p>`},
+terms:[
+{en:"GDP (Gross Domestic Product)",hu:"GDP, bruttó hazai termék",def_hu:"Egy év alatt megtermelt összes áru és szolgáltatás értéke = teljes jövedelem.",def_en:"Total value of goods and services produced in a year = total income."},
+{en:"GDP per capita",hu:"egy főre jutó GDP",def_hu:"GDP ÷ lakosság; a gazdasági fejlettség mércéje.",def_en:"GDP ÷ population; a measure of economic development."},
+{en:"GNP",hu:"GNP, bruttó nemzeti termék",def_hu:"Mint a GDP, de a külföldön élő állampolgárok jövedelmét is számolja.",def_en:"Like GDP but includes income of citizens resident abroad."},
+{en:"Agricultural surplus",hu:"mezőgazdasági többlet",def_hu:"A megélhetéshez szükségesnél több élelem; ebből élnek a nem földművelők.",def_en:"Food beyond subsistence needs; supports non-farmers."},
+{en:"Divergence / convergence",hu:"divergencia / konvergencia",def_hu:"Az országok jövedelmének szétnyílása / közeledése.",def_en:"Countries' incomes pulling apart / catching up."}],
+quiz:[
+{type:"num",q:{hu:"Egy ország GDP-je 200 milliárd euró, lakossága 4 millió fő. Mennyi az egy főre jutó GDP euróban?",en:"A country's GDP is €200 billion and its population is 4 million. What is GDP per capita in euros?"},
+a:50000,tol:1,hint:{hu:"GDP ÷ lakosság = 200 000 000 000 ÷ 4 000 000",en:"GDP ÷ population = 200,000,000,000 ÷ 4,000,000"},
+ex:{hu:"200 000 000 000 ÷ 4 000 000 = 50 000 euró/fő.",en:"200,000,000,000 ÷ 4,000,000 = €50,000 per person."}},
+{type:"mc",q:{hu:"Miben különbözik a GNP a GDP-től?",en:"How does GNP differ from GDP?"},
+opts:{hu:["A GNP a külföldön élő állampolgárok jövedelmét is beszámítja","A GNP csak a mezőgazdaságot méri","Nincs különbség"],en:["GNP also counts income of citizens resident abroad","GNP only measures agriculture","There is no difference"]},a:0,
+ex:{hu:"A GNP az állampolgárok jövedelmét méri, akárhol is élnek.",en:"GNP measures the income of citizens wherever they live."}},
+{type:"mc",q:{hu:"Mit mutat a növekedés „hokiütője”?",en:"What does the “hockey stick of growth” show?"},
+opts:{hu:["Évezredekig szinte stagnáló, majd kb. 1800 után meredeken emelkedő egy főre jutó jövedelmet","Folyamatos, egyenletes növekedést az ókortól","A jövedelem csökkenését az ipari forradalom után"],en:["Income per person nearly flat for millennia, then rising steeply after about 1800","Steady growth since ancient times","Falling income after the Industrial Revolution"]},a:0,
+ex:{hu:"Hosszú lapos nyél, majd az ipari forradalom után meredek felfutás.",en:"A long flat handle, then a steep rise after the Industrial Revolution."}},
+{type:"mc",q:{hu:"Mit állít a „Reversal of Fortune” (Acemoglu, Johnson, Robinson 2002)?",en:"What does “Reversal of Fortune” (Acemoglu, Johnson, Robinson 2002) claim?"},
+opts:{hu:["Az 1500-ban leggazdagabb gyarmatosított területek ma jellemzően szegényebbek","A gazdag országok mindig gazdagok maradnak","Európa 1500-ban a világ leggazdagabb része volt"],en:["The colonised areas richest in 1500 tend to be poorer today","Rich countries always stay rich","Europe was the richest region in 1500"]},a:0,
+ex:{hu:"A „szerencse megfordulása”: a korábbi gazdagság nem jelzi előre a mait.",en:"Past prosperity reversed: being rich in 1500 does not predict being rich today."}}]},
+
+/* 4 */
+{title:{hu:"A globalizáció rövid története",en:"A short history of globalization"},
+body:{
+hu:`<p><b>Világkereskedelem 1500 előtt:</b> kiterjedt kereskedelem az <b>Indiai-óceán</b> körül, szárazföldi és tengeri utakon (pl. Selyemút). A fő mozgatók Kína és India voltak: onnan iparcikkek áramlottak, cserébe nyersanyagokért (mezőgazdasági termékek, nemesfémek) és Afrikából rabszolgákért. <b>Európa a rendszer perifériáján</b> volt. A rendszer nem fedte le az egész Földet (a Csendes-óceáni szigetek, Óceánia és Amerika kimaradt). Fontos, hogy <b>policentrikus</b> volt: nem irányította egyetlen központi hatalom. 1400 előtt az Óvilágot 8 egymásba kapcsolódó kereskedelmi zóna kötötte össze.</p>
+<p>A városok nem voltak önellátók, ezért kereskedtek egymással, gyakran <b>nomádokon</b> keresztül. A stratégiai javak (fegyverek, katonai alapanyagok) kereskedelmében nem bíztak meg, az ellenőrzés vágya <b>birodalmakhoz</b> vezetett. A sztyeppei pásztornomádok rettegett harcosok voltak, és birodalmak bukását is előidézhették (rómaiak, mongolok).</p>
+<p><b>Az első globalizáció:</b> Allen szerint „a nagy divergencia az első globalizációval kezdődik”. Új piacok és országok „felfedezése”, új kereskedelmi utak és termékek: nemesfémek (1594-ben a spanyol újvilági gyarmatok exportjának 95%-a), alapélelmiszerek (kukorica, burgonya), tömegek számára elérhető fogyasztási cikkek (cukornád, kakaó, porcelán, tea, dohány), olasz áruk olcsó utánzatai, rabszolgák. Kiépülnek az európai birodalmak.</p>
+<div class="box"><b>A globalizáció „három hulláma”</b> (a tanár szerint kissé leegyszerűsítő felosztás):<br>
+1. a 19. század közepétől az első világháborúig<br>
+2. a második világháborútól az 1970-es évekig (a <b>Bretton Woods-i rendszer</b>)<br>
+3. az 1970-es évektől napjainkig</div>${c01waves('hu')}`,
+en:`<p><b>World trade before 1500:</b> extensive trade centred around the <b>Indian Ocean</b>, by land and sea routes (e.g. the Silk Road). China and India were the major drivers: manufactures flowed from China/India in return for primary goods (agricultural products, precious metals) plus slaves from Africa. <b>Europe was on the periphery</b> of this system. It did not include the whole globe (Pacific Islands, Oceania and the Americas were excluded). Notably it was <b>polycentric</b>: not controlled by a central power. Before 1400 the Old World was linked by 8 interlinking, overlapping trading zones.</p>
+<p>Cities were not self-sufficient, so they traded with each other, often via <b>nomads</b>. Trade in strategic goods (weapons, military inputs) wasn't trusted: the desire for control led to <b>empires</b>. Pastoral nomads of the steppe were fearsome fighting forces and could prompt the end of empires (Romans, Mongols).</p>
+<p><b>The first globalization:</b> Allen: “The great divergence… begins with the first globalization”. “Discovery” of new markets and countries, new trade routes and new products: precious metals (95% of exports from Spanish New World colonies in 1594), staples (corn, potatoes), consumer goods available to the masses (sugarcane, cocoa, porcelain, tea, tobacco), low-quality imitations of Italian goods, slaves. Development of European empires.</p>
+<div class="box"><b>The “three waves of globalization”</b> (a somewhat ahistoric division, says the lecturer):<br>
+1. mid-19th century to World War I<br>
+2. World War II to the 1970s (the <b>Bretton Woods system</b>)<br>
+3. post-1970s to the present</div>${c01waves('en')}`},
+terms:[
+{en:"Globalization",hu:"globalizáció",def_hu:"A világ gazdaságainak összekapcsolódása kereskedelem, tőke és emberek áramlásán keresztül.",def_en:"The interconnection of the world's economies through flows of trade, capital and people."},
+{en:"Polycentric",hu:"policentrikus",def_hu:"Több központú, nem egyetlen hatalom irányítja.",def_en:"Having many centres; not controlled by one power."},
+{en:"Bretton Woods system",hu:"Bretton Woods-i rendszer",def_hu:"A II. világháború utáni nemzetközi pénzügyi rend (2. hullám).",def_en:"The post-WWII international monetary order (2nd wave)."}],
+quiz:[
+{type:"mc",q:{hu:"Hol volt Európa helye az 1500 előtti világkereskedelemben?",en:"Where was Europe in world trade before 1500?"},
+opts:{hu:["A középpontjában","A perifériáján","Egyáltalán nem kereskedett"],en:["At the centre","On the periphery","It did not trade at all"]},a:1,
+ex:{hu:"A rendszer központja az Indiai-óceán volt, Kínával és Indiával; Európa a peremen.",en:"The centre was the Indian Ocean with China and India; Europe was on the periphery."}},
+{type:"text",q:{hu:"Hogy nevezzük az 1500 előtti kereskedelmi rendszert, mert nem irányította egyetlen központi hatalom? (egy szó)",en:"What word describes the pre-1500 trading system because no single central power controlled it?"},
+a:{hu:["policentrikus","policentrikus rendszer"],en:["polycentric"]},hint:{hu:"poli- = sok, centrum = központ",en:"poly- = many, centre"},
+ex:{hu:"Policentrikus (polycentric): sok központú.",en:"Polycentric: many centres."}},
+{type:"mc",q:{hu:"Melyik időszak a globalizáció második hulláma?",en:"Which period is the second wave of globalization?"},
+opts:{hu:["19. sz. közepe – I. világháború","II. világháború – 1970-es évek (Bretton Woods)","1970-es évek – ma"],en:["Mid-19th century – WWI","WWII – 1970s (Bretton Woods)","1970s – today"]},a:1,
+ex:{hu:"A 2. hullám a Bretton Woods-i rendszer korszaka.",en:"The 2nd wave is the Bretton Woods era."}},
+{type:"num",q:{hu:"1594-ben a spanyol újvilági gyarmatok exportjának hány százaléka volt nemesfém?",en:"In 1594, what percentage of exports from Spanish New World colonies were precious metals?"},
+a:95,tol:0,hint:{hu:"Majdnem az egész: 9_ %",en:"Almost all of it: 9_ %"},ex:{hu:"95%.",en:"95%."}}]},
+
+/* 5 */
+{title:{hu:"A felfedezések kora és a merkantilizmus",en:"The Age of Discovery and mercantilism"},
+body:{
+hu:`<p><b>Fontos dátumok:</b></p>
+<ul><li>Tengerész Henrik (1393–1460): térképészeti és navigációs intézetet hozott létre, ez hajtotta az afrikai partok felfedezését.</li>
+<li>1488: Bartolomeu Dias megkerüli a Jóreménység-fokot.</li>
+<li>1492: Kolumbusz elindul Amerikába (a spanyol korona finanszírozza).</li>
+<li>1497: John Cabot felfedezi Új-Fundlandot és Új-Skóciát.</li>
+<li>1499: Vasco da Gama megkerüli Afrikát és eljut Indiába → óriási haszon a fűszerkereskedelemből, ez további kereskedelmi terjeszkedésre ösztönöz, gyorsan kiépül a kereskedelmi állomások hálózata.</li>
+<li>1519: Magellán körbehajózza Dél-Amerikát; 1519–1521: Cortés meghódítja az aztékokat; 1530-as évek: Pizarro meghódítja az inkákat.</li></ul>
+<p><b>Újítások a hajóépítésben:</b> evezős kormány helyett kormánylapát, olyan vitorlák, amelyekkel szél ellen is lehetett haladni, kevesebb legénység, új navigációs módszerek (pl. iránytű) → <b>a szállítási költségek óriási csökkenése</b>. Hajótípusok: kínai dzsunka, gálya, karavella, karakk. A térképek is egyre pontosabbak lettek (Martellus 1490 → Mercator 1569 → Moll 1736).</p>
+<div class="box"><b>Merkantilizmus</b> = „gazdasági nacionalizmus, amely korlátozni próbálja a hazai termelők előtt álló versenyt”. Az állam erejét a kereskedelem előmozdítására és nemesfémek szerzésére használják; az állam által támogatott kereskedelmi <b>monopóliumok</b> (pl. a holland és a brit Kelet-indiai Társaság). Megerődített kereskedelmi állomások (pl. Malakka).</div>
+<p>1800-ra Európa a világ legalább <b>35%-át</b> ellenőrizte.</p>
+<p><b>Nem csak az európaiak fedeztek fel:</b> <b>Zheng He</b> kínai admirális 1405–1433 között hét, egyenként kétéves útja: a világ addigi (és még 500 évig) legnagyobb flottája, 300 hajó és 27 000 tengerész, egészen Mozambikig, a Perzsa-öbölig és a Fűszer-szigetekig. <b>Ibn Battuta</b> 21 évesen indult el, 29 éves útja alatt 73 000 mérföldet tett meg (a Föld kerületének háromszorosát).</p>
+<p><b>Miért éppen Európa terjeszkedett?</b> A diák földrajzi magyarázatai: az államok széttagoltsága (versengés), az új termékekhez jutás igénye, hozzáférés az Atlanti-óceánhoz, és nem kötötte le a mongolok elleni harc. A nem európaiak is felfedeztek, de nem építettek ugyanígy birodalmat.</p>`,
+en:`<p><b>Key dates:</b></p>
+<ul><li>Henry the Navigator (1393–1460): an institute devoted to cartography and navigation, driving discovery along the African coast.</li>
+<li>1488: Bartholomew Diaz rounds the Cape of Good Hope.</li>
+<li>1492: Columbus sets sail for the Americas (funded by the Spanish monarchy).</li>
+<li>1497: John Cabot discovers Newfoundland and Nova Scotia.</li>
+<li>1499: Vasco da Gama rounds Africa and sails to India → huge profits from the spice trade, which encourages further mercantile expansion and the rapid establishment of a network of trading posts.</li>
+<li>1519: Magellan sails around South America; 1519–1521: Cortés conquers the Aztecs; 1530s: Pizarro conquers the Incas.</li></ul>
+<p><b>New developments in shipbuilding:</b> move from steering oars to the rudder, sails that allowed sailing across the wind, reduced manpower, new navigation methods (e.g. compass) → a <b>huge reduction in transport costs</b>. Ship types: junks, galleys, caravels, carracks. Maps also improved (Martellus 1490 → Mercator 1569 → Moll 1736).</p>
+<div class="box"><b>Mercantilism</b> = “economic nationalism that seeks to limit the competition faced by domestic producers”. Use of national strength to promote trade and obtain precious metals; trade <b>monopolies</b> supported by the state (e.g. the Dutch and British East India Companies). Fortified trading posts (e.g. Malacca).</div>
+<p>By 1800 Europe controlled at least <b>35%</b> of the world.</p>
+<p><b>Not all exploration was European:</b> the voyages of <b>Zheng He</b> 1405–1433: seven 2-year voyages, the largest fleet the world had seen or would see for another 500 years, 300 ships and 27,000 sailors, as far as Mozambique, the Persian Gulf and the Spice Islands. <b>Ibn Battuta</b> left home at 21 and travelled 73,000 miles over 29 years (three times around the world).</p>
+<p><b>Why Europe?</b> Geographic explanations from the slides: fragmentation of states (competition), the need for expansion to gain access to new products, access to the Atlantic, and not being constrained by the need to fight the Mongols. Non-Europeans also explored but did not build empires in the same way.</p>`},
+terms:[
+{en:"Mercantilism",hu:"merkantilizmus",def_hu:"Gazdasági nacionalizmus: a hazai termelők védelme a versenytől, állami monopóliumok, nemesfémgyűjtés.",def_en:"Economic nationalism limiting competition for domestic producers; state monopolies, accumulating precious metals."},
+{en:"East India Company",hu:"Kelet-indiai Társaság",def_hu:"Állami monopóliummal rendelkező holland, illetve brit kereskedelmi társaság.",def_en:"Dutch / British trading company with a state-backed monopoly."},
+{en:"Transport costs",hu:"szállítási költségek",def_hu:"Az áruk mozgatásának költsége; a hajózási újítások drasztikusan csökkentették.",def_en:"Cost of moving goods; slashed by shipping innovations."}],
+quiz:[
+{type:"mc",q:{hu:"Mi volt a hajóépítési és navigációs újítások legfontosabb gazdasági következménye?",en:"What was the most important economic result of the shipbuilding and navigation innovations?"},
+opts:{hu:["A szállítási költségek óriási csökkenése","A mezőgazdasági forradalom","Az infláció megszűnése"],en:["A huge reduction in transport costs","The Agricultural Revolution","The end of inflation"]},a:0,
+ex:{hu:"Kormánylapát, új vitorlák, iránytű, kevesebb legénység → olcsóbb szállítás.",en:"Rudder, new sails, compass, fewer crew → cheaper transport."}},
+{type:"text",q:{hu:"Hogy nevezik azt a gazdasági nacionalizmust, amely korlátozza a hazai termelők előtt álló versenyt, és állami kereskedelmi monopóliumokra épül?",en:"What is the economic nationalism called that limits competition for domestic producers, built on state trade monopolies?"},
+a:{hu:["merkantilizmus"],en:["mercantilism"]},hint:{hu:"merkantil = kereskedelmi",en:"mercantile = related to trade"},
+ex:{hu:"Merkantilizmus (mercantilism), pl. a Kelet-indiai Társaságok.",en:"Mercantilism, e.g. the East India Companies."}},
+{type:"num",q:{hu:"1800-ra Európa a világ legalább hány százalékát ellenőrizte?",en:"By 1800, Europe controlled at least what percentage of the world?"},
+a:35,tol:0,hint:{hu:"Kb. a harmada.",en:"About a third."},ex:{hu:"Legalább 35%.",en:"At least 35%."}},
+{type:"mc",q:{hu:"Melyik NEM szerepel a diákon azok között a földrajzi okok között, amelyek magyarázhatják, miért Európa terjeszkedett?",en:"Which is NOT on the slides among the geographic reasons why Europe expanded?"},
+opts:{hu:["Az államok széttagoltsága","Hozzáférés az Atlanti-óceánhoz","Európa volt a leggazdagabb régió 1500-ban","Nem kötötte le a mongolok elleni harc"],en:["Fragmentation of states","Access to the Atlantic","Europe was the richest region in 1500","Not constrained by fighting the Mongols"]},a:2,
+ex:{hu:"Európa 1500-ban a világkereskedelem perifériáján volt, nem a leggazdagabb.",en:"In 1500 Europe was on the periphery of world trade, not the richest region."}},
+{type:"mc",q:{hu:"Ki vezette 1405–1433 között a világ addigi legnagyobb flottáját (300 hajó, 27 000 tengerész)?",en:"Who led the largest fleet the world had seen (300 ships, 27,000 sailors) in 1405–1433?"},
+opts:{hu:["Vasco da Gama","Zheng He","Ibn Battuta"],en:["Vasco da Gama","Zheng He","Ibn Battuta"]},a:1,
+ex:{hu:"Zheng He kínai admirális hét útja.",en:"The seven voyages of the Chinese admiral Zheng He."}}]},
+
+/* 6 */
+{title:{hu:"Végső és közvetlen okok: mi magyarázza a fejlődést?",en:"Ultimate vs proximate causes: explaining development"},
+body:{
+hu:`<p><b>Oksági láncok</b> (a diák példája egy halálesetről):</p>${c01chain('hu')}
+<ul><li><b>Közvetlen (proximate) ok:</b> az eseményt közvetlenül megelőző ok. Pl. szívroham okozza a halált.</li>
+<li><b>Köztes (intermediate) ok:</b> a kettő között. Pl. elzáródott erek.</li>
+<li><b>Végső / gyökér (ultimate) ok:</b> a „mélyebb”, mögöttes ok. Pl. túl sok pizza evése.</li></ul>
+<p><b>A nagy kérdés:</b> miért fejlődtek az európai nemzetek a világ más részei előtt?</p>
+<ul><li><b>Közvetlen okok (?):</b> az 1800 előtti európai hódítások; az ipari forradalom Európában történt.</li>
+<li><b>A „nagy” magyarázatok:</b> <b>kultúra</b>, <b>földrajz</b>, <b>intézmények</b>.</li></ul>
+<p>A kurzus kérdései ezekről: végső vagy közvetlen okok? Exogének (a rendszeren kívül meghatározottak) vagy endogének (a rendszeren belül meghatározottak)? A földrajz például jellemzően exogén, ezért könnyebb az oksági hatását vizsgálni.</p>
+<p>Az európai hódítás kérdései: mi hajtja a felfedezést (profit? kultúra? különválaszthatók egyáltalán?), és miért az európaiak győztek (technológia, földrajz, kultúra, kormányzás)?</p>
+<div class="box"><b>Összefoglaló – amit tudni kell az 1. előadásból:</b><br>
+Fogalom: GDP per fő mint a fejlettség mércéje.<br>
+Történelmi minták: a növekedés hokiütője; globális divergencia és konvergencia; a globalizáció hullámai; az európai birodalmak terjeszkedése 1800 előtt.<br>
+Fogalmak: ok-okozat; korreláció vs. okozat; exogén vs. endogén; közvetlen vs. végső okok.<br>
+<i>Következő előadás:</i> a földrajz mint a gazdasági fejlődés alapvető oka.</div>`,
+en:`<p><b>Causal chains</b> (the slides' example of a death):</p>${c01chain('en')}
+<ul><li><b>Proximate (immediate) cause:</b> the immediate cause before an event, e.g. a heart attack causing death.</li>
+<li><b>Intermediate cause:</b> between the two, e.g. blocked arteries.</li>
+<li><b>Ultimate (root) cause:</b> the “deeper” or “underlying” cause, e.g. eating too much pizza.</li></ul>
+<p><b>The big question:</b> why did European nations develop before other parts of the world?</p>
+<ul><li><b>Proximate causes (?):</b> European conquest before 1800; the Industrial Revolution happened in Europe.</li>
+<li><b>Some “big” explanations:</b> <b>culture</b>, <b>geography</b>, <b>institutions</b>.</li></ul>
+<p>The course asks: are these ultimate or proximate? Are they exogenous (determined outside the system) or endogenous (determined within the system)? Geography, for example, is typically exogenous, so its causal effect is easier to study.</p>
+<p>Questions about European conquest: what drives exploration (profit? culture? are these distinct?), and why were Europeans victorious (technology, geography, culture, government)?</p>
+<div class="box"><b>Summary – what to know from Lecture 1:</b><br>
+Key term: GDP per capita as a measure of development.<br>
+Empirical patterns: the hockey stick of growth; global divergence and convergence; waves of globalization; expansion of European empires before 1800.<br>
+Concepts: causality; correlation vs causation; exogenous vs endogenous; proximate vs ultimate causes.<br>
+<i>Next time:</i> geography as a fundamental cause of economic development.</div>`},
+terms:[
+{en:"Proximate cause",hu:"közvetlen ok",def_hu:"Az eseményt közvetlenül megelőző ok.",def_en:"The immediate cause before an event."},
+{en:"Ultimate (root) cause",hu:"végső / gyökérok",def_hu:"A mélyebb, mögöttes ok.",def_en:"The deeper, underlying cause."},
+{en:"Intermediate cause",hu:"köztes ok",def_hu:"A közvetlen és a végső ok között álló láncszem.",def_en:"A link between the proximate and the ultimate cause."}],
+quiz:[
+{type:"mc",q:{hu:"A diák példájában a halál oka szívroham, amit elzáródott erek okoztak, amit a túl sok pizza. Melyik a VÉGSŐ ok?",en:"In the slides' example, death is caused by a heart attack, caused by blocked arteries, caused by too much pizza. Which is the ULTIMATE cause?"},
+opts:{hu:["Szívroham","Elzáródott erek","Túl sok pizza"],en:["Heart attack","Blocked arteries","Too much pizza"]},a:2,
+ex:{hu:"Túl sok pizza = végső ok; erek = köztes; szívroham = közvetlen.",en:"Too much pizza = ultimate; arteries = intermediate; heart attack = proximate."}},
+{type:"text",q:{hu:"Hogy mondjuk angolul a „közvetlen okot”? (két szó: ... cause)",en:"What is the English term for the immediate cause just before an event? (... cause)"},
+a:{hu:["proximate cause","proximate","immediate cause"],en:["proximate cause","proximate","immediate cause"]},hint:{hu:"p-vel kezdődik: pro...",en:"Starts with pro..."},
+ex:{hu:"Proximate cause.",en:"Proximate cause."}},
+{type:"mc",q:{hu:"Melyik a diákon említett három „nagy” magyarázat a fejlődésre?",en:"Which are the three “big” explanations of development on the slides?"},
+opts:{hu:["Kultúra, földrajz, intézmények","Pénz, infláció, adók","Népesség, vallás, nyelv"],en:["Culture, geography, institutions","Money, inflation, taxes","Population, religion, language"]},a:0,
+ex:{hu:"Kultúra, földrajz, intézmények: a következő előadások (2–3.) ezeket részletezik.",en:"Culture, geography, institutions: lectures 2–3 go into these."}}]}
+]});
+
+window.AUDIO_BASE="audio/";
+const MODULES=[
+ {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
+ {from:4,to:8,hu:"2. modul · Gazdasági növekedés",en:"Module 2 · Economic growth"},
+ {from:9,to:14,hu:"3. modul · Piacok",en:"Module 3 · Markets"},
+ {from:15,to:16,hu:"4. modul · Stratégiai döntések, játékelmélet",en:"Module 4 · Strategic decision-making"},
+ {from:17,to:20,hu:"5. modul · Állam és nemzetközi gazdaság",en:"Module 5 · Government and the international economy"}];
+const TITLES={1:["Bevezetés: a gazdaságtörténet rövid áttekintése","Introduction: a brief tour of economic history"],2:["Földrajz és gazdasági fejlődés","Geography and economic development"],3:["Intézmények és gazdasági fejlődés","Institutions and economic development"],4:["A malthusi csapda","The Malthusian trap"],5:["Az ipari forradalom","The Industrial Revolution"],6:["Modern gazdasági növekedés: konvergencia és divergencia","Modern economic growth: convergence and divergence"],7:["Konvergencia, divergencia és nemzetközi kereskedelem","Convergence, divergence and international trade"],8:["Az állam szerepe a felzárkózásban","The role of government in convergence"],9:["A kereslet–kínálat modell","The demand and supply framework"],10:["Állami beavatkozás a kereslet–kínálat modellben","Government policy in the demand and supply model"],11:["Fogyasztói döntések","Consumer decision-making"],12:["Vállalati döntések","Firm decision-making"],13:["Piaci kudarcok","Market failures"],14:["További piaci kudarcok","More market failure"],15:["Stratégiai interakció és társadalmi dilemmák","Strategic interaction and social dilemmas"],16:["Játékelmélet, társas preferenciák és várakozások","Game theory, social preferences and beliefs"],17:["Makrogazdasági politika","Macroeconomic policy"],18:["Makrogazdasági válságok és az állam","Macroeconomic crises and the state"],19:["Állam és egyenlőtlenség","Government and inequality"],20:["Globalizáció és egyenlőtlenség","Globalization and inequality"]};
+
+/* ---------- state ---------- */
+const KEY="lillus-econ-v1";
+let S=JSON.parse(localStorage.getItem(KEY)||"{}");
+S.lang=S.lang||"hu";S.points=S.points||0;S.q=S.q||{};S.rate=S.rate||"1";
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const L=(o)=>typeof o==="string"?o:(o[S.lang==="en"?"en":"hu"]);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9.,\-]/g,"").replace(/,/g,".");
+let view={page:"home"};
+
+function qkey(lid,bi,qi,round){return lid+"|"+bi+"|"+qi+"|"+round}
+function blockDone(les,bi,round){const b=les.blocks[bi];return b.quiz.every((_,qi)=>S.q[qkey(les.id,bi,qi,round)]);}
+function roundDone(les,round){return les.blocks.every((_,bi)=>blockDone(les,bi,round));}
+function lessonProgress(les){let t=0,d=0;for(const r of ["hu","en"])les.blocks.forEach((b,bi)=>b.quiz.forEach((_,qi)=>{t++;if(S.q[qkey(les.id,bi,qi,r)])d++}));return t?d/t:0}
+function currentRound(les){return roundDone(les,"hu")?"en":"hu"}
+
+/* ---------- rendering ---------- */
+function setLang(v){S.lang=v;save();document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.body.classList.toggle("parallel",v==="both");if(v!=="both")document.getElementById("pLang").value=v;render();}
+document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>setLang(b.dataset.v));
+function updScore(){document.getElementById("score").textContent="★ "+S.points+" pont";}
+function go(page,id){stopTTS();view={page,id};render();window.scrollTo(0,0);}
+
+function render(){
+  updScore();
+  const app=document.getElementById("app");
+  if(view.page==="home"){app.innerHTML=homeHTML();document.getElementById("player").style.display="none";return;}
+  const les=LESSONS.find(l=>l.id===view.id);app.innerHTML=lessonHTML(les);bindQuiz(les);
+  document.getElementById("player").style.display="block";
+}
+function both(fn){ // returns html in selected language layout
+  if(S.lang==="both")return `<div class="cols"><div class="col"><div class="lang">MAGYAR</div>${fn("hu")}</div><div class="col"><div class="lang">ENGLISH</div>${fn("en")}</div></div>`;
+  return fn(S.lang);
+}
+function homeHTML(){
+  const en=S.lang==="en";
+  let h=`<div class="card"><h1>${en?"Exam preparation":"Vizsgafelkészítő"}</h1>
+  <p>${en?"Each lecture is summarised in plain language, with key terms and calculations explained. After every section there is a short quiz: you only move on once you give the correct answer. First round in Hungarian, then the same questions in English.":"Minden előadás közérthető kivonata, a fogalmak és a számolások magyarázatával. Minden szakasz végén rövid kvíz van: csak a helyes válasz után léphetsz tovább. Előbb magyar kör, utána ugyanez angolul."}</p>
+  <div class="box"><b>${en?"About the exam":"A vizsgáról"}</b><br>${en?"Final exam in January, in person, written: multiple choice + short open questions. Calculator and paper notes allowed. Final exam = 75% (midterm 25%), or the final alone if that is better. <b>The exam is based on the slides</b>; the CORE textbook is optional.":"Januári írásbeli záróvizsga, személyesen: feleletválasztós + rövid kifejtős kérdések. Számológép és papír jegyzet használható. A záróvizsga 75%, a midterm 25% (vagy csak a záróvizsga, ha az jobb). <b>A vizsga a diák anyagára épül</b>, a CORE tankönyv csak ajánlott."}</div>
+  <p class="note">${en?"Points: 10 for a correct first try, 5 for the second, 1 after that. Progress is saved in this browser.":"Pontozás: első próbára helyes válasz 10 pont, másodikra 5, utána 1. A haladás ebben a böngészőben mentődik."}</p></div>`;
+  for(const m of MODULES){
+    h+=`<div class="module">${en?m.en:m.hu}</div><div class="lessons">`;
+    for(let n=m.from;n<=m.to;n++){
+      const les=LESSONS.find(l=>l.n===n);const t=TITLES[n];
+      if(les){const p=Math.round(lessonProgress(les)*100);
+        h+=`<div class="lesson" onclick="go('lesson','${les.id}')"><div class="n">${en?"Lecture":"Előadás"} ${n}</div><div class="t">${S.lang==="both"?esc(t[0])+"<br><span class='muted'>"+esc(t[1])+"</span>":esc(en?t[1]:t[0])}</div><div class="pbar"><i style="width:${p}%"></i></div><div class="note">${p}% ${roundDone(les,"hu")?(roundDone(les,"en")?"✓ HU ✓ EN":"✓ HU · EN "+(en?"round open":"kör nyitva")):""}</div></div>`;
+      } else h+=`<div class="lesson soon"><div class="n">${en?"Lecture":"Előadás"} ${n}</div><div class="t">${esc(en?t[1]:t[0])}</div><div class="note">${en?"coming soon":"hamarosan"}</div></div>`;
+    }
+    h+=`</div>`;
+  }
+  return h;
+}
+function blockBody(b,lang){
+  let h=b.body[lang];
+  if(b.terms&&b.terms.length){
+    h+=`<table class="terms"><tr><th>${lang==="en"?"Term":"Fogalom (angolul)"}</th><th>${lang==="en"?"Meaning":"Jelentése"}</th></tr>`+
+    b.terms.map(t=>`<tr><td><b>${esc(t.en)}</b>${lang==="hu"?"<br><span class='muted'>"+esc(t.hu)+"</span>":""}</td><td>${esc(lang==="en"?t.def_en:t.def_hu)}</td></tr>`).join("")+`</table>`;
+  }
+  return h;
+}
+function lessonHTML(les){
+  const round=currentRound(les);const en=S.lang==="en";
+  let h=`<div class="card"><a href="#" onclick="go('home');return false">← ${en?"All lectures":"Összes előadás"}</a>
+  <div class="blocknum" style="margin-top:8px">${en?"Lecture":"Előadás"} ${les.n}</div>
+  ${both(l=>`<h1>${esc(les.title[l])}</h1><p class="muted">${les.intro[l]}</p>`)}
+  <p>${round==="hu"?`<span class="round">${en?"Round 1: Hungarian quiz":"1. kör: magyar kvíz"}</span>`:(roundDone(les,"en")?`<span class="round">✓ ${en?"Both rounds complete":"Mindkét kör kész"}</span>`:`<span class="round">${en?"Round 2: English quiz":"2. kör: angol kvíz"}</span>`)}
+  <button class="btn ghost" style="margin-left:8px" onclick="playFrom(0)">🔊 ${en?"Listen to the whole lecture":"Az egész előadás meghallgatása"}</button></p></div>`;
+  let unlocked=true;
+  les.blocks.forEach((b,bi)=>{
+    const lockedNow=!unlocked;
+    h+=`<div class="card" id="blk${bi}"><div class="blockhead"><div class="blocknum">${en?"Section":"Szakasz"} ${bi+1} / ${les.blocks.length}</div><button class="play" onclick="playFrom(${bi})">🔊 ${en?"Listen":"Meghallgatom"}</button></div>`;
+    h+=`<div class="${lockedNow?"locked":""}"><div class="readable" data-bi="${bi}">${both(l=>`<h2>${esc(b.title[l])}</h2>${blockBody(b,l)}`)}</div>`;
+    h+=lockedNow?"":quizHTML(les,b,bi,round);
+    h+=`</div>${lockedNow?`<div class="lockmsg">🔒 ${en?"Answer the previous quiz correctly to unlock":"Az előző szakasz kvízének helyes kitöltése után nyílik meg"}</div>`:""}</div>`;
+    if(!blockDone(les,bi,round))unlocked=false;
+  });
+  if(roundDone(les,"hu")&&roundDone(les,"en"))h+=`<div class="card done">🎉 ${en?"Lecture complete in both languages!":"Az előadás mindkét nyelven kész!"}</div>`;
+  else if(roundDone(les,"hu"))h+=`<div class="card"><b>✓ ${en?"Hungarian round complete.":"A magyar kör kész."}</b> ${en?"Now the same questions in English — the sections above are open again for the English round.":"Most jön ugyanez angolul: a fenti szakaszok kvízei angol nyelven újra kitölthetők."}</div>`;
+  return h;
+}
+function quizHTML(les,b,bi,round){
+  const ql=round;let h=`<div class="quiz"><h3>✎ ${ql==="en"?"Check yourself":"Ellenőrizd magad"}${blockDone(les,bi,round)?` <span class="done">✓</span>`:""}</h3>`;
+  let open=true;
+  b.quiz.forEach((q,qi)=>{
+    const k=qkey(les.id,bi,qi,round);const solved=S.q[k];
+    if(!open)return;
+    h+=`<div class="q" data-k="${k}" data-bi="${bi}" data-qi="${qi}"><div><b>${qi+1}.</b> ${q.q[ql]}</div>`;
+    if(q.type==="mc"){q.opts[ql].forEach((o,oi)=>h+=`<button class="opt ${solved&&oi===q.a?"right":""}" data-oi="${oi}" ${solved?"disabled":""}>${o}</button>`);}
+    else{h+=`<input class="ans" ${solved?"disabled value='"+esc(q.type==="num"?q.a:q.a[ql][0])+"'":""} placeholder="${q.type==="num"?(ql==="en"?"number":"szám"):(ql==="en"?"your answer":"válaszod")}"> ${solved?"":`<button class="btn chk">${ql==="en"?"Check":"Ellenőrzés"}</button>`}`;}
+    h+=`<div class="fbw">${solved?`<div class="fb ok">✓ ${q.ex[ql]}</div>`:""}</div></div>`;
+    if(!solved)open=false;
+  });
+  return h+`</div>`;
+}
+function bindQuiz(les){
+  const round=currentRound(les);
+  document.querySelectorAll(".q").forEach(el=>{
+    const bi=+el.dataset.bi,qi=+el.dataset.qi,k=el.dataset.k,q=les.blocks[bi].quiz[qi];if(S.q[k])return;
+    const tries=()=>(S.t=S.t||{},S.t[k]=(S.t[k]||0)+1,save(),S.t[k]);
+    const ok=()=>{const t=S.t[k];const pts=t===1?10:t===2?5:1;S.q[k]=true;S.points+=pts;save();el.querySelector(".fbw").innerHTML=`<div class="fb ok">✓ +${pts} ${round==="en"?"points":"pont"}. ${q.ex[round]}</div>`;setTimeout(()=>{const y=window.scrollY;render();window.scrollTo(0,y);},1100);};
+    const bad=(msg)=>{el.querySelector(".fbw").innerHTML=`<div class="fb bad">✗ ${round==="en"?"Not quite — try again.":"Nem egészen — próbáld újra."}${msg?" "+msg:""}</div>`;};
+    const hint=q.hint?q.hint[round]:"";
+    if(q.type==="mc")el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const t=tries();if(+b.dataset.oi===q.a){b.classList.add("right");ok();}else{b.classList.add("wrong");b.disabled=true;bad(t>=2?hint:"");}});
+    else{const inp=el.querySelector("input"),btn=el.querySelector(".chk");const check=()=>{if(!inp.value.trim())return;const t=tries();let good=false;
+      if(q.type==="num"){const v=parseFloat(inp.value.replace(",",".").replace(/[^0-9.\-]/g,""));good=Math.abs(v-q.a)<=(q.tol||0.01);}
+      else good=[...q.a.hu,...q.a.en].some(a=>norm(a)===norm(inp.value));
+      if(good){inp.disabled=true;btn.remove();ok();}else bad(t>=2?hint:"");};
+      btn.onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check();};}
+  });
+}
+
+/* ---------- text to speech ---------- */
+const synth=window.speechSynthesis;let tts={queue:[],idx:0,bi:0,playing:false,paused:false};
+function voiceFor(lang){const vs=synth?synth.getVoices():[];const pref=lang==="hu"?"hu":"en";const c=vs.filter(v=>v.lang.toLowerCase().startsWith(pref));return c.find(v=>/natural|online|google/i.test(v.name))||c[0]||null;}
+function sentences(text){return text.replace(/\s+/g," ").match(/[^.!?;:]+[.!?;:]*/g)||[text];}
+function blockText(les,bi,lang){const b=les.blocks[bi];const d=document.createElement("div");d.innerHTML=b.body[lang];d.querySelectorAll("figure").forEach(f=>f.remove());let t=b.title[lang]+". "+d.innerText;if(b.terms)t+=" "+(lang==="en"?"Key terms: ":"Fontos fogalmak: ")+b.terms.map(x=>lang==="en"?x.en+": "+x.def_en:x.hu+", angolul "+x.en+": "+x.def_hu).join(". ");return t;}
+const AUD=new Audio();let mode="tts";
+function akey(bi,lang){const les=LESSONS.find(l=>l.id===view.id);return les.id+"_"+lang+"_"+bi;}
+function audioSrc(bi,lang){const k=akey(bi,lang);if(window.AUDIO&&AUDIO[k])return AUDIO[k];if(window.AUDIO_BASE)return AUDIO_BASE+k+".mp3";return null;}
+function playFrom(bi){
+  const les=LESSONS.find(l=>l.id===view.id);const lang=document.getElementById("pLang").value;
+  stopAll();tts={queue:[],idx:0,bi,playing:true,paused:false,lang,tok:Math.random()};
+  const src=audioSrc(bi,lang);
+  if(src){mode="audio";AUD.src=src;AUD.playbackRate=parseFloat(document.getElementById("pRate").value);AUD.play().catch(()=>{});mark();updPlayer();return;}
+  mode="tts";if(!synth){alert("Ez a böngésző nem tud felolvasni.");return;}
+  tts.queue=sentences(blockText(les,bi,lang));speakNext();}
+function mark(){document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));const r=document.querySelector(`.readable[data-bi="${tts.bi}"]`);if(r){r.classList.add("speaking");r.scrollIntoView({behavior:"smooth",block:"start"});}}
+function nextBlock(){const les=LESSONS.find(l=>l.id===view.id);const nb=tts.bi+1;if(nb<les.blocks.length)playFrom(nb);else{tts.playing=false;updPlayer();document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));}}
+AUD.onended=()=>{if(mode==="audio"&&tts.playing)nextBlock();};
+AUD.ontimeupdate=()=>{if(mode==="audio"&&AUD.duration){const f=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");document.getElementById("pTime").textContent=f(AUD.currentTime)+" / "+f(AUD.duration);}};
+function stopAll(){if(synth)synth.cancel();AUD.pause();}
+function speakNext(){const les=LESSONS.find(l=>l.id===view.id);if(!les)return;
+  if(tts.idx>=tts.queue.length){nextBlock();return;}
+  if(tts.idx===0)mark();
+  const u=new SpeechSynthesisUtterance(tts.queue[tts.idx]);const v=voiceFor(tts.lang);if(v)u.voice=v;u.lang=tts.lang==="hu"?"hu-HU":"en-GB";u.rate=parseFloat(document.getElementById("pRate").value);
+  const tok=tts.tok;u.onend=()=>{if(tok===tts.tok&&tts.playing&&!tts.paused){tts.idx++;speakNext();}};synth.speak(u);updPlayer();}
+function updPlayer(){const les=LESSONS.find(l=>l.id===view.id);document.getElementById("pPlay").textContent=tts.playing&&!tts.paused?"⏸":"▶";
+  if(les&&tts.playing)document.getElementById("pNow").textContent=(tts.lang==="hu"?"Most szól: ":"Now playing: ")+les.blocks[tts.bi].title[tts.lang];}
+function stopTTS(){stopAll();tts.playing=false;tts.paused=false;document.querySelectorAll(".speaking").forEach(e=>e.classList.remove("speaking"));if(document.getElementById("pNow"))updPlayer();const t=document.getElementById("pTime");if(t)t.textContent="";}
+document.getElementById("pPlay").onclick=()=>{if(!tts.playing){playFrom(tts.bi||0);return;}
+ if(mode==="audio"){if(tts.paused){tts.paused=false;AUD.play();}else{tts.paused=true;AUD.pause();}updPlayer();return;}
+ if(tts.paused){tts.paused=false;tts.tok=Math.random();synth.cancel();speakNext();}else{tts.paused=true;tts.tok=Math.random();synth.cancel();updPlayer();}};
+document.getElementById("pStop").onclick=()=>{stopTTS();document.getElementById("pNow").textContent="";};
+document.getElementById("pNext").onclick=()=>{const les=LESSONS.find(l=>l.id===view.id);const nb=Math.min(tts.bi+1,les.blocks.length-1);playFrom(nb);};
+document.getElementById("pPrev").onclick=()=>{if(mode==="audio"&&AUD.currentTime>5){AUD.currentTime=0;return;}playFrom(Math.max(0,(tts.bi||0)-(mode==="audio"?1:(tts.idx<2?1:0))));};
+document.getElementById("pBack").onclick=()=>{if(mode==="audio")AUD.currentTime=Math.max(0,AUD.currentTime-15);};
+document.getElementById("pFwd").onclick=()=>{if(mode==="audio")AUD.currentTime=Math.min(AUD.duration||0,AUD.currentTime+15);};
+document.getElementById("pRate").value=S.rate;document.getElementById("pRate").onchange=e=>{S.rate=e.target.value;save();AUD.playbackRate=parseFloat(S.rate);if(mode==="tts"&&tts.playing&&!tts.paused){tts.tok=Math.random();synth.cancel();speakNext();}};
+document.getElementById("pLang").onchange=()=>{if(tts.playing)playFrom(tts.bi);};
+if(synth)synth.onvoiceschanged=()=>{};
+setLang(S.lang);
+</script>
+</body>
+</html>
