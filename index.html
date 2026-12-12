@@ -6096,8 +6096,10 @@ let view={page:"home"};
 function qkey(lid,bi,qi,round){return lid+"|"+bi+"|"+qi+"|"+round}
 function blockDone(les,bi,round){const b=les.blocks[bi];return b.quiz.every((_,qi)=>S.q[qkey(les.id,bi,qi,round)]);}
 function roundDone(les,round){return les.blocks.every((_,bi)=>blockDone(les,bi,round));}
-function lessonProgress(les){let t=0,d=0;for(const r of ["hu","en"])les.blocks.forEach((b,bi)=>b.quiz.forEach((_,qi)=>{t++;if(S.q[qkey(les.id,bi,qi,r)])d++}));return t?d/t:0}
-function currentRound(les){if(S.lang==="en")return "en";if(S.lang==="hu")return "hu";return roundDone(les,"hu")?"en":"hu"}
+function lessonProgress(les){let t=0,d=0;les.blocks.forEach((b,bi)=>b.quiz.forEach((_,qi)=>{t++;if(S.q[qkey(les.id,bi,qi,"en")]||S.q[qkey(les.id,bi,qi,"hu")])d++}));return t?d/t:0}
+function currentRound(les){return "en"}
+function blockOK(les,bi){return blockDone(les,bi,"en")||blockDone(les,bi,"hu")}
+function lessonDone(les){return les.blocks.every((_,bi)=>blockOK(les,bi))}
 
 /* ---------- rendering ---------- */
 function setLang(v){S.lang=v;save();document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.body.classList.toggle("parallel",v==="both");if(v!=="both")document.getElementById("pLang").value=v;render();}
@@ -6125,7 +6127,7 @@ function glossHTML(){const en=S.lang==="en";let rows="";
 function homeHTML(){
   const en=S.lang==="en";
   let h=`<div class="card"><h1>${en?"Exam preparation":"Vizsgafelkészítő"}</h1>
-  <p>${en?"Each lecture is summarised in plain language, with key terms and calculations explained. After every section there is a short quiz: you only move on once you give the correct answer. First round in Hungarian, then the same questions in English.":"Minden előadás közérthető kivonata, a fogalmak és a számolások magyarázatával. Minden szakasz végén rövid kvíz van: csak a helyes válasz után léphetsz tovább. Előbb magyar kör, utána ugyanez angolul."}</p>
+  <p>${en?"Each lecture is summarised in plain language, with key terms and calculations explained. After every section there is a short quiz: you only move on once you give the correct answer. Quizzes are in English, like the exam; the Hungarian text is there to help understanding.":"Minden előadás közérthető kivonata, a fogalmak és a számolások magyarázatával. Minden szakasz végén rövid kvíz van: csak a helyes válasz után léphetsz tovább. A kvíz angol nyelvű (a vizsga is angolul lesz), a magyar szöveg a megértést segíti."}</p>
   <div class="box"><b>${en?"About the exam":"A vizsgáról"}</b><br>${en?"Final exam in January, in person, written: multiple choice + short open questions. Calculator and paper notes allowed. Final exam = 75% (midterm 25%), or the final alone if that is better. <b>The exam is based on the slides</b>; the CORE textbook is optional.":"Januári írásbeli záróvizsga, személyesen: feleletválasztós + rövid kifejtős kérdések. Számológép és papír jegyzet használható. A záróvizsga 75%, a midterm 25% (vagy csak a záróvizsga, ha az jobb). <b>A vizsga a diák anyagára épül</b>, a CORE tankönyv csak ajánlott."}</div>
   <p><button class="btn ghost" onclick="go('gloss')">📖 ${en?"Full glossary (all lectures)":"Teljes szószedet (minden előadás)"}</button></p><p class="note">${en?"Points: 10 for a correct first try, 5 for the second, 1 after that. Progress is saved in this browser.":"Pontozás: első próbára helyes válasz 10 pont, másodikra 5, utána 1. A haladás ebben a böngészőben mentődik."}</p></div>`;
   for(const m of MODULES){
@@ -6133,7 +6135,7 @@ function homeHTML(){
     for(let n=m.from;n<=m.to;n++){
       const les=LESSONS.find(l=>l.n===n);const t=TITLES[n];
       if(les){const p=Math.round(lessonProgress(les)*100);
-        h+=`<div class="lesson" onclick="go('lesson','${les.id}')"><div class="n">${en?"Lecture":"Előadás"} ${n}</div><div class="t">${S.lang==="both"?esc(t[0])+"<br><span class='muted'>"+esc(t[1])+"</span>":esc(en?t[1]:t[0])}</div><div class="pbar"><i style="width:${p}%"></i></div><div class="note">${p}% ${roundDone(les,"hu")?(roundDone(les,"en")?"✓ HU ✓ EN":"✓ HU · EN "+(en?"round open":"kör nyitva")):""}</div></div>`;
+        h+=`<div class="lesson" onclick="go('lesson','${les.id}')"><div class="n">${en?"Lecture":"Előadás"} ${n}</div><div class="t">${S.lang==="both"?esc(t[0])+"<br><span class='muted'>"+esc(t[1])+"</span>":esc(en?t[1]:t[0])}</div><div class="pbar"><i style="width:${p}%"></i></div><div class="note">${p}% ${lessonDone(les)?"✓":""}</div></div>`;
       } else h+=`<div class="lesson soon"><div class="n">${en?"Lecture":"Előadás"} ${n}</div><div class="t">${esc(en?t[1]:t[0])}</div><div class="note">${en?"coming soon":"hamarosan"}</div></div>`;
     }
     h+=`</div>`;
@@ -6153,7 +6155,7 @@ function lessonHTML(les){
   let h=`<div class="card"><a href="#" onclick="go('home');return false">← ${en?"All lectures":"Összes előadás"}</a>
   <div class="blocknum" style="margin-top:8px">${en?"Lecture":"Előadás"} ${les.n}</div>
   ${both(l=>`<h1>${esc(les.title[l])}</h1><p class="muted">${les.intro[l]}</p>`)}
-  <p>${round==="hu"?`<span class="round">${en?"Round 1: Hungarian quiz":"1. kör: magyar kvíz"}</span>`:(roundDone(les,"en")?`<span class="round">✓ ${en?"Both rounds complete":"Mindkét kör kész"}</span>`:`<span class="round">${en?"Round 2: English quiz":"2. kör: angol kvíz"}</span>`)}
+  <p>${lessonDone(les)?`<span class="round">✓ ${en?"Quizzes complete":"Kvízek kész"}</span>`:`<span class="round">${en?"Quiz in English":"Kvíz angolul"}</span>`}
   <button class="btn ghost" style="margin-left:8px" onclick="playFrom(0)">🔊 ${en?"Listen to the whole lecture":"Az egész előadás meghallgatása"}</button></p></div>`;
   let unlocked=true;
   les.blocks.forEach((b,bi)=>{
@@ -6162,15 +6164,13 @@ function lessonHTML(les){
     h+=`<div class="${lockedNow?"locked":""}"><div class="readable" data-bi="${bi}">${both(l=>`<h2>${esc(b.title[l])}</h2>${blockBody(b,l)}`)}</div>`;
     h+=lockedNow?"":quizHTML(les,b,bi,round);
     h+=`</div>${lockedNow?`<div class="lockmsg">🔒 ${en?"Answer the previous quiz correctly to unlock":"Az előző szakasz kvízének helyes kitöltése után nyílik meg"}</div>`:""}</div>`;
-    if(!blockDone(les,bi,round))unlocked=false;
+    if(!blockOK(les,bi))unlocked=false;
   });
-  if(roundDone(les,"hu")&&roundDone(les,"en"))h+=`<div class="card done">🎉 ${en?"Lecture complete in both languages!":"Az előadás mindkét nyelven kész!"}</div>`;
-  else if(roundDone(les,"hu")&&round==="hu")h+=`<div class="card"><b>✓ A magyar kör kész.</b> Most jön ugyanez angolul: kattints fent az <b>English</b> gombra, és a kvízek angolul jelennek meg.</div>`;
-  else if(roundDone(les,"en")&&round==="en")h+=`<div class="card"><b>✓ English round complete.</b> Switch to <b>Magyar</b> at the top to do the Hungarian round too.</div>`;
+  if(lessonDone(les))h+=`<div class="card done">🎉 ${en?"Lecture complete!":"Az előadás kész!"}</div>`;
   return h;
 }
 function quizHTML(les,b,bi,round){
-  const ql=round;let h=`<div class="quiz"><h3>✎ ${ql==="en"?"Check yourself":"Ellenőrizd magad"}${blockDone(les,bi,round)?` <span class="done">✓</span>`:""}</h3>`;
+  const ql=round;let h=`<div class="quiz"><h3>✎ ${ql==="en"?"Check yourself":"Ellenőrizd magad"}${blockOK(les,bi)?` <span class="done">✓</span>`:""}</h3>`;
   let open=true;
   b.quiz.forEach((q,qi)=>{
     const k=qkey(les.id,bi,qi,round);const solved=S.q[k];
