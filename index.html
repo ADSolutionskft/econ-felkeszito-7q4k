@@ -10062,6 +10062,687 @@ quiz:c17Q([
 {type:"num",q:"Wage €2,000, benefit replaces 60%. What is income when unemployed (€)?",a:1200,tol:0,ex:"0.6 · 2,000 = 1,200."}])}
 ]});
 
+const c18arrow=`<defs><marker id="ar18" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2328"/></marker></defs>`;
+function c18axes(w,h,yl,xl){return `${c18arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar18)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar18)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c18Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+function c18mult(l){const hu=l==="hu";const X=k=>60+(k-1)*46,Y=v=>220-v*1.8;
+let s="";for(let k=1;k<=8;k++){const v=100*Math.pow(0.9,k-1);s+=`<rect x="${X(k)+8}" y="${Y(v)}" width="30" height="${v*1.8}" fill="#1d5fa8" opacity="${1-k*0.07}"/><text x="${X(k)+23}" y="${Y(v)-5}" font-size="10" text-anchor="middle">${(v.toFixed(1).replace(".0","")).replace(".",hu?",":".")}</text><text x="${X(k)+23}" y="236" font-size="10" text-anchor="middle">${k}.</text>`}
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c18axes(470,260,hu?"Új betét (€)":"New deposit (€)",hu?"Kör":"Round")}${s}
+<text x="460" y="22" font-size="12" text-anchor="end" fill="#b3261e">${hu?"Összes betét → 100/0,1 = 1000 €":"Total deposits → 100/0.1 = €1,000"}</text>
+<text x="460" y="40" font-size="12" text-anchor="end" fill="#b3261e">${hu?"Összes hitel → 900 €, tartalék → 100 €":"Total loans → €900, reserves → €100"}</text>
+</svg><figcaption>${hu?"Pénzmultiplikátor 10%-os tartalékrátával: minden körben az előző betét 90%-a kerül vissza a bankba új betétként (100 → 90 → 81 → 72,9 …). A sor összege 1000 €.":"Money multiplier with a 10% reserve ratio: each round 90% of the previous deposit comes back as a new deposit (100 → 90 → 81 → 72.9 …). The series sums to €1,000."}</figcaption></figure>`;}
+function c18adas(l,mode){const hu=l==="hu";
+const ln=(x1,y1,x2,y2,c,da,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w||2.5}" ${da?'stroke-dasharray="7 4"':''}/>`;
+const lab=(x,y,t,c,a)=>`<text x="${x}" y="${y}" font-size="11" fill="${c}" ${a?'text-anchor="'+a+'"':''}>${t}</text>`;
+let s=ln(250,30,250,220,"#1f2328",0,2)+lab(254,40,"LRAS","#1f2328");
+if(mode==="gd"){
+s+=ln(90,200,410,60,"#1d7a46")+lab(412,72,"SRAS","#1d7a46");
+s+=ln(90,60,410,200,"#1d5fa8",1)+lab(412,198,"AD₀","#1d5fa8");
+s+=ln(70,82,340,200,"#b3261e")+lab(300,168,"AD₁","#b3261e");
+s+=`<circle cx="215" cy="145" r="5" fill="#b3261e"/>`+lab(205,140,"E₁","#b3261e","end")+ln(215,145,215,220,"#555",1,1)+lab(215,236,"Y₁","#555","middle")+ln(60,145,215,145,"#555",1,1)+lab(54,149,"P₁","#b3261e","end");
+s+=`<circle cx="250" cy="130" r="5" fill="#1d5fa8"/>`+lab(262,126,"E₀","#1d5fa8")+ln(60,130,250,130,"#555",1,1)+lab(54,130,"P₀","#1f2328","end");
+}else{
+s+=ln(90,60,410,200,"#1d5fa8")+lab(412,198,"AD","#1d5fa8");
+s+=ln(90,200,410,60,"#1d7a46",1)+lab(412,72,"SRAS₀","#1d7a46");
+s+=ln(90,170,380,43,"#b3261e")+lab(384,40,"SRAS₁","#b3261e");
+s+=`<line x1="330" y1="105" x2="305" y2="84" stroke="#8a6100" stroke-width="1.5" marker-end="url(#ar18)"/>`+lab(336,112,hu?"olajár ↑":"oil price ↑","#8a6100");
+s+=`<circle cx="216" cy="115" r="5" fill="#b3261e"/>`+lab(206,108,"E₁","#b3261e","end")+ln(216,115,216,220,"#555",1,1)+lab(214,236,"Y₁","#555","middle")+ln(60,115,216,115,"#555",1,1)+lab(54,115,"P₁","#b3261e","end");
+s+=`<circle cx="250" cy="130" r="5" fill="#1d5fa8"/>`+lab(262,140,"E₀","#1d5fa8")+ln(60,130,250,130,"#555",1,1)+lab(54,136,"P₀","#1f2328","end");}
+s+=lab(256,236,"Y*","#1f2328","start");
+const cap={gd:hu?"A nagy gazdasági világválság keresleti sokként: bankcsődök és összeomló bizalom → a költés és a beruházás visszaesik, az AD₀ balra tolódik AD₁-re. A kibocsátás Y* alá esik (Y₁), az árszint is csökken (P₁ < P₀) – defláció.":"The Great Depression as a demand shock: bank failures and collapsing confidence → spending and investment fall, AD₀ shifts left to AD₁. Output falls below Y* (Y₁) and the price level falls too (P₁ < P₀) – deflation.",
+stag:hu?"Az 1970-es évek kínálati sokkja: a magasabb olajár emeli a termelési költségeket, az SRAS balra/felfelé tolódik (SRAS₀ → SRAS₁). A kibocsátás csökken (Y₁ < Y*), az árszint emelkedik (P₁ > P₀): stagfláció.":"The 1970s supply shock: higher oil prices raise production costs, SRAS shifts left/up (SRAS₀ → SRAS₁). Output falls (Y₁ < Y*) while the price level rises (P₁ > P₀): stagflation."}[mode];
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c18axes(470,260,hu?"Árszint (P)":"Price level (P)",hu?"Reál-GDP (Y)":"Real GDP (Y)")}${s}</svg><figcaption>${cap}</figcaption></figure>`;}
+LESSONS.push({
+id:"c18",n:18,
+title:{hu:"Az állam és a gazdasági válságok",en:"Government and economic crises"},
+intro:{hu:"Részletes kivonat: hogyan működnek a bankok (kamatrés, tartalékolás), a pénzmultiplikátor számpéldával, a bankroham mint önbeteljesítő jóslat, betétbiztosítás és erkölcsi kockázat; a tőkeáttétel „csodája” és a kényszereladások spirálja (Bob és a bitcoin); makrogazdasági történelem: laissez-faire, a „száguldó húszas évek”, az 1929-es tőzsdekrach, a nagy gazdasági világválság okai (ragadós bérek, adósságdefláció, bankcsődök, protekcionizmus, kamatemelés) AD–AS ábrával; Keynes és a multiplikátor, New Deal, náci és szovjet gazdaságpolitika; a háború utáni „aranykor”, Bretton Woods, az 1970-es évek stagflációja ábrával, a „nagy mérséklődés” és a független jegybankok; a 2008-as globális pénzügyi válság és a válságkezelés (betétbiztosítás, tőkeinjekció, fiskális ösztönzés, mennyiségi lazítás).",
+en:"Detailed summary: how banks work (interest margin, reserves), the money multiplier with numbers, bank runs as self-fulfilling prophecies, deposit insurance and moral hazard; the ‘miracle of leverage’ and fire-sale spirals (Bob and bitcoin); macroeconomic history: laissez-faire, the Roaring Twenties, the 1929 crash, causes of the Great Depression (sticky wages, debt deflation, bank failures, protectionism, a rate rise) with an AD–AS diagram; Keynes and the multiplier, the New Deal, Nazi and Soviet economic policy; the postwar Golden Age, Bretton Woods, 1970s stagflation with a diagram, the Great Moderation and independent central banks; the 2008 Global Financial Crisis and the policy response (deposit insurance, capital injections, fiscal stimulus, quantitative easing)."},
+blocks:[
+/* 0 */
+{title:{hu:"Hogyan működnek a bankok? Kamatrés és tartalékolás",en:"How banks work: interest margin and reserves"},
+body:{
+hu:`<h4>Miről szól ez az előadás?</h4>
+<ul><li>A <b>pénzügyi rendszer</b> és a pénzügyi szabályozás alapjai.</li>
+<li>Hogyan fejlődött az állam <b>makrogazdasági politikája</b> az idők során?</li>
+<li>Két nagy válság: a <b>nagy gazdasági világválság</b> (1929–33) és a <b>nagy recesszió</b> (2007–09).</li></ul>
+<h4>A bank mint közvetítő</h4>
+<p>A bank <b>hitelfelvételből és hitelezésből</b> keres pénzt: betéteket gyűjt (ezekért kamatot fizet a megtakarítóknak), és hiteleket „ad el” (ezekért kamatot kap a hitelfelvevőktől).</p>
+<div class="calc"><b>Kamatrés</b> = hitelkamat − betéti kamat<br>
+Példa (az előadásból): betéti kamat 5%, hitelkamat 9% → a különbség <b>4 százalékpont</b>.<br>
+Ebből fedezi a bank a <b>működési költségeit</b>, a <b>nemfizetésekből</b> (default) eredő veszteségeket és a <b>profitját</b>.</div>
+<div class="calc">Számpélda: a bank 1000 € betétet gyűjt 5%-on, és 900 €-t kihitelez 9%-on.<br>
+Kamatbevétel: 0,09 · 900 = <b>81 €</b>; kamatkiadás: 0,05 · 1000 = <b>50 €</b> → 31 € marad költségekre, veszteségekre, profitra.</div>
+<p><b>Kulcsgondolat:</b> a bank a betétesektől <b>kölcsönkér</b>, és ebből a pénzből <b>hitelez</b>.</p>
+<h4>Tartalékolás (reserve banking)</h4>
+<ul><li>A bank <b>nem akarja (és nem is teheti meg)</b>, hogy minden betétet kihitelezzen – a betétesek hozzá akarnak férni a pénzükhöz!</li>
+<li>Ezért egy részét <b>tartalékban</b> tartja: pl. 100 € betétből 10 €-t megtart, 90 €-t kihitelez → <b>tartalékráta = 10%</b>.</li>
+<li>Ha túl kevés a tartalék, fennáll a veszély, hogy <b>nem tudja kifizetni</b> a betéteseket.</li>
+<li>A bankrendszer a betétesek <b>bizalmán</b> nyugszik: hogy bármikor visszakaphatják a pénzüket.</li>
+<li><b>Bankroham</b> (run on the bank): minden betétes egyszerre akarja kivenni a pénzét, mert azt hiszi, a bank csődbe megy.</li>
+<li>A <b>pénzügyi szabályozás</b> ezt a kockázatot <b>minimális tartalékráta</b> előírásával csökkenti.</li></ul>`,
+en:`<h4>What is this lecture about?</h4>
+<ul><li>The <b>financial system</b> and financial regulation.</li>
+<li>How has government <b>macroeconomic policy</b> developed over time?</li>
+<li>Two big crises: the <b>Great Depression</b> (1929–33) and the <b>Great Recession</b> (2007–09).</li></ul>
+<h4>The bank as an intermediary</h4>
+<p>A bank makes money through <b>borrowing and lending</b>: it takes deposits (paying interest to savers) and “sells” loans (receiving interest from borrowers).</p>
+<div class="calc"><b>Interest margin</b> = loan rate − deposit rate<br>
+Example (from the slides): depositors get 5%, borrowers pay 9% → the difference is <b>4 percentage points</b>.<br>
+It pays for <b>running costs</b>, covers <b>defaults</b>, and provides <b>profit</b>.</div>
+<div class="calc">Worked example: the bank takes €1,000 of deposits at 5% and lends €900 at 9%.<br>
+Interest income: 0.09 · 900 = <b>€81</b>; interest paid: 0.05 · 1,000 = <b>€50</b> → €31 left for costs, losses and profit.</div>
+<p><b>Key idea:</b> banks <b>borrow</b> from depositors and make money by <b>lending</b> that money.</p>
+<h4>Reserve banking</h4>
+<ul><li>Banks cannot lend out all their deposits – depositors want access to their money!</li>
+<li>So they keep a fraction <b>in reserve</b>: e.g. of €100 deposits, keep €10 and lend €90 → <b>reserve ratio = 10%</b>.</li>
+<li>If they keep too little, they risk being <b>unable to repay</b> depositors.</li>
+<li>Banking relies on depositors’ <b>confidence</b> that they can be repaid when they want.</li>
+<li>A <b>run on the bank</b>: all depositors try to withdraw at once because they think the bank is going bankrupt.</li>
+<li><b>Financial regulation</b> reduces this risk by imposing <b>minimum reserve ratios</b>.</li></ul>`},
+terms:[
+{en:"Deposit",hu:"betét",def_hu:"A bankban elhelyezett pénz, amelyért a bank kamatot fizet.",def_en:"Money placed in a bank, on which the bank pays interest."},
+{en:"Loan",hu:"hitel, kölcsön",def_hu:"A bank által kölcsönadott pénz, amelyért kamatot kér.",def_en:"Money lent by the bank in return for interest."},
+{en:"Interest margin (spread)",hu:"kamatrés",def_hu:"A hitelkamat és a betéti kamat különbsége.",def_en:"The difference between the loan rate and the deposit rate."},
+{en:"Default",hu:"nemfizetés, csőd",def_hu:"Amikor a hitelfelvevő nem fizeti vissza a hitelt.",def_en:"When a borrower fails to repay a loan."},
+{en:"Reserve ratio",hu:"tartalékráta",def_hu:"A betétek azon hányada, amelyet a bank nem hitelez ki.",def_en:"The share of deposits a bank keeps rather than lends."},
+{en:"Bank run",hu:"bankroham",def_hu:"Amikor a betétesek tömegesen egyszerre veszik ki a pénzüket.",def_en:"When depositors withdraw their money en masse at the same time."}],
+quiz:c18Q([
+{type:"mc",q:"How does a commercial bank mainly make money?",opts:["From the difference between the interest it receives on loans and pays on deposits","By printing money","From taxes"],a:0,ex:"The interest margin covers costs, defaults and profit."},
+{type:"num",q:"Deposit rate 5%, loan rate 9%. What is the interest margin (percentage points)?",a:4,tol:0,ex:"9 − 5 = 4."},
+{type:"num",q:"A bank lends €900 at 9% and pays 5% on €1,000 of deposits. Net interest income (€)?",a:31,tol:0,ex:"81 − 50 = 31."},
+{type:"num",q:"A bank holds €100 of deposits and lends €90. What is its reserve ratio (%)?",a:10,tol:0,ex:"10/100 = 10%."},
+{type:"mc",q:"Why do banks keep reserves?",opts:["Depositors want access to their money","To avoid paying interest","Because loans are illegal"],a:0,ex:"Too little in reserve → cannot repay depositors."},
+{type:"mc",q:"A minimum reserve ratio is an example of…",opts:["financial regulation","fiscal policy","a tariff"],a:0,ex:"It aims to reduce the risk of bank runs."}])},
+/* 1 */
+{title:{hu:"A pénzmultiplikátor: a bank „pénzt teremt”",en:"The money multiplier: banks ‘create’ money"},
+body:{
+hu:`<h4>A történet lépésről lépésre (10%-os tartalékráta)</h4>
+<ol><li><b>Anna</b> 100 €-t betesz a bankba.</li>
+<li>A bank ebből <b>90 €-t</b> kölcsönad <b>Bobnak</b> (10 €-t tartalékol).</li>
+<li>Bob 90 €-ért pezsgőt vesz <b>Charlie</b>-tól.</li>
+<li>Charlie a 90 €-t beteszi a bankba.</li>
+<li>A bank ebből <b>81 €-t</b> kölcsönad <b>Dave</b>-nek …</li></ol>
+<div class="calc">Két kör után: betét = 100 + 90 = <b>190 €</b>, hitel = 90 + 81 = <b>171 €</b>.<br>
+Dave elkölti a 81 €-t, az is betétbe kerül, majd ebből 72,9 € újra kihitelezésre kerül … és így tovább.</div>
+<p>⇒ A bank <b>„pénzt teremt”</b>: az eredeti 100 € készpénzből jóval több betét (pénz) lesz.</p>
+${c18mult("hu")}
+<h4>Mennyi lesz összesen? (kiegészítő képlet)</h4>
+<p>Az előadás a láncot mutatja; a végösszeg egy mértani sor összege – ezt érdemes tudni a számolós feladatokhoz:</p>
+<div class="calc">Összes betét = 100 · (1 + 0,9 + 0,9² + …) = 100 / (1 − 0,9) = 100 / 0,1 = <b>1000 €</b><br>
+<b>Pénzmultiplikátor = 1 / tartalékráta</b> = 1 / 0,1 = 10<br>
+Összes hitel = 1000 − 100 = <b>900 €</b> (a tartalék a végén éppen az eredeti 100 €).</div>
+<div class="calc">Ha a tartalékráta 20%: multiplikátor = 1/0,2 = <b>5</b> → 100 € betétből legfeljebb 500 € összes betét. <b>Magasabb tartalékráta → kisebb pénzteremtés, de biztonságosabb bank.</b></div>
+<h4>A probléma: lejárati eltérés (maturity mismatch)</h4>
+<ul><li>A <b>betétesek</b> általában bármikor hozzá akarnak (vagy kell) férni a pénzükhöz → <b>rövid táv</b>.</li>
+<li>A <b>hitelfelvevők</b> hosszú távra vesznek fel hitelt, illikvid eszközökbe fektetnek (pl. <b>ház</b>) → <b>hosszú táv</b>.</li>
+<li>A bankok tehát <b>rövid távon kölcsönkérnek és hosszú távon hiteleznek</b> – ez a pénzügyi rendszer <b>instabilitásának forrása</b>.</li></ul>`,
+en:`<h4>The story step by step (10% reserve ratio)</h4>
+<ol><li><b>Anna</b> deposits €100 in the bank.</li>
+<li>The bank lends <b>€90</b> of this to <b>Bob</b> (keeping €10 in reserve).</li>
+<li>Bob buys €90 of champagne from <b>Charlie</b>.</li>
+<li>Charlie deposits the €90 in the bank.</li>
+<li>The bank lends <b>€81</b> to <b>Dave</b> …</li></ol>
+<div class="calc">After two rounds: deposits = 100 + 90 = <b>€190</b>, loans = 90 + 81 = <b>€171</b>.<br>
+Dave spends the €81, which is deposited again, then €72.9 is lent out … and so on.</div>
+<p>⇒ The bank is <b>“creating” money</b>: the original €100 of cash supports far more deposits (money).</p>
+${c18mult("en")}
+<h4>How much in total? (supplementary formula)</h4>
+<p>The slides show the chain; the total is the sum of a geometric series – handy for calculation questions:</p>
+<div class="calc">Total deposits = 100 · (1 + 0.9 + 0.9² + …) = 100 / (1 − 0.9) = 100 / 0.1 = <b>€1,000</b><br>
+<b>Money multiplier = 1 / reserve ratio</b> = 1 / 0.1 = 10<br>
+Total loans = 1,000 − 100 = <b>€900</b> (reserves end up equal to the original €100).</div>
+<div class="calc">With a 20% reserve ratio: multiplier = 1/0.2 = <b>5</b> → €100 supports at most €500 of deposits. <b>Higher reserve ratio → less money creation but a safer bank.</b></div>
+<h4>The problem: maturity mismatch</h4>
+<ul><li><b>Depositors</b> tend to want/need access to their money → <b>short term</b>.</li>
+<li><b>Borrowers</b> borrow over the long term and invest in illiquid assets (e.g. <b>houses</b>) → <b>long term</b>.</li>
+<li>Banks <b>borrow short-term and lend long-term</b> – a <b>source of instability</b> in the financial system.</li></ul>`},
+terms:[
+{en:"Money multiplier",hu:"pénzmultiplikátor",def_hu:"Mennyiszer több betét (pénz) jön létre az eredeti betétből; = 1/tartalékráta.",def_en:"How many times the original deposit is multiplied into deposits; = 1/reserve ratio."},
+{en:"Money creation",hu:"pénzteremtés",def_hu:"A bankok hitelezése révén nő a forgalomban lévő betétpénz.",def_en:"Bank lending increases the amount of deposit money in circulation."},
+{en:"Illiquid asset",hu:"illikvid (nehezen pénzzé tehető) eszköz",def_hu:"Gyorsan csak veszteséggel eladható eszköz, pl. ingatlan.",def_en:"An asset that cannot be sold quickly without loss, e.g. a house."},
+{en:"Maturity mismatch",hu:"lejárati eltérés",def_hu:"Rövid távú forrásból hosszú távú hitelezés.",def_en:"Funding long-term loans with short-term borrowing."},
+{en:"Geometric series",hu:"mértani sor",def_hu:"a + aq + aq² + … = a/(1−q), ha |q|<1.",def_en:"a + aq + aq² + … = a/(1−q) when |q|<1."}],
+quiz:c18Q([
+{type:"num",q:"Reserve ratio 10%. Anna deposits €100, the bank lends 90, it is spent and redeposited. After the second deposit, total deposits are (€)?",a:190,tol:0,ex:"100 + 90 = 190."},
+{type:"num",q:"In the same chain, what is the third loan (€)?",a:72.9,tol:0.05,ex:"81 · 0.9 = 72.9."},
+{type:"num",q:"What is the money multiplier with a 10% reserve ratio?",a:10,tol:0,ex:"1/0.1 = 10."},
+{type:"num",q:"Reserve ratio 20%. Maximum total deposits from an initial €100 (€)?",a:500,tol:0,ex:"100/0.2 = 500."},
+{type:"mc",q:"Banks borrow ___ and lend ___.",opts:["short-term; long-term","long-term; short-term","only from the government; only to firms"],a:0,ex:"Maturity mismatch – a source of instability."},
+{type:"mc",q:"If the reserve ratio rises, money creation by banks…",opts:["falls","rises","is unaffected"],a:0,ex:"Multiplier = 1/r gets smaller."}])},
+/* 2 */
+{title:{hu:"Bankroham, önbeteljesítő jóslat és betétbiztosítás",en:"Bank runs, self-fulfilling prophecies and deposit insurance"},
+body:{
+hu:`<h4>Miért törékeny a bank?</h4>
+<ul><li>A bank arra épít, hogy <b>nem jön el egyszerre minden betétes</b>. Ez általában rendben van, de <b>kritikusan a bizalmon</b> múlik.</li>
+<li>Ha <b>én</b> azt hiszem, a bank csődbe megy, kiveszem a pénzem → ez még <b>nem probléma</b>.</li>
+<li>Ha <b>mindenki</b> ezt hiszi, mindenki kiveszi → <b>bankroham</b>.</li></ul>
+<div class="calc">Számpélda: a bank 1000 € betétből 100 €-t tart tartalékban, 900 € hosszú távú lakáshitelben van.<br>
+Normál napon a betétesek 2%-a, azaz 20 € jön pénzért → simán kifizethető.<br>
+Pánikban a betétesek 30%-a, azaz <b>300 €</b> jön egyszerre → a 100 € tartalék <b>nem elég</b>; a banknak gyorsan, nyomott áron (kényszereladással) kellene eladnia hiteleit/eszközeit → veszteség → valóban csődbe mehet.</div>
+<h4>Önbeteljesítő jóslat</h4>
+<p>Még egy <b>valójában stabil</b> bank is összeomolhat, ha mindenki <b>csak azért</b> veszi ki a pénzét, mert aggódik. (Ez egy <b>koordinációs játék</b>, mint a 15–16. előadásban: két egyensúly van – „mindenki bent hagyja” és „mindenki kiveszi”.)</p>
+<div class="note">Játékelméleti szemmel: ha mindenki más bent hagyja a pénzt, nekem is jobb bent hagyni (kapok kamatot). Ha mindenki más kiveszi, nekem is ki kell vennem, különben semmit sem kapok vissza. Mindkettő Nash-egyensúly – a bizalom dönti el, melyik valósul meg.</div>
+<h4>Szakpolitikai megoldások</h4>
+<ul><li><b>Tartalékráta</b>: a bank nem hitelezheti ki az összes betétet.</li>
+<li><b>Betétbiztosítás</b>: a fogyasztóknak biztonságot ad.</li></ul>
+<h4>Betétbiztosítás</h4>
+<ul><li>Az állam egy bizonyos <b>összeghatárig garantálja</b> a betéteket (az EU-ban bankonként és betétesenként 100 000 €-ig).</li>
+<li>Logika: a fogyasztók védve vannak, ha a bank csődbe megy → <b>kisebb a pánik esélye</b> → a bankok nem mennek csődbe → a betétbiztosításra <b>valójában soha nincs szükség</b>.</li>
+<li><b>Probléma: erkölcsi kockázat (moral hazard)</b> – a betéteseknek már nem érdekük figyelni, hogy biztonságos-e a bank (lásd 13. előadás). Ez <b>kockázatos viselkedést</b> táplálhat: a bank magas kamatot kínálhat kockázatos befektetésekkel, a betétesek pedig nem büntetik.</li></ul>`,
+en:`<h4>Why are banks fragile?</h4>
+<ul><li>Banks rely on the fact that <b>not all depositors show up at once</b>. Generally this is fine, but it relies <b>critically on confidence</b>.</li>
+<li>If <b>I</b> think the bank is going bankrupt, I withdraw my money → <b>not a problem</b>.</li>
+<li>If <b>everyone</b> thinks so, everyone withdraws → a <b>run on the bank</b>.</li></ul>
+<div class="calc">Worked example: of €1,000 deposits, the bank keeps €100 in reserve; €900 is in long-term mortgages.<br>
+On a normal day 2% of depositors, i.e. €20, want cash → easily paid.<br>
+In a panic 30%, i.e. <b>€300</b>, come at once → €100 of reserves is <b>not enough</b>; the bank must sell loans/assets quickly at low prices (a fire sale) → losses → it may really fail.</div>
+<h4>Self-fulfilling prophecy</h4>
+<p>Even a bank that is <b>actually stable</b> can collapse if everyone withdraws <b>just because</b> they are worried. (It is a <b>coordination game</b>, as in Lectures 15–16: two equilibria – “everyone stays” and “everyone withdraws”.)</p>
+<div class="note">Game-theory view: if everyone else keeps their money in, I prefer to keep mine in (I earn interest). If everyone else withdraws, I must withdraw too, or I get nothing back. Both are Nash equilibria – confidence decides which one happens.</div>
+<h4>Policy solutions</h4>
+<ul><li><b>Reserve ratios</b>: banks cannot lend out all deposits.</li>
+<li><b>Deposit insurance</b>: gives consumers some security.</li></ul>
+<h4>Deposit insurance</h4>
+<ul><li>Government <b>guarantees deposits up to a limit</b> (in the EU: €100,000 per depositor per bank).</li>
+<li>Idea: consumers are protected if banks fail → <b>less room for panic</b> → banks will not fail → deposit insurance is <b>never actually needed</b>.</li>
+<li><b>Problem: moral hazard</b> – depositors no longer have an incentive to check whether a bank is safe (see Lecture 13). This could <b>fuel risky behaviour</b>: a bank can offer high rates backed by risky investments, and depositors do not punish it.</li></ul>`},
+terms:[
+{en:"Self-fulfilling prophecy",hu:"önbeteljesítő jóslat",def_hu:"Egy várakozás, amely maga idézi elő, hogy valóra váljon.",def_en:"An expectation that causes itself to come true."},
+{en:"Confidence",hu:"bizalom",def_hu:"A betétesek hite, hogy pénzüket visszakapják.",def_en:"Depositors’ belief that they will be repaid."},
+{en:"Deposit insurance",hu:"betétbiztosítás",def_hu:"Állami garancia a betétekre egy összeghatárig.",def_en:"A government guarantee on deposits up to a limit."},
+{en:"Moral hazard",hu:"erkölcsi kockázat",def_hu:"A biztosítás miatt csökken az óvatosságra való ösztönzés.",def_en:"Insurance reduces the incentive to be careful."},
+{en:"Fire sale",hu:"kényszereladás (tűzeladás)",def_hu:"Eszközök gyors, nyomott áron történő eladása.",def_en:"Selling assets quickly at depressed prices."}],
+quiz:c18Q([
+{type:"mc",q:"Why can even a healthy bank suffer a run?",opts:["Because withdrawals driven by fear can become self-fulfilling","Because deposit insurance forces it to close","Because its interest margin is negative"],a:0,ex:"If everyone withdraws, reserves are insufficient."},
+{type:"num",q:"Deposits €1,000, reserves €100. In a panic 30% of deposits are withdrawn. How much is the shortfall beyond reserves (€)?",a:200,tol:0,ex:"300 − 100 = 200."},
+{type:"mc",q:"Which two policies reduce the risk of bank runs (slides)?",opts:["Reserve ratios and deposit insurance","Tariffs and quotas","Price ceilings and subsidies"],a:0,ex:"Both listed as policy solutions."},
+{type:"mc",q:"The main drawback of deposit insurance is…",opts:["moral hazard","adverse tariffs","inflation of wages"],a:0,ex:"Depositors stop monitoring bank safety."},
+{type:"mc",q:"In game-theory terms, a bank run is best described as…",opts:["a coordination game with two equilibria","a prisoner’s dilemma with a dominant strategy to cooperate","an ultimatum game"],a:0,ex:"Everyone stays / everyone withdraws."},
+{type:"text",q:"What is the term for a run caused purely by worry that then makes the bank fail? (two words: 'self-fulfilling …')",a:["prophecy","self-fulfilling prophecy"],ex:"Self-fulfilling prophecy."}])},
+/* 3 */
+{title:{hu:"A tőkeáttétel „csodája” – és a kényszereladások spirálja",en:"The ‘miracle of leverage’ – and fire-sale spirals"},
+body:{
+hu:`<h4>Mi a tőkeáttétel (leverage)?</h4>
+<p>A <b>hitelfelvétel</b> lehetővé teszi, hogy sokkal nagyobb hozamot érjünk el, sokkal gyorsabban. Galbraith ezt nevezte <b>„a tőkeáttétel csodájának”</b>.</p>
+<div class="calc">Tegyük fel: az eszközárak (pl. részvények) évente <b>10%-kal nőnek</b>.<br>
+<b>Hitel nélkül:</b> 100 €-t fektetek be → 1 év múlva 110 €, 2 év múlva 121 €.<br>
+<b>Hitellel:</b> a 100 €-t fedezetként használom, és felveszek még 100 €-t → 200 €-t fektetek be.<br>
+1 év múlva 220 €, 2 év múlva 242 €. Visszafizetem a 100 € hitelt → <b>142 €</b> marad.<br>
+Nyereség: 42 € a 21 € helyett → <b>kétszeres</b> hozam.</div>
+<div class="calc">Ha <b>900 €-t</b> veszek fel: 1000 €-t fektetek be → +10% = 1100 €; visszafizetek 900 €-t → 200 € → a saját 100 €-mon <b>100%</b> hozam (10-szeres) egy év alatt.</div>
+<div class="note"><b>A kamat csökkenti</b> ezt (az előadás is jelzi). Pl. a 100 € hitel 5%-os kamattal: 1 év után 220 − 100 − 5 = 115 € → 15% hozam (hitel nélkül 10%) – még mindig több.</div>
+<table class="t"><tr><th>Saját tőke + hitel</th><th>Befektetés</th><th>+10% ár esetén a saját tőke</th><th>−10% ár esetén a saját tőke</th></tr>
+<tr><td>100 + 0</td><td>100</td><td>110 (+10%)</td><td>90 (−10%)</td></tr>
+<tr><td>100 + 100</td><td>200</td><td>120 (+20%)</td><td>80 (−20%)</td></tr>
+<tr><td>100 + 900</td><td>1000</td><td>200 (+100%)</td><td><b>0 (−100%)</b></td></tr></table>
+<p>(kamat nélkül számolva) – a tőkeáttétel <b>mindkét irányba</b> nagyít: 10-szeres áttétel mellett egy 10%-os áresés a teljes saját tőkét elviszi.</p>
+<h4>Felfelé ívelő spirál</h4>
+<p>Hitelfelvétel → befektetés → nő az eszközök iránti kereslet → <b>nő az eszközök ára</b> → még több hitel vehető fel (nagyobb a fedezet) → még több befektetés … és így tovább.</p>
+<h4>De mi van, ha az eszközárak megállnak?</h4>
+<ul><li>Az embereknek <b>továbbra is vissza kell fizetniük</b> a hiteleket → ehhez <b>el kell adniuk</b> az eszközöket.</li>
+<li>Most a spirál <b>visszafelé</b> forog: az eszközök értéke csökken → el kell adni őket a hitelek törlesztéséhez → <b>nő az eszközkínálat</b> → <b>csökken az ár</b> → még több eszközt kell eladni → …</li>
+<li>Ez a <b>kényszereladás</b> (fire sale) spirálja – kereslet–kínálat ábrán: a kínálati görbe jobbra tolódik, az ár esik.</li></ul>`,
+en:`<h4>What is leverage?</h4>
+<p><b>Borrowing</b> allows much bigger returns, faster. Galbraith called this <b>“the miracle of leverage”</b>.</p>
+<div class="calc">Suppose asset prices (e.g. stocks) rise <b>10% per year</b>.<br>
+<b>Without borrowing:</b> invest €100 → €110 after 1 year, €121 after 2 years.<br>
+<b>With borrowing:</b> use the €100 as collateral and borrow another €100 → invest €200.<br>
+After 1 year €220, after 2 years €242. Repay the €100 loan → <b>€142</b> left.<br>
+Gain: €42 instead of €21 → <b>twice</b> the return.</div>
+<div class="calc">Borrow <b>€900</b>: invest €1,000 → +10% = €1,100; repay €900 → €200 → a <b>100%</b> return on my own €100 (10 times) in one year.</div>
+<div class="note"><b>Interest reduces</b> this (as the slides note). E.g. the €100 loan at 5%: after 1 year 220 − 100 − 5 = €115 → a 15% return (vs 10% unlevered) – still more.</div>
+<table class="t"><tr><th>Own funds + loan</th><th>Invested</th><th>Own funds if prices +10%</th><th>Own funds if prices −10%</th></tr>
+<tr><td>100 + 0</td><td>100</td><td>110 (+10%)</td><td>90 (−10%)</td></tr>
+<tr><td>100 + 100</td><td>200</td><td>120 (+20%)</td><td>80 (−20%)</td></tr>
+<tr><td>100 + 900</td><td>1000</td><td>200 (+100%)</td><td><b>0 (−100%)</b></td></tr></table>
+<p>(ignoring interest) – leverage magnifies <b>both ways</b>: with 10× leverage a 10% price fall wipes out all your own money.</p>
+<h4>The upward spiral</h4>
+<p>People borrow → invest → demand for assets rises → <b>asset prices rise</b> → people can borrow more (more collateral) → invest more … and so on.</p>
+<h4>But what if asset prices stop rising?</h4>
+<ul><li>People <b>still need to repay</b> their loans → they need to <b>sell assets</b> to do so.</li>
+<li>Now the cycle runs <b>the other way</b>: assets decline in value → people sell assets to repay loans → <b>supply of assets rises</b> → <b>prices fall</b> → people must sell more → …</li>
+<li>This is the <b>fire-sale</b> spiral – on a supply–demand diagram: supply shifts right, the price falls.</li></ul>`},
+terms:[
+{en:"Leverage",hu:"tőkeáttétel",def_hu:"Hitelből finanszírozott befektetés, amely a hozamot és a veszteséget is nagyítja.",def_en:"Investing with borrowed money, which magnifies both gains and losses."},
+{en:"Collateral",hu:"fedezet, biztosíték",def_hu:"Eszköz, amelyet a hitelező lefoglalhat, ha nem fizetünk.",def_en:"An asset the lender can seize if the loan is not repaid."},
+{en:"Asset price",hu:"eszközár",def_hu:"Részvények, ingatlan, kriptovaluta stb. piaci ára.",def_en:"The market price of stocks, housing, crypto etc."},
+{en:"Return",hu:"hozam",def_hu:"A befektetés nyeresége a befektetett összeghez képest.",def_en:"The gain on an investment relative to the amount invested."}],
+quiz:c18Q([
+{type:"num",q:"Asset prices rise 10% a year. You invest €100 of your own money with no loan. Value after 2 years (€)?",a:121,tol:0,ex:"100 · 1.1² = 121."},
+{type:"num",q:"You borrow €100 and invest €200 (prices +10%/year, ignore interest). After 2 years you repay the loan. What do you have left (€)?",a:142,tol:0,ex:"200 · 1.21 = 242; 242 − 100 = 142."},
+{type:"num",q:"Own funds €100, borrow €900, prices rise 10% in a year. Your own funds after repaying the loan (€, ignore interest)?",a:200,tol:0,ex:"1,100 − 900 = 200."},
+{type:"num",q:"Same position (€100 own + €900 loan) but prices FALL 10%. What is left of your own funds (€)?",a:0,tol:0,ex:"900 − 900 = 0: wiped out."},
+{type:"num",q:"Own €100 + €100 loan at 5% interest, prices +10% in one year. Own funds after repaying loan and interest (€)?",a:115,tol:0,ex:"220 − 100 − 5 = 115."},
+{type:"mc",q:"In a fire-sale spiral, forced selling of assets…",opts:["raises asset supply and pushes prices down further","raises asset demand and prices","has no effect on prices"],a:0,ex:"Falling prices force more selling."}])},
+/* 4 */
+{title:{hu:"Bob és a bitcoin: amikor az egyéni kockázat rendszerszintűvé válik",en:"Bob and bitcoin: when individual risk becomes systemic"},
+body:{
+hu:`<h4>1. példa – egy ember</h4>
+<ul><li><b>Bob</b> saját házában lakik. Látja, hogy a <b>kriptovaluta</b> gyorsan drágul.</li>
+<li><b>Jelzáloghitelt</b> vehet fel a házára, és a pénzt bitcoinba fektetheti.</li>
+<li>Ha a bitcoin tovább drágul, a hozamból könnyen visszafizeti a hitelt.</li>
+<li><b>De mi van, ha a bitcoin összeomlik?</b> → Bobnak <b>el kell adnia a házát</b>.</li>
+<li>Ez nem jó Bobnak – de <b>szakpolitikusként</b> aggódnunk kell-e miatta?</li></ul>
+<div class="calc">Számpélda: a ház 200 000 € értékű. Bob 150 000 € jelzáloghitelt vesz fel, és bitcoint vesz rajta.<br>
+A bitcoin 60%-ot esik → a befektetés 60 000 €-t ér. Hiány: 150 000 − 60 000 = <b>90 000 €</b> → a házat el kell adni; utána 200 000 − 90 000 = 110 000 € marad Bobnak – <b>ha</b> a ház ára nem változik.</div>
+<h4>2. példa – sokan csinálják ugyanezt</h4>
+<ul><li>Tegyük fel, <b>sok ember</b> ugyanezt teszi, mint Bob.</li>
+<li>Ekkor a bitcoin kezdeti összeomlása a <b>lakáskínálat növekedéséhez</b> vezet → a <b>lakásárak is összeomlanak</b>.</li>
+<li>A bitcoin esése így már <b>a gazdaság egészére</b> kihat (lakáspiac, építőipar, bankok).</li>
+<li>És! Bob most talán <b>a ház eladásával sem tudja visszafizetni</b> a hitelét, mert a ház ára is esett → <b>csődbe megy</b>.</li></ul>
+<div class="calc">Folytatás: a sok kényszereladás miatt a ház ára 200 000-ről <b>80 000 €-ra</b> esik. Bob tartozása a bitcoin eladása után 90 000 €, a ház 80 000 €-t ér → még mindig <b>10 000 € hiány</b> → Bob fizetésképtelen, és a <b>bank</b> is veszteséget szenved → a probléma átterjed a bankrendszerre.</div>
+<h4>Tanulságok a tőkeáttételről</h4>
+<ul><li>A <b>megtakarítás és hitelfelvétel</b> a gazdasági rendszer kulcseleme: lehetővé teszi a <b>beruházást új ötletekbe, a jövőbe</b> (oktatás, innováció stb.).</li>
+<li>A pénzügyi rendszer a forrásokat a <b>legnagyobb várható hozamú</b> területekre tudja irányítani.</li>
+<li>De <b>aggregált szinten</b> veszélyeztetheti a gazdaság stabilitását – főleg ha a döntések <b>tökéletlen információn</b> alapulnak, vagy <b>nem teljesen racionálisak</b>.</li>
+<li>Ez egyfajta <b>externália</b> (14. előadás): Bob kockázatvállalása másoknak (szomszédoknak, bankoknak) is költséget okoz a lakásárakon keresztül.</li></ul>`,
+en:`<h4>Example I – one person</h4>
+<ul><li><b>Bob</b> owns his house. He sees <b>cryptocurrency</b> rising rapidly in value.</li>
+<li>He can take a <b>mortgage</b> on his house and invest in bitcoin.</li>
+<li>If bitcoin keeps rising, he can easily repay the mortgage from his returns.</li>
+<li><b>But what if bitcoin collapses?</b> → He has to <b>sell his house</b>.</li>
+<li>This isn’t great for Bob, but should we worry about it <b>as policymakers</b>?</li></ul>
+<div class="calc">Worked example: the house is worth €200,000. Bob borrows €150,000 against it and buys bitcoin.<br>
+Bitcoin falls 60% → the investment is worth €60,000. Shortfall: 150,000 − 60,000 = <b>€90,000</b> → the house must be sold; Bob keeps 200,000 − 90,000 = €110,000 – <b>if</b> house prices do not change.</div>
+<h4>Example II – many people do it</h4>
+<ul><li>Suppose <b>many people</b> make the same choice as Bob.</li>
+<li>Then the initial bitcoin collapse leads to an <b>increase in the supply of houses</b> → a <b>collapse in house prices</b>.</li>
+<li>The bitcoin collapse now has a much <b>broader effect on the economy</b> (housing, construction, banks).</li>
+<li>And! Bob may now be unable to repay his mortgage <b>even by selling his house</b>, because its price has fallen → he goes <b>bankrupt</b>.</li></ul>
+<div class="calc">Continued: forced sales push the house price from €200,000 down to <b>€80,000</b>. After selling his bitcoin Bob still owes €90,000, the house is worth €80,000 → a <b>€10,000 shortfall</b> → Bob is insolvent and the <b>bank</b> takes a loss → the problem spreads to the banking system.</div>
+<h4>Lessons on leverage</h4>
+<ul><li><b>Saving and borrowing</b> are a key part of economic systems: they allow <b>investment in new ideas and the future</b> (education, innovation, etc.).</li>
+<li>Financial systems allocate funds to the areas with the <b>highest potential returns</b>.</li>
+<li>But <b>in aggregate</b> they may threaten the stability of the economy – especially if choices are made on <b>imperfect information</b> or <b>not fully rationally</b>.</li>
+<li>It is a kind of <b>externality</b> (Lecture 14): Bob’s risk-taking imposes costs on others (neighbours, banks) through house prices.</li></ul>`},
+terms:[
+{en:"Mortgage",hu:"jelzáloghitel",def_hu:"Ingatlannal fedezett hitel.",def_en:"A loan secured on property."},
+{en:"Bankruptcy / insolvency",hu:"csőd / fizetésképtelenség",def_hu:"Amikor az adósságok meghaladják az eszközök értékét.",def_en:"When debts exceed the value of assets."},
+{en:"Systemic risk",hu:"rendszerkockázat",def_hu:"Kockázat, amely az egész pénzügyi rendszert, gazdaságot fenyegeti.",def_en:"Risk that threatens the whole financial system or economy."},
+{en:"Cryptocurrency",hu:"kriptovaluta",def_hu:"Digitális eszköz, pl. bitcoin; ára igen ingadozó.",def_en:"A digital asset such as bitcoin; its price is very volatile."}],
+quiz:c18Q([
+{type:"num",q:"Bob borrows €150,000 against his house and buys bitcoin, which then falls 60%. What is the shortfall after selling the bitcoin (€)?",a:90000,tol:0,ex:"150,000 − 60,000 = 90,000."},
+{type:"num",q:"Bob must cover a €90,000 shortfall by selling his house, now worth only €80,000. Remaining debt (€)?",a:10000,tol:0,ex:"90,000 − 80,000 = 10,000."},
+{type:"mc",q:"Why should policymakers care if MANY people behave like Bob?",opts:["Forced house sales collapse house prices and spread losses across the economy","Because bitcoin is illegal","Because it raises tax revenue"],a:0,ex:"Individual risk becomes systemic."},
+{type:"mc",q:"According to the slides, saving and borrowing are…",opts:["a key part of the economy, allowing investment in the future","always harmful","only relevant for governments"],a:0,ex:"But they can threaten stability in aggregate."},
+{type:"mc",q:"Financial instability is more likely when choices are based on…",opts:["imperfect information or not fully rational behaviour","perfect information","government bonds only"],a:0,ex:"From the slide ‘Lessons on leverage’."}])},
+/* 5 */
+{title:{hu:"A válság előtt: laissez-faire, a „száguldó húszas évek” és az 1929-es krach",en:"Before the crisis: laissez-faire, the Roaring Twenties and the 1929 crash"},
+body:{
+hu:`<h4>Miért fontos a történelem?</h4>
+<ol><li>A modern gazdaságpolitika nagy része a <b>nagy gazdasági világválság</b> tanulságaiból született.</li>
+<li>Különösen a <b>keynesi közgazdaságtan</b> és a <b>pénzügyi piacokra vonatkozó politika</b>.</li>
+<li>A <b>2007–2008-as globális pénzügyi válságban</b> ezek közül sok politika „akcióba lépett”.</li></ol>
+<p>(Az előadás Maddison (2020) hosszú távú GDP-adataival mutatja, hogy a növekedés története nem egyenletes: nagy visszaesések szakítják meg.)</p>
+<h4>Gazdaságpolitika a válság előtt: laissez-faire</h4>
+<ul><li>Az uralkodó nézet a <b>„laissez faire”</b> („hagyjátok csinálni”) volt – a 18. századból ered, ma <b>Adam Smith</b>hez kötik (bár a kifejezés nem tőle származik).</li>
+<li>A piacokat <b>békén kell hagyni</b>, az állami beavatkozás csak árthat.</li>
+<li>A szabad piaci tranzakciók <b>„láthatatlan keze”</b> jó eredményhez vezeti a gazdaságot (13. előadás).</li>
+<li>Smith híres gondolata (A nemzetek gazdagsága): nem a mészáros, a sörfőző vagy a pék jóindulatától várjuk vacsoránkat, hanem a <b>saját érdekükhöz</b> való ragaszkodásuktól.</li></ul>
+<h4>Laissez-faire kormányzás az 1920-as években</h4>
+<ul><li>Az <b>üzleti ciklus</b> létezése már ismert volt.</li>
+<li>A kortárs nézet: a gazdaságnak <b>vissza kell térnie az egyensúlyba</b>:
+<ul><li>a <b>béreknek csökkenniük</b> kell, hogy ösztönözzék a foglalkoztatást;</li>
+<li>az <b>áraknak csökkenniük</b> kell, hogy ösztönözzék a vásárlást;</li>
+<li>a ciklus magától visszafordul;</li>
+<li>a fellendülés túlzásait „ki kell hagyni futni”.</li></ul></li>
+<li>Ez korábbi ciklusokra illett – <b>de ezúttal más volt…</b></li></ul>
+<h4>Előjáték: az amerikai „száguldó húszas évek”</h4>
+<ul><li>Az amerikai gazdaság a húszas évek elejétől <b>fellendült</b>; megjelent a <b>tömegfogyasztás</b>.</li>
+<li>A <b>Ford T-modell</b> elérhetővé tette az autót az átlagembernek; kulturálisan a <b>jazz</b> erősítette az „új korszak” érzését.</li>
+<li>Ekkor vált Amerika a világ <b>vitathatatlan gazdasági nagyhatalmává</b>.</li></ul>
+<h4>Indító szikra: a Wall Street-i krach</h4>
+<ul><li>Az amerikai tőzsde látványos ütemben nőtt – a <b>tőkeáttétel</b> (hitelből vett részvények) hajtotta (lásd 3. blokk).</li>
+<li><b>1929. október 24.</b> („fekete csütörtök”): a piac összeomlik.</li>
+<li>Önmagát erősítő ciklus: a bankok <b>visszahívják a hiteleket</b> → vállalatok és magánszemélyek <b>újabb pozíciókat kénytelenek eladni</b> → további árzuhanás → …</li></ul>
+<div class="note">Kapcsolat az előző blokkokkal: ez pontosan a <b>kényszereladási spirál</b> – a tőkeáttétel „csodája” visszafelé.</div>`,
+en:`<h4>Why history matters</h4>
+<ol><li>Much of modern economic policy was developed from lessons learned during the <b>Great Depression</b>.</li>
+<li>Particularly the growth of <b>Keynesian economics</b> and <b>policy towards financial markets</b>.</li>
+<li>The <b>2007–2008 Global Financial Crisis</b> saw many of those policies in action.</li></ol>
+<p>(The slides use Maddison (2020) long-run GDP data to show that growth is not smooth: it is interrupted by large downturns.)</p>
+<h4>Economic policy before the Great Depression: laissez-faire</h4>
+<ul><li>The prevailing view was <b>“laissez faire”</b> (“let it be”) – it originated in the 18th century and is now associated with <b>Adam Smith</b> (though it was not his term).</li>
+<li>Markets should be <b>left alone</b>; government intervention could only harm.</li>
+<li>The <b>“invisible hand”</b> of free-market transactions guides the economy to a beneficial outcome (Lecture 13).</li>
+<li>Smith’s famous point (The Wealth of Nations): we expect our dinner not from the benevolence of the butcher, brewer or baker, but from their regard to their <b>own interest</b>.</li></ul>
+<h4>Laissez-faire governance in the 1920s</h4>
+<ul><li>The <b>business cycle</b> was well known.</li>
+<li>The prevailing view: the economy needed to <b>return to equilibrium</b>:
+<ul><li><b>wages needed to fall</b> to stimulate hiring;</li>
+<li><b>prices needed to fall</b> to stimulate purchases;</li>
+<li>the cycle would turn by itself;</li>
+<li>the exuberance of the upturn had to be allowed to unravel.</li></ul></li>
+<li>This seemed to fit previous cycles – <b>but this time was different…</b></li></ul>
+<h4>Prelude: the American “Roaring Twenties”</h4>
+<ul><li>The US economy <b>boomed</b> from the early 1920s; <b>mass consumerism</b> rose.</li>
+<li>The <b>Model T Ford</b> made cars accessible to ordinary people; culturally, <b>jazz</b> added to the sense of a buoyant new era.</li>
+<li>America emerged as the <b>undisputed global economic power</b>.</li></ul>
+<h4>Kick-start: the Wall Street Crash</h4>
+<ul><li>The US stock market grew at a spectacular rate – fuelled by <b>leverage</b> (buying shares with debt; see block 3).</li>
+<li><b>24 October 1929</b> (“Black Thursday”): the market comes crashing down.</li>
+<li>A self-perpetuating cycle: banks <b>call in loans</b> → businesses and individuals must <b>liquidate more positions</b> → prices fall further → …</li></ul>
+<div class="note">Link to earlier blocks: this is exactly the <b>fire-sale spiral</b> – the miracle of leverage in reverse.</div>`},
+terms:[
+{en:"Laissez-faire",hu:"laissez-faire („hagyjátok csinálni”)",def_hu:"Az a nézet, hogy az állam ne avatkozzon be a piacokba.",def_en:"The view that government should not intervene in markets."},
+{en:"Invisible hand",hu:"láthatatlan kéz",def_hu:"Smith metaforája: az önérdek a piacon közjót eredményez.",def_en:"Smith’s metaphor: self-interest in markets produces social good."},
+{en:"Business cycle",hu:"üzleti (konjunktúra-) ciklus",def_hu:"A gazdasági aktivitás ismétlődő fellendülése és visszaesése.",def_en:"Recurring expansions and contractions of economic activity."},
+{en:"Stock market crash",hu:"tőzsdekrach",def_hu:"A részvényárak hirtelen, nagymértékű zuhanása.",def_en:"A sudden, large fall in share prices."},
+{en:"Call in a loan",hu:"hitelt visszahív / felmond",def_hu:"A bank azonnali visszafizetést követel.",def_en:"The bank demands immediate repayment."}],
+quiz:c18Q([
+{type:"mc",q:"What was the dominant economic-policy view before the Great Depression?",opts:["Laissez-faire","Keynesian demand management","Central planning"],a:0,ex:"Markets should be left alone."},
+{type:"mc",q:"In the 1920s view, how should a downturn be resolved?",opts:["Wages and prices fall until the economy returns to equilibrium","The government borrows and spends heavily","The central bank buys bank assets"],a:0,ex:"Let the cycle unravel."},
+{type:"text",q:"On which date did 'Black Thursday' occur? (day month year, e.g. 24 October 1929)",a:["24 October 1929","october 24, 1929","24 oct 1929","october 24 1929","24/10/1929","1929-10-24"],ex:"24 October 1929."},
+{type:"mc",q:"What fuelled the stock-market boom of the 1920s according to the slides?",opts:["Leverage – people relying on debt to invest","Higher taxes","Deposit insurance"],a:0,ex:"Borrowed money pushed prices up."},
+{type:"mc",q:"After the crash, banks called in loans, which…",opts:["forced more asset sales and further price falls","raised share prices","ended the crisis immediately"],a:0,ex:"A self-perpetuating cycle."},
+{type:"mc",q:"The term ‘laissez-faire’ is commonly associated with…",opts:["Adam Smith (though not his term)","John Maynard Keynes","Irving Fisher"],a:0,ex:"From the slides."}])},
+/* 6 */
+{title:{hu:"A nagy gazdasági világválság: miért nem állt helyre az egyensúly?",en:"The Great Depression: why wasn’t equilibrium restored?"},
+body:{
+hu:`<h4>A válság terjedése</h4>
+<ul><li>Az amerikai gazdaság a tőzsdével együtt omlott össze: 1929 utolsó három hónapjában az <b>ipari termelés 10%-kal esett</b>.</li>
+<li>A hatás gyorsan <b>világszerte</b> terjedt: az amerikai termelés visszaesése összeomlasztotta a <b>nyersanyagok</b> iránti keresletet; az amerikai tőkét <b>kivonták Európából</b>, hogy otthon adósságot törlesszenek.</li>
+<li>A <b>tömeges munkanélküliség</b> új jelenség volt – gazdasági és <b>kulturális</b> esemény is (Orwell, The Road to Wigan Pier: a fiatal bányászok és textilmunkások „csapdába esett állatként” nézték sorsukat, nem értették, miért nem dolgozhatnak többé). Az USA-ban a munkanélküliség 1933-ra kb. 25% körül tetőzött.</li></ul>
+<h4>Miért nem állt helyre az egyensúly? – négy ok</h4>
+<p><b>1. Ragadós bérek és árak.</b> A laissez-faire elmélet alkalmazkodást várt, de a bérek és árak „ragadóssá” váltak: egy korabeli felmérés szerint az amerikai cégek <b>kétharmada nem csökkentette</b> a nominálbér-skáláját 1929 decembere és 1932 között (Bordo et al., 2000). A <b>szakszervezetek</b> erősödése is nehezítette a bércsökkentést. Mivel az árak estek, a <b>reálbérek nőttek</b> → a munka drágult → kevesebb felvétel.</p>
+<div class="calc">Reálbér = nominálbér / árszint. Ha a nominálbér marad 100, az árszint 100-ról 80-ra esik: reálbér = 100/0,8 = <b>125</b> → a munkáltató számára a munka 25%-kal drágult.</div>
+<p><b>2. Adósságdefláció és tőkeáttétel (Irving Fisher).</b> A hitelciklus okozza az üzleti ciklust. Az 1920-as években gyorsan nőtt a hitelezés és a <b>részletfizetés</b>. A krach után a fogyasztók elmaradtak a törlesztéssel → <b>csökkenteniük kellett</b> fogyasztásukat és beruházásaikat → az árak tovább estek. 1934 elejére egy átlagos amerikai városban a jelzáloghitelesek <b>több mint 1/3-a</b> elmaradásban volt; a farmok végrehajtása a normál szint <b>10–20-szorosa</b> volt.</p>
+<div class="calc">Miért rossz a defláció az adósnak? 1000 $ adósság, 10% defláció → az adósság <b>reálértéke</b> 1000/0,9 ≈ <b>1111 $</b> (mai áron) – nominálisan ugyanannyi, de nehezebb visszafizetni, mert a jövedelmek és árak estek.</div>
+<p><b>3. A pénzügyi rendszer összeomlása.</b> <b>Bankok ezrei</b> mentek csődbe, részben valós okokból, részben <b>pánik</b> miatt (bankroham!). A bankok, hogy megnyugtassák betéteseiket, <b>kevésbé hiteleztek</b> → kisvállalkozások hitel nélkül maradtak → kisebb kereslet, pesszimizmus.</p>
+<p><b>4. Protekcionizmus.</b> Az 1930-as <b>Smoot–Hawley vámtörvény</b> kb. <b>900</b> amerikai importvámot emelt (több mint <b>1000 közgazdász</b> petíciót írt ellene); a vámköteles termékek átlagos vámja <b>40%-ról 48%-ra</b> nőtt. Más országok is vámokat és kvótákat vezettek be („szemet szemért”) → a <b>világkereskedelem összezsugorodott</b>.</p>
+<p><b>És…</b> a Federal Reserve <b>1929-ben kamatot emelt</b>!</p>
+${c18adas("hu","gd")}
+<div class="note"><b>Összefoglalás:</b> összeomlott az aggregált kereslet és a hitelhez jutás; az emberek munka nélkül maradtak, elvesztették megtakarításaikat és eladósodtak; sok cég (főleg farm) csődbe ment; a világgazdaság zsugorodása az exportkeresletet is csökkentette; a jövővel kapcsolatos pesszimizmus és a hitelhiány megfojtotta a beruházást. A keresleti sokk jó kiindulópont, de <b>nem teljes magyarázat</b>.</div>`,
+en:`<h4>How the crisis spread</h4>
+<ul><li>The US economy crashed together with the market: in the last three months of 1929 <b>industrial production fell 10%</b>.</li>
+<li>The effects quickly spread <b>worldwide</b>: falling US production collapsed demand for <b>commodities</b>; American capital was <b>withdrawn from Europe</b> to repay debts at home.</li>
+<li><b>Mass unemployment</b> was new – an economic and <b>cultural</b> event (Orwell, The Road to Wigan Pier: young miners and cotton workers stared at their fate like animals in a trap, unable to understand why they could not work again). US unemployment peaked around 25% in 1933.</li></ul>
+<h4>Why was equilibrium not restored? – four reasons</h4>
+<p><b>1. Sticky wages and prices.</b> Laissez-faire theory expected adjustment, but wages and prices had become “sticky”: a contemporary survey showed <b>two-thirds</b> of US firms did <b>not</b> adjust nominal wage scales from December 1929 to 1932 (Bordo et al., 2000). The rise of <b>trade unions</b> also made cutting wages harder. With prices falling, <b>real wages rose</b> → labour became more expensive → less hiring.</p>
+<div class="calc">Real wage = nominal wage / price level. Nominal wage stays at 100, price level falls from 100 to 80: real wage = 100/0.8 = <b>125</b> → labour is 25% more expensive for employers.</div>
+<p><b>2. Debt deflation and leverage (Irving Fisher).</b> The credit cycle causes the business cycle. The 1920s saw rapid growth of lending and <b>hire-purchase</b>. After the crash consumers fell behind on debts → had to <b>cut</b> consumption and investment → prices fell further. By early 1934 <b>over 1/3</b> of mortgage holders in the average US city were behind on payments; farm foreclosures ran at <b>10–20 times</b> the normal rate.</p>
+<div class="calc">Why is deflation bad for debtors? $1,000 debt, 10% deflation → the <b>real value</b> of the debt is 1,000/0.9 ≈ <b>$1,111</b> in today’s prices – the same in nominal terms, but harder to repay because incomes and prices have fallen.</div>
+<p><b>3. Collapse of the financial system.</b> <b>Thousands of banks</b> failed, for a mix of fundamental reasons and <b>panics</b> (bank runs!). To reassure depositors, banks <b>lent less</b> → small businesses lacked credit → less demand, more pessimism.</p>
+<p><b>4. Protectionism.</b> The 1930 <b>Smoot–Hawley tariff</b> raised around <b>900</b> US import duties (opposed by a petition of over <b>1,000 economists</b>); the average rate on dutiable goods rose from <b>40% to 48%</b>. Other countries retaliated with tariffs and quotas (tit-for-tat) → <b>world trade shrank</b>.</p>
+<p><b>And…</b> the Federal Reserve <b>raised interest rates in 1929</b>!</p>
+${c18adas("en","gd")}
+<div class="note"><b>Summary:</b> a collapse in aggregate demand and in the availability of credit; people out of work, savings lost, indebted; many firms (especially farms) bankrupt; a shrinking world economy lowered export demand; pessimism and scarce credit killed investment. A demand shock is a useful starting point, <b>not a complete explanation</b>.</div>`},
+terms:[
+{en:"Great Depression",hu:"nagy gazdasági világválság",def_hu:"Az 1929–1930-as évek mély, világméretű gazdasági válsága.",def_en:"The deep worldwide economic crisis of 1929–1930s."},
+{en:"Sticky wages",hu:"ragadós bérek",def_hu:"Bérek, amelyek nem csökkennek gyorsan visszaesés idején.",def_en:"Wages that do not fall quickly in a downturn."},
+{en:"Real wage",hu:"reálbér",def_hu:"Nominálbér osztva az árszinttel.",def_en:"Nominal wage divided by the price level."},
+{en:"Debt deflation",hu:"adósságdefláció",def_hu:"Árszintesés, amely növeli az adósság reálterhét, és tovább csökkenti a keresletet.",def_en:"Falling prices raise the real burden of debt and further depress demand."},
+{en:"Foreclosure",hu:"végrehajtás (jelzálog)",def_hu:"A hitelező lefoglalja a fedezetet (házat, farmot).",def_en:"The lender seizes the collateral (house, farm)."},
+{en:"Protectionism",hu:"protekcionizmus",def_hu:"A hazai termelők védelme vámokkal, kvótákkal.",def_en:"Protecting domestic producers with tariffs and quotas."}],
+quiz:c18Q([
+{type:"num",q:"By how much did US industrial production fall in the last three months of 1929 (%)?",a:10,tol:0,ex:"10%."},
+{type:"mc",q:"What share of US firms did NOT cut nominal wage scales 1929–1932 (Bordo et al.)?",opts:["About two-thirds","About one-tenth","None"],a:0,ex:"Wages were sticky."},
+{type:"num",q:"Nominal wage stays at 100 while the price level falls from 100 to 80. What is the real wage (index)?",a:125,tol:0,ex:"100/0.8 = 125."},
+{type:"mc",q:"Irving Fisher’s explanation of the Depression emphasised…",opts:["debt deflation – the credit cycle drives the business cycle","sticky prices from trade unions","Smith’s invisible hand"],a:0,ex:"Indebted consumers cut spending; prices fall further."},
+{type:"num",q:"Smoot–Hawley raised the average tariff on dutiable goods from 40% to what (%)?",a:48,tol:0,ex:"40% → 48%."},
+{type:"mc",q:"In the AD–AS model, the Great Depression is shown as…",opts:["AD shifting left: lower output and lower prices","SRAS shifting left: lower output and higher prices","LRAS shifting right"],a:0,ex:"A negative demand shock with deflation."},
+{type:"mc",q:"What did the Federal Reserve do in 1929?",opts:["Raised interest rates","Introduced quantitative easing","Introduced deposit insurance"],a:0,ex:"Tightening at the worst time."}])},
+/* 7 */
+{title:{hu:"Keynes, a multiplikátor és a New Deal – és az alternatívák",en:"Keynes, the multiplier and the New Deal – and the alternatives"},
+body:{
+hu:`<h4>Keynesi közgazdaságtan</h4>
+<ul><li><b>John Maynard Keynes</b> bírálta a versailles-i békeszerződést és az <b>aranystandardot</b>; fő műve: <i>A foglalkoztatás, a kamat és a pénz általános elmélete</i> (1936).</li>
+<li><b>Kulcsgondolat:</b> a beruházás nemcsak a mai áraktól függ, hanem a <b>jövőre vonatkozó várakozásoktól</b> is.
+<ul><li>Ha a cégek jövőbeli depresszióra számítanak, <b>nem fektetnek be</b>, akármilyen alacsony a bér vagy a tőke ára.</li>
+<li>Ez egy <b>koordinációs kudarc</b> → a gazdaság olyan <b>csapdába</b> eshet, amelyből magától nem jut ki.</li></ul></li>
+<li><b>Keynes válasza:</b> az állam <b>vegyen fel hitelt és költsön sokat</b>, hogy kilábaljon a recesszióból. Az aggregált kereslet élénkítése a beruházók <b>várakozásait is javítja</b>.</li>
+<li>A gyakorlatban a két világháború között ezt nem alkalmazták közvetlenül (kevés deficitből finanszírozott költés, inkább monetáris politika); a keynesi gondolatok a <b>II. világháború után</b> váltak uralkodóvá.</li></ul>
+<h4>Ismétlés: keresletmenedzsment</h4>
+<div class="calc"><b>Y = C + I + G + X − M</b><br>
+Ha C ↓ (pesszimizmus, többet takarítanak meg) → Y esne → az állam <b>G növelésével</b> (vagy C és I ösztönzésével) betöltheti a rést.</div>
+<h4>A multiplikátorhatás</h4>
+<p>Keynes szerint az állami költésnek <b>multiplikátorhatása</b> lehet: ha az állam 1 $-t költ, az további költést indít el, így az aggregált keresletre gyakorolt teljes hatás <b>több mint 1 $</b>.</p>
+<p>Pl. az állam 100 $-t fizet valakinek egy híd építéséért; ő ennek egy részét elkölti; aki eladott neki, az is elkölti a bevétele egy részét, és így tovább. A multiplikátor nagysága azon múlik, mennyit <b>költenek</b>, illetve <b>takarítanak meg</b> az emberek a kapott pénzből.</p>
+<div class="calc">Kiegészítő képlet (az előadás nem írja fel, de így számolható):<br>
+<b>MPC</b> = fogyasztási határhajlandóság (a plusz jövedelem elköltött hányada).<br>
+Keynesi multiplikátor = <b>1 / (1 − MPC)</b><br>
+MPC = 0,8 → 100 + 80 + 64 + 51,2 + … = 100 / (1 − 0,8) = <b>500 $</b> → multiplikátor = <b>5</b>.<br>
+MPC = 0,5 → multiplikátor = 1/0,5 = <b>2</b> → 100 $ költés összesen 200 $ keresletet hoz.</div>
+<ul><li>Erős érv az állami költés mellett, ha a gazdaságban <b>szabad kapacitás</b> van.</li>
+<li>Sok <b>vita</b> van a multiplikátor nagyságáról, sőt arról is, hogy egyáltalán létezik-e.</li></ul>
+<div class="note">Ne keverd össze: a <b>pénzmultiplikátor</b> (1/tartalékráta, 1. blokk) a bankrendszer pénzteremtése; a <b>keynesi multiplikátor</b> (1/(1−MPC)) az állami költés keresleti hatása. Logikájuk hasonló: mindkettő mértani sor.</div>
+<h4>A New Deal (USA, Roosevelt): az állam szerepének bővülése</h4>
+<ul><li><b>1933 – Banking Act</b>: <b>betétbiztosítás</b>.</li>
+<li><b>1933 – National Industrial Recovery Act</b>: Közmunka-hivatal (Public Works Administration); jobb munkakörülmények és <b>minimálbér</b>; a szakszervezetek felhatalmazása a tárgyalásra; a trösztellenes szabályok lazítása.</li>
+<li><b>1935 – Social Security Act</b>: <b>öregségi nyugdíj</b>, az államoknak kötelező munkanélküli-biztosítás.</li>
+<li>Különféle „ábécé-ügynökségek” a farmerek és háztulajdonosok csőd elleni védelmére.</li></ul>
+<p><b>Sikeres volt-e?</b> A kutatások szerint eddig: <b>növelte a jövedelmeket</b>, de <b>nem volt nagy multiplikátorhatása</b>; némileg nőtt a tartós fogyasztási cikkek vásárlása; <b>kedvező hatás a bűnözésre és a halálozásra</b>; <b>nincs bizonyíték</b> a magánszektorbeli foglalkoztatásra gyakorolt hatásra. Gyakran érvelnek úgy, hogy inkább a <b>fegyverkezés</b> adta a szükséges keresleti sokkot.</p>
+<h4>Alternatívák a kapitalista kereten kívül</h4>
+<table class="t"><tr><th></th><th>Náci Németország</th><th>Szovjetunió</th></tr>
+<tr><td>Módszer</td><td>Munkahelyteremtés: 0,5 millió munkahely fiataloknak munkaprogramokkal, bértámogatással; infrastruktúra (autópályák) és fegyverkezés</td><td>„Nagy lökés” iparosítás, tervgazdaság</td></tr>
+<tr><td>Számok</td><td>Munkanélküliség 1938-ban 3% (UK: 13%); állami részarány a GDP-ben 16% → 23% (1929–34)</td><td>Acéltermelés négyszereződött; városi munkaerő 11,3 m → 22,8 m (1932) → 39 m (1939); ipari munkások aránya 8% → 26%</td></tr>
+<tr><td>Ára</td><td>Reálbérek 1938-ban alacsonyabbak, mint 1932-ben; a fogyasztás a nemzeti jövedelem 83%-áról 59%-ra esett</td><td>Az életszínvonal nem nőtt ugyanígy</td></tr></table>
+<p>A szovjet ipari teljesítmény <b>kihívást</b> jelentett a kapitalista termelési módnak: hogyan lehet egy tervgazdaság rosszabb, mint egy terv nélküli?</p>`,
+en:`<h4>Keynesian economics</h4>
+<ul><li><b>John Maynard Keynes</b> criticised the Treaty of Versailles and the <b>Gold Standard</b>; main work: <i>The General Theory of Employment, Interest and Money</i> (1936).</li>
+<li><b>Key idea:</b> investment depends not only on current prices but also on <b>expectations of the future</b>.
+<ul><li>If firms expect a future depression, they <b>will not invest</b>, whatever the current wage or capital price.</li>
+<li>A <b>coordination failure</b> → economies can fall into a <b>trap</b> they never escape on their own.</li></ul></li>
+<li><b>Keynes’s answer:</b> government should <b>borrow and spend heavily</b> to escape recessions. Stimulating aggregate demand also raises investors’ <b>expectations</b>.</li>
+<li>In practice governments did not implement this directly between the wars (little deficit spending, more monetary policy); Keynesian ideas became mainstream <b>after WWII</b>.</li></ul>
+<h4>Recap: demand management</h4>
+<div class="calc"><b>Y = C + I + G + X − M</b><br>
+If C ↓ (pessimism, more saving) → Y would fall → government can fill the gap by <b>raising G</b> (or stimulating C and I).</div>
+<h4>The multiplier effect</h4>
+<p>Keynesian theory says spending can have a <b>multiplier</b> effect: if government spends $1, it triggers further spending, so the total effect on aggregate demand is <b>more than $1</b>.</p>
+<p>E.g. the government pays someone $100 to build a bridge; they spend some of it; the seller spends part of that income, and so on. The size of the multiplier depends on how much people <b>spend</b> versus <b>save</b> out of the money they receive.</p>
+<div class="calc">Supplementary formula (not written on the slides, but this is how it is calculated):<br>
+<b>MPC</b> = marginal propensity to consume (share of extra income spent).<br>
+Keynesian multiplier = <b>1 / (1 − MPC)</b><br>
+MPC = 0.8 → 100 + 80 + 64 + 51.2 + … = 100 / (1 − 0.8) = <b>$500</b> → multiplier = <b>5</b>.<br>
+MPC = 0.5 → multiplier = 1/0.5 = <b>2</b> → $100 of spending creates $200 of demand in total.</div>
+<ul><li>A strong rationale for government spending when there is <b>spare capacity</b>.</li>
+<li>There is much <b>debate</b> about the size of the multiplier, or whether it exists at all.</li></ul>
+<div class="note">Don’t confuse them: the <b>money multiplier</b> (1/reserve ratio, block 1) is about bank money creation; the <b>Keynesian multiplier</b> (1/(1−MPC)) is about the demand effect of spending. Same logic: both are geometric series.</div>
+<h4>The New Deal (USA, Roosevelt): expanding the scope of government</h4>
+<ul><li><b>1933 – Banking Act</b>: <b>deposit insurance</b>.</li>
+<li><b>1933 – National Industrial Recovery Act</b>: Public Works Administration; better working conditions and a <b>minimum wage</b>; trade unions empowered to negotiate; antitrust rules relaxed.</li>
+<li><b>1935 – Social Security Act</b>: <b>old-age pensions</b>, states required to provide unemployment insurance.</li>
+<li>Various “alphabet agencies” to protect farm and home owners from default.</li></ul>
+<p><b>A success?</b> Research so far: <b>stimulated income</b> but <b>no large multiplier effects</b>; some rise in durable-goods consumption; <b>positive effects on crime and mortality</b>; <b>no evidence</b> of effects on private employment. It is often argued that <b>rearmament</b> provided the necessary demand shock instead.</p>
+<h4>Alternatives outside the capitalist mould</h4>
+<table class="t"><tr><th></th><th>Nazi Germany</th><th>Soviet Union</th></tr>
+<tr><td>Method</td><td>Job creation: 0.5 million jobs for young adults via labour schemes and wage subsidies; infrastructure (autobahns) and rearmament</td><td>“Big push” industrialisation, central planning</td></tr>
+<tr><td>Numbers</td><td>Unemployment 3% in 1938 (UK: 13%); government share of GDP 16% → 23% (1929–34)</td><td>Steel output quadrupled; urban labour force 11.3m → 22.8m (1932) → 39m (1939); industrial workers 8% → 26% of the labour force</td></tr>
+<tr><td>Cost</td><td>Real wages in 1938 lower than in 1932; consumption fell from 83% to 59% of national income</td><td>Living standards did not rise in the same way</td></tr></table>
+<p>Soviet industrial output posed a <b>challenge</b> to capitalist production: how could a planned economy be worse than an unplanned one?</p>`},
+terms:[
+{en:"Keynesian economics",hu:"keynesi közgazdaságtan",def_hu:"Az aggregált kereslet állami befolyásolását hangsúlyozó irányzat.",def_en:"The school stressing government management of aggregate demand."},
+{en:"Expectations",hu:"várakozások",def_hu:"A jövőről alkotott elképzelések, amelyek befolyásolják a mai döntéseket.",def_en:"Beliefs about the future that shape decisions today."},
+{en:"Coordination failure",hu:"koordinációs kudarc",def_hu:"Mindenki kivár, ezért rossz egyensúly alakul ki.",def_en:"Everyone holds back, so a bad equilibrium results."},
+{en:"Multiplier (Keynesian)",hu:"(keynesi) multiplikátor",def_hu:"1 egység költés több mint 1 egység keresletet hoz; = 1/(1−MPC).",def_en:"1 unit of spending creates more than 1 unit of demand; = 1/(1−MPC)."},
+{en:"Marginal propensity to consume (MPC)",hu:"fogyasztási határhajlandóság",def_hu:"A plusz jövedelem elköltött hányada.",def_en:"The share of extra income that is spent."},
+{en:"New Deal",hu:"New Deal",def_hu:"Roosevelt 1930-as évekbeli reformcsomagja (betétbiztosítás, közmunka, társadalombiztosítás).",def_en:"Roosevelt’s 1930s reforms (deposit insurance, public works, social security)."}],
+quiz:c18Q([
+{type:"mc",q:"Keynes’s key insight was that investment depends on…",opts:["expectations about the future, not only current prices","current wages only","the gold price only"],a:0,ex:"Pessimism can trap the economy."},
+{type:"mc",q:"Keynes’s policy answer to a recession was…",opts:["government borrowing and spending heavily","cutting wages until equilibrium returns","raising tariffs"],a:0,ex:"Stimulate aggregate demand."},
+{type:"num",q:"MPC = 0.8. What is the Keynesian multiplier?",a:5,tol:0,ex:"1/(1−0.8) = 5."},
+{type:"num",q:"MPC = 0.75. The government spends $100. Total effect on aggregate demand ($)?",a:400,tol:0,ex:"Multiplier 1/0.25 = 4 → 400."},
+{type:"mc",q:"Which 1933 US law introduced deposit insurance?",opts:["The Banking Act","The Social Security Act","The Smoot–Hawley Act"],a:0,ex:"Social Security Act was 1935 (pensions)."},
+{type:"mc",q:"What does research say about the New Deal?",opts:["Raised incomes but no large multiplier and no clear effect on private employment","Created huge multipliers","Had no effect on anything"],a:0,ex:"Positive effects on crime and mortality too."},
+{type:"num",q:"German unemployment in 1938 was 3%. What was UK unemployment (%)?",a:13,tol:0,ex:"13% in the UK."}])},
+/* 8 */
+{title:{hu:"Aranykor, Bretton Woods, stagfláció és a „nagy mérséklődés”",en:"Golden Age, Bretton Woods, stagflation and the Great Moderation"},
+body:{
+hu:`<h4>A háború utáni évek: az „aranykor”</h4>
+<ul><li>A II. világháború után elfogadott volt, hogy <b>nem lehet visszatérni</b> a háború előtti helyzethez.</li>
+<li>Példátlan <b>növekedés és stabilitás</b>: alacsony munkanélküliség, stabil árak, magas növekedés.</li>
+<li>Sok nyugati ország bevezetett bizonyos <b>gazdasági tervezést</b>, de nem ötéves terveket (Hayek, <i>Út a szolgasághoz</i> – figyelmeztetés a tervezés veszélyeire).</li>
+<li>A rendszer alapja a <b>Bretton Woods-i</b> konferencián elfogadott intézményrendszer.</li></ul>
+<h4>A nyugati alternatíva: szociáldemokrácia</h4>
+<ul><li>Az állam gazdasági szerepe jelentősen <b>nőtt</b>. Két fő eszköz: <b>fiskális politika</b> (adók + kiadások) és <b>monetáris politika</b> (kamatok).</li>
+<li>Cél: a ciklus mérséklése – <b>anticiklikus fiskális politika</b> (recesszióban többet költ, fellendülésben kevesebbet).</li>
+<li>Az ipari gazdaság hátrányainak enyhítése: <b>társadalombiztosítás</b> – egészségügy, nyugdíj, munkanélküli-biztosítás. A szociális kiadások hosszú távon tartósan nőttek.</li>
+<li><b>Konszenzus</b> a munka és a tőke között: bérmegállapodások cégek és szakszervezetek között → bér- és profitnövekedés egyszerre (könnyebb gyors növekedés idején…).</li>
+<li>Nemzetközi szinten: együttműködés és intézmények – <b>Világbank, Nemzetközi Valutaalap (IMF)</b>.</li></ul>
+<h4>Bretton Woods: a háború utáni monetáris rendszer</h4>
+<ul><li>A <b>devizaárfolyam</b> egy ország valutájának ára egy másik ország valutájában (pl. 1 $ = 4 egység másik valuta).</li>
+<li>1944-ben <b>44 ország</b> <b>rögzített árfolyamrendszerben</b> állapodott meg:
+<ul><li>az amerikai dollárt az <b>aranyhoz kötötték: 35 $ / uncia</b>;</li>
+<li>a többi valutát a <b>dollárhoz</b> kötötték;</li>
+<li>a kormányok beavatkoztak, hogy az árfolyamok stabilak maradjanak.</li></ul></li>
+<li>Létrehozta az <b>IMF</b>-et és a <b>Világbank</b>ot.</li>
+<li>Előny: a stabil árfolyamok <b>kiszámíthatóbbá tették</b> a nemzetközi kereskedelmet és befektetést → segítették a háború utáni fellendülést.</li></ul>
+<div class="calc">Számpélda: 1 $ = 4 egység (pl. „frank”), 1 uncia arany = 35 $.<br>
+→ 1 uncia arany = 35 · 4 = <b>140 frank</b>. Egy 1000 $-os amerikai gép ára = <b>4000 frank</b> – és ez holnap is ennyi lesz (rögzített árfolyam → nincs árfolyamkockázat).</div>
+<h4>Az aranykor vége: az 1970-es évek</h4>
+<ul><li>A Bretton Woods-i rendszer véget ér, miután az USA gyakorlatilag <b>kilép</b> belőle.</li>
+<li>A nyersanyagárak, főleg az <b>olaj</b> ára gyorsan nő: <b>OPEC-olajársokkok 1973-ban és 1979-ben</b>.</li>
+<li>1974-ben a fogyasztói árak: USA <b>+12%</b>, Franciaország <b>+14%</b>, Nagy-Britannia <b>+16%</b>, Japán <b>+23%</b>.</li>
+<li>Az 1930-as évek óta a legmélyebb recesszió: nő a munkanélküliség, esik az ipari termelés → <b>„stagfláció”</b> (stagnálás + infláció); felbomlik a konszenzus, a szakszervezetek mozgósítanak.</li></ul>
+${c18adas("hu","stag")}
+<div class="note"><b>Miért nehéz a stagfláció?</b> (az előadás vitakérdése) Ha az állam <b>növeli az AD-t</b>, a kibocsátás visszatér Y* felé, de az árszint <b>még tovább nő</b> (több infláció). Ha <b>csökkenti az AD-t</b>, az infláció mérséklődik, de a kibocsátás <b>még jobban esik</b> (nagyobb munkanélküliség). A keresletmenedzsment itt <b>dilemmával</b> néz szembe – ez vezetett a kínálati oldali politikák felé.</div>
+<h4>A „nagy mérséklődés” (Great Moderation)</h4>
+<ul><li>Elfordulás a keynesi keresletmenedzsmenttől a gazdaság <b>kínálati oldalára</b> összpontosító politika felé.</li>
+<li>A munkavállalók <b>alkuerejének korlátozása</b> (gyengébb szakszervezetek, szigorúbb munkanélküli-politika); a kormányok már nem annyira elkötelezettek a <b>teljes foglalkoztatás</b> mellett.</li>
+<li><b>Adócsökkentés</b> a beruházás és vállalkozás ösztönzésére; nyitás a <b>globális piacok</b> felé; az ipar (köztük a <b>pénzügyek</b>) <b>deregulációja</b>.</li>
+<li>A <b>központi bankok függetlenné</b> váltak, az <b>infláció kordában tartása</b> lett a feladatuk (az előadás ábrája: a függetlenebb jegybankú országokban alacsonyabb az átlagos infláció).</li>
+<li>Eredmény: alacsony infláció és egyenletes – ha nem is nagy – növekedés.</li></ul>`,
+en:`<h4>The postwar years: the “Golden Age”</h4>
+<ul><li>After WWII it was accepted that there could be <b>no return</b> to the prewar situation.</li>
+<li>Unprecedented <b>growth and stability</b>: low unemployment, stable prices, high growth.</li>
+<li>Many Western countries phased in some <b>economic planning</b>, without going as far as five-year plans (Hayek, <i>The Road to Serfdom</i> – a warning about planning).</li>
+<li>Built around institutions agreed at the <b>Bretton Woods</b> conference.</li></ul>
+<h4>The Western alternative: social democracy</h4>
+<ul><li>Government’s role in the economy <b>grew</b> significantly. Two main tools: <b>fiscal policy</b> (taxes + spending) and <b>monetary policy</b> (interest rates).</li>
+<li>Aim: moderate the cycle – <b>countercyclical fiscal policy</b> (spend more in recessions, less in booms).</li>
+<li>Mitigate the downsides of an industrial economy: <b>social insurance</b> – health care, pensions, unemployment insurance. Social spending grew over the long run.</li>
+<li><b>Consensus</b> between labour and capital: wage bargaining between firms and trade unions → both wages and profits grew (easier in an era of growth…).</li>
+<li>Internationally: cooperation and institutions – the <b>World Bank and the IMF</b>.</li></ul>
+<h4>Bretton Woods: the postwar monetary system</h4>
+<ul><li>An <b>exchange rate</b> is the price of one country’s currency in another country’s currency (e.g. $1 = 4 units of another currency).</li>
+<li>In 1944, <b>44 countries</b> agreed a system of <b>fixed exchange rates</b>:
+<ul><li>the US dollar was tied to <b>gold at $35 per ounce</b>;</li>
+<li>other currencies were tied to the <b>dollar</b>;</li>
+<li>governments intervened to keep rates stable.</li></ul></li>
+<li>It established the <b>IMF</b> and the <b>World Bank</b>.</li>
+<li>Benefit: stable exchange rates made trade and investment <b>more predictable</b>, supporting postwar recovery.</li></ul>
+<div class="calc">Worked example: $1 = 4 units (say “francs”), 1 ounce of gold = $35.<br>
+→ 1 ounce of gold = 35 · 4 = <b>140 francs</b>. A $1,000 American machine costs <b>4,000 francs</b> – and will cost the same tomorrow (fixed rate → no exchange-rate risk).</div>
+<h4>The end of the Golden Age: the 1970s</h4>
+<ul><li>The Bretton Woods system ends after the US effectively <b>withdraws</b>.</li>
+<li>Commodity prices, especially <b>oil</b>, rise rapidly: <b>OPEC oil shocks in 1973 and 1979</b>.</li>
+<li>In 1974 consumer prices rose <b>12%</b> in the US, <b>14%</b> in France, <b>16%</b> in Britain, <b>23%</b> in Japan.</li>
+<li>The deepest recession since the 1930s: unemployment rises, industrial output falls → <b>“stagflation”</b> (stagnation + inflation); consensus breaks down and unions mobilise.</li></ul>
+${c18adas("en","stag")}
+<div class="note"><b>Why is stagflation hard?</b> (the slides’ discussion question) If government <b>boosts AD</b>, output returns towards Y* but the price level rises <b>even more</b> (more inflation). If it <b>reduces AD</b>, inflation eases but output falls <b>even further</b> (more unemployment). Demand management faces a <b>dilemma</b> – which pushed policy towards the supply side.</div>
+<h4>The Great Moderation</h4>
+<ul><li>A move away from Keynesian demand management towards policy focused on the <b>supply side</b>.</li>
+<li><b>Restricting workers’ bargaining power</b> (weaker unions, stricter unemployment policies); governments less committed to <b>full employment</b>.</li>
+<li><b>Tax cuts</b> to stimulate investment and entrepreneurship; opening to <b>global markets</b>; <b>deregulation</b> of industry (including <b>finance</b>).</li>
+<li><b>Central banks made independent</b>, with a mandate to <b>control inflation</b> (the slides’ chart: countries with more independent central banks have lower average inflation).</li>
+<li>Result: low inflation and consistent – if not huge – growth.</li></ul>`},
+terms:[
+{en:"Golden Age",hu:"aranykor",def_hu:"A II. világháború utáni gyors, stabil növekedés időszaka (kb. 1950–1973).",def_en:"The period of rapid, stable postwar growth (c. 1950–1973)."},
+{en:"Countercyclical policy",hu:"anticiklikus politika",def_hu:"Recesszióban élénkít, fellendülésben fékez.",def_en:"Stimulates in recessions, restrains in booms."},
+{en:"Exchange rate",hu:"devizaárfolyam",def_hu:"Egy valuta ára egy másik valutában.",def_en:"The price of one currency in terms of another."},
+{en:"Fixed exchange rate",hu:"rögzített árfolyam",def_hu:"Az állam által adott szinten tartott árfolyam.",def_en:"A rate held at a set level by government."},
+{en:"Stagflation",hu:"stagfláció",def_hu:"Recesszió (stagnálás) és magas infláció egyszerre.",def_en:"Recession (stagnation) and high inflation at the same time."},
+{en:"Supply shock",hu:"kínálati sokk",def_hu:"A termelési költségeket érintő hirtelen változás; az SRAS-t tolja el.",def_en:"A sudden change in production costs that shifts SRAS."},
+{en:"Central bank independence",hu:"jegybanki függetlenség",def_hu:"A jegybank a kormánytól függetlenül dönt a kamatról.",def_en:"The central bank sets interest rates independently of government."}],
+quiz:c18Q([
+{type:"num",q:"Under Bretton Woods, the US dollar was tied to gold at how many dollars per ounce?",a:35,tol:0,ex:"$35 per ounce."},
+{type:"num",q:"$1 = 4 francs and gold is $35/oz. What is one ounce of gold in francs?",a:140,tol:0,ex:"35 · 4 = 140."},
+{type:"num",q:"How many countries agreed to the Bretton Woods system in 1944?",a:44,tol:0,ex:"44 countries."},
+{type:"num",q:"Japanese consumer prices rose by how much in 1974 (%)?",a:23,tol:0,ex:"US 12, France 14, Britain 16, Japan 23."},
+{type:"mc",q:"An oil price shock is shown in the AD–AS model as…",opts:["SRAS shifting left/up: lower output, higher prices","AD shifting left: lower output, lower prices","LRAS shifting right"],a:0,ex:"Stagflation."},
+{type:"mc",q:"If government boosts AD during stagflation…",opts:["output recovers but inflation rises further","inflation falls and output rises","nothing happens"],a:0,ex:"The policy dilemma of stagflation."},
+{type:"mc",q:"Which was a feature of the Great Moderation?",opts:["Independent central banks targeting inflation","Fixed exchange rates tied to gold","Five-year plans"],a:0,ex:"Plus deregulation, tax cuts, weaker unions."}])},
+/* 9 */
+{title:{hu:"A 2008-as globális pénzügyi válság és a válságkezelés – összefoglalás",en:"The 2008 Global Financial Crisis and the policy response – summary"},
+body:{
+hu:`<h4>A globális pénzügyi válság (GFC)</h4>
+<ul><li>2008–09: a világgazdaság <b>legnagyobb visszaesése</b> a nagy gazdasági világválság óta („<b>nagy recesszió</b>”).</li>
+<li>Pénzügyi válság váltotta ki, ami a <b>magas eladósodottság</b> és a <b>kockázatos banki hitelezés</b> következménye volt.</li>
+<li>Az amerikai <b>lakásárak 2007 végén esni kezdtek</b> → fékezték a növekedést.</li>
+<li>Kiderült, hogy a bankok erősen ki vannak téve a lakásokhoz kötődő adósságoknak – különösen az alacsony értékű, <b>„subprime”</b> (gyenge adósoknak nyújtott) hiteleknek.</li>
+<li>A bankok sok <b>bonyolult, nem jól értett</b> eszközbe fektettek, amelyeket azért tartottak biztonságosnak, mert „a lakásárak mindig emelkednek”.</li>
+<li>A lakáspiaci összeomlás <b>pénzügyi válsággá</b> vált, amikor a bankok rájöttek, hogy eszközeik értéke zuhan.</li></ul>
+<h4>Miért lett ilyen súlyos?</h4>
+<ul><li>Az eszközök <b>bonyolultsága</b> rontott a helyzeten: <b>senki sem tudta</b>, ki fizetőképes és ki nem (aszimmetrikus információ – 13. előadás!).</li>
+<li><b>Hitelszűke (credit crunch)</b>: a bankok nem hiteleznek (egymásnak sem).</li>
+<li>Az emberek nem bíznak a bankokban → <b>bankrohamok</b>.</li>
+<li>Visszacsatolás: a betétesek kérik a pénzüket → <b>kényszereladások</b> → árak esnek → még kisebb bizalom → …</li></ul>
+<div class="note">Minden elem ismerős az előadásból: <b>tőkeáttétel</b> (3. blokk), <b>kényszereladási spirál</b> (3–4. blokk), <b>bankroham mint önbeteljesítő jóslat</b> (2. blokk), <b>erkölcsi kockázat</b> és <b>dereguláció</b> (8. blokk).</div>
+<h4>Válságkezelés</h4>
+<p>Az államoknak <b>közbe kellett lépniük</b> a bankok megmentéséért. A bankrohamok megelőzésére:</p>
+<ul><li><b>megemelték a betétbiztosítást</b> (a betétesek megnyugtatására);</li>
+<li><b>tőkét injektáltak</b> a bankokba;</li>
+<li><b>fiskális ösztönzést</b> alkalmaztak (keynesi keresletmenedzsment).</li></ul>
+<h4>Mennyiségi lazítás (quantitative easing, QE)</h4>
+<ul><li>Probléma: hogyan használható a monetáris politika, ha a kamat már <b>nulla</b>? Senki sem akar hitelt felvenni semmilyen áron → <b>likviditási csapda</b>.</li>
+<li>A QE alternatívát kínál: a jegybank <b>közvetlenül megvásárolja a bankok eszközeit</b> (pl. kötvényeket).</li>
+<li>Ez biztosítja, hogy a bankoknak legyenek <b>elérhető (likvid) eszközeik</b>.</li>
+<li>Stabilizálja a rendszert, mert <b>megmutatja, hogy az állam a pénzügyi rendszer mögött áll</b>.</li></ul>
+<div class="calc">Egyszerű példa: egy banknak 100 milliárd € kötvénye van, amit pánikban senki nem venne meg. A jegybank megveszi 100 milliárdért → a bank kötvény helyett <b>100 milliárd € pénzt (tartalékot)</b> tart → ki tudja fizetni a betéteseket, és hitelezhet → megszakad a kényszereladási spirál.</div>
+<h4>Összefoglalás</h4>
+<table class="t"><tr><th>Korszak</th><th>Uralkodó nézet / politika</th><th>Eredmény</th></tr>
+<tr><td>1920-as évek</td><td>Laissez-faire</td><td>Fellendülés, tőkeáttétel, 1929-es krach</td></tr>
+<tr><td>1929–1930-as évek</td><td>Kezdetben kivárás, kamatemelés, vámok; majd New Deal</td><td>Nagy gazdasági világválság, tömeges munkanélküliség</td></tr>
+<tr><td>1945–1973</td><td>Keynesi keresletmenedzsment, szociáldemokrácia, Bretton Woods</td><td>„Aranykor”: magas növekedés, alacsony munkanélküliség</td></tr>
+<tr><td>1970-es évek</td><td>Olajsokkok, Bretton Woods vége</td><td>Stagfláció</td></tr>
+<tr><td>1980–2007</td><td>Kínálati oldal, dereguláció, független jegybankok</td><td>„Nagy mérséklődés”: alacsony infláció</td></tr>
+<tr><td>2008–09</td><td>Bankmentés, betétbiztosítás, fiskális ösztönzés, QE</td><td>Nagy recesszió – utóhatásaival ma is küzdünk</td></tr></table>
+<ul><li>A nagy gazdasági világválság tapasztalata és Keynes gondolatai <b>új gazdaságpolitikai korszakot</b> indítottak: az állam már nemcsak a piacok „alátámasztásáért”, hanem a <b>makrogazdaság irányításáért</b> is felelős (keresletmenedzsment, <b>teljes foglalkoztatás</b>).</li>
+<li>A 2008-as GFC (vitathatóan) a deregulált korszak következménye.</li></ul>
+<div class="box"><b>Vizsgára:</b> tudd kiszámolni a <b>kamatrést</b>, a <b>pénzmultiplikátort</b> (1/tartalékráta) és a betétláncot (100 → 90 → 81 …), a <b>tőkeáttételes hozamot</b> (100 → 142; 10-szeres áttétel ±10%-nál), a <b>keynesi multiplikátort</b> (1/(1−MPC)), a <b>reálbért</b>; tudd elmagyarázni a <b>bankrohamot</b> (önbeteljesítő jóslat), a <b>betétbiztosítás</b> előnyét és az erkölcsi kockázatot, a <b>kényszereladási spirált</b>, a nagy válság <b>négy okát</b> + a Fed kamatemelését, a keresleti (1929) és kínálati (1970-es évek) sokkot <b>AD–AS ábrán</b>, Bretton Woodst (35 $/uncia), a nagy mérséklődést és a QE-t.</div>`,
+en:`<h4>The Global Financial Crisis (GFC)</h4>
+<ul><li>2008–09: the <b>worst contraction</b> of the global economy since the Great Depression (the “<b>Great Recession</b>”).</li>
+<li>Triggered by a financial crisis, itself a consequence of <b>high indebtedness</b> and <b>risky bank lending</b>.</li>
+<li>US <b>house prices began to fall in late 2007</b> → a drag on growth.</li>
+<li>Banks turned out to be heavily exposed to housing-related debts – particularly low-value <b>subprime</b> loans.</li>
+<li>Banks had invested in <b>complex assets that were not well understood</b>, seen as safe because “house prices always go up”.</li>
+<li>The housing crash became a <b>financial crisis</b> when banks realised their assets were collapsing in value.</li></ul>
+<h4>Why was it so severe?</h4>
+<ul><li>The <b>complexity</b> of the assets made it worse: <b>no one knew</b> who was solvent and who was not (asymmetric information – Lecture 13!).</li>
+<li>A <b>credit crunch</b>: banks will not lend (not even to each other).</li>
+<li>People don’t trust banks → <b>bank runs</b>.</li>
+<li>Feedback loop: depositors ask for money → <b>fire sales</b> → prices fall → less confidence → …</li></ul>
+<div class="note">Every element is familiar from this lecture: <b>leverage</b> (block 3), the <b>fire-sale spiral</b> (blocks 3–4), <b>bank runs as self-fulfilling prophecies</b> (block 2), <b>moral hazard</b> and <b>deregulation</b> (block 8).</div>
+<h4>Policy response</h4>
+<p>Governments had to <b>step in to save the banks</b>. To prevent bank runs they:</p>
+<ul><li><b>increased deposit insurance</b> (to reassure depositors);</li>
+<li><b>injected capital</b> into banks;</li>
+<li>used <b>fiscal stimulus</b> (Keynesian demand management).</li></ul>
+<h4>Quantitative easing (QE)</h4>
+<ul><li>Problem: how can monetary policy work if interest rates are already <b>zero</b>? No one wants to borrow at any price → a <b>liquidity trap</b>.</li>
+<li>QE offers an alternative: the central bank <b>buys banks’ assets directly</b> (e.g. bonds).</li>
+<li>This makes sure banks have <b>available (liquid) assets</b>.</li>
+<li>It stabilises the system by <b>showing that government is underpinning the financial system</b>.</li></ul>
+<div class="calc">Simple example: a bank holds €100bn of bonds that no one would buy in a panic. The central bank buys them for €100bn → the bank now holds <b>€100bn of money (reserves)</b> instead → it can pay depositors and lend → the fire-sale spiral is broken.</div>
+<h4>Summary</h4>
+<table class="t"><tr><th>Era</th><th>Dominant view / policy</th><th>Outcome</th></tr>
+<tr><td>1920s</td><td>Laissez-faire</td><td>Boom, leverage, 1929 crash</td></tr>
+<tr><td>1929–1930s</td><td>Waiting at first, rate rise, tariffs; then the New Deal</td><td>Great Depression, mass unemployment</td></tr>
+<tr><td>1945–1973</td><td>Keynesian demand management, social democracy, Bretton Woods</td><td>“Golden Age”: high growth, low unemployment</td></tr>
+<tr><td>1970s</td><td>Oil shocks, end of Bretton Woods</td><td>Stagflation</td></tr>
+<tr><td>1980–2007</td><td>Supply side, deregulation, independent central banks</td><td>“Great Moderation”: low inflation</td></tr>
+<tr><td>2008–09</td><td>Bank rescues, deposit insurance, fiscal stimulus, QE</td><td>Great Recession – we are still grappling with it</td></tr></table>
+<ul><li>The Great Depression plus Keynes’s insights started a <b>new era of economic policy</b>: governments became responsible not only for “underpinning” markets but also for <b>managing the macroeconomy</b> (demand management, <b>full employment</b>).</li>
+<li>The 2008 GFC is (arguably) a consequence of the deregulated era.</li></ul>
+<div class="box"><b>For the exam:</b> be able to calculate the <b>interest margin</b>, the <b>money multiplier</b> (1/reserve ratio) and the deposit chain (100 → 90 → 81 …), <b>leveraged returns</b> (100 → 142; 10× leverage at ±10%), the <b>Keynesian multiplier</b> (1/(1−MPC)), the <b>real wage</b>; explain <b>bank runs</b> (self-fulfilling prophecy), the benefit of <b>deposit insurance</b> and its moral hazard, the <b>fire-sale spiral</b>, the <b>four causes</b> of the Depression + the Fed’s rate rise, demand (1929) vs supply (1970s) shocks on an <b>AD–AS diagram</b>, Bretton Woods ($35/oz), the Great Moderation and QE.</div>`},
+terms:[
+{en:"Global Financial Crisis (GFC)",hu:"globális pénzügyi válság",def_hu:"A 2007–09-es, amerikai lakáspiaci válságból kinőtt világválság.",def_en:"The 2007–09 world crisis that grew out of the US housing crash."},
+{en:"Subprime loan",hu:"subprime (másodrendű) hitel",def_hu:"Gyenge hitelképességű adósnak nyújtott, kockázatos hitel.",def_en:"A risky loan to a borrower with weak creditworthiness."},
+{en:"Credit crunch",hu:"hitelszűke",def_hu:"A bankok hirtelen visszafogják a hitelezést.",def_en:"Banks suddenly stop or cut lending."},
+{en:"Solvent",hu:"fizetőképes",def_hu:"Eszközei meghaladják az adósságait.",def_en:"Assets exceed debts."},
+{en:"Quantitative easing (QE)",hu:"mennyiségi lazítás",def_hu:"A jegybank nagy mennyiségben vásárol eszközöket (kötvényeket) a bankoktól.",def_en:"The central bank buys large amounts of assets (bonds) from banks."},
+{en:"Liquidity trap",hu:"likviditási csapda",def_hu:"Nulla közeli kamatnál a monetáris politika hatástalan, senki sem akar hitelt felvenni.",def_en:"At near-zero rates monetary policy stops working; no one wants to borrow."},
+{en:"Bailout / capital injection",hu:"bankmentés / tőkeinjekció",def_hu:"Az állam tőkét juttat a bajba jutott bankoknak.",def_en:"Government puts capital into troubled banks."}],
+quiz:c18Q([
+{type:"mc",q:"What triggered the Global Financial Crisis?",opts:["Falling US house prices exposing banks’ risky, complex housing-related assets","An oil price shock","The Smoot–Hawley tariff"],a:0,ex:"Subprime lending and high indebtedness."},
+{type:"mc",q:"Why did the complexity of assets make the crisis worse?",opts:["No one knew who was solvent, so banks stopped lending to each other","It raised house prices","It made deposit insurance unnecessary"],a:0,ex:"A credit crunch."},
+{type:"mc",q:"Which was NOT part of the policy response listed on the slides?",opts:["Raising tariffs","Increasing deposit insurance","Injecting capital into banks"],a:0,ex:"Response: deposit insurance, capital, fiscal stimulus, QE."},
+{type:"text",q:"What is the name of the situation where interest rates are zero and no one wants to borrow at any price? ('liquidity …')",a:["trap","liquidity trap"],ex:"Liquidity trap."},
+{type:"mc",q:"Quantitative easing means the central bank…",opts:["buys assets from banks directly","raises interest rates","fixes the exchange rate to gold"],a:0,ex:"Gives banks liquid assets and shows government support."},
+{type:"mc",q:"After the Great Depression, governments became responsible for…",opts:["managing the macroeconomy, with a commitment to full employment","only enforcing property rights","only setting tariffs"],a:0,ex:"Demand management."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
