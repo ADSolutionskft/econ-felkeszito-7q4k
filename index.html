@@ -7408,6 +7408,554 @@ quiz:c12Q([
 {type:"mc",q:"What are the suggested solutions to natural monopoly?",opts:["Regulation or public ownership","Breaking it into many small networks","Banning the service"],a:0,ex:"Keep the low cost, control the price."}])}
 ]});
 
+const c13arrow=`<defs><marker id="ar13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2328"/></marker></defs>`;
+function c13axes(w,h,yl,xl){return `${c13arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar13)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar13)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c13Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+function c13tax(l){const hu=l==="hu";const X=q=>60+q*6.3,Y=p=>220-p*3.2;
+const P=(pts,f)=>`<polygon points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="${f}"/>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c13axes(470,260,hu?"Ár":"Price",hu?"Mennyiség":"Quantity")}
+${P([[0,60],[0,35],[25,35]],"#cfe0f5")}${P([[0,0],[0,25],[25,25]],"#d3ecd9")}${P([[0,35],[25,35],[25,25],[0,25]],"#fde7b0")}${P([[25,35],[25,25],[30,30]],"#f4c7c3")}
+<line x1="${X(0)}" y1="${Y(60)}" x2="${X(60)}" y2="${Y(0)}" stroke="#1d5fa8" stroke-width="2.5"/>
+<line x1="${X(0)}" y1="${Y(0)}" x2="${X(58)}" y2="${Y(58)}" stroke="#b3261e" stroke-width="2.5"/>
+<line x1="${X(25)}" y1="${Y(35)}" x2="${X(25)}" y2="220" stroke="#555" stroke-dasharray="4 4"/>
+<text x="54" y="${Y(35)+4}" font-size="11" text-anchor="end">35</text><text x="54" y="${Y(25)+4}" font-size="11" text-anchor="end">25</text>
+<text x="${X(25)}" y="236" font-size="11" text-anchor="middle">25</text><text x="${X(30)+4}" y="236" font-size="11" text-anchor="start" fill="#666">30</text>
+<text x="${X(5)}" y="${Y(42)}" font-size="11" fill="#1d5fa8">CS</text><text x="${X(8)}" y="${Y(31)}" font-size="11" fill="#8a6100">${hu?"adó":"tax"}</text><text x="${X(5)}" y="${Y(17)}" font-size="11" fill="#1d7a46">PS</text>
+<text x="${X(31)}" y="${Y(31)}" font-size="11" fill="#b3261e" font-weight="bold">DWL</text>
+<text x="${X(50)}" y="${Y(14)}" font-size="11" fill="#1d5fa8">D</text><text x="${X(52)}" y="${Y(58)}" font-size="11" fill="#b3261e">S</text>
+</svg><figcaption>${hu?"Kereslet P = 60 − Q, kínálat P = Q, 10 egységnyi adó. A vevők 35-öt fizetnek, az eladók 25-öt kapnak, Q = 25. Kék: fogyasztói többlet, zöld: termelői többlet, sárga: adóbevétel, piros: holtteher-veszteség.":"Demand P = 60 − Q, supply P = Q, tax of 10 per unit. Buyers pay 35, sellers receive 25, Q = 25. Blue: consumer surplus, green: producer surplus, yellow: tax revenue, red: deadweight loss."}</figcaption></figure>`;}
+function c13organ(l){const hu=l==="hu";const d=[["DK",4.25,0],["NL",27.5,0],["UK",17.2,0],["DE",12,0],["AT",99.98,1],["BE",98,1],["FR",99.91,1],["HU",99.997,1],["PL",99.5,1],["PT",99.64,1],["SE",85.9,1]];
+const W=36,x0=70,Y=v=>220-v*1.42;let s="";d.forEach((r,i)=>{const x=x0+i*W;const c=r[2]?"#1d7a46":"#b3261e";s+=`<rect x="${x}" y="${Y(r[1])}" width="${W-8}" height="${220-Y(r[1])}" fill="${c}"/><text x="${x+(W-8)/2}" y="236" font-size="10" text-anchor="middle">${r[0]}</text><text x="${x+(W-8)/2}" y="${Y(r[1])-4}" font-size="9" text-anchor="middle">${Math.round(r[1])}</text>`});
+return `<figure><svg viewBox="0 0 480 260" width="100%" style="max-width:480px"><line x1="62" y1="220" x2="470" y2="220" stroke="#1f2328"/>${s}
+<text x="64" y="16" font-size="11">${hu?"Hozzájáruló arány (%)":"Effective consent rate (%)"}</text>
+<rect x="75" y="26" width="12" height="12" fill="#b3261e"/><text x="91" y="36" font-size="11">${hu?"jelentkezni kell (opt-in)":"opt-in (must sign up)"}</text>
+<rect x="75" y="44" width="12" height="12" fill="#1d7a46"/><text x="91" y="54" font-size="11">${hu?"ki kell jelentkezni (opt-out)":"opt-out (default = donor)"}</text>
+</svg><figcaption>${hu?"Johnson és Goldstein (2003) alapján: ahol az alapértelmezés a donorság (opt-out), szinte mindenki donor; ahol jelentkezni kell, kevesen. (DK Dánia, NL Hollandia, UK, DE Németország, AT Ausztria, BE Belgium, FR Franciaország, HU Magyarország, PL Lengyelország, PT Portugália, SE Svédország.)":"Based on Johnson and Goldstein (2003): where the default is to be a donor (opt-out), almost everyone is; where people must sign up, few do."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c13",n:13,
+title:{hu:"Piaci kudarc és állami beavatkozás",en:"Market failure and government intervention"},
+intro:{hu:"Részletes kivonat: ismétlés – komparatív statika, többlet, ÁFA és holtteher-veszteség (számolással); a hatékonyság fajtái (termelési, allokációs, dinamikus, Pareto); pozitív és normatív állítások; Adam Smith láthatatlan keze; Pareto-javítás kidolgozott példával; a jóléti közgazdaságtan két alaptétele; miért avatkozunk mégis be (etika, egyenlőtlenség, piaci kudarc); vesecsere és piactervezés (Alvin Roth); a monopólium allokációs hatékonytalansága; aszimmetrikus információ: erkölcsi kockázat és kontraszelekció (használtautó- és biztosítási példával); viselkedési közgazdaságtan: alapértelmezések, szervadományozás, nudge és libertárius paternalizmus.",
+en:"Detailed summary: recap – comparative statics, surplus, VAT and deadweight loss (with numbers); kinds of efficiency (productive, allocative, dynamic, Pareto); positive vs normative statements; Adam Smith's invisible hand; Pareto improvement with a worked example; the two fundamental theorems of welfare economics; why intervene anyway (ethics, inequality, market failure); kidney exchange and market design (Alvin Roth); allocative inefficiency of monopoly; imperfect information: moral hazard and adverse selection (used cars and insurance examples); behavioral economics: defaults, organ donation, nudges and libertarian paternalism."},
+blocks:[
+/* 0 */
+{title:{hu:"Ismétlés: egyensúly, többlet és az adó holtteher-vesztesége",en:"Recap: equilibrium, surplus and the deadweight loss of a tax"},
+body:{
+hu:`<h4>Komparatív statika</h4>
+<ul><li>Egy változás hatását <b>ceteris paribus</b> (minden más változatlansága mellett) elemezzük.</li>
+<li><b>Keresleti sokk</b>: a kereslet minden áron nő (csökken) – ízlés, jövedelem, más javak ára változik.</li>
+<li><b>Kínálati sokk</b>: a kínálat minden áron nő (csökken) – költség vagy technológia változik.</li>
+<li>Szakpolitikai elemzés is: pl. hogyan hat egy adó a piacra?</li>
+<li><b>Holtteher-veszteség</b>: az erőforrások rossz elosztásából eredő hatékonyságvesztés.</li></ul>
+<h4>Jóléti elemzés – kidolgozott példa</h4>
+<div class="calc">Kereslet: P = 60 − Q; kínálat: P = Q.<br>
+Egyensúly: 60 − Q = Q → Q* = <b>30</b>, P* = <b>30</b>.<br>
+Fogyasztói többlet (CS) = ½ · 30 · (60 − 30) = <b>450</b>; termelői többlet (PS) = ½ · 30 · 30 = <b>450</b>; összesen <b>900</b>.</div>
+<h4>Adó (pl. ÁFA) darabonként 10</h4>
+<div class="calc">A vevő által fizetett ár és az eladónak maradó ár között 10 a különbség: P<sub>vevő</sub> − P<sub>eladó</sub> = 10.<br>
+60 − Q = Q + 10 → Q = <b>25</b>; a vevők <b>35</b>-öt fizetnek, az eladók <b>25</b>-öt kapnak.<br>
+CS = ½ · 25 · 25 = 312,5; PS = ½ · 25 · 25 = 312,5; adóbevétel = 10 · 25 = <b>250</b>.<br>
+Összesen 875 → <b>DWL = 900 − 875 = 25</b> = ½ · 10 · (30 − 25).</div>
+${c13tax("hu")}
+<div class="note">A holtteher-veszteség azoknak az 5 egységnek az elmaradt kereskedelmi nyeresége, amelyeket a vevő többre értékelt volna, mint az előállítási költségük, de az adó miatt nem jönnek létre.</div>`,
+en:`<h4>Comparative statics</h4>
+<ul><li>We analyse the effect of a change <b>ceteris paribus</b> (all else equal).</li>
+<li><b>Demand shock</b>: demand rises (falls) at every price – tastes, income, other prices change.</li>
+<li><b>Supply shock</b>: supply rises (falls) at every price – costs or technology change.</li>
+<li>Also policy analysis: e.g. how do taxes affect the market?</li>
+<li><b>Deadweight loss</b>: inefficiency due to a misallocation of resources.</li></ul>
+<h4>Welfare analysis – worked example</h4>
+<div class="calc">Demand: P = 60 − Q; supply: P = Q.<br>
+Equilibrium: 60 − Q = Q → Q* = <b>30</b>, P* = <b>30</b>.<br>
+Consumer surplus (CS) = ½ · 30 · (60 − 30) = <b>450</b>; producer surplus (PS) = ½ · 30 · 30 = <b>450</b>; total <b>900</b>.</div>
+<h4>A tax (e.g. VAT) of 10 per unit</h4>
+<div class="calc">The price buyers pay and the price sellers keep differ by 10: P<sub>buyer</sub> − P<sub>seller</sub> = 10.<br>
+60 − Q = Q + 10 → Q = <b>25</b>; buyers pay <b>35</b>, sellers receive <b>25</b>.<br>
+CS = ½ · 25 · 25 = 312.5; PS = ½ · 25 · 25 = 312.5; tax revenue = 10 · 25 = <b>250</b>.<br>
+Total 875 → <b>DWL = 900 − 875 = 25</b> = ½ · 10 · (30 − 25).</div>
+${c13tax("en")}
+<div class="note">The deadweight loss is the lost gains from trade on the 5 units that buyers would have valued above their production cost but that are not traded because of the tax.</div>`},
+terms:[
+{en:"Comparative statics",hu:"komparatív statika",def_hu:"Két egyensúly összehasonlítása egy változás előtt és után.",def_en:"Comparing equilibria before and after a change."},
+{en:"Ceteris paribus",hu:"ceteris paribus (minden más változatlan)",def_hu:"Egyetlen tényező hatását vizsgáljuk, a többit rögzítjük.",def_en:"Studying one factor holding everything else constant."},
+{en:"Demand shock",hu:"keresleti sokk",def_hu:"A keresleti görbe eltolódása (ízlés, jövedelem, más árak).",def_en:"A shift of the demand curve (tastes, income, other prices)."},
+{en:"Supply shock",hu:"kínálati sokk",def_hu:"A kínálati görbe eltolódása (költség, technológia).",def_en:"A shift of the supply curve (costs, technology)."},
+{en:"Consumer surplus",hu:"fogyasztói többlet",def_hu:"A fizetési hajlandóság és a kifizetett ár különbsége, összesítve.",def_en:"Willingness to pay minus price paid, summed over buyers."},
+{en:"Producer surplus",hu:"termelői többlet",def_hu:"A kapott ár és a határköltség különbsége, összesítve.",def_en:"Price received minus marginal cost, summed over units."}],
+quiz:c13Q([
+{type:"num",q:"Demand P = 60 − Q, supply P = Q. What is the equilibrium quantity?",a:30,tol:0,ex:"60 − Q = Q → Q = 30."},
+{type:"num",q:"Same market: what is consumer surplus?",a:450,tol:0,hint:"½ · 30 · (60 − 30)",ex:"½ · 30 · 30 = 450."},
+{type:"num",q:"A tax of 10 per unit. What is the new quantity?",a:25,tol:0,hint:"60 − Q = Q + 10",ex:"Q = 25."},
+{type:"num",q:"What is the deadweight loss of the tax?",a:25,tol:0,hint:"½ · 10 · (30 − 25)",ex:"½ · 10 · 5 = 25."},
+{type:"mc",q:"A new technology lowers production costs. This is a…",opts:["positive supply shock","positive demand shock","negative supply shock"],a:0,ex:"Supply rises at every price."}])},
+/* 1 */
+{title:{hu:"Mit akar elérni a gazdaságpolitika? A hatékonyság fajtái",en:"What do policymakers want? Kinds of efficiency"},
+body:{
+hu:`<h4>A hatékonyság általános értelme</h4>
+<ul><li>A közgazdászok általában a <b>hatékonysággal</b> foglalkoznak: a gazdaság erőforrásainak (termelési tényezőinek) olyan felhasználásával, amely <b>maximalizálja a hasznosságot</b>.</li>
+<li>Kerülendő: az erőforrások <b>alulhasználata</b>, a <b>holtteher-veszteség</b> és a <b>járadékvadászat</b> (rent-seeking: erőforrások elköltése arra, hogy a meglévő tortából nagyobb szeletet szerezzünk, pl. lobbizás, ahelyett hogy nagyobb tortát sütnénk).</li>
+<li>A szakpolitika gyakran a <b>fogyasztói jólétet / fogyasztóvédelmet</b> hangsúlyozza.</li></ul>
+<h4>A hatékonyság fajtái</h4>
+<table class="t"><tr><th>Fajta</th><th>Jelentés</th><th>Példa</th></tr>
+<tr><td><b>Termelési (productive)</b></td><td>a cégek a lehető legkisebb költséggel termelnek, jól használják a ráfordításokat</td><td>egy gyár nem pazarol alapanyagot</td></tr>
+<tr><td><b>Allokációs (allocative)</b></td><td>a javak úgy oszlanak el, hogy maximális legyen a hasznosság: az kapja, aki a költségnél többre értékeli</td><td>a koncertjegy annál van, aki a legtöbbre tartja</td></tr>
+<tr><td><b>Dinamikus (dynamic)</b></td><td>a termelési hatékonyság / a termelés javul az idő során</td><td>innováció, új technológia</td></tr>
+<tr><td><b>Pareto-hatékonyság</b></td><td>elosztási szempont: senkit nem lehet jobb helyzetbe hozni anélkül, hogy más rosszabbul járna</td><td>lásd a 3. blokkot</td></tr></table>
+<h4>Pozitív és normatív állítások</h4>
+<ul><li>A közgazdászok elsősorban <b>pozitív</b> (tényszerű, ellenőrizhető) állításokat igyekeznek tenni.</li>
+<li><b>Pozitív</b>: „Az adóemelés csökkenti a szennyezést.” – ez empirikusan vizsgálható.</li>
+<li><b>Normatív</b>: „A szennyezés csökkentése erkölcsi kötelesség.” – értékítélet.</li>
+<li>Ezért a fő elosztási fogalom a <b>Pareto-hatékonyság</b>, amely nem igényel értékítéletet arról, kinek a jóléte fontosabb – cserébe <b>nagyon gyenge</b> kritérium.</li></ul>`,
+en:`<h4>Efficiency in general</h4>
+<ul><li>Economists are generally concerned with <b>efficiency</b>: using an economy's resources (factors of production) to <b>maximise utility</b>.</li>
+<li>To avoid: <b>underusing</b> resources, <b>deadweight loss</b> and <b>rent-seeking</b> (spending resources to get a bigger slice of the existing pie, e.g. lobbying, instead of baking a bigger pie).</li>
+<li>Policy often emphasises <b>consumer welfare / consumer protection</b>.</li></ul>
+<h4>Kinds of efficiency</h4>
+<table class="t"><tr><th>Kind</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>Productive</b></td><td>firms produce at the lowest possible cost / use inputs effectively</td><td>a factory wastes no materials</td></tr>
+<tr><td><b>Allocative</b></td><td>goods are distributed to maximise utility: those who value a good above its cost receive it</td><td>the concert ticket goes to whoever values it most</td></tr>
+<tr><td><b>Dynamic</b></td><td>productive efficiency / production improves over time</td><td>innovation, new technology</td></tr>
+<tr><td><b>Pareto efficiency</b></td><td>distributional notion: no one can be made better off without making someone worse off</td><td>see block 3</td></tr></table>
+<h4>Positive vs normative statements</h4>
+<ul><li>Economists generally try to make <b>positive</b> (factual, testable) statements.</li>
+<li><b>Positive</b>: “Raising taxes will reduce pollution.” – can be tested empirically.</li>
+<li><b>Normative</b>: “Reducing pollution is a moral imperative.” – a value judgement.</li>
+<li>So the main distributional notion is <b>Pareto efficiency</b>, which needs no judgement about whose welfare matters more – but it is a <b>very weak</b> criterion.</li></ul>`},
+terms:[
+{en:"Economic efficiency",hu:"gazdasági hatékonyság",def_hu:"Az erőforrások hasznosságot maximalizáló felhasználása.",def_en:"Using resources so as to maximise utility."},
+{en:"Productive efficiency",hu:"termelési hatékonyság",def_hu:"A termelés a lehető legkisebb költséggel történik.",def_en:"Producing at the lowest possible cost."},
+{en:"Allocative efficiency",hu:"allokációs hatékonyság",def_hu:"A javak azokhoz kerülnek, akik a költségnél többre értékelik őket.",def_en:"Goods go to those who value them above their cost."},
+{en:"Dynamic efficiency",hu:"dinamikus hatékonyság",def_hu:"A termelés hatékonyságának javulása az idő során.",def_en:"Improvement in productive efficiency over time."},
+{en:"Rent-seeking",hu:"járadékvadászat",def_hu:"Erőforrások elköltése meglévő javak megszerzésére új érték teremtése nélkül.",def_en:"Spending resources to capture existing value rather than create new value."},
+{en:"Positive statement",hu:"pozitív állítás",def_hu:"Tényszerű, ellenőrizhető állítás.",def_en:"A factual, testable statement."},
+{en:"Normative statement",hu:"normatív állítás",def_hu:"Értékítéletet tartalmazó állítás (mi a helyes).",def_en:"A statement containing a value judgement."}],
+quiz:c13Q([
+{type:"mc",q:"“Raising taxes will reduce pollution” is a…",opts:["positive statement","normative statement","Pareto improvement"],a:0,ex:"It can be tested with data."},
+{type:"mc",q:"“Reducing pollution is a moral imperative” is a…",opts:["normative statement","positive statement","welfare theorem"],a:0,ex:"It is a value judgement."},
+{type:"mc",q:"Goods go to the people who value them most (relative to cost). This is…",opts:["allocative efficiency","productive efficiency","dynamic efficiency"],a:0,ex:"Allocation maximises utility."},
+{type:"mc",q:"A firm lobbying for a law that blocks competitors is an example of…",opts:["rent-seeking","dynamic efficiency","productive efficiency"],a:0,ex:"Resources spent to capture a bigger slice, not to create value."},
+{type:"mc",q:"Improvements in production over time through innovation reflect…",opts:["dynamic efficiency","allocative efficiency","Pareto efficiency"],a:0,ex:"Dynamic = over time."}])},
+/* 2 */
+{title:{hu:"A láthatatlan kéz (Adam Smith)",en:"The invisible hand (Adam Smith)"},
+body:{
+hu:`<h4>A két híres idézet (A nemzetek gazdagsága, 1776)</h4>
+<p>Smith szerint minden egyén igyekszik a társadalom éves jövedelmét a lehető legnagyobbá tenni, bár általában nem szándékozik a közérdeket előmozdítani, és nem is tudja, mennyire mozdítja elő. Csak a saját hasznát keresi, és ebben – mint sok más esetben – egy <b>„láthatatlan kéz”</b> vezeti egy olyan cél elérésére, amely nem volt szándékában.</p>
+<blockquote>„It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from their regard to their own self-interest.”</blockquote>
+<p>Magyarul: nem a mészáros, a sörfőző vagy a pék jóindulatától várjuk a vacsoránkat, hanem attól, hogy a saját érdeküket nézik. Nem az emberségükhöz, hanem az önszeretetükhöz fordulunk, és nem a mi szükségleteinkről beszélünk nekik, hanem az ő előnyeikről.</p>
+<h4>Mit jelent ez közgazdaságilag?</h4>
+<ul><li>A piaci csere <b>önkéntes</b>: mindkét fél csak akkor köt üzletet, ha jobban jár vele → a csere kölcsönösen előnyös.</li>
+<li>Az árak <b>információt</b> hordoznak: ha egy jószág szűkös, drágul, ami a termelőket több termelésre, a fogyasztókat takarékosságra ösztönzi – központi tervezés nélkül.</li>
+<li>Az önérdek a <b>verseny</b> révén a közjót szolgálja: a pék jó és olcsó kenyeret süt, mert különben a vevők máshoz mennek.</li>
+<li>Ennek modern, formális változata a <b>jóléti közgazdaságtan első alaptétele</b> (4. blokk).</li></ul>
+<div class="note">Fontos korlát: a láthatatlan kéz csak bizonyos feltételek mellett működik (verseny, teljes információ, nincs externália). Ha ezek sérülnek, <b>piaci kudarcról</b> beszélünk – erről szól az óra második fele.</div>`,
+en:`<h4>Two famous passages (The Wealth of Nations, 1776)</h4>
+<p>Smith argues that every individual labours to make society's annual revenue as great as he can, though he generally neither intends to promote the public interest nor knows how much he is promoting it. He intends only his own gain, and is in this, as in many other cases, led by an <b>“invisible hand”</b> to promote an end which was no part of his intention.</p>
+<blockquote>“It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from their regard to their own self-interest.”</blockquote>
+<p>We address ourselves not to their humanity but to their self-love, and talk to them not of our own necessities but of their advantages.</p>
+<h4>What does this mean economically?</h4>
+<ul><li>Market exchange is <b>voluntary</b>: both sides trade only if they are better off → exchange is mutually beneficial.</li>
+<li>Prices carry <b>information</b>: when a good is scarce its price rises, encouraging producers to make more and consumers to economise – without central planning.</li>
+<li>Through <b>competition</b>, self-interest serves the common good: the baker bakes good, cheap bread, otherwise customers go elsewhere.</li>
+<li>The modern, formal version is the <b>first fundamental theorem of welfare economics</b> (block 4).</li></ul>
+<div class="note">An important limit: the invisible hand works only under certain conditions (competition, full information, no externalities). When these fail we speak of <b>market failure</b> – the second half of the class.</div>`},
+terms:[
+{en:"Invisible hand",hu:"láthatatlan kéz",def_hu:"Smith metaforája: az önérdekű piaci döntések szándékolatlanul a közjót szolgálják.",def_en:"Smith's metaphor: self-interested market choices unintentionally promote the common good."},
+{en:"Self-interest",hu:"önérdek",def_hu:"A saját előny keresése.",def_en:"Pursuing one's own advantage."},
+{en:"Voluntary exchange",hu:"önkéntes csere",def_hu:"Csak akkor jön létre, ha mindkét fél jobban jár.",def_en:"Occurs only if both parties gain."},
+{en:"Benevolence",hu:"jóindulat",def_hu:"Mások javát akaró szándék.",def_en:"Wishing others well."}],
+quiz:c13Q([
+{type:"text",q:"Who wrote The Wealth of Nations? (surname)",a:["Smith","Adam Smith","smith"],ex:"Adam Smith, 1776."},
+{type:"mc",q:"According to Smith, we get our dinner from the butcher, brewer and baker because of their…",opts:["self-interest","benevolence","government orders"],a:0,ex:"“…from their regard to their own self-interest.”"},
+{type:"mc",q:"Which modern result formalises the invisible hand?",opts:["The First Welfare Theorem","The sunk cost fallacy","The Second Welfare Theorem"],a:0,ex:"Competitive markets can be Pareto efficient."},
+{type:"mc",q:"When does the invisible hand fail to work well?",opts:["When there is market failure (e.g. market power, imperfect information)","When people are self-interested","When exchange is voluntary"],a:0,ex:"It needs competition and full information."}])},
+/* 3 */
+{title:{hu:"Pareto-hatékonyság – kidolgozott példa",en:"Pareto efficiency – a worked example"},
+body:{
+hu:`<h4>Definíciók</h4>
+<ul><li><b>Pareto-javítás</b>: valakit jobb helyzetbe lehet hozni úgy, hogy <b>senki ne járjon rosszabbul</b>.</li>
+<li><b>Pareto-hatékony („optimális”) elosztás</b>: már <b>nincs lehetséges Pareto-javítás</b>.</li>
+<li>Ez nagyon <b>gyenge</b> kritérium: egy rendkívül egyenlőtlen elosztás is lehet Pareto-hatékony.</li></ul>
+<h4>Példa: kétszemélyes társadalom</h4>
+<div class="calc">Kiindulás: 1. személy jövedelme <b>1 000 000 $</b>, 2. személyé <b>0 $</b>.<br>
+Egy szakpolitika után mindkettőjüknek <b>900 000 $</b> lenne (összesen 1,8 millió – több, mint az eredeti 1 millió!).<br>
+Pareto-javítás? <b>Nem!</b> – az 1. személy 100 000 $-t veszít.</div>
+<ul><li>Pedig bizonyos értelemben a kiinduló elosztás hatékonytalannak tűnik, hiszen a „kibocsátás” nincs maximalizálva (1 millió &lt; 1,8 millió).</li></ul>
+<h4>Mi van, ha lehet alkudni / cserélni?</h4>
+<div class="calc">Tegyük fel, hogy a 2. személy fizethet az 1. személynek <b>200 000 $-t</b>, hogy bevezessék a szakpolitikát.<br>
+1. személy: 900 000 + 200 000 = <b>1 100 000 $</b> (&gt; 1 000 000 ✓)<br>
+2. személy: 900 000 − 200 000 = <b>700 000 $</b> (&gt; 0 ✓)<br>
+→ <b>mindketten jobban járnak</b> → ez már Pareto-javítás.</div>
+<ul><li>A tanulság: ha a teljes „torta” nő, egy megfelelő <b>kompenzációval</b> (csere, fizetés) mindenki jobban járhat.</li>
+<li>Bármely kifizetés 100 000 $ és 900 000 $ között működne: az 1. személynek legalább 100 000 kell (a vesztesége), a 2. személy legfeljebb 900 000-et tud adni.</li></ul>
+<div class="note">Vizsgán gyakori: „Pareto-javítás-e?” → nézd meg <b>egyenként</b> mindenkit. Ha akár egyetlen ember is rosszabbul jár, <b>nem</b> Pareto-javítás – akkor sem, ha az összérték nő.</div>`,
+en:`<h4>Definitions</h4>
+<ul><li><b>Pareto improvement</b>: someone can be made better off <b>without anyone being worse off</b>.</li>
+<li><b>Pareto efficient (“optimal”) allocation</b>: <b>no Pareto improvement is possible</b>.</li>
+<li>A very <b>weak</b> criterion: a highly unequal allocation can still be Pareto efficient.</li></ul>
+<h4>Example: a two-person society</h4>
+<div class="calc">Start: person 1's income is <b>$1,000,000</b>, person 2's is <b>$0</b>.<br>
+After a policy, both would have <b>$900,000</b> (total $1.8 million – more than the original $1 million!).<br>
+Is this a Pareto improvement? <b>No!</b> – person 1 loses $100,000.</div>
+<ul><li>Yet in some sense the initial allocation seems inefficient, as “output” is not maximised (1m &lt; 1.8m).</li></ul>
+<h4>What if trade is possible?</h4>
+<div class="calc">Suppose person 2 can pay person 1 <b>$200,000</b> to implement the policy.<br>
+Person 1: 900,000 + 200,000 = <b>$1,100,000</b> (&gt; 1,000,000 ✓)<br>
+Person 2: 900,000 − 200,000 = <b>$700,000</b> (&gt; 0 ✓)<br>
+→ <b>both are better off</b> → now a Pareto improvement.</div>
+<ul><li>Lesson: if the total “pie” grows, suitable <b>compensation</b> (trade, payment) can make everyone better off.</li>
+<li>Any payment between $100,000 and $900,000 works: person 1 needs at least 100,000 (their loss), and person 2 can give at most 900,000.</li></ul>
+<div class="note">Common exam question: “Is this a Pareto improvement?” → check <b>each person</b>. If even one person is worse off, it is <b>not</b> – even if the total rises.</div>`},
+terms:[
+{en:"Pareto improvement",hu:"Pareto-javítás",def_hu:"Valaki jobban jár, és senki sem jár rosszabbul.",def_en:"Someone is better off and no one is worse off."},
+{en:"Pareto efficient allocation",hu:"Pareto-hatékony elosztás",def_hu:"Olyan elosztás, amelyből már nincs Pareto-javítás.",def_en:"An allocation from which no Pareto improvement is possible."},
+{en:"Compensation",hu:"kompenzáció",def_hu:"A nyertes kárpótolja a vesztest, hogy mindenki jobban járjon.",def_en:"Winners pay losers so that everyone gains."}],
+quiz:c13Q([
+{type:"mc",q:"Incomes change from ($1m, $0) to ($900k, $900k). Is this a Pareto improvement?",opts:["No – person 1 is worse off","Yes – total income rises","Yes – it is more equal"],a:0,ex:"One person loses, so it is not a Pareto improvement."},
+{type:"num",q:"Person 2 pays person 1 $200,000 after the policy. What is person 1's income ($)?",a:1100000,tol:0,ex:"900,000 + 200,000 = 1,100,000."},
+{type:"num",q:"What is the minimum payment (in $) person 1 must receive to be no worse off?",a:100000,tol:0,ex:"Their loss: 1,000,000 − 900,000 = 100,000."},
+{type:"mc",q:"Can a very unequal allocation be Pareto efficient?",opts:["Yes","No","Only with taxes"],a:0,ex:"If no one can gain without someone losing, it is Pareto efficient – however unequal."},
+{type:"mc",q:"Allocation A: (5, 5). Allocation B: (6, 5). Moving from A to B is…",opts:["a Pareto improvement","not a Pareto improvement","impossible"],a:0,ex:"One gains, nobody loses."}])},
+/* 4 */
+{title:{hu:"A jóléti közgazdaságtan két alaptétele – és miért avatkozunk mégis be",en:"The two welfare theorems – and why we still intervene"},
+body:{
+hu:`<h4>A két alaptétel</h4>
+<ul><li><b>Első jóléti tétel</b>: a versenypiacok <b>Pareto-hatékony</b> eredményt hozhatnak létre – senkit nem lehet jobb helyzetbe hozni anélkül, hogy más rosszabbul járna. Fontos érv a <b>szabad piacok</b> mellett (a láthatatlan kéz formális változata).</li>
+<li><b>Második jóléti tétel</b>: <b>bármely</b> Pareto-hatékony eredmény elvben elérhető versenypiacokon keresztül – a <b>kiinduló erőforrás-eloszlás megváltoztatásával</b> (pl. egyösszegű átutalással). Elméletben tehát <b>szétválasztható a hatékonyság és az újraelosztás</b>: a piac gondoskodik a hatékonyságról, az állam az induló vagyonok átrendezésével az igazságosságról.</li></ul>
+<div class="note">De: mindkét eredmény <b>erős feltevéseken</b> múlik (tökéletes verseny, teljes információ, nincsenek externáliák, racionális szereplők). És a <b>hatékonyság nem feltétlenül jelent igazságosságot</b>.</div>
+<h4>Miért ne bízzunk mindent a piacra?</h4>
+<p>Ha a tételek szerint a piacok működnek, miért avatkozunk be? Három tág indok:</p>
+<table class="t"><tr><th>Indok</th><th>Tartalom</th><th>Példák</th></tr>
+<tr><td>1. A piacok alapvetően „etikátlanok”</td><td>egyes dolgokat nem szabadna adni-venni</td><td>„Mindenki képességei szerint, mindenkinek szükségletei szerint”; rabszolgaság, gyermekmunka, prostitúció, vese</td></tr>
+<tr><td>2. A piaci <b>eredmények</b> etikátlanok</td><td>a hatékony eredmény is lehet igazságtalan</td><td>egyenlőtlenség csökkentése, alapvető életszínvonal biztosítása</td></tr>
+<tr><td>3. <b>Piaci kudarc</b></td><td>a piacok nem tökéletesek</td><td>a piac <b>kiváltása</b>: állami ellátás; a piac <b>javítása</b>: állami szabályozás</td></tr></table>
+<div class="calc">Kapcsolat a 3. blokkal: az (1 millió, 0) elosztás <b>Pareto-hatékony lehet</b>, de sokan <b>igazságtalannak</b> tartanák → ez a 2. típusú indok a beavatkozásra.</div>`,
+en:`<h4>The two theorems</h4>
+<ul><li><b>First Welfare Theorem</b>: competitive markets can produce <b>Pareto-efficient</b> outcomes – no one can be made better off without making someone else worse off. An important argument for <b>free markets</b> (the formal invisible hand).</li>
+<li><b>Second Welfare Theorem</b>: <b>different</b> Pareto-efficient outcomes can, in principle, be achieved through competitive markets – <b>by changing the initial distribution of resources</b> (e.g. lump-sum transfers). In theory we can <b>separate efficiency from redistribution</b>: markets deliver efficiency, the state handles fairness by reallocating starting endowments.</li></ul>
+<div class="note">But: both results depend on <b>strong assumptions</b> (perfect competition, full information, no externalities, rational agents). And <b>efficiency does not necessarily mean fairness</b>.</div>
+<h4>Why not leave everything to the market?</h4>
+<p>If the theorems say markets work, why intervene? Three broad rationales:</p>
+<table class="t"><tr><th>Rationale</th><th>Content</th><th>Examples</th></tr>
+<tr><td>1. Markets are fundamentally “unethical”</td><td>some things should not be bought and sold</td><td>“From each according to their ability, to each according to their need”; slavery, child labour, prostitution, kidneys</td></tr>
+<tr><td>2. Market <b>outcomes</b> are unethical</td><td>an efficient outcome can still be unfair</td><td>reduce inequality, ensure a basic standard of living</td></tr>
+<tr><td>3. <b>Market failure</b></td><td>markets are not perfect</td><td><b>remove</b> the market: government provision; <b>improve</b> the market: government regulation</td></tr></table>
+<div class="calc">Link to block 3: the allocation (1 million, 0) <b>can be Pareto efficient</b>, but many would call it <b>unfair</b> → that is rationale 2 for intervention.</div>`},
+terms:[
+{en:"First Welfare Theorem",hu:"a jóléti közgazdaságtan első alaptétele",def_hu:"A versenypiaci egyensúly Pareto-hatékony.",def_en:"Competitive market equilibria are Pareto efficient."},
+{en:"Second Welfare Theorem",hu:"a jóléti közgazdaságtan második alaptétele",def_hu:"Bármely Pareto-hatékony elosztás elérhető piacon, ha a kiinduló eloszlást átrendezzük.",def_en:"Any Pareto-efficient allocation can be reached by markets after redistributing initial endowments."},
+{en:"Equity",hu:"méltányosság, igazságosság",def_hu:"Az elosztás igazságossága – a hatékonyságtól külön szempont.",def_en:"Fairness of distribution – distinct from efficiency."},
+{en:"Market failure",hu:"piaci kudarc",def_hu:"Amikor a piac nem hoz hatékony eredményt (piaci erő, információ, externália).",def_en:"When markets fail to produce efficient outcomes (market power, information, externalities)."},
+{en:"Government provision",hu:"állami ellátás",def_hu:"Az állam maga nyújtja a szolgáltatást a piac helyett.",def_en:"The state supplies the good instead of the market."},
+{en:"Regulation",hu:"szabályozás",def_hu:"Az állam szabályokkal javítja a piac működését.",def_en:"The state sets rules to improve how a market works."}],
+quiz:c13Q([
+{type:"mc",q:"The First Welfare Theorem says that competitive markets can produce…",opts:["Pareto-efficient outcomes","equal outcomes","zero profits for everyone"],a:0,ex:"Efficiency, not equality."},
+{type:"mc",q:"The Second Welfare Theorem suggests that, in theory, we can…",opts:["separate efficiency from redistribution","never redistribute","ignore markets"],a:0,ex:"Change initial endowments, then let markets work."},
+{type:"mc",q:"Banning the sale of kidneys reflects which rationale for intervention?",opts:["Some markets are seen as fundamentally unethical","Market failure from monopoly","Dynamic efficiency"],a:0,ex:"Rationale 1."},
+{type:"mc",q:"A government regulating a market (rather than replacing it) is a response to…",opts:["market failure","the First Welfare Theorem","Pareto efficiency"],a:0,ex:"Improve the market: regulation."},
+{type:"mc",q:"Does efficiency guarantee fairness?",opts:["No","Yes","Only in monopoly"],a:0,ex:"Efficiency does not necessarily mean fairness."}])},
+/* 5 */
+{title:{hu:"Közgazdászok és vesék: piactervezés",en:"Economists and kidneys: market design"},
+body:{
+hu:`<h4>Alvin Roth és a piactervezés</h4>
+<ul><li><b>Alvin Roth</b> 2012-ben megosztott közgazdasági Nobel-díjat kapott a <b>piactervezés</b> (market design) terén végzett munkájáért.</li>
+<li>Nem minden piac működik <b>árakkal</b>!</li>
+<li>Vesét eladni szinte mindenhol <b>illegális</b> (kivétel: <b>Irán</b>).</li></ul>
+<h4>Vesecsere</h4>
+<ul><li>Roth, <b>Tayfun Sönmez</b> és <b>Utku Ünver</b> dolgozta ki a <b>vesecsere</b> ötletét.</li>
+<li>Az <b>összeférhetetlen</b> donor–beteg párokat más párokkal párosítják, így kölcsönösen előnyös cserék jönnek létre.</li>
+<li>Egyes <b>donorláncok</b> akár <b>70</b> donort és beteget is összekapcsoltak.</li>
+<li><b>Németország</b> tiltotta ezeket a cseréket (frissítés: <b>2026-tól új szabályozás</b> lép életbe).</li></ul>
+<div class="calc">Egyszerű példa (kétirányú csere):<br>
+Anna beteg, a férje adna vesét, de nem összeillők. Bence beteg, a nővére adna, de ők sem összeillők.<br>
+Viszont Anna férje Bencének, Bence nővére Annának <b>megfelel</b> → keresztbe cserélnek → <b>két</b> transzplantáció jön létre pénz nélkül.</div>
+<h4>Egy vitatottabb javaslat</h4>
+<ul><li>Roth felvetette: akik <b>pénzért</b> adnak vesét, „hősnek” tekinthetők;</li>
+<li>az állam pedig a <b>orvosi szükséglet</b>, nem a vagyon szerint osztaná el a veséket.</li></ul>
+<h4>Filozófusok és vesék: a Globális Vesecsere-program</h4>
+<ul><li>Minerva, Savulescu és Singer (2019, The Lancet): „A Globális Vesecsere-program etikája”.</li>
+<li>A <b>GKE</b> program magas, közepes és alacsony jövedelmű országok donor–beteg párjait párosítja.</li>
+<li>Kifizette a közepes és alacsony jövedelmű országokbeli résztvevők orvosi költségeit, így olyanok is transzplantációhoz jutottak, akik egyébként nem engedhették volna meg.</li>
+<li>Előnyök: nő a <b>globális donorállomány</b>, és a gazdag országok betegeinek is nő az esélye a megfelelő donorra.</li>
+<li>Kritika: <b>szervkereskedelemnek</b> bélyegezték. A szerzők ezt cáfolják: szerintük a program a <b>globális igazságosságot</b> szolgálja és csökkenti a kizsákmányolás esélyét.</li>
+<li>A Világbank nem támogatta a kísérleti programot. Roth támogatja: szerinte szégyen, ha emberek a bürokrácia miatt halnak meg.</li></ul>
+<div class="note">Az óra üzenete: a piac erkölcsi határai vitatottak; a közgazdaságtan eszközeivel (párosítási algoritmusok) <b>árak nélkül</b> is javítható egy „piac” működése.</div>`,
+en:`<h4>Alvin Roth and market design</h4>
+<ul><li><b>Alvin Roth</b> shared the 2012 Nobel Prize in Economics for his work on <b>market design</b>.</li>
+<li>Not all markets involve <b>prices</b>!</li>
+<li>Selling kidneys is <b>illegal</b> almost everywhere (<b>Iran</b> is an exception).</li></ul>
+<h4>Kidney exchange</h4>
+<ul><li>Roth, with <b>Tayfun Sönmez</b> and <b>Utku Ünver</b>, developed the idea of <b>kidney exchange</b>.</li>
+<li><b>Incompatible</b> donor–recipient pairs are matched with other pairs, allowing mutually beneficial exchanges.</li>
+<li>Some <b>donation chains</b> have involved as many as <b>70</b> donors and recipients.</li>
+<li><b>Germany</b> banned these exchanges (update: a <b>new framework from 2026</b>).</li></ul>
+<div class="calc">A simple example (two-way swap):<br>
+Anna needs a kidney; her husband would donate but is incompatible. Ben needs one; his sister would donate but is also incompatible.<br>
+But Anna's husband matches Ben, and Ben's sister matches Anna → they swap → <b>two</b> transplants happen without money.</div>
+<h4>A more controversial proposal</h4>
+<ul><li>Roth has suggested that people who donate kidneys <b>for money</b> could be considered “heroes”;</li>
+<li>and the state would allocate kidneys by <b>medical need</b>, not wealth.</li></ul>
+<h4>Philosophers and kidneys: the Global Kidney Exchange</h4>
+<ul><li>Minerva, Savulescu and Singer (2019, The Lancet): “The ethics of the Global Kidney Exchange programme”.</li>
+<li>The <b>GKE</b> matches donor–recipient pairs across high-, medium- and low-income countries.</li>
+<li>It paid the medical expenses of people in medium- and low-income countries, enabling transplants they could not otherwise afford.</li>
+<li>Benefits: it <b>increases the global donor pool</b> and improves chances of a match for patients in high-income countries.</li>
+<li>Criticism: accused of being <b>organ trafficking</b>. The authors reject this, arguing that the GKE promotes <b>global justice</b> and reduces the potential for exploitation.</li>
+<li>The World Bank did not support a pilot. Roth supports the programme: it is a shame when people die because of bureaucracy.</li></ul>
+<div class="note">The message: the moral limits of markets are contested; economic tools (matching algorithms) can improve a “market” even <b>without prices</b>.</div>`},
+terms:[
+{en:"Market design",hu:"piactervezés",def_hu:"Piaci intézmények (pl. párosítási szabályok) tudatos megtervezése.",def_en:"Deliberately designing market institutions (e.g. matching rules)."},
+{en:"Kidney exchange",hu:"vesecsere",def_hu:"Összeférhetetlen donor–beteg párok keresztbe párosítása.",def_en:"Cross-matching incompatible donor–recipient pairs."},
+{en:"Donation chain",hu:"donorlánc",def_hu:"Egymásra épülő cserék sorozata (akár 70 résztvevővel).",def_en:"A sequence of linked exchanges (up to 70 people)."},
+{en:"Organ trafficking",hu:"szervkereskedelem",def_hu:"Szervek illegális adásvétele.",def_en:"The illegal buying and selling of organs."},
+{en:"Moral limits of markets",hu:"a piac erkölcsi határai",def_hu:"Az a kérdés, mit nem szabad pénzért adni-venni.",def_en:"The question of what should not be bought and sold."}],
+quiz:c13Q([
+{type:"num",q:"In which year did Alvin Roth share the Nobel Prize in Economics?",a:2012,tol:0,ex:"2012, for market design."},
+{type:"text",q:"In which country is selling kidneys legal (the exception mentioned)?",a:["Iran","iran"],ex:"Iran."},
+{type:"num",q:"Up to how many donors and recipients have some kidney donation chains involved?",a:70,tol:0,ex:"As many as 70."},
+{type:"mc",q:"What does kidney exchange do?",opts:["Matches incompatible donor–recipient pairs with other pairs","Sets a market price for kidneys","Bans donation"],a:0,ex:"Mutually beneficial swaps without prices."},
+{type:"mc",q:"Critics accused the Global Kidney Exchange of being…",opts:["a form of organ trafficking","too cheap","a monopoly"],a:0,ex:"The authors argued it promotes global justice."}])},
+/* 6 */
+{title:{hu:"Piaci kudarcok és a monopólium hatékonytalansága",en:"Market failures and the inefficiency of monopoly"},
+body:{
+hu:`<h4>A piaci kudarcok áttekintése</h4>
+<ul><li>A piacok sokféleképpen kudarcot vallhatnak!</li>
+<li><b>Múlt óra</b>: egy (vagy több) cégnek <b>piaci ereje</b> van.</li>
+<li><b>Ma</b>: <b>információs</b> kudarcok és a <b>racionalitás</b> kudarcai.</li>
+<li><b>Jövő óra</b>: <b>externáliák</b>, <b>közjavak</b> és a <b>potyautas-probléma</b>.</li>
+<li>Ezek mind egyes piacok kudarcai: <b>mikroökonómia</b>. A piacok <b>aggregált szinten</b> is kudarcot vallhatnak (válságok, munkanélküliség) → <b>makrogazdasági politika</b>.</li></ul>
+<h4>Monopólium és allokációs hatékonytalanság</h4>
+<ul><li>Minden profitmaximalizáló cég ott termel, ahol <b>MR = MC</b>.</li>
+<li><b>Árelfogadónál</b> ez <b>MC = P</b>-t jelent: a fogyasztó pontosan az egység előállítási költségét fizeti.</li>
+<li><b>Árat szabó</b> cégnél ez <b>MC &lt; P</b>-t jelent: a fogyasztó <b>többet</b> fizet, mint az előállítás költsége. Akik a jószágot MC és P közötti értékre tartják, nem vehetik meg → <b>elvész a kereskedelmi nyereség</b>.</li>
+<li>Miért? A monopolista (a versenypiachoz képest) <b>visszafogja a termelést</b>, hogy magasan tartsa az árat; mivel a mennyiség korlátozott, nem kap mindenki, aki akarna.</li></ul>
+<div class="calc">Emlékeztető a 12. óráról: P = 20 − Q, MC = 4 → monopólium Q = 8, P = 12 (P &gt; MC = 4); verseny Q = 16, P = 4; DWL = 32.<br>
+Akinek a fizetési hajlandósága pl. 9 €, az a monopóliumban nem vásárol (9 &lt; 12), pedig 9 &gt; 4 → 5 € nyereség vész el rajta.</div>
+<h4>A monopólium egyéb lehetséges hatékonytalanságai</h4>
+<p>Gyakran érvelnek azzal, hogy a monopólium más okból is hatékonytalan lehet – ezek elméletileg kevésbé egyértelműek:</p>
+<ul><li>Verseny hiányában a monopolista <b>nem minimalizálja a költségeit</b> (pedig így nem maximalizálja a profitot) – <b>termelési</b> hatékonytalanság.</li>
+<li><b>Nem innovál</b>, és/vagy <b>belépési korlátokkal</b> megakadályozza, hogy innovatív cégek lépjenek a piacra – <b>dinamikus</b> hatékonytalanság.</li>
+<li><b>Járadékvadászat</b>, pl. lobbizás.</li>
+<li>A monopolprofitot néha önmagában is „rossznak” tartják, még ha csak <b>átcsoportosítás</b> is a fogyasztóktól (és nem csökkenti az össztöbbletet) – ez <b>igazságossági</b>, nem hatékonysági érv.</li></ul>`,
+en:`<h4>Overview of market failures</h4>
+<ul><li>Markets can fail in many ways!</li>
+<li><b>Last time</b>: one (or more) firms may have <b>market power</b>.</li>
+<li><b>Today</b>: <b>information</b> failures and failures of <b>rationality</b>.</li>
+<li><b>Next time</b>: <b>externalities</b>, <b>public goods</b> and <b>free-rider problems</b>.</li>
+<li>These are all failures of individual markets: <b>microeconomics</b>. Markets may also fail at an <b>aggregate level</b> (crises, unemployment) → <b>macroeconomic policy</b>.</li></ul>
+<h4>Monopoly and allocative inefficiency</h4>
+<ul><li>All profit-maximising firms set <b>MR = MC</b>.</li>
+<li>For <b>price-takers</b> this means <b>MC = P</b>: consumers pay the cost of producing the unit.</li>
+<li>For <b>price-setters</b> this means <b>MC &lt; P</b>: consumers pay <b>more</b> than the production cost. Those who value the good between MC and P cannot buy it → <b>gains from trade are lost</b>.</li>
+<li>Why? The monopolist <b>restricts output</b> (relative to a competitive market) to keep prices high; with restricted quantity, not everyone who wants the good can buy it.</li></ul>
+<div class="calc">Reminder from Class 12: P = 20 − Q, MC = 4 → monopoly Q = 8, P = 12 (P &gt; MC = 4); competition Q = 16, P = 4; DWL = 32.<br>
+A buyer with willingness to pay of, say, €9 does not buy under monopoly (9 &lt; 12), although 9 &gt; 4 → a €5 gain is lost.</div>
+<h4>Other possible inefficiencies of monopoly</h4>
+<p>It is often argued that monopoly may be inefficient for other reasons too – the theory is less clear:</p>
+<ul><li>Without competition a monopolist may <b>fail to minimise costs</b> (even though this means not maximising profit) – <b>productive</b> inefficiency.</li>
+<li>It may <b>fail to innovate</b> and/or create <b>barriers to entry</b> to keep innovative firms out – <b>dynamic</b> inefficiency.</li>
+<li><b>Rent-seeking</b>, e.g. lobbying.</li>
+<li>Monopoly profits are sometimes seen as “bad” even if they are just a <b>transfer</b> from consumers (not reducing total surplus) – an <b>equity</b>, not efficiency, argument.</li></ul>`},
+terms:[
+{en:"Price-setter",hu:"árat szabó cég",def_hu:"Piaci erővel bíró cég, amely befolyásolja az árat.",def_en:"A firm with market power that influences the price."},
+{en:"Allocative inefficiency",hu:"allokációs hatékonytalanság",def_hu:"Nem azok kapják a jószágot, akik a költségnél többre értékelik.",def_en:"Goods do not reach those who value them above cost."},
+{en:"Free-rider problem",hu:"potyautas-probléma",def_hu:"Valaki fizetés nélkül élvezi egy jószág hasznát (következő óra).",def_en:"Someone enjoys a good's benefits without paying (next class)."},
+{en:"Externality",hu:"externália (külső hatás)",def_hu:"Egy tevékenység hatása kívülállókra, amelyet az ár nem tükröz (következő óra).",def_en:"An effect on third parties not reflected in prices (next class)."},
+{en:"Transfer",hu:"átcsoportosítás (transzfer)",def_hu:"Jólét áthelyezése egyik csoporttól a másikhoz, az össztöbblet változása nélkül.",def_en:"Moving welfare between groups without changing total surplus."}],
+quiz:c13Q([
+{type:"mc",q:"For a monopolist at its optimum, price is…",opts:["above marginal cost","equal to marginal cost","below marginal cost"],a:0,ex:"MR = MC < P."},
+{type:"mc",q:"For a price-taker at its optimum…",opts:["P = MC","P > MC","P < MC"],a:0,ex:"MR = P, so P = MC."},
+{type:"num",q:"Monopoly price 12, MC 4. A buyer values the good at 9. How much gain from trade is lost on this buyer?",a:5,tol:0,hint:"9 − 4",ex:"9 − 4 = 5."},
+{type:"mc",q:"A monopolist that fails to minimise costs shows…",opts:["productive inefficiency","allocative efficiency","dynamic efficiency"],a:0,ex:"Costs are not as low as possible."},
+{type:"mc",q:"Which market failures are covered next class?",opts:["Externalities, public goods, free-riding","Moral hazard","Monopoly"],a:0,ex:"Class 14."}])},
+/* 7 */
+{title:{hu:"Aszimmetrikus információ I: erkölcsi kockázat",en:"Imperfect information I: moral hazard"},
+body:{
+hu:`<h4>Az információs probléma</h4>
+<ul><li>Az egyik legalattomosabb piaci kudarc a <b>tökéletlen (aszimmetrikus) információ</b>: honnan tudjam egy termék minőségét, mielőtt megveszem? Honnan tudjam, hogy becsületes vagy, amikor kereskedem veled?</li>
+<li>Szélsőséges esetben a piac <b>teljesen eltűnhet</b>!</li>
+<li>Két nagy kategória:</li></ul>
+<table class="t"><tr><th></th><th>Erkölcsi kockázat (moral hazard)</th><th>Kontraszelekció (adverse selection)</th></tr>
+<tr><td>Mi rejtett?</td><td><b>cselekvés</b> (hidden action)</td><td><b>tulajdonság / típus</b> (hidden characteristic)</td></tr>
+<tr><td>Mikor?</td><td>a megállapodás <b>után</b></td><td>a megállapodás <b>előtt</b></td></tr>
+<tr><td>Következmény</td><td>nincs ösztönző az erőfeszítésre</td><td>a jó minőség kiszorul a piacról</td></tr>
+<tr><td>Példa</td><td>a biztosított sofőr kockázatosabban vezet</td><td>a vevő nem tudja megkülönböztetni a jó és rossz használt autót</td></tr></table>
+<h4>Erkölcsi kockázat részletesen</h4>
+<p>Akkor lép fel, ha valaki olyan <b>„rejtett cselekvést”</b> végez, amelyet más nem tud megfigyelni:</p>
+<ul><li>a munkáltató nem tudja folyamatosan figyelni a munkavállalót;</li>
+<li>a biztosító nem látja, bezárja-e az ügyfél az ajtót;</li>
+<li>a bankok nem tudják hitelesen megígérni, hogy nem vállalnak kockázatos befektetéseket.</li></ul>
+<ul><li>Mivel a cselekvés <b>nem figyelhető meg / nem ellenőrizhető</b> („verifiable”), <b>nem írható bele a szerződésbe</b>.</li>
+<li>Ezért az <b>alku sem oldja meg</b> a problémát.</li>
+<li>Költséges <b>ellenőrzési eljárásokhoz</b> vezethet.</li></ul>
+<div class="calc">Számpélda: egy kerékpár 600 €-t ér. Ha a tulajdonos lakatot használ (ami neki 20 € kényelmetlenség), az ellopás esélye 5%, különben 25%.<br>
+Biztosítás nélkül: lakattal várható veszteség 0,05 · 600 + 20 = 50 €; lakat nélkül 0,25 · 600 = 150 € → <b>használ lakatot</b>.<br>
+Teljes biztosítással: a lopást a biztosító fizeti → lakattal 20 € költsége van, lakat nélkül 0 € → <b>nem használ lakatot</b>, a lopás esélye 5%-ról 25%-ra nő.</div>
+<div class="note">Tipikus válaszok: <b>önrész</b> (a biztosított is viseli a kár egy részét), <b>teljesítményfüggő bér</b>, ellenőrzés, a bankoknál szabályozás és tőkekövetelmény.</div>`,
+en:`<h4>The information problem</h4>
+<ul><li>One of the most pernicious market failures is <b>imperfect (asymmetric) information</b>: how can we know a good's quality before buying it? How can I know you are honest when I trade with you?</li>
+<li>At an extreme, the market can <b>disappear entirely</b>!</li>
+<li>Two broad categories:</li></ul>
+<table class="t"><tr><th></th><th>Moral hazard</th><th>Adverse selection</th></tr>
+<tr><td>What is hidden?</td><td>an <b>action</b></td><td>a <b>characteristic / type</b></td></tr>
+<tr><td>When?</td><td><b>after</b> an agreement</td><td><b>before</b> an agreement</td></tr>
+<tr><td>Consequence</td><td>no incentive to put in effort</td><td>high quality is driven out of the market</td></tr>
+<tr><td>Example</td><td>insured drivers take greater risks</td><td>buyers cannot tell good second-hand cars from bad ones</td></tr></table>
+<h4>Moral hazard in detail</h4>
+<p>It exists when a person undertakes a <b>“hidden action”</b> that someone else cannot observe:</p>
+<ul><li>an employer cannot monitor an employee all the time;</li>
+<li>an insurer cannot observe whether a person locks their door;</li>
+<li>banks cannot credibly promise not to make risky investments.</li></ul>
+<ul><li>Because the action cannot be <b>observed (“verified”)</b>, it <b>cannot be specified in a contract</b>.</li>
+<li>So <b>bargaining cannot fix</b> the problem.</li>
+<li>It may lead to costly <b>verification procedures</b>.</li></ul>
+<div class="calc">Numerical example: a bike is worth €600. If the owner uses a lock (a €20 hassle), the theft probability is 5%; otherwise 25%.<br>
+Uninsured: with lock, expected loss 0.05 · 600 + 20 = €50; without, 0.25 · 600 = €150 → <b>uses the lock</b>.<br>
+Fully insured: the insurer pays for theft → with lock the cost is €20, without €0 → <b>no lock</b>; theft probability rises from 5% to 25%.</div>
+<div class="note">Typical responses: <b>deductibles</b> (the insured bears part of the loss), <b>performance pay</b>, monitoring, and for banks regulation and capital requirements.</div>`},
+terms:[
+{en:"Imperfect information",hu:"tökéletlen információ",def_hu:"A felek nem tudnak mindent egymásról vagy a termékről.",def_en:"Parties lack full knowledge of each other or the product."},
+{en:"Asymmetric information",hu:"aszimmetrikus információ",def_hu:"Az egyik fél többet tud, mint a másik.",def_en:"One party knows more than the other."},
+{en:"Moral hazard",hu:"erkölcsi kockázat",def_hu:"Rejtett cselekvés a megállapodás után; csökken az erőfeszítés vagy nő a kockázatvállalás.",def_en:"A hidden action after an agreement; effort falls or risk-taking rises."},
+{en:"Hidden action",hu:"rejtett cselekvés",def_hu:"Olyan viselkedés, amelyet a másik fél nem tud megfigyelni.",def_en:"Behaviour the other party cannot observe."},
+{en:"Verifiable",hu:"ellenőrizhető (igazolható)",def_hu:"Harmadik fél (pl. bíróság) előtt bizonyítható – csak ilyen kerülhet szerződésbe.",def_en:"Provable to a third party (e.g. a court) – needed to write it into a contract."},
+{en:"Deductible",hu:"önrész",def_hu:"A kár azon része, amelyet a biztosított maga fizet.",def_en:"The part of a loss the insured pays themselves."}],
+quiz:c13Q([
+{type:"mc",q:"Moral hazard involves a hidden…",opts:["action after an agreement","characteristic before an agreement","price"],a:0,ex:"Hidden action, after the contract."},
+{type:"mc",q:"An insured driver takes greater risks. This is…",opts:["moral hazard","adverse selection","a Pareto improvement"],a:0,ex:"A hidden action after insuring."},
+{type:"mc",q:"Why can't a contract solve moral hazard directly?",opts:["The action cannot be observed or verified","Contracts are illegal","Prices are too high"],a:0,ex:"What cannot be verified cannot be specified."},
+{type:"num",q:"Bike worth €600, theft probability 25% without a lock. What is the expected loss without a lock (€)?",a:150,tol:0,ex:"0.25 · 600 = 150."},
+{type:"mc",q:"Which tool reduces moral hazard in insurance?",opts:["A deductible","Lower premiums for everyone","Hiding information"],a:0,ex:"The insured keeps some of the risk."}])},
+/* 8 */
+{title:{hu:"Aszimmetrikus információ II: kontraszelekció",en:"Imperfect information II: adverse selection"},
+body:{
+hu:`<h4>Mi a kontraszelekció?</h4>
+<ul><li>Akkor lép fel, ha a csere <b>előtt</b> nem figyelhető meg valakinek vagy valaminek egy <b>tulajdonsága / „típusa”</b>.</li>
+<li>Például használt termék vásárlásakor nem tudjuk, valóban működik-e.</li>
+<li>Nagyobb léptékben: a biztosító nem tudja, van-e valakinek <b>meglévő betegsége</b>, ami miatt nagyon költséges lesz számára.</li></ul>
+<h4>A biztosítási „halálspirál”</h4>
+<p>A dia lépései: a biztosító (mivel nem tud különbséget tenni) <b>magasabb árat</b> kér → ekkor <b>csak a betegek</b> akarnak biztosítást kötni → … végül <b>nincs piac</b>.</p>
+<div class="calc">Számpélda: a népesség fele egészséges (várható egészségügyi költség <b>1 000 €/év</b>), fele beteg (<b>5 000 €/év</b>).<br>
+A biztosító nem látja, ki melyik → átlagos díjat kér: ½ · 1000 + ½ · 5000 = <b>3 000 €</b>.<br>
+Az egészségesek legfeljebb 1 500 €-t fizetnének → <b>kilépnek</b>.<br>
+Csak a betegek maradnak → a biztosító költsége 5 000 €/fő → a díj <b>5 000 €</b>-ra nő.<br>
+Az egészségesek számára megszűnt a piac – a kölcsönösen előnyös biztosítás nem jön létre.</div>
+<h4>A „citromok” piaca (használt autók)</h4>
+<div class="calc">Jó autó („barack”) 10 000 €-t ér, rossz („citrom”) 4 000 €-t; fele-fele arányban vannak, de csak az eladó tudja, melyik.<br>
+A vevő legfeljebb az átlagot fizeti: ½ · 10 000 + ½ · 4 000 = <b>7 000 €</b>.<br>
+A jó autó tulajdonosa 7 000 €-ért nem ad el → a jó autók <b>kivonulnak</b> → csak citromok maradnak → az ár 4 000 €-ra esik.<br>
+A rossz minőség kiszorítja a jót.</div>
+<h4>Mit tehet az állam – és a piac?</h4>
+<ul><li>Az állam <b>csökkentheti</b> a problémát (pl. <b>tanúsítás</b>, minőségellenőrzés, műszaki vizsga);</li>
+<li><b>kötelezővé teheti</b> a részvételt (pl. kötelező egészségbiztosítás – így az egészségesek is bent maradnak);</li>
+<li>vagy <b>átveheti az egész piacot</b> (az állami egészségügyi ellátás egyik indoka).</li>
+<li>Piaci megoldás: az eladók a <b>hírnevükre</b> építhetnek (értékelések, márkakereskedés, garancia).</li></ul>`,
+en:`<h4>What is adverse selection?</h4>
+<ul><li>It occurs because an <b>attribute or “type”</b> of someone/something cannot be observed <b>before</b> a trade.</li>
+<li>For instance, when buying second-hand goods we do not know if they really work.</li>
+<li>On a bigger scale: insurers cannot know if someone has a <b>pre-existing health condition</b> that will make them very costly.</li></ul>
+<h4>The insurance “death spiral”</h4>
+<p>The slide's steps: the insurer (unable to tell people apart) charges a <b>higher price</b> → then <b>only unhealthy people</b> want insurance → … eventually there is <b>no market</b>.</p>
+<div class="calc">Numerical example: half the population is healthy (expected health cost <b>€1,000/year</b>), half unhealthy (<b>€5,000/year</b>).<br>
+The insurer cannot tell who is who → charges the average premium: ½ · 1000 + ½ · 5000 = <b>€3,000</b>.<br>
+Healthy people would pay at most €1,500 → they <b>drop out</b>.<br>
+Only the unhealthy remain → cost per person €5,000 → the premium rises to <b>€5,000</b>.<br>
+The market has disappeared for healthy people – mutually beneficial insurance does not happen.</div>
+<h4>The market for “lemons” (used cars)</h4>
+<div class="calc">A good car (“peach”) is worth €10,000, a bad one (“lemon”) €4,000; half are each, but only sellers know which.<br>
+Buyers pay at most the average: ½ · 10,000 + ½ · 4,000 = <b>€7,000</b>.<br>
+Owners of good cars won't sell for €7,000 → good cars <b>leave the market</b> → only lemons remain → the price falls to €4,000.<br>
+Bad quality drives out good.</div>
+<h4>What can government – and the market – do?</h4>
+<ul><li>Government may <b>reduce</b> the problem (e.g. <b>certification</b>, quality checks, roadworthiness tests);</li>
+<li><b>enforce participation</b> (e.g. healthcare mandates – so the healthy stay in);</li>
+<li>or <b>take over the market</b> entirely (one rationale for government health provision).</li>
+<li>Market solution: sellers may rely on <b>reputations</b> (reviews, dealerships, warranties).</li></ul>`},
+terms:[
+{en:"Adverse selection",hu:"kontraszelekció (kedvezőtlen kiválasztódás)",def_hu:"Rejtett tulajdonság a csere előtt; a jó minőség kiszorul a piacról.",def_en:"A hidden characteristic before a trade; high quality is driven out."},
+{en:"Hidden characteristic",hu:"rejtett tulajdonság",def_hu:"Olyan jellemző (pl. egészség, minőség), amelyet csak az egyik fél ismer.",def_en:"A trait (e.g. health, quality) known only to one party."},
+{en:"Pre-existing condition",hu:"meglévő betegség",def_hu:"A biztosítás előtt már fennálló egészségi probléma.",def_en:"A health problem that exists before insurance."},
+{en:"Market for lemons",hu:"a „citromok” piaca",def_hu:"Használtautó-példa: a rossz minőség kiszorítja a jót.",def_en:"Used-car example: bad quality drives out good."},
+{en:"Certification",hu:"tanúsítás",def_hu:"Független minőségigazolás, amely csökkenti az információs hiányt.",def_en:"Independent proof of quality that reduces information gaps."},
+{en:"Mandate",hu:"kötelezés (pl. kötelező biztosítás)",def_hu:"Mindenki részvételének előírása, hogy a jó kockázatok ne lépjenek ki.",def_en:"Requiring everyone to participate so good risks don't leave."},
+{en:"Reputation",hu:"hírnév",def_hu:"Korábbi viselkedésen alapuló bizalom, amely enyhíti az információs problémát.",def_en:"Trust based on past behaviour that eases information problems."}],
+quiz:c13Q([
+{type:"mc",q:"Adverse selection involves a hidden…",opts:["characteristic before an agreement","action after an agreement","tax"],a:0,ex:"Hidden type, before the trade."},
+{type:"num",q:"Half the people cost €1,000, half €5,000. What is the average (pooled) premium (€)?",a:3000,tol:0,ex:"½ · 1000 + ½ · 5000 = 3000."},
+{type:"num",q:"Good cars worth €10,000, lemons €4,000, half each. What is the most buyers will pay (€)?",a:7000,tol:0,ex:"The average: 7,000."},
+{type:"mc",q:"In the lemons example, what happens to good cars?",opts:["They leave the market","Their price rises","Nothing"],a:0,ex:"Owners won't sell a €10,000 car for €7,000."},
+{type:"mc",q:"Compulsory health insurance mainly addresses adverse selection by…",opts:["keeping healthy people in the pool","raising premiums","hiding health status"],a:0,ex:"An enforced-participation mandate."}])},
+/* 9 */
+{title:{hu:"Viselkedési közgazdaságtan és állam: alapértelmezés, nudge – összefoglalás",en:"Behavioral economics and policy: defaults, nudges – summary"},
+body:{
+hu:`<h4>Ha az emberek nem racionálisak</h4>
+<ul><li>Ha az egyének nem (teljesen) racionálisak, a piacok <b>nem működnek hatékonyan</b>.</li>
+<li>A viselkedési közgazdaságtan is vezetett beavatkozási javaslatokhoz: a <b>„nudge”</b> (finom terelés) ötlete (<b>Thaler és Sunstein</b>) népszerű lett.</li>
+<li>Az Egyesült Királyság <b>2010</b>-ben létrehozta a <b>Behavioural Insights Team</b>-et (BIT, „nudge-egység”), ezt azóta sok ország lemásolta.</li>
+<li>Másfelől: a <b>társas preferenciák és normák</b> miatt néha klasszikus problémáknál sincs szükség állami beavatkozásra – pl. a szomszédokkal megbeszéljük, mielőtt bulit tartunk; <b>Elinor Ostrom</b> kimutatta, hogy sok kis közösség hatékonyan kezeli a <b>közös erőforrásokat</b>.</li></ul>
+<h4>Az alapértelmezés számít</h4>
+<ul><li>Egy racionális döntéshozó a legjobb lehetőséget választja: az <b>alapértelmezés</b> (default) nem számítana (zéró tranzakciós költség mellett).</li>
+<li>A gyakorlatban viszont az emberek <b>megmaradnak a felkínált alapértelmezésnél</b>.</li>
+<li>Kulcspéldák: <b>szervadományozás</b>, nyugdíj-megtakarítás és a nyugdíjalapok közti választás.</li></ul>
+${c13organ("hu")}
+<div class="calc">Az ábrán: Németország (jelentkezni kell) kb. 12%, Ausztria (ki kell jelentkezni) kb. 99,98% – két hasonló kultúrájú ország, a különbség szinte teljesen az alapértelmezésből fakad. Magyarország opt-out rendszerű (≈ 100%).</div>
+<h4>Libertárius paternalizmus („Nudge”, 2008)</h4>
+<ul><li>Richard Thaler és Cass Sunstein 2008-as könyve.</li>
+<li>Ötlet: az emberek gyakran a <b>saját érdekükkel ellentétesen</b> döntenek.</li>
+<li>A liberális társadalmak nem szeretik, ha az állam beleszól a döntésekbe (pl. a gyorséttermek betiltása).</li>
+<li>Megoldás: az egyéneket <b>jó döntések felé terelni</b>, anélkül hogy helyettük döntenénk:</li>
+<li>– <b>alapértelmezett opciók</b>, amelyeket könnyű megváltoztatni;</li>
+<li>– az információ <b>könnyen elérhetővé</b> tétele (pl. egy hitel feltételei);</li>
+<li>– <b>emlékeztetők</b> (pl. „oltasd be magad Covid ellen!”);</li>
+<li>– a választási lehetőségek ügyes <b>elrendezése</b>: a gyümölcs a menza pultjának elején;</li>
+<li>– <b>társas összehasonlítás</b>: elmondani, hogy a szomszédok szavaznak / adót fizetnek / beoltatják magukat.</li>
+<li><b>Kritika</b>: ez manipulatív! (Ellenérv: valaki úgyis manipulál – pl. a cégek –, akkor legyen inkább a jó irányba.)</li></ul>
+<h4>Összefoglalás</h4>
+<ul><li>Kulcsfogalmak: <b>Pareto-hatékonyság</b>, <b>piaci kudarc</b>, <b>erkölcsi kockázat és kontraszelekció</b>, <b>nudge</b>.</li>
+<li>Empirikus példák: vesecsere és a piac erkölcsi határai; szervadományozás és az alapértelmezések ereje.</li>
+<li>Fogalmak: a jóléti közgazdaságtan két alaptétele; hatékonyság kontra méltányosság; piaci erőből és tökéletlen információból fakadó kudarcok; viselkedési közgazdaságtan és állami beavatkozás.</li></ul>
+<div class="box"><b>Vizsgára:</b> tudd megkülönböztetni az erkölcsi kockázatot (rejtett cselekvés, utána) és a kontraszelekciót (rejtett tulajdonság, előtte) – példával; tudj Pareto-javítást ellenőrizni; tudd a két jóléti tételt; számolj adó-DWL-t; ismerd a nudge eszközeit és kritikáját.</div>`,
+en:`<h4>If people are not rational</h4>
+<ul><li>If individuals are not (fully) rational, markets may <b>not function effectively</b>.</li>
+<li>Behavioral economics has also led to suggestions for intervention: the idea of <b>“nudging”</b> (<b>Thaler and Sunstein</b>) has become popular.</li>
+<li>The UK government set up the <b>Behavioural Insights Team</b> (BIT, the “nudge unit”) in <b>2010</b>, now replicated in many countries.</li>
+<li>On the other hand, <b>social preferences and norms</b> may mean intervention is not needed even for classic problems – e.g. we talk to our neighbours before having a party; <b>Elinor Ostrom</b> showed how many small societies manage <b>common-property resources</b> effectively.</li></ul>
+<h4>Defaults matter</h4>
+<ul><li>A rational decision-maker makes the best possible choice: the <b>default</b> should not matter (with zero transaction costs).</li>
+<li>In practice, people <b>stick with the default</b> they are offered.</li>
+<li>Key examples: <b>organ donation</b>, pension saving and allocation across pension funds.</li></ul>
+${c13organ("en")}
+<div class="calc">In the chart: Germany (opt-in) about 12%, Austria (opt-out) about 99.98% – two culturally similar countries; the difference comes almost entirely from the default. Hungary is opt-out (≈ 100%).</div>
+<h4>Libertarian paternalism (“Nudge”, 2008)</h4>
+<ul><li>Ideas from Richard Thaler and Cass Sunstein's 2008 book.</li>
+<li>Idea: people often make decisions <b>contrary to their best interests</b>.</li>
+<li>Liberal societies dislike intervening in people's choices (e.g. banning fast food).</li>
+<li>Solution: <b>nudge</b> individuals towards good decisions without making choices for them:</li>
+<li>– <b>default options</b> that are easy to change;</li>
+<li>– making information <b>easily available</b> (e.g. the terms of a loan);</li>
+<li>– <b>reminders</b> (e.g. “get the Covid vaccine!”);</li>
+<li>– <b>arranging choices</b> effectively: fruit at the front of the cafeteria counter;</li>
+<li>– <b>social comparison</b>: tell people their neighbours are voting / paying taxes / getting vaccinated.</li>
+<li><b>Criticism</b>: this is manipulative! (Counter-argument: someone – e.g. firms – is going to manipulate anyway, so better in a good direction.)</li></ul>
+<h4>Summary</h4>
+<ul><li>Key terms: <b>Pareto efficiency</b>, <b>market failure</b>, <b>moral hazard and adverse selection</b>, <b>nudging</b>.</li>
+<li>Empirical examples: kidney exchange and the moral limits of markets; organ donation and the importance of defaults.</li>
+<li>Concepts: the two fundamental welfare theorems; efficiency versus equity; market failures from market power and imperfect information; behavioral economics and government intervention.</li></ul>
+<div class="box"><b>For the exam:</b> distinguish moral hazard (hidden action, after) from adverse selection (hidden type, before) – with examples; check whether a change is a Pareto improvement; know both welfare theorems; compute a tax DWL; know the nudge tools and the criticism.</div>`},
+terms:[
+{en:"Nudge",hu:"nudge (finom terelés)",def_hu:"A döntési környezet olyan alakítása, amely jó döntés felé terel, tiltás nélkül.",def_en:"Shaping the choice environment to steer towards good choices without bans."},
+{en:"Default option",hu:"alapértelmezett opció",def_hu:"Ami akkor történik, ha az ember nem dönt aktívan.",def_en:"What happens if a person makes no active choice."},
+{en:"Opt-in / opt-out",hu:"jelentkezéses / kijelentkezéses rendszer",def_hu:"Opt-in: aktívan jelentkezni kell; opt-out: alapból benne vagy, ki kell lépni.",def_en:"Opt-in: you must sign up; opt-out: you are in unless you leave."},
+{en:"Libertarian paternalism",hu:"libertárius paternalizmus",def_hu:"Terelés jó döntések felé a választás szabadságának megőrzésével.",def_en:"Steering people to good choices while preserving freedom of choice."},
+{en:"Behavioural Insights Team",hu:"Behavioural Insights Team (brit „nudge-egység”)",def_hu:"Az Egyesült Királyság 2010-ben létrehozott viselkedési szakpolitikai egysége.",def_en:"The UK's behavioural policy unit, set up in 2010."},
+{en:"Common-property resources",hu:"közös tulajdonú erőforrások",def_hu:"Közösen használt erőforrások (legelő, halászterület) – Ostrom vizsgálta.",def_en:"Shared resources (pastures, fisheries) – studied by Ostrom."}],
+quiz:c13Q([
+{type:"mc",q:"In opt-out countries, organ donor consent rates are…",opts:["close to 100%","around 12%","exactly 50%"],a:0,ex:"People stick with the default."},
+{type:"num",q:"In which year did the UK set up the Behavioural Insights Team?",a:2010,tol:0,ex:"2010."},
+{type:"mc",q:"Who wrote “Nudge” (2008)?",opts:["Thaler and Sunstein","Roth and Sönmez","Smith and Ostrom"],a:0,ex:"Richard Thaler and Cass Sunstein."},
+{type:"mc",q:"Which is a nudge, not a ban?",opts:["Putting fruit at the front of the cafeteria counter","Banning fast food","Taxing sugar at 100%"],a:0,ex:"Choice architecture keeps the choice free."},
+{type:"mc",q:"For a fully rational decision-maker with zero transaction costs, the default should…",opts:["not matter","determine the choice","be illegal"],a:0,ex:"In practice it matters a lot."},
+{type:"mc",q:"Whose work shows that small communities can manage common resources without the state?",opts:["Elinor Ostrom","Adam Smith","Alvin Roth"],a:0,ex:"Ostrom, Nobel 2009."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
