@@ -6780,6 +6780,634 @@ opts:{hu:["A veszteség jobban fáj, mint amennyire az ugyanakkora nyereség ör
 opts:{hu:["Önkontroll-probléma / jelen torzítás","Csalihatás","Együttes előfordulás tévedése"],en:["Self-control problem / present bias","The decoy effect","The conjunction fallacy"]},a:0,ex:{hu:"Időben következetlen preferenciák.",en:"Time-inconsistent preferences."}}]}
 ]});
 
+function c12wheat(l){const hu=l==="hu";const X=q=>60+q*60,Y=p=>220-p*22;const mc=[3,4,4.5,6,7];
+let s=`M${X(0)},${Y(mc[0])}`;mc.forEach((m,i)=>{s+=` L${X(i)},${Y(m)} L${X(i+1)},${Y(m)}`});
+let tk="";for(let q=1;q<=5;q++)tk+=`<text x="${X(q)}" y="236" font-size="10" text-anchor="middle">${q}</text>`;
+for(const p of [2,4,6,8])tk+=`<text x="54" y="${Y(p)+4}" font-size="10" text-anchor="end">${p}</text>`;
+const hl=(p,col,t)=>`<line x1="60" y1="${Y(p)}" x2="440" y2="${Y(p)}" stroke="${col}" stroke-dasharray="6 4" stroke-width="2"/><text x="68" y="${Y(p)-5}" font-size="11" fill="${col}" font-weight="bold">${t}</text>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${tk}${c12axes(470,260,hu?"$ / véka":"$ per bushel",hu?"Véka (Q)":"Bushels (Q)")}
+<path d="${s}" fill="none" stroke="#b3261e" stroke-width="3"/>
+${hl(5,"#1d5fa8","P = 5 → Q = 3")}${hl(6.5,"#1d7a46","P = 6,50 → Q = 4".replace(",",hu?",":"."))}
+<circle cx="${X(3)}" cy="${Y(5)}" r="5" fill="#1d5fa8"/><circle cx="${X(4)}" cy="${Y(6.5)}" r="5" fill="#1d7a46"/>
+<text x="${X(0.1)}" y="${Y(3)+18}" font-size="11" fill="#b3261e">MC = ${hu?"kínálat":"supply"}</text>
+</svg><figcaption>${hu?"A gazda határköltség-lépcsője egyben a kínálati görbéje: adott árnál addig termel, amíg az ár legalább akkora, mint a következő véka határköltsége.":"The farmer's marginal cost steps are also the supply curve: at a given price the farmer produces as long as the price covers the marginal cost of the next bushel."}</figcaption></figure>`;}
+function c12mono(l){const hu=l==="hu";const X=q=>60+q*19,Y=p=>220-p*9;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c12axes(470,260,hu?"Ár / költség":"Price / cost",hu?"Mennyiség":"Quantity")}
+<polygon points="${X(8)},${Y(12)} ${X(8)},${Y(4)} ${X(16)},${Y(4)}" fill="#f4c7c3"/>
+<line x1="${X(0)}" y1="${Y(20)}" x2="${X(20)}" y2="${Y(0)}" stroke="#1d5fa8" stroke-width="2.5"/>
+<line x1="${X(0)}" y1="${Y(20)}" x2="${X(10)}" y2="${Y(0)}" stroke="#7a3ea8" stroke-width="2.5" stroke-dasharray="7 4"/>
+<line x1="${X(0)}" y1="${Y(4)}" x2="${X(20)}" y2="${Y(4)}" stroke="#b3261e" stroke-width="2.5"/>
+<line x1="60" y1="${Y(12)}" x2="${X(8)}" y2="${Y(12)}" stroke="#555" stroke-dasharray="4 4"/><line x1="${X(8)}" y1="${Y(12)}" x2="${X(8)}" y2="220" stroke="#555" stroke-dasharray="4 4"/>
+<line x1="${X(16)}" y1="${Y(4)}" x2="${X(16)}" y2="220" stroke="#555" stroke-dasharray="4 4"/>
+<circle cx="${X(8)}" cy="${Y(12)}" r="5" fill="#1d5fa8"/><circle cx="${X(16)}" cy="${Y(4)}" r="5" fill="#b3261e"/>
+<text x="54" y="${Y(12)+4}" font-size="11" text-anchor="end">P<tspan font-size="8" dy="3">M</tspan><tspan dy="-3">=12</tspan></text>
+<text x="54" y="${Y(4)+4}" font-size="11" text-anchor="end">P<tspan font-size="8" dy="3">C</tspan><tspan dy="-3">=4</tspan></text>
+<text x="${X(8)}" y="236" font-size="11" text-anchor="middle">Q<tspan font-size="8" dy="3">M</tspan><tspan dy="-3">=8</tspan></text>
+<text x="${X(16)}" y="236" font-size="11" text-anchor="middle">Q<tspan font-size="8" dy="3">C</tspan><tspan dy="-3">=16</tspan></text>
+<text x="${X(10.3)}" y="${Y(5.6)}" font-size="12" font-weight="bold" fill="#b3261e">DWL</text>
+<text x="${X(17.4)}" y="${Y(0.6)}" font-size="11" fill="#1d5fa8">D</text><text x="${X(18.5)}" y="${Y(5.2)}" font-size="11" fill="#b3261e">MC</text><text x="${X(9.8)}" y="${Y(1.6)}" font-size="11" fill="#7a3ea8">MR</text>
+</svg><figcaption>${hu?"Kereslet P = 20 − Q, MR = 20 − 2Q, MC = 4. A monopolista ott termel, ahol MR = MC (Q = 8), és a keresletből olvassa le az árat (12). Verseny esetén P = MC: Q = 16, P = 4. A piros háromszög a holtteher-veszteség.":"Demand P = 20 − Q, MR = 20 − 2Q, MC = 4. The monopolist produces where MR = MC (Q = 8) and reads the price off demand (12). Under competition P = MC: Q = 16, P = 4. The red triangle is the deadweight loss."}</figcaption></figure>`;}
+const c12arrow=`<defs><marker id="ar12" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f2328"/></marker></defs>`;
+function c12axes(w,h,yl,xl){return `${c12arrow}<line x1="60" y1="${h-40}" x2="${w-20}" y2="${h-40}" stroke="#1f2328" marker-end="url(#ar12)"/><line x1="60" y1="${h-40}" x2="60" y2="12" stroke="#1f2328" marker-end="url(#ar12)"/><text x="66" y="20" font-size="12">${yl}</text><text x="${w-20}" y="${h-10}" text-anchor="end" font-size="12">${xl}</text>`;}
+function c12Q(a){const d=x=>typeof x==="string"?{hu:x,en:x}:x;return a.map(o=>{const r=Object.assign({},o);["q","hint","ex"].forEach(k=>{if(r[k]!==undefined)r[k]=d(r[k])});if(Array.isArray(r.opts))r.opts={hu:r.opts,en:r.opts};if(r.type==="text"&&Array.isArray(r.a))r.a={hu:r.a,en:r.a};return r})}
+function c12cost(l){const hu=l==="hu";const X=q=>60+q*55,Y=c=>220-c*2;
+const pl=(pts,col)=>`<polyline points="${pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="2.5"/>`+pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="${col}"/>`).join("");
+const lg=(i,col,t)=>`<line x1="205" y1="${36+i*18}" x2="230" y2="${36+i*18}" stroke="${col}" stroke-width="2.5"/><text x="236" y="${40+i*18}" font-size="11">${t}</text>`;
+let tk="";for(let q=1;q<=6;q++)tk+=`<text x="${X(q)}" y="236" font-size="10" text-anchor="middle">${q}</text>`;
+for(const c of [20,40,60,80])tk+=`<text x="54" y="${Y(c)+4}" font-size="10" text-anchor="end">${c}</text><line x1="60" y1="${Y(c)}" x2="440" y2="${Y(c)}" stroke="#e5e7eb"/>`;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${tk}${c12axes(470,260,hu?"€ / darab":"€ per unit",hu?"Mennyiség (Q)":"Quantity (Q)")}
+${pl([[1,80],[2,48],[3,36],[4,31],[5,30],[6,31]],"#1d5fa8")}${pl([[1,20],[2,18],[3,16],[4,16],[5,18],[6,21]],"#1d7a46")}${pl([[0.5,20],[1.5,16],[2.5,12],[3.5,16],[4.5,26],[5.5,36]],"#b3261e")}
+<circle cx="${X(5)}" cy="${Y(30)}" r="7" fill="none" stroke="#1d5fa8" stroke-width="2"/><text x="${X(5)+10}" y="${Y(30)+18}" font-size="11" fill="#1d5fa8">${hu?"ATC minimuma":"min ATC"}</text>
+${lg(0,"#1d5fa8",hu?"ATC – átlagos teljes költség":"ATC – average total cost")}${lg(1,"#1d7a46",hu?"AVC – átlagos változó költség":"AVC – average variable cost")}${lg(2,"#b3261e",hu?"MC – határköltség":"MC – marginal cost")}
+</svg><figcaption>${hu?"A kidolgozott példa költségei (FC = 60 €). Ahol az MC az átlag alatt van, az átlag csökken; ahol fölötte, nő – ezért metszi az MC az ATC-t annak minimumában.":"Costs from the worked example (FC = €60). Where MC is below the average, the average falls; where it is above, the average rises – so MC cuts ATC at its minimum."}</figcaption></figure>`;}
+function c12mes(l){const hu=l==="hu";const X=q=>60+q*2.5;
+return `<figure><svg viewBox="0 0 470 260" width="100%" style="max-width:470px">${c12axes(470,260,hu?"Átlagköltség":"Average cost",hu?"Mennyiség (ezer db)":"Quantity (thousands)")}
+<path d="M75,45 C110,170 150,195 ${X(50)},195 L440,195" fill="none" stroke="#1d5fa8" stroke-width="3"/>
+<line x1="${X(50)}" y1="195" x2="${X(50)}" y2="220" stroke="#b3261e" stroke-dasharray="5 4"/><text x="${X(50)}" y="236" font-size="11" text-anchor="middle" fill="#b3261e">50</text>
+<line x1="${X(100)}" y1="60" x2="${X(100)}" y2="220" stroke="#1d7a46" stroke-dasharray="5 4"/><text x="${X(100)}" y="236" font-size="11" text-anchor="middle" fill="#1d7a46">100</text>
+<text x="${X(50)+6}" y="185" font-size="11" fill="#b3261e" font-weight="bold">MES</text>
+<text x="${X(100)+6}" y="72" font-size="11" fill="#1d7a46">${hu?"teljes piaci kereslet":"total market demand"}</text>
+<text x="115" y="80" font-size="11" fill="#1d5fa8">${hu?"méretgazdaságosság:":"economies of scale:"}</text><text x="115" y="94" font-size="11" fill="#1d5fa8">${hu?"csökkenő átlagköltség":"falling average cost"}</text>
+<text x="${X(100)+6}" y="150" font-size="11">${hu?"→ csak 2 hatékony":"→ room for only 2"}</text><text x="${X(100)+6}" y="164" font-size="11">${hu?"termelőnek van hely":"efficient producers"}</text>
+</svg><figcaption>${hu?"A minimális hatékony üzemméret (MES) az a legkisebb mennyiség, ahol az átlagköltség már a legalacsonyabb. Ha a MES 50 ezer, a piac 100 ezer, csak két hatékony cég fér el.":"Minimum efficient scale (MES) is the smallest output at which average cost reaches its lowest level. With MES = 50,000 and a market of 100,000, only two efficient firms fit."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c12",n:12,
+title:{hu:"A termelők: vállalat, költségek és piaci erő",en:"Producers: firms, costs and market power"},
+intro:{hu:"Részletes kivonat: honnan jön a piaci kínálati görbe? – profit = bevétel − költség; fix és változó költség; átlag- és határköltség kidolgozott táblázattal; az elsüllyedt költség csapdája; méretgazdaságosság és minimális hatékony üzemméret (Argentína autóipara, Foxconn); árelfogadó cég, MR = MC szabály, a búzatermelő példája és a felfelé ívelő kínálati görbe; piaci erő, monopólium és oligopólium; miért kisebb a határbevétel az árnál; a gyógyszer-monopólium feladata; holtteher-veszteség; versenypolitika (kartell, erőfölény, fúziók, Google-bírság); természetes monopólium.",
+en:"Detailed summary: where do market supply curves come from? – profit = revenue − cost; fixed and variable costs; average and marginal cost with a worked table; the sunk cost fallacy; economies of scale and minimum efficient scale (Argentina's car industry, Foxconn); price-taking firms, the MR = MC rule, the wheat farmer and the upward-sloping supply curve; market power, monopoly and oligopoly; why marginal revenue is below price; the pharmaceutical monopoly exercise; deadweight loss; competition policy (cartels, abuse of dominance, mergers, the Google fine); natural monopoly."},
+blocks:[
+/* 0 */
+{title:{hu:"A vállalat célja: profit",en:"The firm's goal: profit"},
+body:{
+hu:`<h4>Hol tartunk?</h4>
+<ul><li>A piaci egyensúly megértéséhez két oldal kell. Múlt órán a <b>keresleti oldalt</b> néztük (a fogyasztó elmélete), ma a <b>kínálati oldalt</b>: a <b>vállalat elméletét</b>.</li>
+<li>A kérdések: mit és mennyit termelnek a cégek (piaci kínálat), mennyit akarnak venni a fogyasztók (piaci kereslet), és milyen áron, mekkora mennyiségben találkoznak (piaci egyensúly)?</li>
+<li>A piaci kölcsönhatás nemcsak az áruk piacán számít: ugyanez a logika határozza meg a <b>termelési tényezők árát</b> (pl. a béreket), a beruházások szintjét és az új technológiák elterjedését.</li></ul>
+<h4>A profit képlete</h4>
+<p>A vállalat termelési tényezőket (munka, tőke, alapanyag) kombinál, hogy terméket állítson elő – ez lehet egyszerű (ablakmosás) vagy nagyon bonyolult (egy iPhone összeszerelése). A modellben a cég célja a <b>profit maximalizálása</b>:</p>
+<div class="calc"><b>Profit = Teljes bevétel − Teljes költség</b><br>π = R − C = P · Q − C<br>
+ahol Q = a megtermelt (eladott) mennyiség, P = az eladási ár, C = a teljes költség (fix + változó).</div>
+<p>A dia szlogenje: <i>„revenues mean vanity, profits mean sanity”</i> – a bevétel csak hiúság, a profit számít. Egy nagy bevételű cég is lehet veszteséges.</p>
+<h4>Kidolgozott példa</h4>
+<div class="calc">Egy pékség naponta 400 kiflit ad el 0,50 €-ért, a napi összköltsége 150 €.<br>
+Bevétel: R = 0,50 · 400 = <b>200 €</b><br>
+Profit: π = 200 − 150 = <b>50 €</b><br>
+Ha az ár 0,30 €-ra esne és ugyanannyit adna el: R = 120 €, π = 120 − 150 = <b>−30 €</b> (veszteség).</div>
+<h4>Milyen korlátokba ütközik a cég?</h4>
+<ul><li>Szeretne <b>magas árat</b> és <b>alacsony költséget</b>, de:</li>
+<li>(1) a <b>költségeit</b> a termelési függvénye (technológia) és a tényezőpiacok (bérek, tőke ára) korlátozzák;</li>
+<li>(2) az <b>árát</b> a termékére irányuló kereslet korlátozza.</li>
+<li>A valóságban dönt arról is, milyen terméket, hogyan reklámozzon, mibe fektessen – a modellben a <b>legegyszerűbb esetet</b> nézzük: egyetlen, egyforma terméket (márkák nélkül) ismert technológiával.</li></ul>
+<div class="note">Mi befolyásolja a költséget? (1) A <b>technológia / termelési függvény</b>: mennyi tőke, munka stb. kell – és ez a termelés méretétől is függ. (2) A <b>tényezőárak</b>: mennyibe kerül a munka és a tőke.</div>`,
+en:`<h4>Where are we?</h4>
+<ul><li>To understand market equilibrium we need both sides. Last time we studied the <b>demand side</b> (theory of the consumer); today the <b>supply side</b>: the <b>theory of the firm</b>.</li>
+<li>The questions: what and how much will firms produce (market supply), what will consumers want to buy (market demand), and at what price and quantity will they meet (market equilibrium)?</li>
+<li>Market interactions matter beyond goods markets: the same logic shapes the <b>prices of factors of production</b> (e.g. wages), the level of investment and the take-up of new technology.</li></ul>
+<h4>The profit formula</h4>
+<p>A firm brings together factors of production (labour, capital, materials) to produce output – this can be simple (washing windows) or very complicated (building an iPhone). In the model, firms aim to <b>maximise profit</b>:</p>
+<div class="calc"><b>Profit = Total revenue − Total cost</b><br>π = R − C = P · Q − C<br>
+where Q = quantity produced (sold), P = selling price, C = total cost (fixed + variable).</div>
+<p>The slide's slogan: <i>“revenues mean vanity, profits mean sanity”</i>. A firm with large revenue can still make a loss.</p>
+<h4>Worked example</h4>
+<div class="calc">A bakery sells 400 rolls a day at €0.50; its total daily cost is €150.<br>
+Revenue: R = 0.50 · 400 = <b>€200</b><br>
+Profit: π = 200 − 150 = <b>€50</b><br>
+If the price fell to €0.30 with the same sales: R = €120, π = 120 − 150 = <b>−€30</b> (a loss).</div>
+<h4>What constrains the firm?</h4>
+<ul><li>It would like a <b>high price</b> and a <b>low cost</b>, but:</li>
+<li>(1) its <b>costs</b> are constrained by its production function (technology) and by factor markets (wages, the price of capital);</li>
+<li>(2) its <b>price</b> is constrained by demand for its product.</li>
+<li>Real firms also choose which products to make, how to market and invest – in the model we take the <b>simplest case</b>: a single homogeneous good (no brands) with an established technology.</li></ul>
+<div class="note">What affects costs? (1) <b>Technology / the production function</b>: how much capital, labour etc. is needed – which depends on the scale of production. (2) <b>Factor prices</b>: what labour and capital cost.</div>`},
+terms:[
+{en:"Theory of the firm",hu:"a vállalat elmélete",def_hu:"Hogyan dönt a cég a termelésről; ebből vezetjük le a kínálatot.",def_en:"How firms decide what and how much to produce; supply is derived from it."},
+{en:"Profit",hu:"profit",def_hu:"Teljes bevétel mínusz teljes költség: π = P·Q − C.",def_en:"Total revenue minus total cost: π = P·Q − C."},
+{en:"Total revenue",hu:"teljes bevétel",def_hu:"Ár szorozva az eladott mennyiséggel (P·Q).",def_en:"Price times quantity sold (P·Q)."},
+{en:"Factors of production",hu:"termelési tényezők",def_hu:"A termeléshez felhasznált erőforrások: munka, tőke, föld, alapanyag.",def_en:"Inputs used in production: labour, capital, land, materials."},
+{en:"Production function",hu:"termelési függvény",def_hu:"Megmutatja, adott ráfordításokból mennyi termék állítható elő.",def_en:"Shows how much output can be produced from given inputs."}],
+quiz:c12Q([
+{type:"num",q:"A firm sells 200 units at €3 each. Total cost is €450. What is its profit (€)?",a:150,tol:0,hint:"Profit = P·Q − C",ex:"600 − 450 = 150."},
+{type:"mc",q:"In the standard model, what does a firm maximise?",opts:["Profit","Revenue","Number of workers"],a:0,ex:"“Revenues mean vanity, profits mean sanity.”"},
+{type:"num",q:"A firm sells 1,000 units at €2 and makes a loss of €300. What is its total cost (€)?",a:2300,tol:0,hint:"π = R − C, so C = R − π",ex:"C = 2000 − (−300) = 2300."},
+{type:"mc",q:"Which of these constrains the price a firm can charge?",opts:["Demand for its product","Its production function","Wages"],a:0,ex:"Costs are constrained by technology and factor prices; price by demand."}])},
+/* 1 */
+{title:{hu:"Költségfüggvény: fix és változó költség",en:"The cost function: fixed and variable costs"},
+body:{
+hu:`<h4>Miért kell a költségfüggvény?</h4>
+<p>Hogy eldöntsük, mennyit érdemes termelni, tudnunk kell, hogyan változik a költség a <b>megtermelt mennyiséggel</b>.</p>
+<div class="calc"><b>Teljes költség (TC) = Teljes fix költség (FC) + Teljes változó költség (VC)</b></div>
+<h4>Fix költség – nem függ a mennyiségtől</h4>
+<ul><li>indulási költségek, egy gép megvásárlása;</li>
+<li>általános (rezsi-) költségek, pl. a vezetés fizetése;</li>
+<li>kutatás-fejlesztés;</li>
+<li>reklám, lobbizás.</li></ul>
+<p>Ezeket akkor is ki kell fizetni, ha a cég egy darabot sem termel (rövid távon).</p>
+<h4>Változó költség – minden egyes darabnál felmerül</h4>
+<ul><li>órabérek (több termék → több munkaóra);</li>
+<li>alapanyagok, energia (pl. liszt a péknél).</li></ul>
+<h4>Kidolgozott példa</h4>
+<p>Egy kis műhely havi bérleti díja és gépének részlete együtt <b>2 000 €</b> (fix). Egy szék anyaga és munkája <b>30 €</b> (változó, darabonként állandó).</p>
+<table class="t"><tr><th>Q (szék)</th><th>FC</th><th>VC = 30·Q</th><th>TC</th></tr>
+<tr><td>0</td><td>2000</td><td>0</td><td>2000</td></tr>
+<tr><td>50</td><td>2000</td><td>1500</td><td>3500</td></tr>
+<tr><td>100</td><td>2000</td><td>3000</td><td>5000</td></tr>
+<tr><td>200</td><td>2000</td><td>6000</td><td>8000</td></tr></table>
+<div class="note">Figyeld meg: Q = 0-nál is van költség (a fix költség). A változó költség a mennyiséggel együtt nő. Ha 60 €-ért adja el a székeket, a fedezeti pont: 60·Q = 2000 + 30·Q → Q ≈ <b>67 szék</b> felett lesz nyereséges.</div>`,
+en:`<h4>Why do we need a cost function?</h4>
+<p>To find the optimal quantity, we need to know how costs vary with the <b>quantity produced</b>.</p>
+<div class="calc"><b>Total cost (TC) = Total fixed cost (FC) + Total variable cost (VC)</b></div>
+<h4>Fixed costs – do not vary with output</h4>
+<ul><li>start-up costs, buying a machine;</li>
+<li>overhead costs such as management;</li>
+<li>research and development;</li>
+<li>advertising, lobbying.</li></ul>
+<p>These must be paid even if the firm produces nothing (in the short run).</p>
+<h4>Variable costs – incurred for every unit</h4>
+<ul><li>hourly wages (more output → more hours);</li>
+<li>production inputs, energy (e.g. flour for a baker).</li></ul>
+<h4>Worked example</h4>
+<p>A small workshop pays <b>€2,000</b> a month for rent and its machine (fixed). Materials and labour for one chair cost <b>€30</b> (variable, constant per unit).</p>
+<table class="t"><tr><th>Q (chairs)</th><th>FC</th><th>VC = 30·Q</th><th>TC</th></tr>
+<tr><td>0</td><td>2000</td><td>0</td><td>2000</td></tr>
+<tr><td>50</td><td>2000</td><td>1500</td><td>3500</td></tr>
+<tr><td>100</td><td>2000</td><td>3000</td><td>5000</td></tr>
+<tr><td>200</td><td>2000</td><td>6000</td><td>8000</td></tr></table>
+<div class="note">Note: there is a cost even at Q = 0 (the fixed cost). Variable cost rises with output. If chairs sell for €60, break-even: 60·Q = 2000 + 30·Q → profitable above Q ≈ <b>67 chairs</b>.</div>`},
+terms:[
+{en:"Total cost",hu:"teljes költség (TC)",def_hu:"A fix és a változó költség összege.",def_en:"The sum of fixed and variable costs."},
+{en:"Fixed cost",hu:"fix költség",def_hu:"Nem függ a termelt mennyiségtől (bérleti díj, gép, K+F, reklám).",def_en:"Does not vary with output (rent, machines, R&D, advertising)."},
+{en:"Variable cost",hu:"változó költség",def_hu:"A termelt mennyiséggel együtt nő (bérek, alapanyag).",def_en:"Rises with output (wages, materials)."},
+{en:"Overhead costs",hu:"általános (rezsi-) költségek",def_hu:"Működési költségek, amelyek nem egy-egy termékhez kötődnek, pl. vezetés.",def_en:"Running costs not tied to individual units, e.g. management."},
+{en:"Break-even point",hu:"fedezeti pont",def_hu:"Az a mennyiség, ahol a bevétel épp fedezi a teljes költséget.",def_en:"The output at which revenue just covers total cost."}],
+quiz:c12Q([
+{type:"num",q:"FC = €2,000, variable cost €30 per chair. What is TC for 80 chairs (€)?",a:4400,tol:0,hint:"2000 + 30 · 80",ex:"2000 + 2400 = 4400."},
+{type:"mc",q:"Which is a fixed cost?",opts:["Research and development","Flour used for each loaf","Hourly wages of production workers"],a:0,ex:"R&D does not vary with the number of units produced."},
+{type:"num",q:"Same workshop: what is total cost if it produces 0 chairs (€)?",a:2000,tol:0,ex:"Only the fixed cost remains: €2,000."},
+{type:"mc",q:"Which statement is correct?",opts:["Variable cost rises with output; fixed cost does not","Fixed cost rises with output","Variable cost is zero when output is high"],a:0,ex:"TC = FC + VC; only VC depends on Q."}])},
+/* 2 */
+{title:{hu:"Átlagköltség és határköltség",en:"Average cost and marginal cost"},
+body:{
+hu:`<h4>Definíciók</h4>
+<ul><li><b>Határköltség (MC)</b>: az egy további egység előállításának <b>pótlólagos</b> költsége: MC = ΔTC / ΔQ.</li>
+<li><b>Átlagköltség (ATC)</b>: a teljes költség osztva a mennyiséggel: ATC = TC / Q.</li>
+<li>Ez két részre bontható:</li></ul>
+<div class="calc">Átlagos fix költség: AFC = FC / Q<br>Átlagos változó költség: AVC = VC / Q<br>
+<b>ATC = FC/Q + VC/Q = AFC + AVC</b></div>
+<ul><li>A határköltség a termelés bővülésével gyakran <b>nő</b>, különösen ha a cég <b>kapacitáskorlátba</b> ütközik (túlórák, zsúfolt gépek).</li>
+<li>Az AFC mindig csökken a mennyiséggel: a fix költség egyre több darabra „terül szét”.</li></ul>
+<h4>Kidolgozott táblázat (FC = 60 €)</h4>
+<table class="t"><tr><th>Q</th><th>VC</th><th>TC</th><th>MC</th><th>AVC</th><th>ATC</th></tr>
+<tr><td>1</td><td>20</td><td>80</td><td>20</td><td>20</td><td>80</td></tr>
+<tr><td>2</td><td>36</td><td>96</td><td>16</td><td>18</td><td>48</td></tr>
+<tr><td>3</td><td>48</td><td>108</td><td>12</td><td>16</td><td>36</td></tr>
+<tr><td>4</td><td>64</td><td>124</td><td>16</td><td>16</td><td>31</td></tr>
+<tr><td>5</td><td>90</td><td>150</td><td>26</td><td>18</td><td>30</td></tr>
+<tr><td>6</td><td>126</td><td>186</td><td>36</td><td>21</td><td>31</td></tr></table>
+<div class="calc">Például Q = 5: MC = TC(5) − TC(4) = 150 − 124 = <b>26</b>; ATC = 150 / 5 = <b>30</b>; AVC = 90 / 5 = <b>18</b>; AFC = 60 / 5 = 12 (és 18 + 12 = 30 ✓).</div>
+${c12cost("hu")}
+<h4>Az átlag és a határ kapcsolata</h4>
+<ul><li>Ha az MC <b>kisebb</b> az átlagnál, az átlag <b>csökken</b> (mint amikor egy átlag alatti jegy lehúzza az átlagodat).</li>
+<li>Ha az MC <b>nagyobb</b> az átlagnál, az átlag <b>nő</b>.</li>
+<li>Ezért az MC görbe az ATC görbét annak <b>minimumpontjában</b> metszi (itt Q ≈ 5 körül).</li></ul>
+<div class="note">Vizsgatipp: táblázatból az MC-t mindig a TC (vagy VC – ugyanaz!) <b>különbségéből</b> számold, nem osztással. A fix költség nem befolyásolja az MC-t.</div>`,
+en:`<h4>Definitions</h4>
+<ul><li><b>Marginal cost (MC)</b>: the <b>additional</b> cost of producing one more unit: MC = ΔTC / ΔQ.</li>
+<li><b>Average cost (ATC)</b>: total cost divided by quantity: ATC = TC / Q.</li>
+<li>It splits into two parts:</li></ul>
+<div class="calc">Average fixed cost: AFC = FC / Q<br>Average variable cost: AVC = VC / Q<br>
+<b>ATC = FC/Q + VC/Q = AFC + AVC</b></div>
+<ul><li>Marginal cost often <b>rises</b> as production expands, particularly when firms face <b>capacity constraints</b> (overtime, crowded machines).</li>
+<li>AFC always falls with output: the fixed cost is spread over more units.</li></ul>
+<h4>Worked table (FC = €60)</h4>
+<table class="t"><tr><th>Q</th><th>VC</th><th>TC</th><th>MC</th><th>AVC</th><th>ATC</th></tr>
+<tr><td>1</td><td>20</td><td>80</td><td>20</td><td>20</td><td>80</td></tr>
+<tr><td>2</td><td>36</td><td>96</td><td>16</td><td>18</td><td>48</td></tr>
+<tr><td>3</td><td>48</td><td>108</td><td>12</td><td>16</td><td>36</td></tr>
+<tr><td>4</td><td>64</td><td>124</td><td>16</td><td>16</td><td>31</td></tr>
+<tr><td>5</td><td>90</td><td>150</td><td>26</td><td>18</td><td>30</td></tr>
+<tr><td>6</td><td>126</td><td>186</td><td>36</td><td>21</td><td>31</td></tr></table>
+<div class="calc">E.g. Q = 5: MC = TC(5) − TC(4) = 150 − 124 = <b>26</b>; ATC = 150 / 5 = <b>30</b>; AVC = 90 / 5 = <b>18</b>; AFC = 60 / 5 = 12 (and 18 + 12 = 30 ✓).</div>
+${c12cost("en")}
+<h4>How average and marginal relate</h4>
+<ul><li>If MC is <b>below</b> the average, the average <b>falls</b> (like a below-average grade pulling your mean down).</li>
+<li>If MC is <b>above</b> the average, the average <b>rises</b>.</li>
+<li>So the MC curve cuts the ATC curve at ATC's <b>minimum</b> (here around Q ≈ 5).</li></ul>
+<div class="note">Exam tip: from a table, compute MC as the <b>difference</b> in TC (or VC – the same!), not by dividing. Fixed cost does not affect MC.</div>`},
+terms:[
+{en:"Marginal cost (MC)",hu:"határköltség",def_hu:"Egy további egység előállításának pótlólagos költsége.",def_en:"The additional cost of producing one more unit."},
+{en:"Average cost (ATC)",hu:"átlagköltség",def_hu:"Teljes költség osztva a mennyiséggel.",def_en:"Total cost divided by quantity."},
+{en:"Average fixed cost (AFC)",hu:"átlagos fix költség",def_hu:"FC / Q; a mennyiséggel mindig csökken.",def_en:"FC / Q; always falls as output rises."},
+{en:"Average variable cost (AVC)",hu:"átlagos változó költség",def_hu:"VC / Q.",def_en:"VC / Q."},
+{en:"Capacity constraint",hu:"kapacitáskorlát",def_hu:"A gépek, munkaerő felső határa, ami miatt a határköltség nő.",def_en:"Limits on machines or labour that make marginal cost rise."}],
+quiz:c12Q([
+{type:"num",q:"TC(4) = €124 and TC(5) = €150. What is the marginal cost of the 5th unit (€)?",a:26,tol:0,hint:"MC = TC(5) − TC(4)",ex:"150 − 124 = 26."},
+{type:"num",q:"TC = €150 at Q = 5. What is average total cost (€)?",a:30,tol:0,ex:"150 / 5 = 30."},
+{type:"num",q:"FC = €60. What is average fixed cost at Q = 4 (€)?",a:15,tol:0,ex:"60 / 4 = 15."},
+{type:"mc",q:"If marginal cost is below average total cost, average total cost is…",opts:["falling","rising","constant"],a:0,ex:"A unit cheaper than the average pulls the average down."},
+{type:"mc",q:"The MC curve crosses the ATC curve…",opts:["at the minimum of ATC","at the maximum of ATC","never"],a:0,ex:"Below the crossing ATC falls, above it ATC rises."}])},
+/* 3 */
+{title:{hu:"Az elsüllyedt költség csapdája",en:"The sunk cost fallacy"},
+body:{
+hu:`<h4>Mi az elsüllyedt költség?</h4>
+<ul><li><b>Elsüllyedt költség</b> (sunk cost): már elköltött pénz, amely <b>nem szerezhető vissza</b>, bármit döntünk is most.</li>
+<li>Ezért a jelenlegi döntésekben <b>semmilyen szerepet nem szabad játszania</b>.</li>
+<li>A kulcsgondolat: mindig <b>„a határon”</b> dönts (at the margin): csak azt hasonlítsd össze, mennyi <b>pótlólagos</b> haszonnal és <b>pótlólagos</b> költséggel jár a következő lépés.</li>
+<li>Mégis: cégek, fogyasztók és kormányok rendszeresen megsértik ezt a szabályt – ez a <b>sunk cost fallacy</b>.</li></ul>
+<h4>Tipikus mondatok a diáról</h4>
+<ul><li>„Már 3 millió eurót befektettünk, most nem állhatunk le.”</li>
+<li>„125 millió eurót költöttünk a Marconi Expressre (a bolognai reptéri sikló), ezért tovább kell támogatnunk.”</li>
+<li>„Már 90 percet megnéztem ebből a filmből, akkor már végignézem.”</li>
+<li>„Kifizettem a svédasztalt, ezért ki kell ennem az árát.”</li>
+<li>„Öt éve vagyunk együtt, ezt nem dobhatom el.”</li>
+<li>„Kifizettem a félévet, ezért folytatnom kell.”</li></ul>
+<h4>Kidolgozott példa</h4>
+<div class="calc">Egy cég már 3 millió €-t költött egy projektre. A befejezéshez még <b>2 millió €</b> kell, és a kész projekt <b>1,5 millió €</b> bevételt hozna.<br>
+Helyes (határ-) döntés: pótlólagos haszon 1,5 &lt; pótlólagos költség 2 → <b>le kell állni</b> (a folytatás további 0,5 millió € veszteség).<br>
+A 3 millió € mindkét esetben elveszett – nem számít bele.</div>
+<div class="note">Fordítva is igaz: ha a befejezés csak 1 millió €-ba kerülne, érdemes folytatni (1,5 &gt; 1), akkor is, ha az egész projekt összességében veszteséges lesz (3 + 1 &gt; 1,5).</div>`,
+en:`<h4>What is a sunk cost?</h4>
+<ul><li>A <b>sunk cost</b> is money already spent that <b>cannot be recovered</b>, whatever we decide now.</li>
+<li>So it should play <b>zero role</b> in current decisions.</li>
+<li>Key insight: always make decisions <b>“at the margin”</b>: compare only the <b>additional</b> benefit and the <b>additional</b> cost of the next step.</li>
+<li>But firms, consumers and governments routinely ignore this – the <b>sunk cost fallacy</b>.</li></ul>
+<h4>Typical statements from the slide</h4>
+<ul><li>“We've already invested €3 million, we can't stop now.”</li>
+<li>“We spent €125 million on the Marconi Express (Bologna's airport people-mover), we have to keep supporting it.”</li>
+<li>“I've already watched 90 minutes of this movie, I might as well finish it.”</li>
+<li>“I paid for this buffet, so I'm getting my money's worth.”</li>
+<li>“We've been together five years, I can't throw that away.”</li>
+<li>“I paid for the semester, so I have to keep going.”</li></ul>
+<h4>Worked example</h4>
+<div class="calc">A firm has already spent €3 million on a project. Finishing it needs another <b>€2 million</b>, and the finished project would bring <b>€1.5 million</b> in revenue.<br>
+Correct (marginal) decision: additional benefit 1.5 &lt; additional cost 2 → <b>stop</b> (continuing loses another €0.5 million).<br>
+The €3 million is lost either way – it does not count.</div>
+<div class="note">The reverse also holds: if finishing cost only €1 million, it is worth continuing (1.5 &gt; 1), even though the project as a whole loses money (3 + 1 &gt; 1.5).</div>`},
+terms:[
+{en:"Sunk cost",hu:"elsüllyedt költség",def_hu:"Már elköltött, vissza nem szerezhető költség; nem szabad befolyásolnia a döntést.",def_en:"Money already spent and unrecoverable; should not affect decisions."},
+{en:"Sunk cost fallacy",hu:"az elsüllyedt költség csapdája",def_hu:"Az a hiba, amikor a múltbeli ráfordítás miatt folytatunk valamit.",def_en:"The error of continuing something because of past spending."},
+{en:"Decision at the margin",hu:"határon hozott döntés",def_hu:"Csak a pótlólagos hasznot és költséget hasonlítjuk össze.",def_en:"Comparing only additional benefits and additional costs."}],
+quiz:c12Q([
+{type:"mc",q:"A sunk cost should…",opts:["play no role in current decisions","be recovered before stopping","be added to marginal cost"],a:0,ex:"It is lost whatever you decide."},
+{type:"mc",q:"€3m already spent; €2m more needed; the finished project earns €1.5m. What should the firm do?",opts:["Stop","Continue","Spend €3m more"],a:0,ex:"Additional benefit 1.5 < additional cost 2."},
+{type:"num",q:"Same project, but finishing costs only €1m. By how much (in € million) does finishing increase the firm's result compared to stopping?",a:0.5,tol:0.001,hint:"1.5 − 1",ex:"1.5 − 1 = 0.5 million better than stopping."},
+{type:"mc",q:"Which statement is an example of the sunk cost fallacy?",opts:["“I paid for the buffet, so I'll eat until I feel sick”","“The next unit costs more than it earns, so I stop”","“I compare marginal benefit with marginal cost”"],a:0,ex:"The buffet price is already paid and cannot be recovered."}])},
+/* 4 */
+{title:{hu:"Méretgazdaságosság és minimális hatékony üzemméret",en:"Economies of scale and minimum efficient scale"},
+body:{
+hu:`<h4>Méretgazdaságosság</h4>
+<ul><li><b>Méretgazdaságosság</b> (economies of scale): nagyobb termelés → <b>csökkenő átlagköltség</b>. Ok lehet pl. a nagy fix költség szétterítése vagy a hatékonyabb nagyüzemi technológia.</li>
+<li><b>Minimális hatékony üzemméret (MES)</b>: az a <b>legkisebb</b> mennyiség, amelynél a cég eléri a lehető legalacsonyabb átlagköltséget.</li>
+<li>Ez a <b>piaci erő</b> egyik forrása: a cégnek elég nagynak kell lennie ahhoz, hogy versenyképes legyen.</li>
+<li>Lehet, hogy a piacon (a kereslethez képest) <b>nincs hely sok cégnek</b>: a cégek a piachoz képest nagyok lesznek, a piac csak néhány hatékony termelőt tart el.</li></ul>
+<div class="calc">Ha MES = 50 000 db és a teljes piac 100 000 db → 100 000 / 50 000 = <b>2 hatékony termelőnek</b> van hely.</div>
+${c12mes("hu")}
+<h4>MES és a világpiac: a 20. századi fejlesztő állam</h4>
+<ul><li>A 20. század „fejlesztő államai” részben a MES miatt jártak rosszul: a hazai ipart próbálták felfuttatni, de <b>világpiac nélkül</b> nehéz elérni a hatékony méretet.</li>
+<li><b>Argentína</b>: egy 1959-es törvény előírta, hogy az autók tartalmának <b>90%-a</b> hazai legyen.</li>
+<li>Évente csak <b>50 000 autót</b> adtak el, miközben az autógyártás MES-e kb. <b>200 000</b>, a motoroké <b>1 millió</b>.</li>
+<li>A hazai termelés gyorsan nőtt, de a nemzetközi versenytársakhoz képest <b>nem hatékonyan</b>: a költségek <b>2,5-szer</b> magasabbak voltak, mint az USA-ban.</li></ul>
+<div class="calc">Argentína: 50 000 / 200 000 = a MES mindössze <b>25%-a</b> – a teljes hazai piac sem volt elég egyetlen hatékony autógyárnak.</div>
+<ul><li>Összehasonlításként: <b>1850-ben</b> az amerikai piac kb. <b>2000-szer</b> nagyobb volt a pamutgyártás MES-énél, és <b>160-szor</b> az acélénál.</li>
+<li>A 19. században a csecsemőiparok <b>vámokkal</b> való védelme segített a cégeknek elérni a hatékony méretet.</li>
+<li>A 20. században a jóval nagyobb hatékony üzemméretek miatt a <b>importhelyettesítő iparosítás</b> sokkal nehezebb lett a kis belső piacú országoknak.</li></ul>
+<h4>21. századi méretek</h4>
+<ul><li><b>Foxconn</b>: 1,2 millió alkalmazott.</li>
+<li><b>Volkswagen, Wolfsburg</b>: 60 500 alkalmazott, évi 815 000 autó.</li></ul>`,
+en:`<h4>Economies of scale</h4>
+<ul><li><b>Economies of scale</b>: larger-scale production → <b>declining average costs</b>, e.g. because large fixed costs are spread or large-scale technology is more efficient.</li>
+<li><b>Minimum efficient scale (MES)</b>: the <b>smallest</b> quantity at which a firm achieves the lowest possible average cost.</li>
+<li>This is one source of <b>market power</b>: firms have to be large enough to be competitive.</li>
+<li>There may not be <b>“space” for many firms</b> relative to market demand: firms will be big relative to the market, which may support only a few efficient producers.</li></ul>
+<div class="calc">If MES = 50,000 units and the whole market is 100,000 → 100,000 / 50,000 = room for <b>2 efficient producers</b>.</div>
+${c12mes("en")}
+<h4>MES and the global market: the 20th-century developmental state</h4>
+<ul><li>20th-century developmental states struggled partly because of MES: they tried to boost domestic industry, but this is hard <b>without a global market</b>.</li>
+<li><b>Argentina</b>: a 1959 law required <b>90%</b> of a car's content to be made domestically.</li>
+<li>Only <b>50,000 cars</b> were sold per year, while the MES for cars was about <b>200,000</b> and for engines <b>1 million</b>.</li>
+<li>Domestic production grew rapidly but was <b>inefficient</b> relative to international competitors: costs were <b>2.5×</b> higher than in the US.</li></ul>
+<div class="calc">Argentina: 50,000 / 200,000 = only <b>25%</b> of MES – the whole domestic market was too small for even one efficient car plant.</div>
+<ul><li>By comparison, in <b>1850</b> the American market was about <b>2,000×</b> bigger than the MES of cotton production and <b>160×</b> that of steel.</li>
+<li>In the 19th century, protecting infant industries with <b>tariffs</b> helped firms reach efficient scale.</li>
+<li>In the 20th century, much larger efficient scales made <b>import-substitution industrialisation</b> far harder for countries with small domestic markets.</li></ul>
+<h4>21st-century scale</h4>
+<ul><li><b>Foxconn</b>: 1.2 million employees.</li>
+<li><b>Volkswagen Wolfsburg</b>: 60,500 employees, 815,000 cars a year.</li></ul>`},
+terms:[
+{en:"Economies of scale",hu:"méretgazdaságosság",def_hu:"A termelés növelésével csökken az átlagköltség.",def_en:"Average cost falls as the scale of production rises."},
+{en:"Minimum efficient scale (MES)",hu:"minimális hatékony üzemméret",def_hu:"A legkisebb mennyiség, ahol az átlagköltség már minimális.",def_en:"The smallest output at which average cost is at its minimum."},
+{en:"Import-substitution industrialisation",hu:"importhelyettesítő iparosítás",def_hu:"Hazai termeléssel kiváltani az importot, gyakran védővámok mögött.",def_en:"Replacing imports with domestic production, often behind tariffs."},
+{en:"Infant industry",hu:"csecsemőipar",def_hu:"Fiatal hazai iparág, amelyet ideiglenesen védenek, míg eléri a hatékony méretet.",def_en:"A young domestic industry protected until it reaches efficient scale."},
+{en:"Market power",hu:"piaci erő",def_hu:"A cég képes befolyásolni termékei árát.",def_en:"A firm's ability to influence the price of its products."}],
+quiz:c12Q([
+{type:"num",q:"MES is 40,000 units and total market demand is 120,000 units. How many efficient producers can the market support?",a:3,tol:0,hint:"120,000 / 40,000",ex:"3 producers."},
+{type:"mc",q:"Economies of scale mean that as output rises…",opts:["average cost falls","marginal cost always rises","fixed cost rises"],a:0,ex:"Declining average costs."},
+{type:"num",q:"Argentina sold 50,000 cars a year; car MES was 200,000. What percentage of MES was the whole market?",a:25,tol:0,ex:"50,000 / 200,000 = 25%."},
+{type:"num",q:"How many times higher were Argentine car costs than US costs?",a:2.5,tol:0.01,ex:"About 2.5×."},
+{type:"mc",q:"Why did import substitution become harder in the 20th century?",opts:["Efficient production scales became much larger than small domestic markets","Tariffs were banned everywhere","Labour became free"],a:0,ex:"Small home markets could not reach MES."}])},
+/* 5 */
+{title:{hu:"Árelfogadó cégek és a profitmaximalizálás szabálya",en:"Price-taking firms and the profit-maximising rule"},
+body:{
+hu:`<h4>Árelfogadás versenypiacon</h4>
+<ul><li><b>Versenypiacon</b> a cégek <b>árelfogadók</b> (price-takers): a gyakorlatban nem tudják megszabni az árat, nincs <b>piaci erejük</b>.</li>
+<li>A kimenetüket az <b>uralkodó piaci áron</b> tudják eladni; ha többet kérnének, a vevők a versenytársakhoz mennének.</li>
+<li>Ezért a piaci árat adottnak veszik, és csak azt döntik el, <b>mennyit termeljenek</b>.</li>
+<li>Ez más, mint a piaci erővel rendelkező cégek esete (lásd később).</li></ul>
+<h4>Mennyit termeljen? Határbevétel vs. határköltség</h4>
+<ul><li>A cég a <b>profitot</b>, nem a bevételt maximalizálja.</li>
+<li><b>Határbevétel (MR)</b>: egy további egység eladásából származó pótlólagos bevétel.</li>
+<li><b>Határköltség (MC)</b>: egy további egység előállításának pótlólagos költsége.</li></ul>
+<div class="calc">Ha <b>MR &gt; MC</b> → a következő egység <b>növeli</b> a profitot → termelj többet.<br>
+Ha <b>MR &lt; MC</b> → a következő egység <b>csökkenti</b> a profitot → termelj kevesebbet.<br>
+Optimum: <b>MR = MC</b> (vagy az utolsó egység, ahol még MR ≥ MC).</div>
+<ul><li>Versenypiacon minden további darab ugyanazon az áron adható el, ezért <b>MR = P</b>.</li>
+<li>A profitmaximalizáló mennyiség tehát (a standard modellben) ott van, ahol <b>P = MR = MC</b>.</li></ul>
+<h4>Gyors példa</h4>
+<div class="calc">Egy almatermelő 0,40 €/kg-os piaci áron ad el. A következő kg almát 0,35 €-ért tudja megtermelni → 0,40 &gt; 0,35, megéri (+0,05 €). A rákövetkező kg 0,45 €-ba kerülne → 0,40 &lt; 0,45, már nem éri meg.</div>
+<div class="note">Fontos: az MR = MC szabály a <b>pótlólagos</b> egységről szól, nem az átlagról. Egy cég akkor is jól döntött, ha az átlagköltsége épp nagyobb az árnál – rövid távon a fix költség elsüllyedt.</div>`,
+en:`<h4>Price-taking in a competitive market</h4>
+<ul><li>In a <b>competitive market</b> firms are <b>price-takers</b>: in practice they cannot set the price; they have no <b>market power</b>.</li>
+<li>They can sell their output at the <b>prevailing market price</b>; charging more would drive customers to competitors.</li>
+<li>So they take the market price as given and choose only <b>how much to produce</b>.</li>
+<li>This differs from firms with market power (see later).</li></ul>
+<h4>How much to produce? Marginal revenue vs marginal cost</h4>
+<ul><li>Firms maximise <b>profit</b>, not revenue.</li>
+<li><b>Marginal revenue (MR)</b>: additional revenue from selling one more unit.</li>
+<li><b>Marginal cost (MC)</b>: additional cost of producing one more unit.</li></ul>
+<div class="calc">If <b>MR &gt; MC</b> → another unit <b>increases</b> profit → produce more.<br>
+If <b>MR &lt; MC</b> → another unit <b>reduces</b> profit → produce less.<br>
+Optimum: <b>MR = MC</b> (or the last unit for which MR ≥ MC).</div>
+<ul><li>In a competitive market every extra unit sells at the same price, so <b>MR = P</b>.</li>
+<li>Profit-maximising output (in the standard model) is where <b>P = MR = MC</b>.</li></ul>
+<h4>Quick example</h4>
+<div class="calc">An apple grower sells at a market price of €0.40/kg. The next kg costs €0.35 to grow → 0.40 &gt; 0.35, worth it (+€0.05). The kg after that would cost €0.45 → 0.40 &lt; 0.45, not worth it.</div>
+<div class="note">Important: the MR = MC rule is about the <b>additional</b> unit, not the average. In the short run fixed costs are sunk.</div>`},
+terms:[
+{en:"Price-taker",hu:"árelfogadó",def_hu:"Olyan cég, amely nem tudja befolyásolni a piaci árat.",def_en:"A firm that cannot influence the market price."},
+{en:"Competitive market",hu:"versenypiac",def_hu:"Sok eladó, egyforma termék; egyik cégnek sincs piaci ereje.",def_en:"Many sellers of an identical product; no firm has market power."},
+{en:"Marginal revenue (MR)",hu:"határbevétel",def_hu:"Egy további egység eladásából származó pótlólagos bevétel.",def_en:"The additional revenue from selling one more unit."},
+{en:"Profit maximisation",hu:"profitmaximalizálás",def_hu:"A cég ott termel, ahol MR = MC.",def_en:"The firm produces where MR = MC."},
+{en:"Prevailing market price",hu:"uralkodó piaci ár",def_hu:"Az az ár, amelyen a piacon jelenleg kereskednek.",def_en:"The price at which the good currently trades."}],
+quiz:c12Q([
+{type:"mc",q:"For a price-taking firm, marginal revenue equals…",opts:["the market price","zero","average cost"],a:0,ex:"Every extra unit sells at the same price: MR = P."},
+{type:"mc",q:"MR = €10 and MC = €7 for the next unit. The firm should…",opts:["produce it","not produce it","shut down"],a:0,ex:"MR > MC: profit rises by €3."},
+{type:"mc",q:"MR = €10 and MC = €12 for the next unit. The firm should…",opts:["not produce it","produce it","raise its price"],a:0,ex:"MR < MC: profit would fall by €2."},
+{type:"text",q:"Complete the competitive-firm rule: P = MR = … (two letters)",a:["MC","mc"],ex:"P = MR = MC."},
+{type:"mc",q:"Why can't a competitive firm charge more than the market price?",opts:["Customers would buy from competitors","The law forbids it","Its costs would rise"],a:0,ex:"It has no market power."}])},
+/* 6 */
+{title:{hu:"Kidolgozott példa: a búzatermelő és a kínálati görbe",en:"Worked example: the wheat farmer and the supply curve"},
+body:{
+hu:`<h4>A feladat (a dia alapján)</h4>
+<ul><li>Egy kis búzatermelő versenyző világpiacon ad el; a világpiaci ár <b>5 $ / véka</b> (bushel). A gazda ezt az árat nem tudja befolyásolni.</li>
+<li>A határköltsége a termelés bővülésével nő:</li></ul>
+<table class="t"><tr><th>Véka</th><th>1.</th><th>2.</th><th>3.</th><th>4.</th><th>5.</th></tr>
+<tr><td>Határköltség ($)</td><td>3</td><td>4</td><td>4,50</td><td>6</td><td>7</td></tr></table>
+<p>(1) Hány vékát termeljen? (2) Egy kukorica-éhínség miatt nő a búza iránti kereslet, a világpiaci ár <b>6,50 $</b>-ra emelkedik. Mi történik?</p>
+<h4>Megoldás P = 5 $ mellett</h4>
+<div class="calc">1. véka: 5 &gt; 3 → +2 $ ✓<br>2. véka: 5 &gt; 4 → +1 $ ✓<br>3. véka: 5 &gt; 4,50 → +0,50 $ ✓<br>4. véka: 5 &lt; 6 → −1 $ ✗<br>
+→ <b>3 vékát</b> termel. Az ezekből származó többlet (a fix költség előtt): 2 + 1 + 0,5 = <b>3,50 $</b>.</div>
+<h4>Megoldás P = 6,50 $ mellett</h4>
+<div class="calc">4. véka: 6,50 &gt; 6 → +0,50 $ ✓ (most már megéri)<br>5. véka: 6,50 &lt; 7 → ✗<br>
+→ <b>4 vékát</b> termel. Többlet: (6,5−3) + (6,5−4) + (6,5−4,5) + (6,5−6) = 3,5 + 2,5 + 2 + 0,5 = <b>8,50 $</b>.</div>
+${c12wheat("hu")}
+<h4>Miért emelkedő a kínálati görbe?</h4>
+<ul><li>5 $-on az első három véka megéri, a negyedik (6 $) többe kerül, mint az ára → 3 véka.</li>
+<li>6,50 $-on a negyedik is nyereséges → a termelés 4 vékára nő.</li>
+<li><b>A magasabb ár több termelésre ösztönöz.</b> A cég kínálati görbéje lényegében a <b>határköltség-görbéje</b>: minden árhoz azt a mennyiséget mutatja, ahol P = MC.</li>
+<li>A <b>piaci kínálati görbe</b> az összes cég adott áron kínált mennyiségeinek <b>összege</b> (vízszintes összegzés – mint a keresletnél).</li></ul>
+<div class="calc">Példa: ha 1000 ugyanilyen gazda van, a piaci kínálat 5 $-on 3000 véka, 6,50 $-on 4000 véka.</div>`,
+en:`<h4>The exercise (from the slide)</h4>
+<ul><li>A small wheat farmer sells in a competitive world market; the world price is <b>$5 per bushel</b>. The farmer cannot influence this price.</li>
+<li>Marginal costs rise as production expands:</li></ul>
+<table class="t"><tr><th>Bushel</th><th>1st</th><th>2nd</th><th>3rd</th><th>4th</th><th>5th</th></tr>
+<tr><td>Marginal cost ($)</td><td>3</td><td>4</td><td>4.50</td><td>6</td><td>7</td></tr></table>
+<p>(1) How many bushels should the farmer produce? (2) A corn famine raises demand for wheat and the world price rises to <b>$6.50</b>. What happens?</p>
+<h4>Solution at P = $5</h4>
+<div class="calc">1st bushel: 5 &gt; 3 → +$2 ✓<br>2nd: 5 &gt; 4 → +$1 ✓<br>3rd: 5 &gt; 4.50 → +$0.50 ✓<br>4th: 5 &lt; 6 → −$1 ✗<br>
+→ produce <b>3 bushels</b>. Surplus from these units (before fixed costs): 2 + 1 + 0.5 = <b>$3.50</b>.</div>
+<h4>Solution at P = $6.50</h4>
+<div class="calc">4th bushel: 6.50 &gt; 6 → +$0.50 ✓ (now worth it)<br>5th: 6.50 &lt; 7 → ✗<br>
+→ produce <b>4 bushels</b>. Surplus: (6.5−3) + (6.5−4) + (6.5−4.5) + (6.5−6) = 3.5 + 2.5 + 2 + 0.5 = <b>$8.50</b>.</div>
+${c12wheat("en")}
+<h4>Why do supply curves slope upward?</h4>
+<ul><li>At $5 the first three bushels are profitable; the fourth costs $6, more than its price → 3 bushels.</li>
+<li>At $6.50 the fourth is profitable too → output rises to 4 bushels.</li>
+<li><b>Higher prices encourage more production.</b> The firm's supply curve is essentially its <b>marginal cost curve</b>: for each price it shows the quantity where P = MC.</li>
+<li>The <b>market supply curve</b> <b>adds up</b> the quantities supplied by all firms at each price (horizontal summation – as with demand).</li></ul>
+<div class="calc">Example: with 1,000 identical farmers, market supply is 3,000 bushels at $5 and 4,000 at $6.50.</div>`},
+terms:[
+{en:"Bushel",hu:"véka (bushel)",def_hu:"Angolszász űrmérték gabonára (kb. 35 liter).",def_en:"A unit of volume for grain (about 35 litres)."},
+{en:"Firm supply curve",hu:"a cég kínálati görbéje",def_hu:"Árelfogadó cégnél lényegében a határköltség-görbe.",def_en:"For a price-taker, essentially its marginal cost curve."},
+{en:"Market supply curve",hu:"piaci kínálati görbe",def_hu:"Az egyes cégek kínálatának vízszintes összege.",def_en:"The horizontal sum of individual firms' supply."},
+{en:"World price",hu:"világpiaci ár",def_hu:"A nemzetközi piacon kialakult ár, amelyet a kis termelő adottnak vesz.",def_en:"The international market price, taken as given by a small producer."}],
+quiz:c12Q([
+{type:"num",q:"Wheat farmer, MC = 3, 4, 4.50, 6, 7. At a price of $5, how many bushels?",a:3,tol:0,ex:"The 4th bushel costs $6 > $5."},
+{type:"num",q:"Same farmer, price rises to $6.50. How many bushels now?",a:4,tol:0,ex:"The 4th (MC $6) is now profitable; the 5th ($7) is not."},
+{type:"num",q:"At P = $5 with 3 bushels, what is the farmer's surplus over marginal costs ($)?",a:3.5,tol:0.01,hint:"(5−3) + (5−4) + (5−4.5)",ex:"2 + 1 + 0.5 = 3.5."},
+{type:"num",q:"There are 1,000 identical farmers. What is market supply at $6.50 (bushels)?",a:4000,tol:0,ex:"1,000 × 4 = 4,000."},
+{type:"mc",q:"Why does a competitive firm's supply curve slope upward?",opts:["Marginal cost rises with output, so higher prices make more units profitable","Firms like higher prices","Demand rises"],a:0,ex:"Supply follows the rising MC curve."}])},
+/* 7 */
+{title:{hu:"Piaci erő: monopólium, oligopólium, határbevétel",en:"Market power: monopoly, oligopoly, marginal revenue"},
+body:{
+hu:`<h4>Mikor nem versenyző a piac?</h4>
+<ul><li>A cégnek <b>piaci ereje</b> van, ha képes befolyásolni a termékei árát.</li>
+<li>Az egyik véglet a <b>monopólium</b>: egyetlen eladó (pl. egy szabadalommal rendelkező gyógyszercég).</li>
+<li><b>Oligopólium</b>: kevés nagy eladó (pl. repülőgépgyártás: Airbus, Boeing).</li>
+<li>A piaci erő forrásai: <b>szabadalmak, márkanév, megkülönböztetett termékek</b>; magas <b>belépési korlátok</b>; <b>méretgazdaságosság</b>.</li>
+<li>Ezek a cégek <b>nem egyszerű árelfogadók</b>.</li></ul>
+<h4>Verseny és piaci kereslet</h4>
+<ul><li>Versenypiacon a cég az árat adottnak veszi: további egységeket is el tud adni a piaci áron, ezért <b>MR = P</b>.</li>
+<li>A monopolista viszont a <b>teljes piaci keresleti görbével</b> szembesül: hogy többet adjon el, általában <b>csökkentenie kell az árat</b>; ha drágábban ad, kevesebbet tud eladni.</li>
+<li>Tehát a piaci erővel rendelkező cég befolyásolja az árat, de <b>nem választhatja meg egymástól függetlenül az árat és a mennyiséget</b> – a fogyasztói kereslet korlátozza.</li></ul>
+<h4>Piaci erő és a kereslet árrugalmassága</h4>
+<ul><li>Mennyire emelheti az árat? Részben a kereslet <b>árrugalmasságától</b> függ.</li>
+<li>Ha a fogyasztók <b>érzékenyek</b> az árra (rugalmas kereslet) → az áremelés nagy forgalomcsökkenést okoz.</li>
+<li>Ha kevésbé érzékenyek (rugalmatlan kereslet) → a cég szabadabban emelhet árat.</li>
+<li>Különösen fontos a <b>helyettesítők</b> elérhetősége: hasonlítsd össze a szabadalmazott gyógyszert egy generikus termékkel.</li></ul>
+<h4>Miért kisebb a határbevétel az árnál?</h4>
+<p>A monopolistának ahhoz, hogy több darabot adjon el, <b>az összes eladott darab árát</b> csökkentenie kell.</p>
+<div class="calc">1 darab 15 $-ért: teljes bevétel = <b>15 $</b><br>
+2 darab 12 $-ért: teljes bevétel = 2 · 12 = <b>24 $</b><br>
+A 2. darab határbevétele: 24 − 15 = <b>9 $</b>, nem 12 $!</div>
+<ul><li>A határbevétel két részből áll: (1) a <b>pluszeladásból</b> származó bevétel (+12 $), (2) a meglévő eladásokon az <b>árcsökkentés miatt elvesztett</b> bevétel (az 1. darabon −3 $).</li>
+<li>12 − 3 = 9. Ezért a monopolistánál <b>MR &lt; P</b>.</li></ul>`,
+en:`<h4>When are markets not competitive?</h4>
+<ul><li>Firms have <b>market power</b> when they can influence the price of their products.</li>
+<li>At one extreme is a <b>monopoly</b>: a single seller (e.g. a pharmaceutical company with a patent).</li>
+<li>An <b>oligopoly</b> has a small number of major sellers (e.g. aircraft manufacturing: Airbus, Boeing).</li>
+<li>Market power may arise from <b>patents, branding or differentiated products</b>; high <b>barriers to entry</b>; <b>economies of scale</b>.</li>
+<li>These firms are <b>not simply price-takers</b>.</li></ul>
+<h4>Competition and market demand</h4>
+<ul><li>In a competitive market a firm takes the price as given: it can sell extra units at the market price, so <b>MR = P</b>.</li>
+<li>A monopolist faces the <b>market demand curve</b>: to sell more it generally has to <b>lower its price</b>; to charge more it must accept fewer sales.</li>
+<li>So firms with market power can influence prices but <b>cannot choose price and quantity independently</b> – consumer demand constrains them.</li></ul>
+<h4>Market power and demand elasticity</h4>
+<ul><li>How much freedom does a firm have to raise its price? It depends partly on the <b>price elasticity of demand</b>.</li>
+<li>If consumers are <b>very price-sensitive</b> (elastic demand) → a price rise causes a large fall in sales.</li>
+<li>If they are less sensitive (inelastic demand) → the firm has more freedom to raise prices.</li>
+<li>The availability of <b>substitutes</b> is particularly important: compare a patented medicine with a generic product.</li></ul>
+<h4>Why is marginal revenue below price?</h4>
+<p>To sell more units, a monopolist generally has to lower the price on <b>all units sold</b>.</p>
+<div class="calc">Sell 1 unit for $15: total revenue = <b>$15</b><br>
+Sell 2 units for $12 each: total revenue = 2 · 12 = <b>$24</b><br>
+Marginal revenue from the 2nd unit: 24 − 15 = <b>$9</b>, not $12!</div>
+<ul><li>Marginal revenue reflects (1) revenue from the <b>additional sale</b> (+$12) and (2) revenue <b>lost by lowering the price</b> on existing sales (−$3 on the 1st unit).</li>
+<li>12 − 3 = 9. So for a monopolist <b>MR &lt; P</b>.</li></ul>`},
+terms:[
+{en:"Monopoly",hu:"monopólium",def_hu:"Egyetlen eladó a piacon.",def_en:"A market with a single seller."},
+{en:"Oligopoly",hu:"oligopólium",def_hu:"Kevés nagy eladó a piacon.",def_en:"A market with a few major sellers."},
+{en:"Barriers to entry",hu:"belépési korlátok",def_hu:"Akadályok, amelyek megnehezítik új cégek piacra lépését.",def_en:"Obstacles that make it hard for new firms to enter."},
+{en:"Patent",hu:"szabadalom",def_hu:"Ideiglenes kizárólagos jog egy találmány hasznosítására.",def_en:"A temporary exclusive right to use an invention."},
+{en:"Price elasticity of demand",hu:"a kereslet árrugalmassága",def_hu:"Mennyire reagál a keresett mennyiség az árváltozásra.",def_en:"How strongly quantity demanded responds to a price change."},
+{en:"Generic product",hu:"generikus termék",def_hu:"Szabadalom lejárta után gyártott, azonos hatóanyagú olcsóbb gyógyszer.",def_en:"A cheaper copy of a drug made after the patent expires."}],
+quiz:c12Q([
+{type:"num",q:"A monopolist sells 1 unit at $15 or 2 units at $12 each. What is the marginal revenue of the 2nd unit ($)?",a:9,tol:0,hint:"24 − 15",ex:"$9, less than the $12 price."},
+{type:"mc",q:"For a monopolist, compared with price, marginal revenue is…",opts:["lower","higher","equal"],a:0,ex:"It must cut the price on all units to sell one more."},
+{type:"mc",q:"Which is NOT a typical source of market power?",opts:["Many identical competitors","Patents","Economies of scale"],a:0,ex:"Many identical competitors means a competitive market."},
+{type:"mc",q:"A firm has more freedom to raise its price when demand is…",opts:["inelastic (few substitutes)","elastic (many substitutes)","perfectly elastic"],a:0,ex:"Consumers react less to the price."},
+{type:"num",q:"Selling 3 units requires a price of $10; selling 2 units, $12. What is MR of the 3rd unit ($)?",a:6,tol:0,hint:"30 − 24",ex:"30 − 24 = 6."}])},
+/* 8 */
+{title:{hu:"A gyógyszer-monopólium feladata és a holtteher-veszteség",en:"The pharmaceutical monopoly exercise and deadweight loss"},
+body:{
+hu:`<h4>A feladat (a dia alapján)</h4>
+<p>Egy cégnek szabadalma van egy új gyógyszerre. A piaci kereslet:</p>
+<table class="t"><tr><th>Mennyiség</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>Ár ($)</td><td>15</td><td>12</td><td>10</td><td>8</td></tr></table>
+<p>Minden egység határköltsége <b>5 $</b>, fix költség nincs. (1) Melyik mennyiség maximalizálja a profitot? (2) Milyen árat kérjen? (3) Miért nem termel többet?</p>
+<h4>Megoldás táblázattal</h4>
+<table class="t"><tr><th>Q</th><th>Ár</th><th>Bevétel (P·Q)</th><th>MR</th><th>Profit (R − 5Q)</th></tr>
+<tr><td>1</td><td>15</td><td>15</td><td>15</td><td>10</td></tr>
+<tr><td>2</td><td>12</td><td>24</td><td>9</td><td>14</td></tr>
+<tr><td>3</td><td>10</td><td>30</td><td>6</td><td><b>15</b></td></tr>
+<tr><td>4</td><td>8</td><td>32</td><td>2</td><td>12</td></tr></table>
+<div class="calc">A 3. egység: MR = 6 &gt; MC = 5 → növeli a profitot (+1).<br>
+A 4. egység: MR = 2 &lt; MC = 5 → csökkenti a profitot (−3).<br>
+→ <b>3 egység, 10 $-os áron</b>; profit = 30 − 15 = <b>15 $</b>.</div>
+<h4>Miért lehet a monopólium nem hatékony?</h4>
+<ul><li>A monopolista 3 egységet ad el 10 $-ért, pedig a határköltség csak 5 $.</li>
+<li>Egy fogyasztó a 4. egységért <b>8 $-t</b> is fizetne, ami több, mint az előállítás költsége (5 $).</li>
+<li>Ennek a darabnak a megtermelése tehát <b>kereskedelmi nyereséget</b> teremtene: 8 − 5 = <b>3 $</b>.</li>
+<li>A monopolista mégsem termeli meg, mert ehhez az árat minden darabon csökkentenie kellene, és ez <b>csökkentené a profitját</b> (15 → 12).</li>
+<li>Ez a <b>holtteher-veszteség</b> (deadweight loss, DWL): soha meg nem valósuló kereskedelmi nyereség.</li></ul>
+<h4>Folytonos példa ábrával</h4>
+<div class="calc">Kereslet: P = 20 − Q, határköltség MC = 4.<br>
+Határbevétel lineáris keresletnél: MR = 20 − 2Q (kétszer olyan meredek).<br>
+<b>Monopólium:</b> MR = MC → 20 − 2Q = 4 → Q<sub>M</sub> = <b>8</b>; ár a keresletből: P<sub>M</sub> = 20 − 8 = <b>12</b>. Profit = (12 − 4) · 8 = <b>64</b>.<br>
+<b>Verseny:</b> P = MC → 20 − Q = 4 → Q<sub>C</sub> = <b>16</b>, P<sub>C</sub> = <b>4</b>.<br>
+<b>DWL</b> = ½ · (12 − 4) · (16 − 8) = ½ · 8 · 8 = <b>32</b>.</div>
+${c12mono("hu")}
+<div class="note">Monopólium: <b>kisebb mennyiség és magasabb ár</b>. Egyes fogyasztók többre értékelnék a pótlólagos egységeket, mint amennyibe az előállításuk kerül, de nem tudják megvenni őket.</div>`,
+en:`<h4>The exercise (from the slide)</h4>
+<p>A firm holds a patent on a new drug. Market demand:</p>
+<table class="t"><tr><th>Quantity</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>Price ($)</td><td>15</td><td>12</td><td>10</td><td>8</td></tr></table>
+<p>The marginal cost of each unit is <b>$5</b>, with no fixed costs. (1) Which quantity maximises profit? (2) What price should it charge? (3) Why not produce more?</p>
+<h4>Solution with a table</h4>
+<table class="t"><tr><th>Q</th><th>Price</th><th>Revenue (P·Q)</th><th>MR</th><th>Profit (R − 5Q)</th></tr>
+<tr><td>1</td><td>15</td><td>15</td><td>15</td><td>10</td></tr>
+<tr><td>2</td><td>12</td><td>24</td><td>9</td><td>14</td></tr>
+<tr><td>3</td><td>10</td><td>30</td><td>6</td><td><b>15</b></td></tr>
+<tr><td>4</td><td>8</td><td>32</td><td>2</td><td>12</td></tr></table>
+<div class="calc">3rd unit: MR = 6 &gt; MC = 5 → raises profit (+1).<br>
+4th unit: MR = 2 &lt; MC = 5 → reduces profit (−3).<br>
+→ <b>3 units at a price of $10</b>; profit = 30 − 15 = <b>$15</b>.</div>
+<h4>Why might monopoly be inefficient?</h4>
+<ul><li>The monopolist sells 3 units at $10, although marginal cost is only $5.</li>
+<li>A consumer would pay <b>$8</b> for a 4th unit – more than its production cost ($5).</li>
+<li>Producing that unit would create <b>gains from trade</b>: 8 − 5 = <b>$3</b>.</li>
+<li>The monopolist does not produce it, because it would have to cut the price on every unit, which <b>reduces its profit</b> (15 → 12).</li>
+<li>This is <b>deadweight loss</b> (DWL): gains from trade that are never realised.</li></ul>
+<h4>A continuous example with a diagram</h4>
+<div class="calc">Demand: P = 20 − Q, marginal cost MC = 4.<br>
+With linear demand, marginal revenue is MR = 20 − 2Q (twice as steep).<br>
+<b>Monopoly:</b> MR = MC → 20 − 2Q = 4 → Q<sub>M</sub> = <b>8</b>; price from demand: P<sub>M</sub> = 20 − 8 = <b>12</b>. Profit = (12 − 4) · 8 = <b>64</b>.<br>
+<b>Competition:</b> P = MC → 20 − Q = 4 → Q<sub>C</sub> = <b>16</b>, P<sub>C</sub> = <b>4</b>.<br>
+<b>DWL</b> = ½ · (12 − 4) · (16 − 8) = ½ · 8 · 8 = <b>32</b>.</div>
+${c12mono("en")}
+<div class="note">Monopoly: <b>lower quantity and higher price</b>. Some consumers value additional units more than their cost of production but cannot buy them.</div>`},
+terms:[
+{en:"Deadweight loss (DWL)",hu:"holtteher-veszteség",def_hu:"Meg nem valósuló kereskedelmi nyereség, pl. a monopólium kisebb termelése miatt.",def_en:"Gains from trade that are never realised, e.g. due to monopoly output restriction."},
+{en:"Gains from trade",hu:"kereskedelmi nyereség",def_hu:"A fizetési hajlandóság és a költség különbsége egy létrejövő cserénél.",def_en:"The difference between willingness to pay and cost in a trade."},
+{en:"Willingness to pay",hu:"fizetési hajlandóság",def_hu:"A legmagasabb ár, amit a vevő egy egységért kifizetne.",def_en:"The highest price a buyer would pay for a unit."},
+{en:"Monopoly price",hu:"monopolár",def_hu:"Az MR = MC mennyiséghez tartozó ár a keresleti görbén.",def_en:"The price on the demand curve at the quantity where MR = MC."}],
+quiz:c12Q([
+{type:"num",q:"Pharmaceutical monopoly (P = 15, 12, 10, 8; MC = $5). What quantity maximises profit?",a:3,tol:0,ex:"MR of the 3rd unit is 6 > 5; of the 4th, 2 < 5."},
+{type:"num",q:"What price does it charge ($)?",a:10,tol:0,ex:"The price at which 3 units are demanded: $10."},
+{type:"num",q:"What is its maximum profit ($)?",a:15,tol:0,hint:"30 − 3 · 5",ex:"30 − 15 = 15."},
+{type:"num",q:"What gain from trade is lost because the 4th unit is not produced ($)?",a:3,tol:0,hint:"Willingness to pay − MC",ex:"8 − 5 = 3."},
+{type:"num",q:"Demand P = 20 − Q, MC = 4, so MR = 20 − 2Q. What is the monopoly quantity?",a:8,tol:0,ex:"20 − 2Q = 4 → Q = 8."},
+{type:"num",q:"Same example: deadweight loss = ½ · (12 − 4) · (16 − 8) = ?",a:32,tol:0,ex:"½ · 8 · 8 = 32."}])},
+/* 9 */
+{title:{hu:"Versenypolitika, természetes monopólium, összefoglalás",en:"Competition policy, natural monopoly, summary"},
+body:{
+hu:`<h4>Miért van versenypolitika?</h4>
+<ul><li>A piaci erő <b>magasabb árakat, kisebb termelést és kevesebb versenyt</b> okozhat.</li>
+<li>Az <b>európai versenypolitika</b> a versenyt sértő gyakorlatokat igyekszik megakadályozni. Három fő terület:</li>
+<li>(1) <b>Kartellek</b>: cégek megállapodnak az árak rögzítéséről vagy a piacok felosztásáról (<b>EUMSZ 101. cikk</b>).</li>
+<li>(2) <b>Erőfölénnyel való visszaélés</b>: erős cégek a helyzetüket a verseny korlátozására használják (<b>EUMSZ 102. cikk</b>).</li>
+<li>(3) <b>Fúziókontroll</b>: azoknak az összefonódásoknak a megakadályozása, amelyek súlyosan gyengítenék a versenyt.</li></ul>
+<div class="note">Fontos: <b>az erőfölény önmagában nem illegális</b> – csak az azzal való <b>visszaélés</b>.</div>
+<h4>A gyakorlatban: Google</h4>
+<ul><li>2017-ben az Európai Bizottság <b>2,42 milliárd euróra</b> bírságolta a Google-t erőfölénnyel való visszaélésért.</li>
+<li>A Google a <b>saját árösszehasonlító szolgáltatását</b> előkelőbb helyen jelenítette meg a találatok között, mint a versenytársakét.</li>
+<li>Az aggály: a keresési piacon meglévő dominanciáját egy <b>másik piacon</b> lévő versenytársak hátrányára használta.</li>
+<li>Az EU Bírósága <b>2024-ben</b> helybenhagyta a bírságot.</li>
+<li>Kérdés: miért árthat ez a versenynek, ha a fogyasztók nem fizetnek a keresésért? (Gondolj arra, hogy a versenytársak kiszorulhatnak, kevesebb lesz az innováció és a választék, és a Google a hirdetőktől szedhet magasabb árat.)</li></ul>
+<p>A dián egy <b>híres kartell</b> is szerepel (képként) – a kartell lényege, hogy a cégek a verseny helyett összejátszanak az árakban.</p>
+<h4>Természetes monopólium</h4>
+<ul><li>Néha maga a verseny lehet nem hatékony!</li>
+<li><b>Természetes monopólium</b>: egyetlen cég <b>olcsóbban</b> el tudja látni az egész piacot, mint több cég.</li>
+<li>Jellemzően nagy <b>infrastruktúra-költségekkel</b> jár: vízhálózat, villamosenergia-hálózat, vasúti pálya.</li>
+<li>E hálózatok megkettőzése szükségtelenül drága lenne.</li>
+<li>A dilemma: a monopólium <b>minimalizálhatja a termelési költséget</b>, de a szabályozatlan monopolista <b>magas árat</b> kérhet.</li>
+<li>Lehetséges megoldás: <b>szabályozás</b> vagy <b>állami tulajdon</b>.</li></ul>
+<div class="calc">Példa: egy vízhálózat kiépítése 100 millió €, a víz határköltsége 0,5 €/m³. Ha két cég építene párhuzamos hálózatot, 200 millió € fix költség terhelné ugyanazt a piacot → az átlagköltség jóval magasabb lenne.</div>
+<h4>Összefoglalás</h4>
+<ul><li>A cégek a profitot maximalizálják, korlátok mellett.</li>
+<li><b>Versenypiacon</b>: a cégek árelfogadók; a magasabb ár több termelésre ösztönöz; belső optimumban <b>P = MR = MC</b>.</li>
+<li><b>Piaci erővel</b>: a cég lefelé dőlő keresletgörbével szembesül; figyelembe kell vennie, hogyan hat az ár az eladásokra; <b>visszafoghatja a termelést</b> és holtteher-veszteséget okozhat.</li>
+<li>A versenypolitika a versenyt védi, miközben elismeri, hogy a piaci erőnek lehetnek előnyei is (pl. szabadalom → innováció).</li></ul>
+<div class="box"><b>Vizsgára:</b> kulcsfogalmak – piaci erő, méretgazdaságosság, versenypolitika. Fogalmak – profitmaximalizálás: MR = MC; határköltség és a cég kínálati görbéje. Gyakorold: MC és ATC táblázatból; búzatermelő (hány egység adott áron); monopólium-táblázat (bevétel, MR, profit, DWL).</div>`,
+en:`<h4>Why do we have competition policy?</h4>
+<ul><li>Market power can produce <b>higher prices, lower output and less competition</b>.</li>
+<li><b>European competition policy</b> aims to prevent practices that harm competition. Three important areas:</li>
+<li>(1) <b>Cartels</b>: firms agreeing to fix prices or divide markets (<b>Article 101 TFEU</b>).</li>
+<li>(2) <b>Abuse of dominance</b>: powerful firms using their position to restrict competition (<b>Article 102 TFEU</b>).</li>
+<li>(3) <b>Merger control</b>: preventing mergers that would seriously weaken competition.</li></ul>
+<div class="note">Note: <b>having a dominant position is not itself illegal</b> – <b>abusing</b> it is.</div>
+<h4>In practice: Google</h4>
+<ul><li>In 2017 the European Commission fined Google <b>€2.42 billion</b> for abusing its dominant position.</li>
+<li>Google gave its <b>own comparison-shopping service</b> more prominent placement in search results than competing services.</li>
+<li>The concern: it used its dominance in search to disadvantage competitors in <b>another market</b>.</li>
+<li>The EU Court of Justice upheld the fine in <b>2024</b>.</li>
+<li>Question: why might this harm competition even though consumers do not pay for search? (Think: rivals may be pushed out, innovation and choice fall, and Google can charge advertisers more.)</li></ul>
+<p>The slides also show a <b>famous cartel</b> (as an image) – a cartel means firms collude on prices instead of competing.</p>
+<h4>Natural monopoly</h4>
+<ul><li>Sometimes competition itself can be inefficient!</li>
+<li>A <b>natural monopoly</b> arises when a single firm can supply the market at <b>lower cost</b> than multiple firms.</li>
+<li>It is often associated with large <b>infrastructure costs</b>: water distribution, electricity networks, rail infrastructure.</li>
+<li>Duplicating these networks may be unnecessarily expensive.</li>
+<li>The dilemma: a monopoly may <b>minimise production costs</b>, but an unregulated monopolist can charge <b>high prices</b>.</li>
+<li>Possible solutions: <b>regulation</b> or <b>public ownership</b>.</li></ul>
+<div class="calc">Example: building a water network costs €100 million, and the marginal cost of water is €0.5/m³. If two firms built parallel networks, €200 million of fixed cost would serve the same market → average cost would be much higher.</div>
+<h4>Summary</h4>
+<ul><li>Firms maximise profit subject to constraints.</li>
+<li>In <b>competitive markets</b>: firms take prices as given; higher prices encourage more production; at an interior optimum <b>P = MR = MC</b>.</li>
+<li>Firms with <b>market power</b>: face downward-sloping demand; must consider how price affects sales; may <b>restrict output</b> and create deadweight loss.</li>
+<li>Competition policy protects competition while recognising that some market power can have benefits (e.g. patents → innovation).</li></ul>
+<div class="box"><b>For the exam:</b> key terms – market power, economies of scale, competition policy. Concepts – profit maximisation: MR = MC; marginal cost and firm supply curves. Practise: MC and ATC from a table; the wheat farmer (units at a given price); the monopoly table (revenue, MR, profit, DWL).</div>`},
+terms:[
+{en:"Competition policy",hu:"versenypolitika",def_hu:"A verseny védelme: kartellek, erőfölénnyel való visszaélés, fúziók ellenőrzése.",def_en:"Protecting competition: cartels, abuse of dominance, merger control."},
+{en:"Cartel",hu:"kartell",def_hu:"Cégek megállapodása az árak rögzítéséről vagy a piac felosztásáról (EUMSZ 101.).",def_en:"Firms agreeing to fix prices or divide markets (Art. 101 TFEU)."},
+{en:"Abuse of dominance",hu:"erőfölénnyel való visszaélés",def_hu:"Domináns cég a versenyt korlátozza (EUMSZ 102.).",def_en:"A dominant firm restricting competition (Art. 102 TFEU)."},
+{en:"Merger control",hu:"fúziókontroll",def_hu:"A versenyt súlyosan gyengítő összeolvadások megakadályozása.",def_en:"Preventing mergers that would seriously weaken competition."},
+{en:"Natural monopoly",hu:"természetes monopólium",def_hu:"Egyetlen cég olcsóbban látja el a piacot, mint több (pl. hálózatok).",def_en:"One firm can supply the market more cheaply than several (e.g. networks)."},
+{en:"Public ownership",hu:"állami tulajdon",def_hu:"A cég az állam tulajdonában van – a természetes monopólium egyik kezelési módja.",def_en:"The state owns the firm – one way to handle natural monopoly."}],
+quiz:c12Q([
+{type:"mc",q:"Under EU law, which is illegal?",opts:["Abusing a dominant position","Having a dominant position","Having a large market share"],a:0,ex:"Dominance itself is not illegal; abusing it is (Art. 102 TFEU)."},
+{type:"num",q:"How large was the 2017 EU fine on Google (€ billion)?",a:2.42,tol:0.001,ex:"€2.42 billion, upheld in 2024."},
+{type:"mc",q:"Which TFEU article covers cartels?",opts:["Article 101","Article 102","Article 50"],a:0,ex:"101: cartels; 102: abuse of dominance."},
+{type:"mc",q:"Which is a typical natural monopoly?",opts:["An electricity network","A bakery","A clothing brand"],a:0,ex:"Huge infrastructure costs make duplication wasteful."},
+{type:"mc",q:"What are the suggested solutions to natural monopoly?",opts:["Regulation or public ownership","Breaking it into many small networks","Banning the service"],a:0,ex:"Keep the low cost, control the price."}])}
+]});
+
 window.AUDIO_BASE="audio/";window.AUDIO_HAVE=new Set(["c01_en_0", "c01_en_1", "c01_en_2", "c01_en_3", "c01_en_4", "c01_en_5", "c01_hu_0", "c01_hu_1", "c01_hu_2", "c01_hu_3", "c01_hu_4", "c01_hu_5", "c02_en_0", "c02_en_1", "c02_en_2", "c02_en_3", "c02_en_4", "c02_en_5", "c02_hu_0", "c02_hu_1", "c02_hu_2", "c02_hu_3", "c02_hu_4", "c02_hu_5", "c03_en_0", "c03_en_1", "c03_en_2", "c03_en_3", "c03_en_4", "c03_en_5", "c03_hu_0", "c03_hu_1", "c03_hu_2", "c03_hu_3", "c03_hu_4", "c03_hu_5", "c04_en_0", "c04_en_1", "c04_en_10", "c04_en_2", "c04_en_3", "c04_en_4", "c04_en_5", "c04_en_6", "c04_en_7", "c04_en_8", "c04_en_9", "c04_hu_0", "c04_hu_1", "c04_hu_10", "c04_hu_2", "c04_hu_3", "c04_hu_4", "c04_hu_5", "c04_hu_6", "c04_hu_7", "c04_hu_8", "c04_hu_9", "c05_en_0", "c05_en_1", "c05_en_10", "c05_en_2", "c05_en_3", "c05_en_4", "c05_en_5", "c05_en_6", "c05_en_7", "c05_en_8", "c05_en_9", "c05_hu_0", "c05_hu_1", "c05_hu_10", "c05_hu_2", "c05_hu_3", "c05_hu_4", "c05_hu_5", "c05_hu_6", "c05_hu_7", "c05_hu_8", "c05_hu_9", "c06_en_0", "c06_en_1", "c06_en_2", "c06_en_3", "c06_en_4", "c06_en_5", "c06_en_6", "c06_en_7", "c06_en_8", "c06_en_9", "c06_hu_0", "c06_hu_1", "c06_hu_2", "c06_hu_3", "c06_hu_4", "c06_hu_5", "c06_hu_6", "c06_hu_7", "c06_hu_8", "c06_hu_9", "c07_en_0", "c07_en_1", "c07_en_2", "c07_en_3", "c07_en_4", "c07_en_5", "c07_en_6", "c07_en_7", "c07_en_8", "c07_en_9", "c07_hu_0", "c07_hu_1", "c07_hu_2", "c07_hu_3", "c07_hu_4", "c07_hu_5", "c07_hu_6", "c07_hu_7", "c07_hu_8", "c07_hu_9", "c08_en_0", "c08_en_1", "c08_en_2", "c08_en_3", "c08_en_4", "c08_en_5", "c08_en_6", "c08_en_7", "c08_en_8", "c08_en_9", "c08_hu_0", "c08_hu_1", "c08_hu_2", "c08_hu_3", "c08_hu_4", "c08_hu_5", "c08_hu_6", "c08_hu_7", "c08_hu_8", "c08_hu_9", "c09_en_0", "c09_en_1", "c09_en_2", "c09_en_3", "c09_en_4", "c09_en_5", "c09_en_6", "c09_en_7", "c09_en_8", "c09_en_9", "c09_hu_0", "c09_hu_1", "c09_hu_2", "c09_hu_3", "c09_hu_4", "c09_hu_5", "c09_hu_6", "c09_hu_7", "c09_hu_8", "c09_hu_9", "c10_en_0", "c10_en_1", "c10_en_2", "c10_en_3", "c10_en_4", "c10_en_5", "c10_en_6", "c10_en_7", "c10_en_8", "c10_en_9", "c10_hu_0", "c10_hu_1", "c10_hu_2", "c10_hu_3", "c10_hu_4", "c10_hu_5", "c10_hu_6", "c10_hu_7", "c10_hu_8", "c10_hu_9", "c11_en_0", "c11_en_1", "c11_en_2", "c11_en_3", "c11_en_4", "c11_hu_0", "c11_hu_1", "c11_hu_2", "c11_hu_3", "c11_hu_4", "c11_hu_5", "c11_hu_6", "c11_hu_7", "c11_hu_8", "c11_hu_9"]);
 const MODULES=[
  {from:1,to:3,hu:"1. modul · A gazdasági fejlődés nagy elméletei",en:"Module 1 · Big theories of economic development"},
