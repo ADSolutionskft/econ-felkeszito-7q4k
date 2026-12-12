@@ -41,6 +41,7 @@ h1{font-size:26px;margin:6px 0 4px}h2{font-size:21px;margin:0 0 8px}h3{font-size
 .terms{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 .terms td,.terms th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .terms th{font-size:12px;color:var(--muted);text-transform:uppercase}
+.t{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}.t td,.t th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.t th{background:#f3f5f8}
 .locked{filter:blur(5px);pointer-events:none;user-select:none;max-height:180px;overflow:hidden}
 .lockmsg{text-align:center;color:var(--muted);font-weight:600;margin-top:-90px;position:relative;padding-bottom:60px}
 .quiz{border-top:2px dashed var(--line);margin-top:18px;padding-top:14px}
@@ -364,6 +365,315 @@ ex:{hu:"Proximate cause.",en:"Proximate cause."}},
 {type:"mc",q:{hu:"Melyik a diákon említett három „nagy” magyarázat a fejlődésre?",en:"Which are the three “big” explanations of development on the slides?"},
 opts:{hu:["Kultúra, földrajz, intézmények","Pénz, infláció, adók","Népesség, vallás, nyelv"],en:["Culture, geography, institutions","Money, inflation, taxes","Population, religion, language"]},a:0,
 ex:{hu:"Kultúra, földrajz, intézmények: a következő előadások (2–3.) ezeket részletezik.",en:"Culture, geography, institutions: lectures 2–3 go into these."}}]}
+]});
+
+function c02box(x,y,w,h,t,fill){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${fill||'#e8f0fa'}" stroke="#1d5fa8"/>`+t.split("|").map((l,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*15}" text-anchor="middle" font-size="13">${l}</text>`).join("");}
+const c02arrow=`<defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>`;
+function c02ln(x1,y1,x2,y2){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1f2328" stroke-width="2" marker-end="url(#ar2)"/>`;}
+function c02lat(l){const T=l==="hu"?["Egy főre jutó jövedelem","Távolság az Egyenlítőtől (földrajzi szélesség)","Egyenlítő","trópusok: többnyire szegény","mérsékelt öv: többnyire gazdag"]:["Income per person","Distance from the equator (latitude)","Equator","tropics: mostly poor","temperate zones: mostly rich"];
+const pts=[[60,190],[80,182],[95,195],[110,175],[130,185],[150,170],[175,160],[200,150],[230,150],[260,120],[290,110],[320,80],[345,70],[370,90],[400,60],[430,75],[455,55],[480,70],[120,160],[240,135],[310,100],[420,95],[90,170]];
+return `<figure><svg viewBox="0 0 540 250" width="100%" style="max-width:540px">${c02arrow}<line x1="40" y1="215" x2="520" y2="215" stroke="#1f2328" marker-end="url(#ar2)"/><line x1="40" y1="215" x2="40" y2="20" stroke="#1f2328" marker-end="url(#ar2)"/>
+${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#1d5fa8" opacity=".7"/>`).join("")}<line x1="55" y1="195" x2="490" y2="55" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="46" y="30" font-size="13">${T[0]}</text><text x="515" y="236" font-size="12" text-anchor="end">${T[1]}</text><text x="40" y="236" font-size="11">${T[2]}</text>
+<text x="60" y="125" font-size="12" fill="#b7791f">${T[3]}</text><text x="330" y="45" font-size="12" fill="#1d7a46">${T[4]}</text></svg>
+<figcaption class="note">${l==="hu"?"Vázlatos ábra (nem pontos adatok): a diákon látható ábra szerint minél messzebb van egy ország az Egyenlítőtől, annál gazdagabb szokott lenni. Ez korreláció, nem bizonyított okozat!":"Schematic figure (not exact data): the slide shows that countries further from the equator tend to be richer. This is a correlation, not proven causation!"}</figcaption></figure>`;}
+function c02agri(l){const T=l==="hu"?["Jó földrajz|(éghajlat, talaj)","Letelepedett|földművelés","Nagy népsűrűség","Szakosodás|és adó","Erős állam, infrastruktúra,|vallás, írás"]:["Good geography|(climate, soil)","Settled|agriculture","High population|density","Specialization|and tax","Strong state, infrastructure,|religion, writing"];
+return `<figure><svg viewBox="0 0 560 170" width="100%" style="max-width:560px">${c02arrow}${c02box(5,15,115,50,T[0],"#e6f4ec")}${c02box(150,15,115,50,T[1])}${c02box(295,15,115,50,T[2])}${c02box(440,15,115,50,T[3])}${c02box(300,105,255,50,T[4],"#fff8e6")}
+${c02ln(120,40,148,40)}${c02ln(265,40,293,40)}${c02ln(410,40,438,40)}${c02ln(497,65,470,103)}</svg></figure>`;}
+function c02chain(l){const T=l==="hu"?["FÖLDRAJZ|(végső ok)","Eurázsia: sűrű népesség,|háziállatok","Betegségekkel szembeni|védettség","Széttagolt Európa:|sok rivális állam","Sok háború →|learning-by-doing","Fejlett lőfegyver-|technológia","Európai hódítás|(1800-ra ≥35%)","közvetlen okok"]:["GEOGRAPHY|(ultimate cause)","Eurasia: dense population,|domestic animals","Immunity to|diseases","Fragmented Europe:|many rival states","Many wars →|learning-by-doing","Advanced gunpowder|technology","European conquest|(≥35% by 1800)","proximate causes"];
+return `<figure><svg viewBox="0 0 690 230" width="100%" style="max-width:690px">${c02arrow}${c02box(5,90,120,50,T[0],"#e6f4ec")}${c02box(155,20,180,50,T[1])}${c02box(155,160,180,50,T[3])}${c02box(365,20,165,50,T[2],"#fbeaea")}${c02box(365,160,165,50,T[4])}${c02box(365,90,165,50,T[5],"#fbeaea")}${c02box(565,90,120,50,T[6],"#fff8e6")}
+${c02ln(125,105,153,50)}${c02ln(125,125,153,180)}${c02ln(335,45,363,45)}${c02ln(335,185,363,185)}${c02ln(447,160,447,142)}${c02ln(530,45,600,88)}${c02ln(530,115,563,115)}
+<text x="447" y="12" text-anchor="middle" font-size="11" fill="#b3261e">${T[7]}</text></svg>
+<figcaption class="note">${l==="hu"?"A piros dobozok a két közvetlen ok (Hoffman), a zöld a végső ok (földrajz).":"Red boxes: the two proximate causes (Hoffman); green: the ultimate cause (geography)."}</figcaption></figure>`;}
+function c02tour(l){const T=l==="hu"?["Nagy a nyeremény|(terület, bevétel, dicsőség)","Kiegyensúlyozott|ellenfelek","Olcsó az adószedés","SOK katonai költés","+ hasznosak a lőfegyverek","learning-by-doing →|technikai fejlődés"]:["Large prize|(territory, revenue, glory)","Evenly matched|opponents","Cheap to raise|revenue","HIGH military spending","+ gunpowder weapons useful","learning-by-doing →|technological progress"];
+return `<figure><svg viewBox="0 0 580 200" width="100%" style="max-width:580px">${c02arrow}${c02box(5,10,170,50,T[0])}${c02box(5,75,170,50,T[1])}${c02box(5,140,170,50,T[2])}${c02box(225,75,150,50,T[3],"#fff8e6")}${c02box(415,75,160,50,T[5],"#e6f4ec")}
+${c02ln(175,35,223,90)}${c02ln(175,100,223,100)}${c02ln(175,165,223,112)}${c02ln(375,100,413,100)}<text x="395" y="150" text-anchor="middle" font-size="12" fill="#5f6670">${T[4]}</text></svg>
+<figcaption class="note">${l==="hu"?"Hoffman „verseny” (tournament) modellje: mikor költenek sokat az uralkodók háborúra, és mikor vezet ez technikai fejlődéshez.":"Hoffman's tournament model: when rulers spend heavily on war, and when this leads to technological progress."}</figcaption></figure>`;}
+LESSONS.push({
+id:"c02",n:2,
+title:{hu:"Földrajz és gazdasági fejlődés",en:"Geography and economic development"},
+intro:{hu:"Hogyan hat a földrajz (éghajlat, mezőgazdaság, betegségek, kereskedelem) a fejlődésre, és miért éppen Európa hódította meg a világ nagy részét 1800-ra.",
+en:"How geography (climate, agriculture, disease, trade) affects development, and why it was Europe that conquered much of the world by 1800."},
+blocks:[
+/* 1 */
+{title:{hu:"Földrajz és hosszú távú fejlődés",en:"Geography and long-run development"},
+body:{
+hu:`<p><b>Emlékeztető az 1. előadásból:</b> a fejlődés három nagy lehetséges végső oka a <b>kultúra, a földrajz és az intézmények</b>. Ma a földrajzról van szó. Azért vonzó magyarázat, mert a földrajz <b>exogén</b> (a gazdaságon kívül határozódik meg), így könnyebb az okozatot azonosítani. De tényleg teljesen exogén? Erre a végén visszatérünk.</p>
+${c02lat('hu')}
+<p><b>Jeffrey Sachs</b> érvelése: „a trópusi övezetek gazdaságai szinte mindenhol szegények, a mérsékelt övieké általában gazdagok”. Miért? A földrajzi előnyök:</p>
+<ul><li>hozzáférés fontos <b>természeti erőforrásokhoz</b>,</li><li>hozzáférés a <b>tengerparthoz</b> és a tengerhez,</li><li>kedvező feltételek a <b>mezőgazdaságnak</b> (a trópusi mezőgazdaság termelékenysége, főleg az alapvető élelmiszernövényeké, alacsonyabb),</li><li>kedvező feltételek az <b>egészségnek</b> (a trópusokon nagyobb a fertőző betegségek terhe).</li></ul>
+<p><b>Ellenpélda: a nomád kultúrák.</b> A sivatag vagy a sztyepp nem alkalmas letelepedett földművelésre. A <b>mongolok</b> életük nagy részét lóháton töltötték, városok és épületek nélkül: a zord, sík, száraz, hideg sztyepp „terméke” volt az életmódjuk.</p>
+<p><b>Miért fontos a letelepedett mezőgazdaság?</b></p>
+${c02agri('hu')}
+<ul><li>Nő a <b>népsűrűség</b>, ez lehetővé teszi a <b>szakosodást</b> (nem mindenki földműves) és az <b>adóztatást</b>.</li>
+<li>Ebből jön az erős, <b>központosított állam</b>, az infrastruktúra és a szervezett vallás.</li>
+<li>Az <b>írás</b> kell az adókhoz, a könyveléshez és a mezőgazdasági naptárakhoz (és a papoknak az eredettörténetekhez, rituális naptárakhoz).</li>
+<li>A városok gazdagsága a vidéki parasztságra kivetett adókon és tizedeken alapult.</li></ul>`,
+en:`<p><b>Recap from Lecture 1:</b> the three big possible ultimate causes of development are <b>culture, geography and institutions</b>. Today is about geography. It is an attractive explanation because geography is <b>exogenous</b> (determined outside the economy), which makes causality easier to identify. But is it really fully exogenous? We come back to this at the end.</p>
+${c02lat('en')}
+<p><b>Jeffrey Sachs</b> argues that “economies in tropical ecozones are nearly everywhere poor, while those in temperate ecozones are generally rich”. Why? Geographical advantages include:</p>
+<ul><li>access to key <b>natural resources</b>,</li><li>access to the <b>coastline</b> and the sea,</li><li>advantageous conditions for <b>agriculture</b> (tropical agriculture has lower productivity, especially for staple food crops),</li><li>advantageous conditions for <b>human health</b> (the burden of infectious disease is higher in the tropics).</li></ul>
+<p><b>Contrast: nomadic cultures.</b> Barren desert or steppe is not suited to settled agriculture. The <b>Mongols</b> spent most of their lives on horseback, with no cities or buildings: their way of life was a “product of their environment”, the harsh, flat, dry, cold steppe.</p>
+<p><b>Why does settled agriculture matter?</b></p>
+${c02agri('en')}
+<ul><li><b>Population density</b> grows, which allows <b>specialization</b> (not everyone farms) and <b>taxation</b>.</li>
+<li>This leads to a strong, <b>centralized government</b>, infrastructure and organized religion.</li>
+<li><b>Writing</b> is needed for taxes, accounting and agricultural calendars (and for priests to record origin stories and ritual calendars).</li>
+<li>The wealth of towns was based on taxes and tithes on the rural peasantry.</li></ul>`},
+terms:[
+{en:"Exogenous",hu:"exogén",def_hu:"A modellen/rendszeren kívül meghatározott (pl. éghajlat).",def_en:"Determined outside the model / system (e.g. climate)."},
+{en:"Temperate zone",hu:"mérsékelt öv",def_hu:"Az Egyenlítőtől távolabbi, mérsékelt éghajlatú övezet.",def_en:"The zone further from the equator with a moderate climate."},
+{en:"Settled agriculture",hu:"letelepedett földművelés",def_hu:"Állandó helyen folytatott földművelés (szemben a nomád életmóddal).",def_en:"Farming in a fixed place (as opposed to a nomadic life)."},
+{en:"Population density",hu:"népsűrűség",def_hu:"Egy területegységre jutó lakosok száma.",def_en:"Number of inhabitants per unit of land."},
+{en:"Specialization",hu:"szakosodás",def_hu:"Az emberek különböző feladatokra összpontosítanak (nem mindenki termel élelmet).",def_en:"People focus on different tasks (not everyone produces food)."}],
+quiz:[
+{type:"mc",q:{hu:"Sachs szerint általában melyik övezet gazdaságai szegényebbek?",en:"According to Sachs, economies in which zone are generally poorer?"},
+opts:{hu:["Mérsékelt övi","Trópusi","Sarkvidéki"],en:["Temperate","Tropical","Polar"]},a:1,
+ex:{hu:"A trópusi övezetek: alacsonyabb mezőgazdasági termelékenység és nagyobb betegségteher.",en:"Tropical zones: lower agricultural productivity and a higher disease burden."}},
+{type:"mc",q:{hu:"Mi NEM szerepel Sachs földrajzi előnyei között?",en:"Which is NOT one of Sachs's geographical advantages?"},
+opts:{hu:["Tengerparti hozzáférés","Kedvező mezőgazdasági feltételek","Demokratikus választások","Kedvező egészségügyi feltételek"],en:["Access to the coast","Good conditions for agriculture","Democratic elections","Good conditions for health"]},a:2,
+ex:{hu:"A választás intézmény, nem földrajz (az intézmények a 3. előadás témája).",en:"Elections are an institution, not geography (institutions are Lecture 3)."}},
+{type:"mc",q:{hu:"Mi a helyes sorrend a diák logikája szerint?",en:"What is the correct order according to the slides?"},
+opts:{hu:["Letelepedett földművelés → népsűrűség → szakosodás és adó → erős állam","Erős állam → földművelés → népsűrűség","Írás → földművelés → népsűrűség"],en:["Settled agriculture → density → specialization and tax → strong state","Strong state → agriculture → density","Writing → agriculture → density"]},a:0,
+ex:{hu:"A földművelés teszi lehetővé a sűrű népességet, ebből jön a szakosodás, az adó és az állam.",en:"Agriculture allows dense populations, which bring specialization, tax and the state."}},
+{type:"text",q:{hu:"Melyik nomád nép élt a sztyeppen, városok nélkül, lóháton? (angolul vagy magyarul)",en:"Which nomadic people lived on the steppe, on horseback, without cities?"},
+a:{hu:["mongolok","mongol","Mongols","Mongol"],en:["Mongols","Mongol","the Mongols"]},hint:{hu:"Dzsingisz kán népe.",en:"Genghis Khan's people."},
+ex:{hu:"A mongolok: a zord sztyepp nem volt alkalmas földművelésre.",en:"The Mongols: the harsh steppe was not suited to farming."}}]},
+
+/* 2 */
+{title:{hu:"Földrajz és kereskedelem; exogén-e a földrajz?",en:"Geography and trade; is geography exogenous?"},
+body:{
+hu:`<p><b>Hogyan hat a földrajz a kereskedelemre?</b></p>
+<ul><li><b>Milyen termékeid vannak?</b> Az éghajlat és a föld meghatározza, mit lehet termeszteni; a bányák és erőforrások nem mozdíthatók. <b>Különböző éghajlat ⇒ különböző termékek ⇒ kereskedelem</b> alakul ki (Kennedy).</li>
+<li><b>Elhelyezkedés és megközelíthetőség:</b> hajózási útvonalak, szárazföldi kereskedelmi utak; a vízi utakon lehetett tömegárut szállítani.</li>
+<li><b>A távolság nagyobb költséget jelent</b>: ez a „<b>gravitációs elméletek</b>” alapgondolata. Ahogy a gravitáció a távolsággal gyengül, úgy a kereskedelem is: két ország annál többet kereskedik, minél nagyobbak és minél közelebb vannak egymáshoz.</li>
+<li>A letelepedett mezőgazdaság lehetővé teszi a <b>feldolgozóipar</b> kialakulását; a mérsékelt, kevés betegséggel járó éghajlat segíti a termelékenységet.</li></ul>
+<div class="box"><b>Mag és periféria (core vs periphery):</b> a világgazdaságnak van egy gazdag, fejlett <b>magja</b> (központja) és egy szegényebb <b>perifériája</b> (széle). 1500 előtt Európa a periférián volt, utána terjeszkedett kifelé.</div>
+<p><b>Összefoglalás:</b> közvetlen kapcsolat van a földrajz és a mezőgazdasági fejlődés között (növénytípus, szélsőséges időjárás); ez idővel változhat (pl. a Közel-Kelet ma és régen). A földrajz meghatározza az elérhető javakat és a szállítási költségeket.</p>
+<div class="box"><b>Teljesen exogén a földrajz?</b> Nem egészen! Az ember meg tudja változtatni: például <b>öntözéssel</b> vagy a <b>mocsarak lecsapolásával</b>. Ezért óvatosan kell vele bánni oksági magyarázatként.</div>`,
+en:`<p><b>How does geography affect trade?</b></p>
+<ul><li><b>What products do you have?</b> Climate and land control which crops are available; mines and resources cannot be moved. <b>Differentiated climate ⇒ differentiated products ⇒ development of trade</b> (Kennedy).</li>
+<li><b>Location and accessibility:</b> shipping lanes and overland trade routes; waterways allowed trade in bulk products.</li>
+<li><b>Distance = higher cost</b>: the basic idea of “<b>gravity theories</b>”. Just as gravity gets weaker with distance, so does trade: two countries trade more the bigger they are and the closer they are.</li>
+<li>Settled agriculture allows <b>manufacturing</b> to develop; a temperate, low-disease climate aids productivity.</li></ul>
+<div class="box"><b>Core versus periphery:</b> the world economy has a rich, developed <b>core</b> (centre) and a poorer <b>periphery</b> (edge). Before 1500 Europe was on the periphery; afterwards it expanded outward.</div>
+<p><b>Summary:</b> there is a direct link between geography and agricultural development (crop type, extreme weather); it can change over time (e.g. the Middle East now versus in the past). Geography determines the available goods and transport costs.</p>
+<div class="box"><b>Is geography completely exogenous?</b> Not quite! People can change it: for example through <b>irrigation</b> or <b>marsh drainage</b>. So we must be careful when using it as a causal explanation.</div>`},
+terms:[
+{en:"Gravity theories (of trade)",hu:"gravitációs (kereskedelmi) elméletek",def_hu:"A kereskedelem a távolsággal csökken, a gazdaságok méretével nő.",def_en:"Trade falls with distance and rises with the size of the economies."},
+{en:"Core",hu:"mag (centrum)",def_hu:"A világgazdaság gazdag, fejlett központja.",def_en:"The rich, developed centre of the world economy."},
+{en:"Periphery",hu:"periféria",def_hu:"A világgazdaság szegényebb, kevésbé fejlett széle.",def_en:"The poorer, less developed edge of the world economy."},
+{en:"Irrigation",hu:"öntözés",def_hu:"Mesterséges vízellátás a földeknek; a földrajz emberi megváltoztatására példa.",def_en:"Artificial water supply for fields; an example of people changing geography."}],
+quiz:[
+{type:"mc",q:{hu:"Mit mondanak a „gravitációs elméletek” a kereskedelemről?",en:"What do “gravity theories” say about trade?"},
+opts:{hu:["A nagyobb távolság nagyobb költséget, így kevesebb kereskedelmet jelent","A távolság nem számít","A kisebb országok kereskednek többet"],en:["Greater distance means higher cost, so less trade","Distance does not matter","Smaller countries trade more"]},a:0,
+ex:{hu:"Távolság = nagyobb költség.",en:"Distance = higher cost."}},
+{type:"mc",q:{hu:"Kennedy szerint mi vezet kereskedelemhez?",en:"According to Kennedy, what leads to trade?"},
+opts:{hu:["Az egyforma éghajlat","A különböző éghajlat, ami különböző termékeket ad","A hegyek"],en:["Identical climates","Different climates producing different products","Mountains"]},a:1,
+ex:{hu:"Különböző éghajlat ⇒ különböző termékek ⇒ kereskedelem.",en:"Differentiated climate ⇒ differentiated products ⇒ trade."}},
+{type:"mc",q:{hu:"Melyik példa mutatja, hogy a földrajz NEM teljesen exogén?",en:"Which example shows that geography is NOT fully exogenous?"},
+opts:{hu:["A mocsarak lecsapolása","Az Egyenlítő helye","A Hold"],en:["Draining marshes","The location of the equator","The Moon"]},a:0,
+ex:{hu:"Lecsapolással, öntözéssel az ember megváltoztatja a földrajzot.",en:"With drainage and irrigation people change geography."}},
+{type:"text",q:{hu:"1500 előtt Európa a világgazdaság magjában vagy perifériáján volt? (egy szó)",en:"Before 1500, was Europe in the core or the periphery of the world system? (one word)"},
+a:{hu:["periféria","perifériáján","periférián","periphery"],en:["periphery","the periphery"]},hint:{hu:"Csak 1500 után kezdett kifelé terjeszkedni.",en:"It only expanded outward after 1500."},
+ex:{hu:"A periférián; utána terjeszkedett.",en:"On the periphery; it expanded afterwards."}}]},
+
+/* 3 */
+{title:{hu:"Miért Európa? Az európai terjeszkedés okai",en:"Why Europe? Causes of European expansion"},
+body:{
+hu:`<p><b>Tény:</b> 1800-ra Európa a világ felszínének <b>legalább 35%-át</b> ellenőrizte. Miért éppen Európa, és nem más?</p>
+<p>Lehetséges hajtóerők: profit? kultúra? technológia? földrajz? kormányzás? A közgazdász <b>oksági láncokat</b> elemez: mi okoz mit.</p>
+<p><b>Földrajzi magyarázatok:</b></p>
+<ul><li><b>Kennedy:</b> Európa földrajzilag <b>széttagolt</b> (hegyek, folyók, félszigetek), ezért sok kis, egymással versengő állam jött létre. Politikai verseny: Kolumbusz, ha az egyik uralkodó elutasította, máshol kérhetett pénzt (végül Spanyolország finanszírozta).</li>
+<li><b>Kína</b> az adóit a mongolok elleni harcra fordította, nem tengeri felfedezésekre. Nyugat-Európát ez a fenyegetés nem érte.</li>
+<li>Nyugat-Európa <b>közelebb volt Amerikához</b>, így odaért előbb.</li>
+<li>Nagyobb szükség volt távoli utakra a „luxus” javakért (fűszerek, selyem).</li></ul>
+<div class="box"><b>Hoffman: az európai hódítás két közvetlen (proximate) oka</b><br>1. <b>Betegségek</b> (a „kolumbuszi csere”)<br>2. <b>Lőfegyver-technológia</b> (gunpowder technology)<br>Társadalomtudósként mindkét szintet meg akarjuk érteni: mennyire volt fontos a kettő egymáshoz képest, és mi a <b>végső</b> ok, ami Európát megkülönböztette?</div>
+${c02chain('hu')}`,
+en:`<p><b>Fact:</b> by 1800 Europe controlled <b>at least 35%</b> of the world's surface. Why Europe and not somewhere else?</p>
+<p>Possible drivers: profit? culture? technology? geography? government? Economists analyze <b>causal chains</b>: what causes what.</p>
+<p><b>Geographical explanations:</b></p>
+<ul><li><b>Kennedy:</b> Europe is geographically <b>fragmented</b> (mountains, rivers, peninsulas), so many small competing states emerged. Political competition: if one ruler said no, Columbus could go elsewhere for funding (Spain finally paid).</li>
+<li><b>China</b> focused its taxes on fighting the Mongols, not on overseas exploration. Western Europe did not face the same threat.</li>
+<li>Western Europe was <b>closer to the Americas</b>, so it got there first.</li>
+<li>A greater need to travel to obtain “luxury” goods (spices, silk).</li></ul>
+<div class="box"><b>Hoffman: two proximate causes of European conquest</b><br>1. <b>Disease</b> (the “Columbian Exchange”)<br>2. <b>Gunpowder technology</b><br>As social scientists we want to understand both levels: how important were the two relative to each other, and what is the <b>ultimate</b> cause that made Europe different?</div>
+${c02chain('en')}`},
+terms:[
+{en:"Fragmentation",hu:"(politikai) széttagoltság",def_hu:"Sok kis, egymással versengő állam egy térségben (pl. Európa).",def_en:"Many small competing states in one region (e.g. Europe)."},
+{en:"Causal chain",hu:"oksági lánc",def_hu:"Egymást követő okok és okozatok sora a végső októl a közvetlen okig.",def_en:"A sequence of causes and effects from ultimate to proximate cause."},
+{en:"Gunpowder technology",hu:"lőporos (lőfegyver-) technológia",def_hu:"Lőfegyverek, ágyúk, erődök, hadihajók technikája.",def_en:"The technology of guns, cannons, fortifications and armed ships."}],
+quiz:[
+{type:"num",q:{hu:"1800-ra Európa a világ felszínének legalább hány százalékát ellenőrizte?",en:"By 1800, Europe controlled at least what percentage of the world's surface?"},a:35,tol:0,
+hint:{hu:"Egy harmadnál kicsit több.",en:"A bit more than a third."},ex:{hu:"Legalább 35%.",en:"At least 35%."}},
+{type:"mc",q:{hu:"Hoffman szerint mi az európai hódítás két közvetlen oka?",en:"According to Hoffman, what are the two proximate causes of European conquest?"},
+opts:{hu:["Betegségek és lőfegyver-technológia","Vallás és nyelv","Pénz és infláció"],en:["Disease and gunpowder technology","Religion and language","Money and inflation"]},a:0,
+ex:{hu:"Betegség + lőpor.",en:"Disease + gunpowder."}},
+{type:"mc",q:{hu:"Kennedy érve szerint miért segítette Európát a széttagoltság?",en:"According to Kennedy, why did fragmentation help Europe?"},
+opts:{hu:["Mert a versengő államok között lehetett máshol támogatást keresni (pl. Kolumbusz)","Mert egyetlen erős császár irányította","Mert nem voltak háborúk"],en:["Because competing states meant you could seek funding elsewhere (e.g. Columbus)","Because one strong emperor ruled it","Because there were no wars"]},a:0,
+ex:{hu:"Politikai verseny a sok állam között.",en:"Political competition among many states."}},
+{type:"mc",q:{hu:"Mire költötte Kína az adóbevételét Hoffman/Kennedy szerint a tengeri felfedezések helyett?",en:"What did China spend its taxes on instead of overseas exploration?"},
+opts:{hu:["A mongolok (sztyeppei nomádok) elleni harcra","Gyarmatokra Amerikában","Vasútépítésre"],en:["Fighting the Mongols (steppe nomads)","Colonies in America","Building railways"]},a:0,
+ex:{hu:"A fő fenyegetés a sztyeppei nomádoktól jött.",en:"The main threat came from the steppe nomads."}}]},
+
+/* 4 */
+{title:{hu:"1. közvetlen ok: betegségek és a kolumbuszi csere",en:"Proximate cause I: disease and the Columbian Exchange"},
+body:{
+hu:`<p><b>Kolumbuszi csere (Columbian Exchange):</b> 1492 után a betegségek (és növények, állatok) cseréje Európa és Amerika között. Amerika őslakos népessége <b>akár 85–90%-kal</b> csökkent, legalább részben a betegségek miatt.</p>
+<ul><li>Fő betegségek: <b>kanyaró, szamárköhögés, bárányhimlő, himlő, tífusz, malária</b>.</li>
+<li>Az őslakosoknak nem volt <b>biológiai ellenálló képességük</b>, sem kulturális tudásuk a kezelésükre.</li>
+<li>Amerikából Európába nem ment át nagy gyilkos járvány (talán a szifilisz).</li></ul>
+<div class="box"><b>A himlő (smallpox):</b> első feljegyzett esetek az i. sz. 1. században Kínában/Indiában; Európában a 10. századra endemikus (állandóan jelen lévő); a 18. századi Angliában <b>minden 10. halálesetet</b> okozta, főleg a nagyvárosokban; az esetek <b>akár 30%-ában halálos</b>; <b>oltással felszámolták</b>.</div>
+<p><b>Miért voltak az európaiak védettek? Miért Eurázsia?</b></p>
+<ul><li>A földművelés <b>nagy népsűrűséget</b> hozott ⇒ a betegségek könnyebben terjednek, és a túlélők védettséget szereznek.</li>
+<li>Letelepedett társadalmak: szennyvíz, öntözés.</li>
+<li><b>Háziállatok</b> ⇒ betegségek (sok kór állatról ugrott át emberre).</li>
+<li>Eurázsia hosszan kelet–nyugati irányú, a központok között könnyű volt a terjedés.</li></ul>
+<p><b>Jared Diamond:</b> nem csak az számít, hogy van-e földművelés, hanem az is, <b>milyen</b>. A <b>Termékeny Félhold</b> (Közel-Kelet) különösen sok háziasítható növényt és állatot adott. Mezoamerikában kevesebb volt a háziállat: a <b>láma és alpaka</b> kisebb csordákban élt, nem adott tejet, és nem tartották bent.</p>
+<p><b>Nem minden állat háziasítható.</b> Akadályok: <b>növekedési ütem</b> (elefánt, gorilla túl lassan nő), <b>táplálkozás</b> (ragadozók, koala), <b>természet</b> (medve, zebra), <b>fogságban szaporítás</b> (gepárd), <b>társas szerkezet</b> (szarvas, nagymacskák), <b>pánikra hajlam</b> (antilop, gazella).</p>
+<p>Történeti példa (1763, Pontiac-felkelés): Amherst brit főparancsnok és Bouquet ezredes himlővel fertőzött takarókkal akarták megbetegíteni az őslakosokat: a betegség szinte „a lőpor pótléka” volt.</p>
+<div class="box"><b>Összefoglalva:</b> a betegség <b>közvetlen</b> ok; az európai immunitást a földművelés (nagy népsűrűség) és az állatok háziasítása magyarázza ⇒ a <b>földrajz a végső ok</b>. Nyitott kérdés: miért Nyugat- és nem Kelet-Eurázsia?</div>`,
+en:`<p><b>Columbian Exchange:</b> after 1492, the exchange of diseases (and plants and animals) between Europe and the Americas. Native American populations fell <b>by up to 85–90%</b>, at least partly due to disease.</p>
+<ul><li>Main diseases: <b>measles, whooping cough, chicken pox, smallpox, typhus, malaria</b>.</li>
+<li>Native peoples had no <b>biological resistance</b> or cultural understanding of how to deal with them.</li>
+<li>No major killer went from America to Europe (syphilis, perhaps).</li></ul>
+<div class="box"><b>Smallpox:</b> first recorded cases in the 1st century AD in China/India; probably endemic (permanently present) in Europe by the 10th century; caused <b>1 in 10 deaths</b> in 18th-century England, mainly in large cities; fatal in <b>up to 30%</b> of cases; <b>eradicated through vaccination</b>.</div>
+<p><b>Why did Europeans have immunity? Why Eurasia?</b></p>
+<ul><li>Agriculture brought <b>high population densities</b> ⇒ easier transmission, and survivors become immune.</li>
+<li>Settled societies: fecal matter, irrigation.</li>
+<li><b>Domestic animals</b> ⇒ diseases (many diseases jumped from animals to humans).</li>
+<li>Eurasia is long east–west, so disease travelled easily between centres.</li></ul>
+<p><b>Jared Diamond:</b> it is not only whether there is agriculture but <b>what type</b>. The <b>Fertile Crescent</b> (Middle East) offered especially many domesticable plants and animals. Mesoamerica had fewer domestic animals: <b>llamas and alpacas</b> lived in smaller herds, gave no milk and were not kept indoors.</p>
+<p><b>Not every animal can be domesticated.</b> Obstacles: <b>growth rate</b> (elephants, gorillas grow too slowly), <b>diet</b> (carnivores, koalas), <b>disposition</b> (bears, zebras), <b>captive breeding</b> (cheetahs), <b>social structure</b> (deer, big cats), <b>tendency to panic</b> (antelope, gazelle).</p>
+<p>Historical example (1763, Pontiac's rebellion): British commander Amherst and Colonel Bouquet planned to spread smallpox through infected blankets: disease almost as a “gunpowder substitute”.</p>
+<div class="box"><b>In short:</b> disease is a <b>proximate</b> cause; European immunity is explained by agriculture (high density) and animal domestication ⇒ <b>geography is an ultimate cause</b>. Open question: why Western and not Eastern Eurasians?</div>`},
+terms:[
+{en:"Columbian Exchange",hu:"kolumbuszi csere",def_hu:"Betegségek, növények, állatok cseréje Európa és Amerika között 1492 után.",def_en:"The exchange of diseases, plants and animals between Europe and the Americas after 1492."},
+{en:"Smallpox",hu:"himlő",def_hu:"Halálos fertőző betegség; oltással felszámolták.",def_en:"A deadly infectious disease, eradicated by vaccination."},
+{en:"Immunity",hu:"védettség, immunitás",def_hu:"Ellenálló képesség egy betegséggel szemben.",def_en:"Resistance to a disease."},
+{en:"Endemic",hu:"endemikus (állandóan jelen lévő)",def_hu:"Egy betegség, amely egy területen folyamatosan jelen van.",def_en:"A disease permanently present in an area."},
+{en:"Domestication",hu:"háziasítás",def_hu:"Vadon élő állatok/növények emberi tartásra, termesztésre alkalmassá tétele.",def_en:"Making wild animals/plants suitable for human keeping or farming."},
+{en:"Fertile Crescent",hu:"Termékeny Félhold",def_hu:"Közel-keleti térség, a földművelés egyik bölcsője.",def_en:"Region in the Middle East, one of the cradles of farming."}],
+quiz:[
+{type:"num",q:{hu:"1492 után Amerika őslakos népessége akár hány százalékkal csökkent? (a felső határ)",en:"After 1492, native American populations fell by up to what percentage? (upper bound)"},a:90,tol:0,
+hint:{hu:"85 és ... közötti sáv.",en:"The range is 85 to ..."},ex:{hu:"85–90%.",en:"85–90%."}},
+{type:"mc",q:{hu:"A 18. századi Angliában a himlő nagyjából hány halálesetből egyet okozott?",en:"In 18th-century England, smallpox caused roughly 1 in how many deaths?"},
+opts:{hu:["2","10","100"],en:["2","10","100"]},a:1,ex:{hu:"Minden tizediket.",en:"1 in 10."}},
+{type:"mc",q:{hu:"Miért voltak védettebbek az eurázsiaiak a betegségekkel szemben?",en:"Why were Eurasians more immune to diseases?"},
+opts:{hu:["Nagy népsűrűség és sok háziállat miatt","Mert több orvosuk volt","Mert hidegebb volt"],en:["High population density and many domestic animals","Because they had more doctors","Because it was colder"]},a:0,
+ex:{hu:"A földművelés és a háziasítás: a földrajz a végső ok.",en:"Agriculture and domestication: geography is the ultimate cause."}},
+{type:"mc",q:{hu:"Miért nem lehet a zebrát háziasítani a diák szerint?",en:"According to the slides, why can't zebras be domesticated?"},
+opts:{hu:["Növekedési ütem","Természet (disposition)","Táplálkozás"],en:["Growth rate","Disposition","Diet"]},a:1,
+ex:{hu:"A zebra és a medve természete (agresszív, kiszámíthatatlan) az akadály.",en:"The disposition of zebras and bears (aggressive, unpredictable) is the obstacle."}},
+{type:"mc",q:{hu:"A betegség az európai hódítás közvetlen vagy végső oka?",en:"Is disease a proximate or an ultimate cause of European conquest?"},
+opts:{hu:["Közvetlen (proximate)","Végső (ultimate)"],en:["Proximate","Ultimate"]},a:0,
+ex:{hu:"A betegség közvetlen ok; a földrajz a végső ok mögötte.",en:"Disease is proximate; geography is the ultimate cause behind it."}}]},
+
+/* 5 */
+{title:{hu:"2. közvetlen ok: lőpor, katonai forradalom, learning-by-doing",en:"Proximate cause II: gunpowder, the Military Revolution, learning-by-doing"},
+body:{
+hu:`<p><b>Milyen katonai előnye volt Európának?</b> Lőfegyverek, de szúrófegyverek és páncél is; ágyúkkal felszerelt hajók és tengerészeti technika; taktika és katonai fegyelem; erődítmények. (Pl. Mexikó meghódítása kis spanyol sereggel.)</p>
+<p><b>Miért Európa? Verseny?</b> (Kennedy, 1987) A versenypiacok innovációhoz vezetnek. De miért éppen a hadviselésben, és miért nem pl. a porcelánban vagy a matematikában?</p>
+<p><b>Európai háttér:</b> a 14. században az itáliai városok voltak Európa legnagyobbjai: <b>Milánó kb. 200 000</b> lakos, Velence, Firenze, Genova egyenként <b>100 000 felett</b>, míg London vagy Köln 1377-ben <b>40 000 alatt</b>. 1500 után 150 évig háborúk sora folyt Európa egyesítéséért (hatalmi politika + a <b>reformáció, 1517</b> utáni vallási megosztottság). A <b>Habsburgok</b> házasságokkal és örökléssel szereztek hatalmas területeket (Spanyolország, Nápoly, Németalföld; Portugália 1580-ban). A küzdelem a <b>pireneusi békével (1659)</b> zárult: Európa széttagolt maradt.</p>
+<div class="box"><b>Katonai forradalom (Military Revolution):</b> nagyon hosszú háborúk (nyolcvanéves, harmincéves háború); a háború mérete és költsége óriásira nőtt; a lovasság helyett a <b>gyalogság</b> lett a fontos (svájci pikások, majd vegyes egységek szakállas puskákkal); az új itáliai erődrendszer (<i>trace italienne</i>) sok katonát igényelt ⇒ sokkal nagyobb seregek és szervezési nehézségek; a hajózás mérete és költsége is nőtt.</div>
+<p>Katonai fejlődés: tüzérség → új erődök → ostromháború; kanócos, majd kovás puskák; ágyúk a hajókon; új taktika (pl. sortűz).</p>
+<div class="box"><b>Learning-by-doing (tanulás a gyakorlat által):</b> technikai fejlődés <b>próbálkozás és hibázás</b> útján, elmélet nélkül.<br>
+Ha a háborúból lehet tanulni, akkor <b>békében nincs tanulás</b>, mert a fegyvereket nem használják.<br>
+⇒ A fejlődés esélye a ráfordított erőforrástól függ: <b>több háborús költés → nagyobb esély a technikai fejlődésre</b>.</div>
+<p><b>Példák:</b> Franciaország 1494-ben megtámadja Itáliát → az itáliaiak új erődítményeket fejlesztenek; a franciák elvesztik a hétéves háborút (1763) → könnyebb tábori tüzérséget terveznek; az angolok és franciák a 16. századi harcokban ellesik a spanyol szervezési technikákat; frankfurti ágyúöntők kevesebb fémmel kísérleteznek; az angolok <b>rézlemezzel borítják a hajótestet</b> a hajóféreg ellen.</p>
+<p>Földrajzi kapcsolat: az aztékok földrajzi elszigeteltségük miatt nem ismerhették meg a lőport; az európaiak sokat harcoltak, mert Európa széttagolt. Kína főleg a lovas nomádok ellen harcolt, ahol a lőfegyver kevésbé hatékony (bár volt ágyú a Nagy Falon).</p>`,
+en:`<p><b>What military advantage did Europe have?</b> Guns, but also piercing weapons and armour; boats with guns and naval technology; tactics and military discipline; fortifications. (E.g. the conquest of Mexico by a small Spanish force.)</p>
+<p><b>So why Europe? Competition?</b> (Kennedy, 1987) Competitive markets lead to innovation. But why in the military in particular, and not, say, in porcelain or mathematics?</p>
+<p><b>European background:</b> in the 14th century Italian cities were the largest in Europe: <b>Milan about 200,000</b>, Venice, Florence and Genoa each <b>over 100,000</b>, while neither London nor Cologne had more than <b>40,000</b> in 1377. For 150 years after 1500 a series of wars marked a struggle to unite the continent (power politics + the religious divide after the <b>Reformation, 1517</b>). The <b>Habsburgs</b> gained huge territories via marriage and inheritance (Spain, Naples, the Netherlands; Portugal annexed in 1580). The struggle ended with the <b>Treaty of the Pyrenees (1659)</b>: Europe stayed fragmented.</p>
+<div class="box"><b>The Military Revolution:</b> extremely long wars (Eighty Years' War, Thirty Years' War); a massive increase in the size and cost of war; a shift from cavalry to <b>infantry</b> (Swiss pikemen, then mixed groups with arquebuses); the <i>trace italienne</i> system of defences needed many troops ⇒ much larger armies and organizational difficulty; shipping also grew in size and cost.</div>
+<p>Military advances: artillery → new fortifications → siege warfare; matchlocks, then flintlocks; firearms on ships; tactics such as volley fire.</p>
+<div class="box"><b>Learning-by-doing:</b> technological improvement through <b>trial and error</b>, without theory.<br>
+If there is learning-by-doing from war, then <b>there is no learning in peace</b>, because firearms are not being used.<br>
+⇒ The likelihood of improvement depends on resources spent: <b>more spending on war → higher chance of technological progress</b>.</div>
+<p><b>Examples:</b> Italy invaded by France in 1494 → Italians develop new fortifications; the French lose the Seven Years' War (1763) → they design lighter field artillery; the English and French learn Spanish organizational techniques in 16th-century fighting; Frankfurt gun founders experiment with less metal; the English use <b>copper hull sheathing</b> to combat shipworms.</p>
+<p>Link to geography: the Aztecs did not learn about gunpowder because of geographic isolation; Europeans fought a lot because Europe was fragmented. China fought mainly mounted nomads, against whom firearms were less effective (though there were cannons on the Great Wall).</p>`},
+terms:[
+{en:"Learning-by-doing",hu:"tanulás a gyakorlat által (learning-by-doing)",def_hu:"Technikai fejlődés próbálkozás és hibázás útján, a tevékenység végzése közben.",def_en:"Technological improvement through trial and error while doing an activity."},
+{en:"Military Revolution",hu:"katonai forradalom",def_hu:"A 16–17. századi változás: óriási, drága seregek, gyalogság, új erődök.",def_en:"The 16th–17th century change: huge, costly armies, infantry, new fortifications."},
+{en:"Infantry",hu:"gyalogság",def_hu:"Gyalogos katonák.",def_en:"Foot soldiers."},
+{en:"Cavalry",hu:"lovasság",def_hu:"Lovas katonák.",def_en:"Soldiers on horseback."},
+{en:"Fortification",hu:"erődítmény",def_hu:"Védelmi építmény (falak, bástyák).",def_en:"Defensive structure (walls, bastions)."},
+{en:"Reformation",hu:"reformáció",def_hu:"1517-ben induló vallási megosztottság (protestantizmus).",def_en:"Religious split starting in 1517 (Protestantism)."}],
+quiz:[
+{type:"mc",q:{hu:"Mi a learning-by-doing lényege?",en:"What is the essence of learning-by-doing?"},
+opts:{hu:["Fejlődés próbálkozással és hibázással, gyakorlat közben","Tanulás tankönyvből","Technológia vásárlása külföldről"],en:["Improvement through trial and error while doing","Learning from textbooks","Buying technology from abroad"]},a:0,
+ex:{hu:"Trial and error, elmélet nélkül.",en:"Trial and error, without theory."}},
+{type:"mc",q:{hu:"Ha a katonai technika learning-by-doing útján fejlődik, mi történik béke idején?",en:"If military technology improves by learning-by-doing, what happens in peacetime?"},
+opts:{hu:["Gyorsabb a fejlődés","Nincs (vagy alig van) fejlődés","Ugyanannyi a fejlődés"],en:["Faster progress","No (or little) progress","The same progress"]},a:1,
+ex:{hu:"Békében nem használják a fegyvereket, így nincs miből tanulni.",en:"In peace firearms are not used, so there is nothing to learn from."}},
+{type:"num",q:{hu:"Melyik évben zárult a pireneusi békével az Európa egyesítéséért folyó küzdelem?",en:"In which year did the Treaty of the Pyrenees end the struggle to unite Europe?"},a:1659,tol:0,
+hint:{hu:"17. század közepe.",en:"Mid-17th century."},ex:{hu:"1659.",en:"1659."}},
+{type:"mc",q:{hu:"Mi jellemző a katonai forradalomra?",en:"What characterizes the Military Revolution?"},
+opts:{hu:["Lovasság helyett gyalogság, sokkal nagyobb és drágább seregek","Kisebb, olcsóbb seregek","A lőfegyverek eltűnése"],en:["Infantry instead of cavalry, much bigger and costlier armies","Smaller, cheaper armies","Firearms disappearing"]},a:0,
+ex:{hu:"Hosszú háborúk, gyalogság, trace italienne, óriási seregek.",en:"Long wars, infantry, trace italienne, huge armies."}},
+{type:"mc",q:{hu:"Melyik learning-by-doing példa a diákról?",en:"Which is a learning-by-doing example from the slides?"},
+opts:{hu:["A franciák a hétéves háború elvesztése után könnyebb tüzérséget terveztek","A franciák feltalálták a nyomtatást","Az angolok megszüntették a hadsereget"],en:["After losing the Seven Years' War the French designed lighter artillery","The French invented printing","The English abolished their army"]},a:0,
+ex:{hu:"1763 → könnyebb tábori tüzérség.",en:"1763 → lighter field artillery."}}]},
+
+/* 6 */
+{title:{hu:"Hoffman „verseny” modellje és a történelmi esetlegesség",en:"Hoffman's tournament model and historical contingency"},
+body:{
+hu:`<p><b>Hoffman (2016)</b> modellje: az uralkodók egy „<b>versenyben</b>” (tournament) állnak egymással szemben. Döntenek, mennyit költsenek háborúra:</p>
+<ul><li>több költés → nagyobb esély a győzelemre,</li><li>de a pénz előteremtése (adószedés) költséges.</li></ul>
+${c02tour('hu')}
+<div class="box"><b>Mikor költenek sokat az uralkodók?</b><br>
+1. ha a győzelem <b>nyereménye nagy</b> (terület, bevétel, dicsőség),<br>
+2. ha az ellenfelek <b>nagyjából egyenrangúak</b> (kiegyensúlyozott verseny),<br>
+3. ha az <b>adóbevétel előteremtése viszonylag olcsó</b>.<br>
+Ha a lőfegyverek hasznosak, az ismételt költés learning-by-doing révén <b>technikai fejlődést</b> hoz. A háború önmagában nem elég: a háború <b>jellege</b> is számít.</div>
+<p><b>Egyszerű logika (számpélda helyett):</b> egy uralkodó akkor költ egy újabb egységnyit, ha a várható haszna (a győzelmi esély növekedése × a nyeremény) nagyobb, mint a pénz előteremtésének költsége. Nagyobb nyeremény vagy olcsóbb adószedés ⇒ több költés.</p>
+<table class="t"><tr><th>Ország</th><th>Hoffman magyarázata</th></tr>
+<tr><td><b>Európa</b></td><td>Széttagoltság → ismétlődő katonai verseny; a kultúra nagyra értékeli a katonai dicsőséget; nagy befektetés a lőfegyverekbe.</td></tr>
+<tr><td><b>Kína</b></td><td>Hegemón (nincs egyenrangú rivális); fő fenyegetés a nomádok; drága az adószedés → gyakori háború, de kevés költés → kevés lőfegyver-fejlesztés.</td></tr>
+<tr><td><b>Mogul Birodalom</b></td><td>Gyakori harc, de kicsi nyeremény és nehéz adószedés → kevés költés.</td></tr>
+<tr><td><b>Oszmán Birodalom</b></td><td>Fekvése miatt lovasság és gályák; az intézmények gátolták az adózási képesség fejlődését.</td></tr>
+<tr><td><b>Japán</b></td><td>A korai egyesítés véget vetett a lőfegyver-fejlesztésnek; a közeli hegemón (Kína) miatt nem folyt további háború.</td></tr>
+<tr><td><b>Oroszország</b></td><td>Lovasság és gályák, de le tudta másolni Európát, és végül felzárkózott.</td></tr></table>
+<p><b>Exogén-e a széttagoltság?</b> Lehetett volna Európa egységes (ha Nagy Károly után nem osztják fel a birodalmat)? Lehetett volna Kína széttagolt (mongol hódítás nélkül), és fejleszthetett volna lőfegyvert? Az időzítés is számít (a Mogul Birodalom késői összeomlása; Nádir sah maradhatott volna Indiában; az oszmánok elkerülhették volna a janicsárokat). ⇒ <b>A történelmi esetlegesség (véletlen fordulatok) is számít.</b></p>
+<div class="box"><b>Összefoglalás:</b> a mezőgazdasági alkalmasság magyarázza a letelepedett vs. nomád társadalmakat. Európa 1500-ig a periférián volt, aztán terjeszkedett. A földrajz talán megmagyarázza, miért Európa: <b>betegség-előny, államok széttagoltsága, nem kellett a mongolokkal harcolnia, új termékek iránti igény, hozzáférés az Atlanti-óceánhoz</b>.<br>
+<b>Kulcsfogalmak:</b> learning-by-doing; katonai forradalom; kolumbuszi csere; mezőgazdasági forradalom. <b>Következő óra:</b> az intézmények.</div>`,
+en:`<p><b>Hoffman (2016)</b> model: rulers compete in a “<b>tournament</b>”. They choose how much to spend on warfare:</p>
+<ul><li>more spending → a higher probability of victory,</li><li>but raising money (taxation) is costly.</li></ul>
+${c02tour('en')}
+<div class="box"><b>When will rulers spend heavily?</b><br>
+1. when the <b>prize from victory is large</b> (territory, revenue, glory),<br>
+2. when opponents are <b>relatively evenly matched</b>,<br>
+3. when <b>raising revenue is relatively cheap</b>.<br>
+If gunpowder weapons are useful, repeated spending generates <b>technological progress</b> through learning-by-doing. Warfare alone is not sufficient: the <b>nature</b> of warfare matters.</div>
+<p><b>Simple logic (instead of a numerical example):</b> a ruler spends one more unit if its expected benefit (the rise in the chance of winning × the prize) is greater than the cost of raising the money. A bigger prize or cheaper taxation ⇒ more spending.</p>
+<table class="t"><tr><th>Country</th><th>Hoffman's explanation</th></tr>
+<tr><td><b>Europe</b></td><td>Fragmentation → repeated military competition; culture values military glory; heavy investment in gunpowder technology.</td></tr>
+<tr><td><b>China</b></td><td>Hegemonic (no equal rival); main threat the nomads; costly to raise tax → frequent war but low spending → little firearms development.</td></tr>
+<tr><td><b>Mughal Empire</b></td><td>Frequent fighting, but small prize and difficult tax raising → low spending.</td></tr>
+<tr><td><b>Ottoman Empire</b></td><td>Location meant cavalry and galleys; institutions hindered fiscal capacity.</td></tr>
+<tr><td><b>Japan</b></td><td>Early unification ended firearms development; a nearby hegemon (China) precluded continued warfare.</td></tr>
+<tr><td><b>Russia</b></td><td>Cavalry and galleys, but could copy Europe and eventually caught up.</td></tr></table>
+<p><b>Is fragmentation exogenous?</b> Could Europe have been united (if Charlemagne's empire had not split)? Could China have been fragmented (without the Mongol conquest) and developed gunpowder? Timing also matters (the late collapse of the Mughal Empire; Nadir Shah could have stayed in India longer; the Ottomans could have avoided the Janissaries). ⇒ <b>Historical contingency matters.</b></p>
+<div class="box"><b>Summary:</b> agricultural suitability explains settled vs nomadic societies. Europe was on the periphery until 1500, then expanded. Geography may explain why Europe: <b>disease advantage, fragmentation of states, not constrained by fighting the Mongols, need for new products, access to the Atlantic</b>.<br>
+<b>Key terms:</b> learning-by-doing; the Military Revolution; the Columbian Exchange; the Agricultural Revolution. <b>Next time:</b> institutions.</div>`},
+terms:[
+{en:"Tournament model",hu:"verseny- (tournament) modell",def_hu:"Hoffman modellje: az uralkodók versenyeznek, és döntenek a háborús költésről.",def_en:"Hoffman's model: rulers compete and choose how much to spend on war."},
+{en:"Hegemon",hu:"hegemón",def_hu:"Egy térség domináns hatalma, akinek nincs egyenrangú riválisa.",def_en:"The dominant power of a region with no equal rival."},
+{en:"Fiscal capacity",hu:"adózási (fiskális) képesség",def_hu:"Az állam képessége adót beszedni.",def_en:"The state's ability to raise taxes."},
+{en:"Historical contingency",hu:"történelmi esetlegesség",def_hu:"Az, hogy véletlen fordulatok is alakítják a történelmet.",def_en:"The idea that chance events also shape history."}],
+quiz:[
+{type:"mc",q:{hu:"Hoffman modellje szerint mikor költenek sokat az uralkodók háborúra?",en:"In Hoffman's model, when do rulers spend heavily on war?"},
+opts:{hu:["Nagy nyeremény, egyenrangú ellenfelek, olcsó adószedés","Kis nyeremény, gyenge ellenfelek, drága adószedés","Csak ha nincs ellenfelük"],en:["Large prize, evenly matched opponents, cheap revenue","Small prize, weak opponents, costly revenue","Only when they have no rivals"]},a:0,
+ex:{hu:"A három feltétel: nagy nyeremény, kiegyensúlyozott verseny, olcsó bevétel.",en:"The three conditions: large prize, even contest, cheap revenue."}},
+{type:"mc",q:{hu:"Miért fejlesztett Kína kevés lőfegyvert Hoffman szerint?",en:"According to Hoffman, why did China develop few firearms?"},
+opts:{hu:["Hegemón volt, fő ellenfele a nomád lovasság, és drága volt az adószedés","Nem ismerte a lőport","Nem voltak háborúi"],en:["It was hegemonic, its main enemy was nomadic cavalry, and taxes were costly","It did not know gunpowder","It had no wars"]},a:0,
+ex:{hu:"Gyakori háború, de kevés költés és lovas ellenfél.",en:"Frequent war, but low spending and a mounted enemy."}},
+{type:"mc",q:{hu:"Melyik ország tudta lemásolni Európát, és végül felzárkózott?",en:"Which country could copy Europe and eventually caught up?"},
+opts:{hu:["Oroszország","Mogul Birodalom","Japán"],en:["Russia","Mughal Empire","Japan"]},a:0,
+ex:{hu:"Oroszország.",en:"Russia."}},
+{type:"mc",q:{hu:"Mit jelent itt a „történelmi esetlegesség”?",en:"What does “historical contingency” mean here?"},
+opts:{hu:["Hogy véletlen fordulatokon (pl. öröklés, időzítés) is múlhatott, ki lett erős","Hogy minden előre meg volt határozva","Hogy a földrajz mindent megmagyaráz"],en:["That chance events (e.g. succession, timing) also decided who became strong","That everything was predetermined","That geography explains everything"]},a:0,
+ex:{hu:"Pl. ha Nagy Károly birodalma nem esik szét, Európa egységes lehetett volna.",en:"E.g. if Charlemagne's empire had not split, Europe might have been united."}}]}
 ]});
 
 window.AUDIO_BASE="audio/";
