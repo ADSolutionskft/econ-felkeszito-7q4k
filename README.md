@@ -1,3 +1,5 @@
-# Közgazdaságtan vizsgafelkészítő
+# Lillus vizsgafelkészítő
 
-Introduction to Economics – magyar/angol kivonatok, kvízek és hanganyag.
+- `/` – tantárgyválasztó
+- `/kozgazdasagtan/` – Introduction to Economics (magyar/angol kivonatok, kvízek, hanganyag a `/audio` mappából)
+- `/jog/` – Introduction to Law (magyar/angol kivonatok, magyarázó dobozok, kvízek, mintavizsga)
